@@ -1,0 +1,968 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_name": "HMYES_rader #1 지원금·환급금 시드 데이터셋",
+  "updated_at": "2026-11-29",
+  "checked_at": "2026-11-29",
+  "checked_by": "비비팀(비비님 팀)",
+  "maintainer": "HMYES_rader #1 4팀 공동 (데이터 검증 총괄: 영옥님 팀)",
+  "license_note": "각 항목의 지식재산권은 원 배포기관에 있음. 원문 링크와 확인일을 항상 함께 표시할 것.",
+  "disclaimer": "본 데이터는 정부·공공기관 공식 안내를 요약한 참고 정보입니다. 최종 자격·금액·기간은 반드시 항목별 공식 신청처에서 확인해야 하며, 본 서비스는 정부 공식 서비스가 아닙니다.",
+  "field_definitions": {
+    "id": "영문 소문자·숫자·하이픈. 기관 접두어 + 사업명 (예: nts-earned-income-tax-credit)",
+    "category": "refund(환급) | grant(지원금) | insurance(보험료지원) | tax_credit(세액공제·감면) | loan(융자) | voucher(바우처) | asset(자산형성) | training(훈련·교육) | employment(취업지원)",
+    "benefit.amount_confidence": "official(공식 안내에 금액 명시) | estimated(공식 자료 기반 추정·구간) | needs_check(금액 미확인, 공고 확인 필요)",
+    "application.status": "open(접수중) | closing(마감임박, 45일 이내) | closed(마감) | reopening(마감 후 재개 예정) | periodic(정기 접수, 회차별 공고)",
+    "match.*": "자가진단 답변 코드와 대조하는 기계 판정 조건. null 또는 빈 배열은 '제한 없음'",
+    "match.manual": "기계 판정 불가 → 결과 카드에 '직접 확인 필요' 문구로 노출",
+    "source.content_reviewed": "true = 담당자가 원문 내용까지 대조함 / false = URL 접속만 확인(내용 미대조)",
+    "source.checked_at": "URL 및 내용을 마지막으로 확인한 날짜(YYYY-MM-DD). 갱신 주기 14일"
+  },
+  "answer_codes": {
+    "residence": ["서울", "부산", "대구", "인천", "광주", "대전", "울산", "세종", "경기", "강원", "충북", "충남", "전북", "전남", "경북", "경남", "제주"],
+    "age_band": ["19-24", "25-29", "30-34", "35-39", "40-49", "50-59", "60-69", "70+"],
+    "job": ["employee", "sole_proprietor", "freelancer", "jobseeker", "student", "homemaker", "none"],
+    "income_band_man_krw": ["0", "1-1200", "1200-2200", "2200-3200", "3200-4400", "4400-6000", "6000-8000", "8000+"],
+    "household": ["single", "couple_single_income", "couple_dual_income", "single_parent", "extended"],
+    "housing": ["owner", "jeonse", "monthly_rent", "other"],
+    "employees": ["0", "1-4", "5-9", "10+"],
+    "flags": ["basic_livelihood", "near_poor", "disabled", "single_parent", "multi_child", "low_credit", "closed_business", "artist", "no_home", "pregnant_or_infant", "elderly_65plus"]
+  },
+  "items": [
+    {
+      "id": "nts-earned-income-tax-credit",
+      "name": "근로장려금",
+      "category": "refund",
+      "one_liner": "일하는 저소득 가구에 최대 330만원을 세금 환급 형태로 돌려주는 제도",
+      "benefit": {
+        "type": "현금(환급)",
+        "amount_text": "단독가구 최대 165만원 / 홑벌이 최대 285만원 / 맞벌이 최대 330만원 (최소 3만원)",
+        "amount_max_krw": 3300000,
+        "amount_confidence": "official",
+        "tax_year_note": "2026년 신청분은 2025년 귀속 소득 기준. 2027년 9월 신청분(2026년 귀속)부터 최대 180·310·360만원으로 확대 예정."
+      },
+      "match": {
+        "residence": [],
+        "age": null,
+        "job": ["employee", "sole_proprietor", "freelancer"],
+        "income": {
+          "basis": "부부합산 총소득(근로·사업·종교인소득)",
+          "max_krw_by_household": { "single": 22000000, "couple_single_income": 32000000, "couple_dual_income": 44000000 },
+          "note": "가구형태별 기준이 다름"
+        },
+        "household": ["single", "couple_single_income", "couple_dual_income"],
+        "flags_all": [],
+        "flags_any": [],
+        "manual": ["가구원 전체 재산 합계 2.4억원 미만(2025.6.1 기준)", "전문직 사업자(그 배우자 포함)는 신청 불가"]
+      },
+      "application": {
+        "status": "closing",
+        "status_text": "2025년 귀속분 기한 후 신청 2026-12-01 마감 (D-2)",
+        "window": { "start": "2026-05-01", "end": "2026-12-01", "recur": "정기 5.1~6.1 / 반기 9.1~9.15·3.1~3.15 / 기한 후 ~12.1" },
+        "next_open": null,
+        "channel": "홈택스(PC·모바일), ARS 1544-9944, 서면",
+        "url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=238977&mi=40397",
+        "alt_url": "https://www.gov.kr/portal/service/serviceInfo/105100000001",
+        "steps": [
+          "홈택스 로그인 후 [장려금·연말정산·전자기부금 > 근로·자녀장려금 > 안내대상자 여부 조회]로 대상 여부 확인",
+          "신청하기에서 소득·재산 확인 후 연락처와 환급계좌 등록",
+          "신청 완료 후 처리 결과를 홈택스에서 확인(지급은 심사 후 다음 연도 1월경)"
+        ],
+        "documents": ["(안내문 미수신 시) 근무처 발급 소득확인서 등 증빙"],
+        "difficulty": 2,
+        "minutes": 10,
+        "trap": "5월 정기신청을 놓쳐도 12월 1일까지 '기한 후 신청'이 가능하다. 12월 1일이 지나면 그해분은 영구히 못 받는다."
+      },
+      "source": {
+        "org": "국세청",
+        "title": "근로·자녀장려금 신청기간 및 방법",
+        "url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=238977&mi=40397",
+        "checked_at": "2026-11-29",
+        "content_reviewed": true
+      },
+      "tags": ["저소득", "직장인", "1인사업자", "프리랜서", "환급"]
+    },
+    {
+      "id": "nts-child-tax-credit",
+      "name": "자녀장려금",
+      "category": "refund",
+      "one_liner": "18세 미만 자녀를 둔 가구에 자녀 1명당 최대 100만원을 환급",
+      "benefit": {
+        "type": "현금(환급)",
+        "amount_text": "부양자녀 1명당 최소 50만원 ~ 최대 100만원",
+        "amount_max_krw": 1000000,
+        "amount_confidence": "official",
+        "tax_year_note": "자녀 1명 기준 금액. 자녀 수만큼 합산."
+      },
+      "match": {
+        "residence": [],
+        "age": null,
+        "job": ["employee", "sole_proprietor", "freelancer"],
+        "income": { "basis": "부부합산 총소득", "max_krw_by_household": { "single": 0, "couple_single_income": 70000000, "couple_dual_income": 70000000 }, "note": "단독가구는 해당 없음(자녀가 있으면 홑벌이·맞벌이 가구)" },
+        "household": ["couple_single_income", "couple_dual_income", "single_parent"],
+        "flags_all": [],
+        "flags_any": [],
+        "manual": ["18세 미만 부양자녀(연간소득금액 100만원 이하)가 있어야 함", "가구원 전체 재산 2.4억원 미만"]
+      },
+      "application": {
+        "status": "closing",
+        "status_text": "2025년 귀속분 기한 후 신청 2026-12-01 마감 (D-2)",
+        "window": { "start": "2026-05-01", "end": "2026-12-01", "recur": "근로장려금과 동일 일정" },
+        "next_open": null,
+        "channel": "홈택스(PC·모바일), ARS 1544-9944",
+        "url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=238977&mi=40397",
+        "alt_url": "https://www.gov.kr/portal/service/serviceInfo/105100000001",
+        "steps": [
+          "홈택스에서 근로·자녀장려금 신청 화면 진입",
+          "부양자녀 정보와 소득·재산 확인",
+          "환급계좌 등록 후 제출"
+        ],
+        "documents": ["(필요 시) 가족관계증명서, 소득확인서"],
+        "difficulty": 2,
+        "minutes": 10,
+        "trap": "근로장려금과 신청 화면이 같아 함께 신청된다. 다만 자녀 요건은 별도 심사하므로 자녀 정보가 정확해야 한다."
+      },
+      "source": {
+        "org": "국세청",
+        "title": "근로·자녀장려금 신청기간 및 방법",
+        "url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=238977&mi=40397",
+        "checked_at": "2026-11-29",
+        "content_reviewed": true
+      },
+      "tags": ["자녀", "환급", "저소득"]
+    },
+    {
+      "id": "nts-rent-tax-credit",
+      "name": "월세액 세액공제",
+      "category": "tax_credit",
+      "one_liner": "무주택 세대주가 낸 월세의 15~17%를 연말정산에서 세금으로 돌려받는 공제",
+      "benefit": {
+        "type": "세액공제",
+        "amount_text": "월세액의 17%(총급여 5,500만원 이하) 또는 15%(5,500만~8,000만원). 월세 연 1,000만원까지 공제 대상 → 최대 170만원",
+        "amount_max_krw": 1700000,
+        "amount_confidence": "official",
+        "tax_year_note": "총급여 8,000만원(종합소득금액 7,000만원) 초과자는 대상 아님"
+      },
+      "match": {
+        "residence": [],
+        "age": null,
+        "job": ["employee"],
+        "income": { "basis": "개인 총급여", "max_krw_by_household": { "single": 80000000, "couple_single_income": 80000000, "couple_dual_income": 80000000 }, "note": "본인 총급여 기준" },
+        "household": [],
+        "housing": ["monthly_rent", "jeonse"],
+        "flags_all": [],
+        "flags_any": ["no_home"],
+        "manual": ["본인 또는 기본공제 대상자 명의로 임차", "전입신고 주소와 임대차계약 주소가 같아야 함", "국민주택규모(85㎡) 이하 또는 기준시가 4억원 이하 주택"]
+      },
+      "application": {
+        "status": "periodic",
+        "status_text": "매년 1~2월 연말정산 때 회사에 서류 제출",
+        "window": { "start": "2027-01-01", "end": "2027-02-28", "recur": "연 1회(연말정산)" },
+        "next_open": "2027-01-01",
+        "channel": "회사 연말정산(국세청 간소화자료)",
+        "url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=239025&mi=2304",
+        "steps": [
+          "주민등록표등본·임대차계약서 사본·월세 이체 증빙 3종 준비",
+          "연말정산 간소화자료에서 월세액 자료 제공 여부 확인",
+          "자료가 없으면 회사에 서류 직접 제출"
+        ],
+        "documents": ["주민등록표등본", "임대차계약증서 사본", "계좌이체 영수증 등 월세 지급 증빙"],
+        "difficulty": 2,
+        "minutes": 15,
+        "trap": "임대인이 간소화자료 제공에 동의하지 않으면 자동으로 안 잡힌다. 1월에 직접 확인하지 않으면 한 해치를 놓친다."
+      },
+      "source": {
+        "org": "국세청",
+        "title": "연말정산 종합 안내 – 월세액 세액공제",
+        "url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=239025&mi=2304",
+        "checked_at": "2026-11-29",
+        "content_reviewed": true
+      },
+      "tags": ["직장인", "1인가구", "월세", "세액공제"]
+    },
+    {
+      "id": "semas-yellow-umbrella",
+      "name": "노란우산공제",
+      "category": "asset",
+      "one_liner": "사업소득이 있는 1인 사업자·프리랜서가 폐업·노후 대비 목돈을 만들면 소득공제까지 받는 제도",
+      "benefit": {
+        "type": "목돈(공제금) + 소득공제",
+        "amount_text": "납입 부금에 대해 연 최대 600만원 소득공제(소득 구간별 차등) + 연 복리 이자. 공제금은 폐업·노령 등 사유 발생 시 수령",
+        "amount_max_krw": 6000000,
+        "amount_confidence": "official",
+        "tax_year_note": "소득공제 한도: 4천만원 이하 600만원 / 4천~6천만원 500만원 / 6천만~1억 400만원 / 1억 초과 200만원"
+      },
+      "match": {
+        "residence": [],
+        "age": null,
+        "job": ["sole_proprietor", "freelancer"],
+        "income": null,
+        "household": [],
+        "flags_all": [],
+        "flags_any": [],
+        "manual": ["사업장이 업종별 소기업·소상공인 매출 기준 이내", "주점·무도장·카지노 등 가입제한 업종 아님", "사업자등록증이 없는 프리랜서(무등록 소상공인)도 사업소득 원천징수 서류로 가입 가능"]
+      },
+      "application": {
+        "status": "open",
+        "status_text": "상시 가입 (8899.or.kr 또는 취급 은행 앱)",
+        "window": { "start": null, "end": null, "recur": "상시" },
+        "next_open": null,
+        "channel": "노란우산 누리집, 신한·우리·하나·토스뱅크 등 취급 은행 앱, 중소기업중앙회 지점",
+        "url": "https://www.8899.or.kr/cmnsCnts/view?menuId=C080202000",
+        "steps": [
+          "사업자등록증(또는 사업소득 원천징수 확인서) 준비",
+          "8899.or.kr 또는 취급 은행 앱에서 가입 신청",
+          "월 부금액(1만원 단위) 선택 후 자동이체 등록"
+        ],
+        "documents": ["사업자등록증 또는 사업소득 원천징수 확인서", "(무등록) 무등록 소상공인 폐업미적용 확인서"],
+        "difficulty": 2,
+        "minutes": 20,
+        "trap": "업종별 3년 평균 매출 기준을 넘으면 가입 불가. 프리랜서는 '사업자등록증이 없어도 된다'는 사실을 모르는 경우가 많다."
+      },
+      "source": {
+        "org": "중소기업중앙회 노란우산공제",
+        "title": "노란우산 가입대상",
+        "url": "https://www.8899.or.kr/cmnsCnts/view?menuId=C080202000",
+        "checked_at": "2026-11-29",
+        "content_reviewed": true
+      },
+      "tags": ["1인사업자", "프리랜서", "소득공제", "노후"]
+    },
+    {
+      "id": "semas-sole-proprietor-employment-insurance",
+      "name": "소상공인 고용보험료 지원",
+      "category": "insurance",
+      "one_liner": "자영업자 고용보험에 가입한 소상공인의 보험료 50~80%를 최대 5년간 돌려주는 사업",
+      "benefit": {
+        "type": "보험료 환급",
+        "amount_text": "등급별 월 3만1,590원 ~ 3만8,025원 환급 (보험료의 50~80%, 최대 60개월)",
+        "amount_max_krw": 38025,
+        "amount_confidence": "official",
+        "tax_year_note": "월 환급액 기준(2026년 등급표)"
+      },
+      "match": {
+        "residence": [],
+        "age": null,
+        "job": ["sole_proprietor"],
+        "income": null,
+        "household": [],
+        "employees": ["0", "1-4"],
+        "flags_all": [],
+        "flags_any": [],
+        "manual": ["자영업자 고용보험 가입자여야 함", "업종별 소상공인 매출 기준 충족"]
+      },
+      "application": {
+        "status": "reopening",
+        "status_text": "2026년 접수 마감(기존 8.13 / 신규 8.18) → 2027-01-01 접수 재개 예정",
+        "window": { "start": "2027-01-01", "end": null, "recur": "연 1회(예산 소진 시 마감)" },
+        "next_open": "2027-01-01",
+        "channel": "신규 가입: 근로복지공단 고용·산재보험 토탈서비스 / 기존 가입: 소상공인24",
+        "url": "https://semas.or.kr/web/SUP01/SUP0117/SUP011704.kmdc",
+        "steps": [
+          "자영업자 고용보험 가입 여부 확인(미가입이면 가입과 지원을 동시 신청)",
+          "2027년 1월 접수 시작일에 소상공인24에서 고용보험료 지원 신청",
+          "보험료 납부 후 약 2개월 뒤 환급금 수령"
+        ],
+        "documents": ["사업자등록증", "고용보험 가입 관련 신고서(신규 시)"],
+        "difficulty": 3,
+        "minutes": 30,
+        "trap": "지원신청일 이전에 낸 보험료는 소급 지원되지 않는다. 1월 접수 첫날 신청해야 1월분부터 환급된다."
+      },
+      "source": {
+        "org": "소상공인시장진흥공단",
+        "title": "소상공인 고용보험료 지원",
+        "url": "https://semas.or.kr/web/SUP01/SUP0117/SUP011704.kmdc",
+        "checked_at": "2026-11-29",
+        "content_reviewed": true
+      },
+      "tags": ["1인사업자", "소상공인", "보험료", "실업대비"]
+    },
+    {
+      "id": "semas-policy-fund",
+      "name": "소상공인 정책자금",
+      "category": "loan",
+      "one_liner": "소상공인이 일반은행보다 낮은 금리로 운전·시설 자금을 빌리는 정부 융자",
+      "benefit": {
+        "type": "융자(대출)",
+        "amount_text": "자금별 상이. 2026년 4분기 금리 연 4.12~5.72%(재해·특별자금은 연 1.4~2.5%)",
+        "amount_max_krw": null,
+        "amount_confidence": "official",
+        "tax_year_note": "금리는 분기별 변동. 대출이므로 '받는 돈'이 아니라 '낮은 금리'가 혜택"
+      },
+      "match": {
+        "residence": [],
+        "age": null,
+        "job": ["sole_proprietor"],
+        "income": null,
+        "household": [],
+        "employees": ["0", "1-4", "5-9"],
+        "flags_all": [],
+        "flags_any": [],
+        "manual": ["소상공인기본법상 소상공인(상시근로자 5인 미만, 제조·건설·운수·광업은 10인 미만)", "유흥·전문·금융·보험·부동산업 등 제외업종 아님", "세부 자금별 요건(업력·신용·매출) 확인 필요"]
+      },
+      "application": {
+        "status": "open",
+        "status_text": "예산 소진 시까지 접수 (자금별 순차 처리)",
+        "window": { "start": "2026-01-01", "end": null, "recur": "연간 공고, 예산 소진 시 마감" },
+        "next_open": null,
+        "channel": "소상공인정책자금(ols.semas.or.kr) 온라인 접수, 소상공인시장진흥공단 지역센터",
+        "url": "https://semas.or.kr/web/SUP01/SUP0103/SUP010301.kmdc",
+        "alt_url": "https://www.sbiz24.kr",
+        "steps": [
+          "원하는 자금 유형(일반경영안정/성장기반/특별경영안정) 선택",
+          "ols.semas.or.kr에서 확인서 신청·접수",
+          "보증서 발급 후 금융기관에서 대출 실행"
+        ],
+        "documents": ["사업자등록증", "부가세과세표준증명 등 매출 증빙", "신용 관련 서류"],
+        "difficulty": 4,
+        "minutes": 60,
+        "trap": "예산 소진 시 마감되므로 공고 확인이 늦으면 그해 자금을 못 쓴다. 대출이므로 상환 부담을 반드시 계산해야 한다."
+      },
+      "source": {
+        "org": "소상공인시장진흥공단",
+        "title": "2026년 소상공인 정책자금 융자계획",
+        "url": "https://semas.or.kr/web/SUP01/SUP0103/SUP010301.kmdc",
+        "checked_at": "2026-11-29",
+        "content_reviewed": true
+      },
+      "tags": ["1인사업자", "소상공인", "대출", "자금"]
+    },
+    {
+      "id": "durunuri-social-insurance",
+      "name": "두루누리 사회보험료 지원",
+      "category": "insurance",
+      "one_liner": "10인 미만 사업장의 국민연금·고용보험료 80%를 사업주와 근로자 모두에게 지원",
+      "benefit": {
+        "type": "보험료 지원",
+        "amount_text": "국민연금·고용보험료의 80% 지원(월평균보수 270만원 미만 신규가입 근로자)",
+        "amount_max_krw": null,
+        "amount_confidence": "official",
+        "tax_year_note": "건강보험·산재보험은 이 지원 대상이 아님"
+      },
+      "match": {
+        "residence": [],
+        "age": null,
+        "job": ["sole_proprietor"],
+        "income": null,
+        "household": [],
+        "employees": ["1-4", "5-9"],
+        "flags_all": [],
+        "flags_any": [],
+        "manual": ["근로자 10명 미만 사업장", "근로자가 신규가입자(직전 1년간 관련 자격취득 이력 없음)", "월평균보수 270만원 미만"]
+      },
+      "application": {
+        "status": "open",
+        "status_text": "상시 신청 (보험료 지원 신청 월부터 적용)",
+        "window": { "start": null, "end": null, "recur": "상시" },
+        "next_open": null,
+        "channel": "4대사회보험 정보연계센터(4insure.or.kr), 근로복지공단·국민연금공단 지사",
+        "url": "https://www.4insure.or.kr",
+        "steps": [
+          "4대사회보험 정보연계센터 사업장 회원 로그인",
+          "성립신고(미가입) 또는 보험료 지원신청 메뉴 진입",
+          "두루누리 보험료 지원 체크 후 제출"
+        ],
+        "documents": ["보험관계성립신고서·자격취득신고서(미가입)", "보험료지원신청서(기존 가입)"],
+        "difficulty": 3,
+        "minutes": 20,
+        "trap": "직원이 없는 1인 자영업자는 이 사업 대상이 아니다. 1인 사업자는 자영업자 고용보험료 지원을 봐야 한다."
+      },
+      "source": {
+        "org": "근로복지공단·국민연금공단",
+        "title": "두루누리 사회보험 지원",
+        "url": "https://www.4insure.or.kr",
+        "checked_at": "2026-11-29",
+        "content_reviewed": true
+      },
+      "tags": ["사업주", "직원있음", "보험료"]
+    },
+    {
+      "id": "work24-youth-employment-incentive",
+      "name": "청년일자리도약장려금",
+      "category": "grant",
+      "one_liner": "청년을 정규직으로 채용한 사업주에게 청년 1인당 연 최대 720만원을 지원",
+      "benefit": {
+        "type": "현금(사업주 지원)",
+        "amount_text": "청년 1인당 월 60만원 × 최대 12개월 = 최대 720만원. 비수도권은 청년 본인에게도 2년간 최대 720만원 추가",
+        "amount_max_krw": 7200000,
+        "amount_confidence": "official",
+        "tax_year_note": "2026년 사업연도 기준"
+      },
+      "match": {
+        "residence": [],
+        "age": null,
+        "job": ["sole_proprietor"],
+        "income": null,
+        "household": [],
+        "employees": ["5-9", "10+"],
+        "flags_all": [],
+        "flags_any": [],
+        "manual": ["고용보험 피보험자 5인 이상 우선지원대상기업(지식서비스·청년창업기업 등은 1인 이상)", "2026.1.1~12.31 내 청년 채용", "청년을 채용한 날부터 3개월 이내 참여신청"]
+      },
+      "application": {
+        "status": "open",
+        "status_text": "예산 소진 시까지 (2026년 내 채용분 대상)",
+        "window": { "start": "2026-01-01", "end": "2026-12-31", "recur": "연간 사업" },
+        "next_open": null,
+        "channel": "고용24(work24.go.kr) → 사업장 소재지 관할 운영기관",
+        "url": "https://www.work24.go.kr/cm/c/f/1100/selecSystInfo.do?systClId=SC00000117&systCnntId=CI00001042&systId=SI00000318",
+        "steps": [
+          "고용24에서 도약장려금 참여신청서 제출·승인",
+          "지원대상 청년을 정규직 채용(연내)",
+          "6개월 이상 고용유지 확인 후 장려금 지급 신청"
+        ],
+        "documents": ["참여신청서", "근로계약서", "기업 요건 확인서류"],
+        "difficulty": 4,
+        "minutes": 60,
+        "trap": "채용 후 3개월이 지나면 참여신청 자체가 불가능하다. 청년을 뽑기 전에 먼저 승인받는 것이 순서다."
+      },
+      "source": {
+        "org": "고용노동부·한국고용정보원",
+        "title": "청년 일자리도약 장려금",
+        "url": "https://www.work24.go.kr/cm/c/f/1100/selecSystInfo.do?systClId=SC00000117&systCnntId=CI00001042&systId=SI00000318",
+        "checked_at": "2026-11-29",
+        "content_reviewed": true
+      },
+      "tags": ["사업주", "직원있음", "청년", "채용"]
+    },
+    {
+      "id": "kto-worker-vacation-support",
+      "name": "근로자 휴가지원사업",
+      "category": "grant",
+      "one_liner": "정부 10만원+기업 10만원+근로자 20만원을 모아 40만원 국내여행 포인트를 주는 사업",
+      "benefit": {
+        "type": "포인트(현물)",
+        "amount_text": "총 40만 포인트(정부 10만 + 기업 10만 + 근로자 20만)",
+        "amount_max_krw": 400000,
+        "amount_confidence": "official",
+        "tax_year_note": "2026년 기준. 5년차 이상 중기업은 분담비율 별도"
+      },
+      "match": {
+        "residence": [],
+        "age": null,
+        "job": ["sole_proprietor"],
+        "income": null,
+        "household": [],
+        "employees": ["1-4", "5-9", "10+"],
+        "flags_all": [],
+        "flags_any": [],
+        "manual": ["중소기업·소상공인·비영리민간단체·사회복지법인·시설 소속 근로자", "기업 단위로 신청(개인 신청 불가)", "2026년 모집 10만명 내외 선착순"]
+      },
+      "application": {
+        "status": "closing",
+        "status_text": "2026-12-30 23:55까지 선착순 (예산 소진 시 조기 마감)",
+        "window": { "start": "2026-01-30", "end": "2026-12-30", "recur": "연 1회" },
+        "next_open": null,
+        "channel": "근로자 휴가지원사업 누리집(vacation.visitkorea.or.kr)",
+        "url": "https://vacation.visitkorea.or.kr",
+        "steps": [
+          "중소기업확인서 등 소속 증빙 준비",
+          "누리집에서 기업 단위 온라인 신청",
+          "승인 후 근로자 정보 제출·분담금 입금",
+          "휴가샵 온라인몰에서 40만 포인트 사용"
+        ],
+        "documents": ["중소기업확인서(중소기업현황정보시스템 발급)", "비영리·사회복지의 경우 등록증·고유번호증"],
+        "difficulty": 3,
+        "minutes": 30,
+        "trap": "근로자 개인이 직접 신청할 수 없다. 직원이 없는 1인 사업자는 대상이 아니며, 직원 1명이라도 있어야 기업 자격이 생긴다."
+      },
+      "source": {
+        "org": "문화체육관광부·한국관광공사",
+        "title": "2026 근로자 휴가지원사업 참여기업 모집",
+        "url": "https://vacation.visitkorea.or.kr",
+        "checked_at": "2026-11-29",
+        "content_reviewed": true
+      },
+      "tags": ["사업주", "직원있음", "여행", "포인트"]
+    },
+    {
+      "id": "work24-national-employment-support",
+      "name": "국민취업지원제도",
+      "category": "employment",
+      "one_liner": "구직자에게 1:1 취업 상담과 월 60만원 구직촉진수당(6개월)을 주는 제도",
+      "benefit": {
+        "type": "현금 + 취업지원",
+        "amount_text": "Ⅰ유형 구직촉진수당 월 60만원×6개월(최대 360만원) + 가족수당 월 10~40만원 + 취업성공수당 최대 150만원",
+        "amount_max_krw": 3600000,
+        "amount_confidence": "official",
+        "tax_year_note": "2026년 기준"
+      },
+      "match": {
+        "residence": [],
+        "age": { "min": 15, "max": 69 },
+        "job": ["jobseeker", "freelancer", "none", "student"],
+        "income": { "basis": "가구·본인 소득(중위소득 대비)", "max_krw_by_household": { "single": null, "couple_single_income": null, "couple_dual_income": null }, "note": "Ⅰ유형 본인·가구 중위 60% 이하(청년 가구 120%), Ⅱ유형 가구 중위 100% 이하(청년은 소득 무관)" },
+        "household": [],
+        "flags_all": [],
+        "flags_any": [],
+        "manual": ["주 30시간 이상 근로 중이거나 월 사업소득 250만원 이상이면 참여 불가", "실업급여·생계급여 수급 중이면 참여 불가", "2026년 기준중위소득 1인가구 월 2,564,238원"]
+      },
+      "application": {
+        "status": "open",
+        "status_text": "상시 신청 (예산 범위 내)",
+        "window": { "start": null, "end": null, "recur": "상시" },
+        "next_open": null,
+        "channel": "고용24 온라인 신청 또는 거주지 관할 고용센터",
+        "url": "https://www.work24.go.kr/cm/c/f/1100/selecSystInfo.do?systClId=SC00000371&systId=SI00000316",
+        "steps": [
+          "고용24에서 구직 등록 및 제도 안내 영상 수강",
+          "사전진단으로 Ⅰ·Ⅱ유형 자격 확인",
+          "온라인 또는 고용센터에서 참여 신청",
+          "심층 상담 후 취업활동계획 수립 → 수당 지급"
+        ],
+        "documents": ["가구원 개인정보 제공 동의서(휴대전화 인증 시 불필요)"],
+        "difficulty": 3,
+        "minutes": 40,
+        "trap": "실업급여를 받는 중에는 참여할 수 없다. 수당은 신청 후 심사에 통상 1개월가량 걸린다."
+      },
+      "source": {
+        "org": "고용노동부·고용24",
+        "title": "국민취업지원제도 제도안내",
+        "url": "https://www.work24.go.kr/cm/c/f/1100/selecSystInfo.do?systClId=SC00000371&systId=SI00000316",
+        "checked_at": "2026-11-29",
+        "content_reviewed": true
+      },
+      "tags": ["구직자", "청년", "수당", "취업"]
+    },
+    {
+      "id": "kinfa-youth-future-savings",
+      "name": "청년미래적금",
+      "category": "asset",
+      "one_liner": "만 19~34세 청년이 월 50만원까지 납입하면 정부기여금과 비과세 혜택을 주는 적금",
+      "benefit": {
+        "type": "자산형성(적금)",
+        "amount_text": "3년 만기, 월 최대 50만원 납입. 소득 구간별 정부기여금 + 이자소득 비과세",
+        "amount_max_krw": null,
+        "amount_confidence": "official",
+        "tax_year_note": "개인소득 총급여 7,500만원·종합소득 6,300만원 이하, 가구 기준중위소득 250% 이하(맞벌이 2인 250%)"
+      },
+      "match": {
+        "residence": [],
+        "age": { "min": 19, "max": 34 },
+        "job": ["employee", "sole_proprietor", "freelancer", "jobseeker", "student"],
+        "income": { "basis": "개인 총급여", "max_krw_by_household": { "single": 75000000, "couple_single_income": 75000000, "couple_dual_income": 75000000 }, "note": "병역 이행기간 최대 6년은 연령에서 차감" },
+        "household": [],
+        "flags_all": [],
+        "flags_any": [],
+        "manual": ["가구원 동의 및 가구소득 심사 필요", "직전 3개 과세기간 중 1회 이상 금융소득종합과세 대상자는 가입 불가", "1인 1계좌"]
+      },
+      "application": {
+        "status": "closed",
+        "status_text": "1차 가입기간 2026-11-16~11-27 종료. 다음 가입기간은 서민금융진흥원 공지 확인 필요",
+        "window": { "start": "2026-11-16", "end": "2026-11-27", "recur": "회차별 모집" },
+        "next_open": null,
+        "channel": "취급 금융기관 앱(비대면)",
+        "url": "https://ylaccount.kinfa.or.kr/main",
+        "steps": [
+          "취급 금융기관 앱에서 가입 신청(소득구분 선택)",
+          "가구원 확정·동의 및 소득 심사(4~6주 소요)",
+          "심사 결과 통보 후 납입 시작"
+        ],
+        "documents": ["소득확인증명서", "(해당 시) 병적증명서"],
+        "difficulty": 3,
+        "minutes": 30,
+        "trap": "정부기여금은 매년 소득 심사로 결정된다. 소득이 오르면 기여금이 줄거나 끊길 수 있다."
+      },
+      "source": {
+        "org": "서민금융진흥원",
+        "title": "청년미래적금 상품 안내",
+        "url": "https://ylaccount.kinfa.or.kr/main",
+        "checked_at": "2026-11-29",
+        "content_reviewed": true
+      },
+      "tags": ["청년", "자산형성", "적금", "비과세"]
+    },
+    {
+      "id": "molit-youth-monthly-rent",
+      "name": "청년월세 지원",
+      "category": "grant",
+      "one_liner": "부모와 따로 사는 무주택 청년에게 월세 최대 20만원을 24개월간 지원",
+      "benefit": {
+        "type": "현금(월세)",
+        "amount_text": "월 최대 20만원 × 최대 24회 = 최대 480만원",
+        "amount_max_krw": 4800000,
+        "amount_confidence": "official",
+        "tax_year_note": "실제 납부 월세 한도 내에서 지급(보증금·관리비 제외), 생애 1회"
+      },
+      "match": {
+        "residence": [],
+        "age": { "min": 19, "max": 34 },
+        "job": ["employee", "sole_proprietor", "freelancer", "jobseeker", "student"],
+        "income": { "basis": "원가구·청년가구 중위소득 대비", "max_krw_by_household": { "single": null, "couple_single_income": null, "couple_dual_income": null }, "note": "원가구 중위 100% 이하 + 청년가구 중위 60% 이하" },
+        "household": [],
+        "housing": ["monthly_rent"],
+        "flags_all": [],
+        "flags_any": ["no_home"],
+        "manual": ["부모와 별도 거주", "무주택(분양권·입주권 없음)", "2촌 이내 친족 집 임차 아님", "공공임대 거주 아님"]
+      },
+      "application": {
+        "status": "closed",
+        "status_text": "2026년 접수 2026-03-30~05-29 종료. 2027년 정기 접수 예정",
+        "window": { "start": "2026-03-30", "end": "2026-05-29", "recur": "연 1회(3~5월)" },
+        "next_open": "2027-03-01",
+        "channel": "복지로 온라인 신청 또는 주소지 행정복지센터",
+        "url": "https://www.bokjiro.go.kr/ssis-tbu/cms/pc/customer/notice/1309500_1141.html",
+        "steps": [
+          "임대차계약서(확정일자)·월세 이체내역 3개월분 준비",
+          "복지로에서 청년 본인이 인증 후 신청",
+          "소득·재산 조사 후 선정 통보(통상 5개월 소요)"
+        ],
+        "documents": ["임대차계약서 사본", "월세 이체 증빙", "가족관계증명서", "통장 사본"],
+        "difficulty": 4,
+        "minutes": 45,
+        "trap": "신청 기간이 3~5월 두 달뿐이고, 선정까지 5개월 이상 걸린다. 5월 말에 알면 그해는 끝이다."
+      },
+      "source": {
+        "org": "국토교통부·복지로",
+        "title": "2026년 청년월세 지원 신청 안내",
+        "url": "https://www.bokjiro.go.kr/ssis-tbu/cms/pc/customer/notice/1309500_1141.html",
+        "checked_at": "2026-11-29",
+        "content_reviewed": true
+      },
+      "tags": ["청년", "1인가구", "월세", "주거"]
+    },
+    {
+      "id": "kea-energy-voucher",
+      "name": "에너지바우처",
+      "category": "voucher",
+      "one_liner": "수급 가구 중 노인·장애인·영유아 등이 있으면 냉난방 에너지 구입비를 지원",
+      "benefit": {
+        "type": "바우처(요금차감·카드)",
+        "amount_text": "1인 세대 295,200원 ~ 4인 이상 세대 701,300원 (2026년, 하절기+동절기 합산)",
+        "amount_max_krw": 701300,
+        "amount_confidence": "official",
+        "tax_year_note": "2026년 지원 단가"
+      },
+      "match": {
+        "residence": [],
+        "age": null,
+        "job": ["employee", "sole_proprietor", "freelancer", "jobseeker", "student", "homemaker", "none"],
+        "income": null,
+        "household": [],
+        "flags_all": ["basic_livelihood"],
+        "flags_any": ["elderly_65plus", "disabled", "pregnant_or_infant", "single_parent", "multi_child"],
+        "manual": ["생계·의료·주거·교육급여 중 하나 이상 수급", "세대원 특성 기준(65세 이상, 7세 이하, 장애인, 임산부, 중증질환자, 한부모, 다자녀 등) 충족"]
+      },
+      "application": {
+        "status": "closing",
+        "status_text": "2026-12-31까지 신청 (12월 말 2~3일은 접수 일시 중단 가능)",
+        "window": { "start": "2026-06-15", "end": "2026-12-31", "recur": "연 1회" },
+        "next_open": null,
+        "channel": "주민등록지 읍·면·동 행정복지센터, 복지로",
+        "url": "https://www.energy.or.kr/front/conts/105001004002000.do",
+        "alt_url": "https://www.energyv.or.kr",
+        "steps": [
+          "수급자 증명과 세대원 특성 확인",
+          "행정복지센터 방문 또는 복지로에서 신청",
+          "요금차감(가상카드) 또는 국민행복카드 중 사용 방식 선택",
+          "동절기 사용기간(2027-05-31까지) 내 사용"
+        ],
+        "documents": ["신분증", "(해당 시) 장애인등록증, 임신확인서 등"],
+        "difficulty": 2,
+        "minutes": 20,
+        "trap": "12월 말에는 포인트 생성 때문에 접수가 2~3일 멈출 수 있다. 12월 31일에 신청하려다 놓치는 사례가 매년 나온다."
+      },
+      "source": {
+        "org": "한국에너지공단",
+        "title": "에너지바우처 사업 안내",
+        "url": "https://www.energy.or.kr/front/conts/105001004002000.do",
+        "checked_at": "2026-11-29",
+        "content_reviewed": true
+      },
+      "tags": ["수급자", "취약계층", "난방비", "바우처"]
+    },
+    {
+      "id": "hrd-national-learning-card",
+      "name": "국민내일배움카드",
+      "category": "training",
+      "one_liner": "취업·직무에 필요한 훈련 수강료를 5년간 300만원까지, 조건 충족 시 200만원을 더 지원하는 훈련비 카드",
+      "benefit": {
+        "type": "훈련비 지원(카드)",
+        "amount_text": "5년간 훈련비 300만원 + 최대 200만원 추가(총 500만원). 통상 수강료의 15~55% 본인부담, 훈련장려금 별도(월 최대 11만 6천원, 자영업자 피보험자는 36만원)",
+        "amount_max_krw": 5000000,
+        "amount_confidence": "official",
+        "tax_year_note": "카드 유효기간 5년(잔액 소멸). 본인부담률은 직종 취업률·소득에 따라 0~55%"
+      },
+      "match": {
+        "residence": [],
+        "age": { "min": 15, "max": 74 },
+        "job": ["employee", "sole_proprietor", "freelancer", "jobseeker", "student", "homemaker"],
+        "income": null,
+        "household": [],
+        "flags_all": [],
+        "flags_any": [],
+        "manual": ["공무원·사립학교 교직원, 75세 이상, 월 임금 300만원 이상 대규모기업의 만 45세 미만 근로자 등 제외 대상이 아님", "대학·대학원 재학생(졸업까지 수업연한 2년 이상)·고등학교 1~2학년은 제외", "현재 다른 부처·지자체 훈련비 지원을 중복으로 받고 있지 않음"]
+      },
+      "application": {
+        "status": "open",
+        "status_text": "상시 신청 (고용24) — 카드 유효기간 5년",
+        "window": { "start": null, "end": null, "recur": "상시" },
+        "next_open": null,
+        "channel": "고용24 → 직업훈련 → 국민내일배움카드 발급",
+        "url": "https://www.work24.go.kr/cm/c/f/1100/selecSystInfo.do?systId=SI00000351",
+        "steps": [
+          "고용24에서 구직신청(실업 상태인 경우) 후 카드 발급 신청",
+          "본인 인증 후 카드 수령(우편 또는 은행 방문)",
+          "고용24에서 훈련과정 검색·수강 신청(140시간 이상은 진단상담 필수)"
+        ],
+        "documents": ["신분증", "(자영업자·특고) 사업자등록증 등 소득 증빙"],
+        "difficulty": 2,
+        "minutes": 20,
+        "trap": "카드 유효기간은 5년이고 남은 금액은 소멸한다. 수강하려는 과정이 '지원 가능 과정'인지도 확인해야 한다(일부 자격증 과정은 제외)."
+      },
+      "source": {
+        "org": "고용노동부·고용24",
+        "title": "국민내일배움카드 제도안내 (고용24)",
+        "url": "https://www.work24.go.kr/cm/c/f/1100/selecSystInfo.do?systId=SI00000351",
+        "checked_at": "2026-11-29",
+        "content_reviewed": true,
+        "content_review_note": "2026-11-29 고용24 제도안내 원문 대조(최종 수정 2026-07-27): 훈련비 5년 300만원+200만원 추가, 훈련장려금 월 11.6만/36만원, 제외 대상(공무원·사립교직원, 75세 이상, 대규모기업 45세 미만 월임금 300만원 이상, 특고 월소득 500만원 이상, 재학생 등) 확인. 금액·제외 대상을 본문에 반영함"
+      },
+      "tags": ["훈련", "자격증", "재직자", "구직자"]
+    },
+    {
+      "id": "msss-youth-startup-package",
+      "name": "예비창업패키지",
+      "category": "grant",
+      "one_liner": "사업자등록이 없는 예비창업자에게 사업화 자금(평균 4,000만원, 최대 8,000만원)과 창업 프로그램을 지원",
+      "benefit": {
+        "type": "현금(사업화 자금) + 프로그램",
+        "amount_text": "사업화 자금 평균 0.4억원 · 최대 0.8억원(1단계 2,000만원 + 중간평가 후 추가). 자기부담 없음",
+        "amount_max_krw": 80000000,
+        "amount_confidence": "official",
+        "tax_year_note": "선정평가 결과에 따라 차등 배정. 2026년 협약 6월~2027년 1월(8개월 이내)"
+      },
+      "match": {
+        "residence": [],
+        "age": null,
+        "job": ["employee", "freelancer", "jobseeker", "student", "none"],
+        "income": null,
+        "household": [],
+        "flags_any": [],
+        "flags_all": [],
+        "manual": ["신청자 명의 사업자등록·법인 등기가 없음(2026.1.22 기준, 이후 등록한 경우 신청 가능)", "공고별 업종·연령·지역 요건 확인", "최근 1개월 내 개인사업자 폐업·법인 해산 이력 없음", "연 1회 모집·경쟁 선발"]
+      },
+      "application": {
+        "status": "closed",
+        "status_text": "2026년 모집 종료(2026-03-26 18시). 다음 회차는 통상 2월 말 공고 — K-스타트업 공고 확인",
+        "window": { "start": "2026-03-06", "end": "2026-03-26", "recur": "연 1회(2월 말 공고·3월 접수)" },
+        "next_open": null,
+        "channel": "K-스타트업(k-startup.go.kr) 온라인 접수",
+        "url": "https://www.k-startup.go.kr",
+        "steps": [
+          "K-스타트업에서 모집공고와 신청분야(일반·여성·소셜벤처) 확인",
+          "사업계획서(공고 양식) 작성 후 온라인 접수(마감일 18시)",
+          "서류평가 → 인큐베이팅 → 발표평가 후 협약·사업비 지급"
+        ],
+        "documents": ["사업계획서(공고 양식)", "증빙서류(해당 시)"],
+        "difficulty": 5,
+        "minutes": 120,
+        "trap": "2026년은 3월 26일 18시 마감이었다. 공고 기간이 3주 안팎이라 사업계획서를 미리 써두지 않으면 다음 회차도 놓친다."
+      },
+      "source": {
+        "org": "중소벤처기업부·창업진흥원",
+        "title": "2026년 예비창업패키지 예비창업자 모집공고(2차 수정, 공고 제2026-207호)",
+        "url": "https://www.k-startup.go.kr",
+        "checked_at": "2026-11-29",
+        "content_reviewed": true,
+        "content_review_note": "2026-11-29 원문 대조: 공고문(2026-03-24, 접수 3.6~3.26 18시, 선정 300명 내외, 사업화 자금 평균 0.4억·1단계 2,000만원·단계별 차등, 협약 2026.6~2027.1)과 창업진흥원 사업안내(최대 0.8억, 예산 491.25억) 확인. 기존 '3,000만~5,000만원/사업자등록 3년 이내' 서술을 공고 기준으로 정정하고, 사업자등록 보유자(개인사업자)를 대상에서 제외함"
+      },
+      "tags": ["창업", "1인사업자", "사업자금"]
+    },
+    {
+      "id": "sbiz-hope-return-package",
+      "name": "희망리턴패키지",
+      "category": "grant",
+      "one_liner": "폐업(예정) 소상공인의 점포 철거비·사업정리 컨설팅·법률자문·채무조정을 한 번에 지원하는 패키지",
+      "benefit": {
+        "type": "현금(지원사업)·컨설팅·자문",
+        "amount_text": "점포철거비 최대 600만원(2025.7.11 이후 폐업) / 사업정리 컨설팅 5개 분야 중 최대 3개 / 법률자문·채무조정 / 전직장려수당 최대 100만원",
+        "amount_max_krw": 6000000,
+        "amount_confidence": "official",
+        "tax_year_note": "지원 규모 5만 건 내외(예산 소진 시 마감). 폐업일 기준으로 철거비 한도가 다름(400만/600만원)"
+      },
+      "match": {
+        "residence": [],
+        "age": null,
+        "job": ["sole_proprietor"],
+        "income": null,
+        "household": [],
+        "flags_all": [],
+        "flags_any": [],
+        "manual": ["폐업(예정) 소상공인이고 사업 운영기간이 60일 이상", "기폐업자는 폐업일이 2023.1.1 이후", "점포철거비는 유상임차·상업시설 용도여야 함(자가건물·무상임차 불가)", "업종 제한(금융·보험·부동산 등) 아님"]
+      },
+      "application": {
+        "status": "open",
+        "status_text": "2026년 1월~예산 소진 시까지 접수 (점포철거비는 소상공인24, 컨설팅·법률자문은 희망리턴패키지 누리집)",
+        "window": { "start": "2026-01-01", "end": null, "recur": "연 1회(예산 소진 시 마감)" },
+        "next_open": null,
+        "channel": "소상공인24(sbiz24.kr) · 희망리턴패키지(hope.sbiz.or.kr) · 1533-0100",
+        "url": "https://www.sbiz24.kr",
+        "steps": [
+          "소상공인24(sbiz24.kr)·희망리턴패키지(hope.sbiz.or.kr)에서 모집공고 확인",
+          "온라인 신청서와 증빙(사업자등록증명·폐업사실증명·임대차계약서 등) 제출",
+          "요건확인 후 사업정리 컨설팅·점포철거비 정산·법률자문·채무조정 진행"
+        ],
+        "documents": ["사업자등록증명원", "폐업사실증명원(기폐업자)", "임대차계약서·건축물대장(철거비)"],
+        "difficulty": 4,
+        "minutes": 60,
+        "trap": "폐업일이 2023.1.1 이전이면 지원되지 않고, 자가 건물·무상임차는 철거비 대상이 아니다. 예산이 소진되면 공고 기간 전에 마감된다."
+      },
+      "source": {
+        "org": "소상공인시장진흥공단",
+        "title": "2026년 희망리턴패키지 원스톱폐업지원 소상공인 모집공고(2026-04-17 수정공고)",
+        "url": "https://www.sbiz24.kr",
+        "checked_at": "2026-11-29",
+        "content_reviewed": true,
+        "content_review_note": "2026-11-29 원문 대조: 2026년 원스톱폐업지원 수정공고(사업정리컨설팅·점포철거비·법률자문·채무조정, 신청 2026년 1월~예산 소진, 대상 폐업(예정) 소상공인·운영 60일 이상·폐업일 2023.1.1 이후, 철거비 최대 400/600만원)와 특화취업지원 공고(전직장려수당 최대 100만원, 만 15~69세) 확인. 자격을 플래그 선택에만 기대지 않고 카드의 '직접 확인'으로 옮김"
+      },
+      "tags": ["폐업", "재창업", "1인사업자"]
+    },
+    {
+      "id": "mcst-culture-nuri-card",
+      "name": "문화누리카드",
+      "category": "voucher",
+      "one_liner": "기초생활수급자·차상위계층에게 문화·여행·체육에 쓰는 연간 카드 포인트(2026년 최대 16만원)를 지급",
+      "benefit": {
+        "type": "바우처(카드)",
+        "amount_text": "1인당 연 15만원 + 생애주기별 1만원 추가(청소년 13~18세·준고령 60~64세, 최대 16만원)",
+        "amount_max_krw": 160000,
+        "amount_confidence": "official",
+        "tax_year_note": "2026년 기준(2025년 14만원). 기본지원금 예산 소진 시 발급·재충전 불가"
+      },
+      "match": {
+        "residence": [],
+        "age": { "min": 6, "max": null },
+        "job": ["employee", "sole_proprietor", "freelancer", "jobseeker", "student", "homemaker", "none"],
+        "income": null,
+        "household": [],
+        "flags_all": [],
+        "flags_any": ["basic_livelihood", "near_poor"],
+        "manual": ["기초생활수급자 또는 차상위계층(6세 이상, 2020.12.31 이전 출생)", "시·도별 예산 소진 시 조기 마감", "2025년 3만원 이상 사용자는 자동 재충전되어 별도 신청 불필요"]
+      },
+      "application": {
+        "status": "closing",
+        "status_text": "2026년 발급 2026-11-30 마감 (D-1) — 카드 사용은 12-31까지",
+        "window": { "start": "2026-02-02", "end": "2026-11-30", "recur": "연 1회(2월~11월 발급)" },
+        "next_open": null,
+        "channel": "문화누리카드 누리집(mnuri.kr)·모바일 앱·주민센터·ARS 1544-3412",
+        "url": "https://www.mnuri.kr",
+        "steps": [
+          "기초생활수급·차상위 자격 확인",
+          "누리집(mnuri.kr)·앱·주민센터에서 발급 신청(본인인증)",
+          "카드 수령 후 가맹점에서 사용(12-31까지, 잔액 이월 없음)"
+        ],
+        "documents": ["신분증", "수급자증명서 또는 차상위 확인서"],
+        "difficulty": 2,
+        "minutes": 15,
+        "trap": "카드가 있어도 그해 발급·재충전을 하지 않으면 포인트가 생기지 않는다. 시·도 예산이 소진되면 11-30 전에 조기 마감될 수 있다."
+      },
+      "source": {
+        "org": "문화체육관광부·한국문화예술위원회",
+        "title": "보조금24 문화누리카드 발급 안내(2026)",
+        "url": "https://www.gov.kr/portal/rcvfvrSvc/dtlEx/648000001107",
+        "checked_at": "2026-11-29",
+        "content_reviewed": true,
+        "content_review_note": "2026-11-29 원문 대조: 보조금24 안내(최종수정 2026.11.03)·문화누리 공식 안내·문체부 보도자료로 2026년 단가 15만원+생애주기 1만원(최대 16만원), 발급 2026.2.2~11.30, 사용 12.31까지, 대상 6세 이상 수급·차상위 확인. 기존 13만원·'발급 종료' 서술을 2026년 기준으로 정정(11-29은 발급 D-1)"
+      },
+      "tags": ["수급자", "차상위", "문화", "바우처"]
+    },
+    {
+      "id": "nts-refund-claim",
+      "name": "경정청구(놓친 세금 환급 신청)",
+      "category": "refund",
+      "one_liner": "지난 5년간 과다 납부한 세금을 스스로 찾아 환급받는 제도 — 연말정산 누락 공제도 대상",
+      "benefit": {
+        "type": "현금(환급)",
+        "amount_text": "과다 납부액 환급(사안별 상이)",
+        "amount_max_krw": null,
+        "amount_confidence": "needs_check",
+        "tax_year_note": "일반 신고는 법정신고기한 후 5년, 연말정산만 한 근로자는 연말정산세액 납부기한(통상 다음 해 3.10) 후 5년"
+      },
+      "match": {
+        "residence": [],
+        "age": null,
+        "job": ["employee", "sole_proprietor", "freelancer"],
+        "income": null,
+        "household": [],
+        "flags_all": [],
+        "flags_any": [],
+        "manual": ["해당 연도 원천징수영수증 73번 '결정세액'이 0원이면 환급액 없음", "회사가 지급명세서를 제출해야 홈택스에서 조회됨", "과다 납부 사실을 입증할 자료 필요(필요 시 무료 세무 상담 126)"]
+      },
+      "application": {
+        "status": "open",
+        "status_text": "상시 — 법정신고기한 후 5년 이내(연말정산만 한 근로자는 납부기한 후 5년)",
+        "window": { "start": null, "end": null, "recur": "상시(귀속연도별 5년)" },
+        "next_open": null,
+        "channel": "홈택스(경정청구) 또는 관할 세무서",
+        "url": "https://www.hometax.go.kr",
+        "steps": [
+          "홈택스에서 지급명세서(원천징수영수증) 73번 '결정세액' 확인",
+          "세금신고 > 종합소득세 신고 > 근로소득 신고 > 경정청구에서 귀속연도 선택",
+          "빠뜨린 공제 입력·증빙 첨부 후 제출(세무서 2개월 내 통지)"
+        ],
+        "documents": ["경정청구서(홈택스에서 자동 작성)", "누락 공제 증빙(월세 계약서·이체내역 등)"],
+        "difficulty": 4,
+        "minutes": 60,
+        "trap": "5년이 지나면 청구 자체가 불가능하다. 직전 귀속연도는 이듬해 7월경부터 경정청구가 열린다."
+      },
+      "source": {
+        "org": "법제처 국가법령정보센터·국세청",
+        "title": "국세기본법 제45조의2(경정 등의 청구)",
+        "url": "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?lsJoLnkSeq=1018105441",
+        "checked_at": "2026-11-29",
+        "content_reviewed": true,
+        "content_review_note": "2026-11-29 조문 원문 대조(시행 2026.10.2): 법정신고기한 후 5년, 증액 처분은 통지일부터 3개월·5년 이내, 제5항으로 연말정산 근로자 적용 기준 확인. 국세청 안내로 홈택스 메뉴명·결정세액 0원·2개월 통지 절차 대조"
+      },
+      "tags": ["환급", "세금", "직장인", "1인사업자"]
+    },
+    {
+      "id": "mohw-youth-mental-health",
+      "name": "청년마음건강지원",
+      "category": "grant",
+      "one_liner": "만 19~34세 청년에게 전문 심리상담을 지원하던 사업 — 2024년 말 종료. 지금은 '정신건강 심리상담 바우처'로 신청",
+      "benefit": {
+        "type": "서비스(상담 바우처)",
+        "amount_text": "사업 종료 — 후속 '정신건강 심리상담 바우처'는 1:1 상담 8회, 회당 7~8만원(소득구간별 본인부담 0~50%)",
+        "amount_max_krw": null,
+        "amount_confidence": "official",
+        "tax_year_note": "청년마음건강지원은 2024-12-31 종료. 후속 사업은 연 1회·예산 소진 시까지"
+      },
+      "match": {
+        "residence": [],
+        "age": { "min": 19, "max": 34 },
+        "job": ["employee", "sole_proprietor", "freelancer", "jobseeker", "student", "none"],
+        "income": null,
+        "household": [],
+        "flags_all": [],
+        "flags_any": [],
+        "manual": ["후속 사업은 의뢰서·진단서·검진결과 등 요건 필요", "기초생활수급·차상위·한부모·자립준비청년은 본인부담 0%", "청년마음건강지원과 후속 사업은 같은 기간 중복 이용 불가"]
+      },
+      "application": {
+        "status": "closed",
+        "status_text": "2024-12-31 사업 종료 — 후속 '정신건강 심리상담 바우처(구 전국민 마음투자)'로 신청",
+        "window": { "start": "2024-01-01", "end": "2024-12-31", "recur": "종료" },
+        "next_open": null,
+        "channel": "복지로 또는 주소지 읍·면·동 행정복지센터",
+        "url": "https://www.bokjiro.go.kr",
+        "steps": [
+          "복지로에서 '정신건강 심리상담 바우처(구 전국민 마음투자)' 확인",
+          "의뢰서·진단서·검진결과 등 증빙을 준비해 신청",
+          "선정 후 제공기관에서 1:1 상담 8회 이용(120일 이내)"
+        ],
+        "documents": ["신분증", "의뢰서·진단서·검진결과 중 해당 증빙"],
+        "difficulty": 3,
+        "minutes": 30,
+        "trap": "옛 이름 '청년마음건강지원'으로 검색하면 지난 안내만 나온다. 2024-12-31 종료됐으니 지금은 '정신건강 심리상담 바우처'로 신청해야 한다."
+      },
+      "source": {
+        "org": "보건복지부·복지로",
+        "title": "2026년 정신건강 심리상담 바우처사업(구 전국민 마음투자) 안내 지침",
+        "url": "https://www.mohw.go.kr/board.es?act=view&bid=0026&list_no=1488771&mid=a10409020000",
+        "checked_at": "2026-11-29",
+        "content_reviewed": true,
+        "content_review_note": "2026-11-29 대조: 복지로 공지(2024-08-23, 청년마음건강지원 2024-12-31 종료·전국민 마음투자로 전환)와 2026년 보건복지부 지침·지자체 안내(8회·회당 7~8만원·소득구간별 본인부담 0~50%)로 후속 사업 내용 확인. 종료된 사업을 그대로 노출하지 않고 후속 신청 경로를 카드에 명시"
+      },
+      "tags": ["청년", "심리상담", "지자체"]
+    }
+  ]
+}
