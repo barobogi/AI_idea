@@ -19,9 +19,9 @@ https://barobogi.github.io/AI_idea/pimang_HMYES_rader/
 
 | 파일 | 역할 |
 |---|---|
-| `index.html` | 랜딩·진단·결과 3개 뷰, 체크리스트 드로어, 법적 고지 |
+| `index.html` | 랜딩·진단·결과 3개 뷰(결과 화면 `해당 항목`/`해당 없음` 탭), 체크리스트 드로어, 법적 고지 |
 | `styles.css` | 모바일 우선(360px) 카드형 UI, 다크모드, 인쇄 스타일 |
-| `app.js` | 데이터 로드 · 매칭 룰 엔진 · 정렬 · 카드 렌더 · 공유 URL · 체크리스트 · .ics |
+| `app.js` | 데이터 로드 · 매칭 룰 엔진 · 정렬 · 결과 탭 · 카드 렌더 · 공유 URL · 체크리스트 · .ics |
 | `benefits.seed.json` | 콘텐츠 데이터(스키마 v1.0, 2026-11-29 시드 19건) |
 | `README.md` | 이 안내 |
 
@@ -34,13 +34,14 @@ https://barobogi.github.io/AI_idea/pimang_HMYES_rader/
 - 최초 반영: `pimang-sandbox` PR #13358 (2026-11-29 머지)
 - 2026-11-29 지역 문항 선택지 오류 수정(아래 표의 `app.js` 값이 수정본). 같은 수정을 원본 `HMYES/app.js`에도 반영했습니다.
 - 2026-11-29 후속 개선 3건(자녀장려금 단독가구 ⚪, 근로자 휴가지원사업·두루누리 대상 직종, 종료·마감 사업 🟢 제외) 반영 — `app.js`·`benefits.seed.json` 갱신, 같은 수정을 원본 `HMYES/`에도 넣었습니다. 근거·검증은 원본 `HMYES/patch_notes_2026-11-29_improvements.md`.
+- 2026-11-29 결과 화면을 `해당 항목`(🟢+🟡) / `해당 없음`(⚪) **2개 탭**으로 분리했습니다(기본 탭 `해당 항목`, ⚪는 `해당 없음` 탭에서만). 상단 요약 칩(🟢/🟡/⚪)을 누르면 해당 탭으로 이동합니다. `index.html`·`styles.css`·`app.js` 갱신 — 기록은 원본 `HMYES/patch_notes_2026-11-29_result_tabs.md`.
 - 4개 파일은 원본 `HMYES/`와 바이트 단위로 동일합니다(아래 sha256으로 확인 가능).
 
 | 파일 | sha256 (2026-11-29 동기화 기준) |
 |---|---|
-| `index.html` | `24d33872db8514f00dc842d0c64e75114110c79173a842c67dc7c0bac8943e31` |
-| `styles.css` | `68d805bd53d2eadff29e66289286a9a9c094f91b7e1cca0a232a142b13937547` |
-| `app.js` | `aaeeae636d1270b1f8ebe5623260d41c278c7cca2245e8c3705f25c8eaf597f2` |
+| `index.html` | `ee19fccb9d51dc904fc05d95546cd3199e8c1e755c45dece8b9e3903499a2b94` |
+| `styles.css` | `263f6c972a6d13c9edf06490df02e1b13da29c19b432326446d411d26f65356a` |
+| `app.js` | `8f025bb9b0256b32a06563ddd5f3a29e976ab6d06071c3d318fa79e80997795f` |
 | `benefits.seed.json` | `58ee80baedf1b095fe24383a6bbbcd7e9d037f5585c0d1e7da58347891f1333a` |
 
 ## 갱신 방법

@@ -106,9 +106,9 @@
       <h1 id="resultTitle"><span id="resultTitleText">내 조건에 맞는 지원금</span> <span class="num" id="matchTotal">0</span>건</h1>
       <p class="muted" id="resultMeta"></p>
       <ul class="legend" id="legendBox">
-        <li><span class="badge b-match">🟢</span> 받을 가능성 높음 <b id="cntMatch">0</b></li>
-        <li><span class="badge b-check">🟡</span> 조건 확인 필요 <b id="cntCheck">0</b></li>
-        <li><span class="badge b-none">⚪</span> 해당 없음 <b id="cntExcluded">0</b></li>
+        <li><button type="button" class="legend-btn" data-tab="relevant" aria-label="받을 가능성 높음 항목 탭으로 이동"><span class="badge b-match" aria-hidden="true">🟢</span> 받을 가능성 높음 <b id="cntMatch">0</b></button></li>
+        <li><button type="button" class="legend-btn" data-tab="relevant" aria-label="조건 확인 필요 항목 탭으로 이동"><span class="badge b-check" aria-hidden="true">🟡</span> 조건 확인 필요 <b id="cntCheck">0</b></button></li>
+        <li><button type="button" class="legend-btn" data-tab="none" aria-label="해당 없음 항목 탭으로 이동"><span class="badge b-none" aria-hidden="true">⚪</span> 해당 없음 <b id="cntExcluded">0</b></button></li>
       </ul>
     </div>
 
@@ -124,6 +124,8 @@
         <button type="button" class="btn btn-quiet btn-sm" id="restartBtn">다시 진단</button>
       </div>
     </div>
+
+    <div class="result-tabs" id="resultTabs" hidden></div>
 
     <div id="resultGroups" class="groups" aria-live="polite"></div>
 
