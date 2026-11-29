@@ -1,0 +1,813 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_name": "HMYES_rader #2 구독료·자동결제 누수 레이더 시드 데이터셋",
+  "updated_at": "2026-11-29",
+  "checked_at": "2026-11-29",
+  "checked_by": "비비팀(비비님 팀)",
+  "currency": "KRW",
+  "price_basis": "부가세 포함 월 요금. 2026-11-29 확인.",
+  "disclaimer": "본 데이터는 각 사업자의 공개 요금·해지 안내를 요약한 참고 정보입니다. 최종 요금·환불·해지 조건은 반드시 항목별 공식 페이지나 앱 화면에서 확인해야 하며, 본 서비스는 어떤 사업자와도 제휴·대리 관계가 없습니다.",
+  "notes": [
+    "모든 금액은 부가세 포함, 1개월 자동결제 기준입니다.",
+    "앱(인앱) 결제는 웹 결제보다 비싼 경우가 많습니다. 카드 명세서 금액과 아래 요금이 다르면 인앱 결제일 수 있으니, 결제 경로를 먼저 확인하세요.",
+    "해지는 '결제한 곳'에서 해야 합니다. 웹에서 결제했으면 사업자 사이트, 앱스토어·구글플레이에서 결제했으면 각 스토어 구독 관리에서 해지합니다. 앱 삭제는 해지가 아닙니다."
+  ],
+  "fetch": {
+    "method": "curl -sL -A '<Chrome UA>' -H 'Accept-Language: ko-KR' -o /dev/null -w '%{http_code}' <url>",
+    "checked_at": "2026-11-29",
+    "status_meaning": {
+      "200": "응답 확인(로그인·본인인증이 필요한 화면 포함)",
+      "403": "자동화 요청 차단(브라우저에서는 열림). 이 경우 앱 내 경로를 함께 제공"
+    }
+  },
+  "field_definitions": {
+    "id": "영문 소문자·숫자·하이픈. 서비스명 기반",
+    "category": "ott | music | shopping | cloud | ai | telecom | store",
+    "price.kind": "fixed(정액) | variable(사용량·청구액에 따라 다름) | none(관리 도구, 자체 요금 없음)",
+    "plans[].monthly": "부가세 포함 월 요금(원). 0이면 금액 직접 입력 항목",
+    "price_confidence": "official(공식 페이지에서 금액 확인) | reported(공식 발표·보도·비교자료로 확인, 페이지 본문 대조 불가) | variable(금액이 정해지지 않음)",
+    "manage.url_status": "curl로 확인한 HTTP 상태 코드",
+    "manage.timing": "자동결제를 멈추려면 언제까지 눌러야 하는지",
+    "manage.refund": "이미 결제된 금액의 환불 규정",
+    "manage.caution": "해지 후 놓치기 쉬운 함정",
+    "sources[].content_reviewed": "true = 페이지 본문까지 대조 / false = URL 응답만 확인"
+  },
+  "answer_options": {
+    "usage": [
+      { "code": "daily", "label": "거의 매일", "weight": 0 },
+      { "code": "weekly", "label": "주 2~3회", "weight": 0 },
+      { "code": "monthly", "label": "월 1~2회", "weight": 0 },
+      { "code": "rare", "label": "3개월에 1회 이하", "weight": 1 },
+      { "code": "never", "label": "거의 안 씀", "weight": 2 }
+    ]
+  },
+  "categories": [
+    { "id": "ott", "name": "OTT·영상", "order": 1 },
+    { "id": "music", "name": "음악", "order": 2 },
+    { "id": "shopping", "name": "쇼핑·멤버십", "order": 3 },
+    { "id": "cloud", "name": "클라우드", "order": 4 },
+    { "id": "ai", "name": "AI", "order": 5 },
+    { "id": "telecom", "name": "통신·부가서비스", "order": 6 },
+    { "id": "store", "name": "앱스토어 결제 점검", "order": 7 }
+  ],
+  "items": [
+    {
+      "id": "netflix",
+      "name": "넷플릭스",
+      "aliases": ["Netflix"],
+      "category": "ott",
+      "one_liner": "가장 많이 겹치는 OTT. 광고형으로 내리면 월 6,500원이 줄어듭니다.",
+      "price": { "kind": "fixed", "monthly": 13500, "display": "월 7,000~17,000원" },
+      "plans": [
+        { "id": "ads", "name": "광고형 스탠다드", "monthly": 7000, "note": "광고 있음 · 1080p · 2대 동시" },
+        { "id": "standard", "name": "스탠다드", "monthly": 13500, "note": "광고 없음 · 1080p · 2대 동시" },
+        { "id": "premium", "name": "프리미엄", "monthly": 17000, "note": "4K HDR · 4대 동시 · 저장 6대" }
+      ],
+      "default_plan": "standard",
+      "price_confidence": "reported",
+      "price_basis": "넷플릭스 코리아 요금제(2025-05-09 인상 이후 유지: 광고형 7,000원·스탠다드 13,500원·프리미엄 17,000원). 고객센터 요금 페이지는 접속 지역에 따라 달러로 표시되어 원화 금액은 가입 화면·보도로 대조했습니다.",
+      "usage_hint": "지난 3개월 동안 넷플릭스를 몇 번 틀었나요?",
+      "manage": {
+        "channel": "both",
+        "url": "https://www.netflix.com/cancelplan",
+        "url_status": 200,
+        "app_path": "넷플릭스 앱 > 프로필 > 계정 > 멤버십 해지",
+        "steps": [
+          "netflix.com/cancelplan 또는 앱 계정 화면에 로그인합니다.",
+          "'멤버십 해지'를 누르고 안내에 따라 마지막 확인 화면까지 진행합니다.",
+          "해지 완료 메일이 왔는지, 계정의 멤버십 상태가 '해지됨'인지 확인합니다."
+        ],
+        "timing": "결제일 전 아무 때나 가능. 해지하면 다음 결제가 청구되지 않고, 이미 결제한 기간의 종료일까지는 시청할 수 있습니다.",
+        "refund": "부분 환불은 없습니다. 이미 결제한 기간은 그대로 이용하는 조건입니다.",
+        "caution": "앱을 삭제해도 결제는 계속됩니다. 가구 밖 추가 회원(월 4,000~5,000원)은 본 계정을 해지하면 함께 끊깁니다.",
+        "phone": null
+      },
+      "sources": [
+        { "org": "넷플릭스 고객센터", "title": "요금제 및 가격", "url": "https://help.netflix.com/ko/node/24926", "http_status": 200, "checked_at": "2026-11-29", "content_reviewed": true },
+        { "org": "ZDNet korea", "title": "광고 요금제 뛰어든 디즈니+…OTT 구독료 비교 (2026-10-31)", "url": "https://zdnet.co.kr/view/?no=20261030183118", "http_status": 200, "checked_at": "2026-11-29", "content_reviewed": true }
+      ]
+    },
+    {
+      "id": "tving",
+      "name": "티빙",
+      "aliases": ["TVING"],
+      "category": "ott",
+      "one_liner": "결제 '전일'까지 해지해야 다음 달이 안 나갑니다.",
+      "price": { "kind": "fixed", "monthly": 13500, "display": "월 5,500~17,000원" },
+      "plans": [
+        { "id": "ads", "name": "광고형 스탠다드", "monthly": 5500, "note": "광고 있음 · 1080p · 2대" },
+        { "id": "basic", "name": "베이직", "monthly": 9500, "note": "광고 없음 · 720p · 1대" },
+        { "id": "standard", "name": "스탠다드", "monthly": 13500, "note": "광고 없음 · 1080p · 2대" },
+        { "id": "premium", "name": "프리미엄", "monthly": 17000, "note": "4K 일부 · 4대 · Apple TV+ 포함" }
+      ],
+      "default_plan": "standard",
+      "price_confidence": "official",
+      "price_basis": "티빙 이용권 구독 페이지(2026-11-29 확인). 2026-10-06~2027-01-31 한시적으로 낮은 이용권에도 프리미엄 시청 기능이 적용됩니다.",
+      "usage_hint": "KBO·드라마·예능, 지난 3개월에 몇 번 봤나요?",
+      "manage": {
+        "channel": "both",
+        "url": "https://www.tving.com/my",
+        "url_status": 200,
+        "app_path": "티빙 앱 > MY > 이용권 관리 > 해지",
+        "steps": [
+          "tving.com/my(또는 앱 MY)에서 이용 중인 이용권을 엽니다.",
+          "이용권 관리에서 자동결제 해지를 신청합니다.",
+          "다음 결제 예정일과 이용 종료일이 표시되는지 확인합니다."
+        ],
+        "timing": "공식 안내: 결제 예정일의 '전일'까지 해지해야 다음 결제가 진행되지 않습니다. 결제일 당일이나 이후에 누르면 결제가 먼저 나갈 수 있습니다.",
+        "refund": "구매 후 7일 이내에 시청·다운로드 이력이 없으면 고객센터로 철회 가능. 7일이 지났거나 사용 이력이 있으면 사용 일수와 수수료를 뺀 나머지만 환불됩니다.",
+        "caution": "티빙X디즈니+ 등 번들 상품은 해지를 구매처(티빙 또는 디즈니+)에서 해야 하고, 디즈니+에 결제수단이 남아 있으면 번들을 끊어도 디즈니+가 따로 자동결제될 수 있습니다(공식 유의사항).",
+        "phone": null
+      },
+      "sources": [
+        { "org": "티빙", "title": "이용권 구독(요금·유의사항)", "url": "https://www.tving.com/bill/subscription/plan", "http_status": 200, "checked_at": "2026-11-29", "content_reviewed": true }
+      ]
+    },
+    {
+      "id": "wavve",
+      "name": "웨이브",
+      "aliases": ["Wavve"],
+      "category": "ott",
+      "one_liner": "티빙과 함께 쓰면 '더블 이용권'이 월 9,400원 쌉니다.",
+      "price": { "kind": "fixed", "monthly": 10900, "display": "월 5,500~13,900원" },
+      "plans": [
+        { "id": "ads", "name": "광고형 스탠다드", "monthly": 5500, "note": "광고 있음 · FHD · 2대" },
+        { "id": "basic", "name": "베이직", "monthly": 7900, "note": "광고 없음 · HD · 1대" },
+        { "id": "standard", "name": "스탠다드", "monthly": 10900, "note": "광고 없음 · FHD · 2대" },
+        { "id": "premium", "name": "프리미엄", "monthly": 13900, "note": "최고화질(일부 4K) · 4대" }
+      ],
+      "default_plan": "standard",
+      "price_confidence": "official",
+      "price_basis": "웨이브 이용권 구매 페이지(2026-11-29 확인). 12개월권은 79,000·109,000·139,000원(월 요금의 10개월분).",
+      "usage_hint": "지상파 예능·드라마 다시보기, 몇 번 봤나요?",
+      "manage": {
+        "channel": "both",
+        "url": "https://www.wavve.com/voucher/?voucher-type=wavve",
+        "url_status": 200,
+        "app_path": "웨이브 앱 > MY > 이용권 > 자동결제 해지",
+        "steps": [
+          "wavve.com 로그인 후 프로필 > 이용권(모바일 웹은 MY > 이용권 구매)으로 들어갑니다.",
+          "이용 중인 이용권의 자동결제 해지를 신청합니다.",
+          "다음 결제 예정일과 이용 종료일을 확인합니다."
+        ],
+        "timing": "공식 안내: 결제 당일을 제외하고 이용기간 중 언제든 해지할 수 있고, 해지하면 다음 결제 예정일까지는 계속 이용됩니다.",
+        "refund": "구매 후 콘텐츠 미사용 시 7일 이내 청약철회 가능. 12개월 이용권을 중도 해지하면 1개월 정상가 기준으로 일할 계산해 정산합니다(할인 폭만큼 환불이 줄어듦).",
+        "caution": "광고형은 미러링·PIP·백그라운드 재생이 안 되고 다운로드가 월 15회로 제한됩니다. 12개월권은 10개월 안에 끊으면 월결제와 사실상 같은 돈입니다.",
+        "phone": null
+      },
+      "sources": [
+        { "org": "웨이브", "title": "이용권 구매(요금·구매 주의사항)", "url": "https://www.wavve.com/voucher/?voucher-type=wavve", "http_status": 200, "checked_at": "2026-11-29", "content_reviewed": true },
+        { "org": "웨이브 고객센터", "title": "Wavve x TVING 더블 이용권 출시 안내", "url": "https://www.wavve.com/customer/notice_view?noticeId=3720", "http_status": 200, "checked_at": "2026-11-29", "content_reviewed": true }
+      ]
+    },
+    {
+      "id": "disney-plus",
+      "name": "디즈니+",
+      "aliases": ["Disney+", "디즈니플러스"],
+      "category": "ott",
+      "one_liner": "2026-11-10부터 신규 요금제. 기존 9,900원·13,900원 구독자는 유지 중일 수 있습니다.",
+      "price": { "kind": "fixed", "monthly": 11500, "display": "월 7,000~16,500원" },
+      "plans": [
+        { "id": "ads", "name": "광고형 스탠다드", "monthly": 7000, "note": "광고 있음 · 1080p · 2대 · 다운로드 불가" },
+        { "id": "standard", "name": "스탠다드", "monthly": 11500, "note": "광고 없음 · 1080p · 2대" },
+        { "id": "premium", "name": "프리미엄", "monthly": 16500, "note": "4K UHD·HDR · 4대" }
+      ],
+      "default_plan": "standard",
+      "price_confidence": "official",
+      "price_basis": "디즈니+ 멤버십 정책 변경 안내(2026-10-30). 2026-11-10 이전 가입자는 기존 요금(스탠다드 9,900원·프리미엄 13,900원)이 유지될 수 있습니다.",
+      "usage_hint": "마블·픽사·스타워즈, 지난 3개월에 몇 번 봤나요?",
+      "manage": {
+        "channel": "both",
+        "url": "https://www.disneyplus.com/ko-kr/account",
+        "url_status": 200,
+        "app_path": "디즈니+ 앱 > 프로필 > 계정 > 구독 > 멤버십 취소",
+        "steps": [
+          "disneyplus.com/account에 로그인합니다.",
+          "구독 항목에서 '멤버십 취소'를 선택합니다.",
+          "취소 완료 안내와 이용 종료일을 확인합니다."
+        ],
+        "timing": "결제 주기가 끝날 때 자동 갱신이 취소됩니다. 다음 결제 전에 누르면 다음 청구가 나가지 않습니다.",
+        "refund": "원칙적으로 이미 결제된 기간의 부분 환불은 없습니다(디즈니+ 취소·환불 정책). 즉시 취소와 환불은 고객센터 정책을 따릅니다.",
+        "caution": "티빙X디즈니+ 번들로 가입했다면 해지는 구매처에서 해야 합니다. 디즈니+에 결제수단이 등록돼 있으면 번들 해지 후 디즈니+가 따로 결제될 수 있습니다.",
+        "phone": null
+      },
+      "sources": [
+        { "org": "디즈니+ 코리아", "title": "디즈니+ 멤버십 정책 변경 안내(2026-10-30)", "url": "https://www.disney.co.kr/notice/update-20261030", "http_status": 200, "checked_at": "2026-11-29", "content_reviewed": true },
+        { "org": "Disney+", "title": "Disney+ Korea 요금 안내", "url": "https://www.disneyplus.com/ko-kr", "http_status": 200, "checked_at": "2026-11-29", "content_reviewed": true }
+      ]
+    },
+    {
+      "id": "watcha",
+      "name": "왓챠",
+      "aliases": ["WATCHA", "왓챠피디아"],
+      "category": "ott",
+      "one_liner": "영화 위주로 보지 않으면 한두 달 만에 잊히는 구독 1순위.",
+      "price": { "kind": "fixed", "monthly": 7900, "display": "월 7,900·12,900원" },
+      "plans": [
+        { "id": "basic", "name": "베이직", "monthly": 7900, "note": "동시 시청 불가 · Full HD" },
+        { "id": "premium", "name": "프리미엄", "monthly": 12900, "note": "4대 동시 · 4K" }
+      ],
+      "default_plan": "basic",
+      "price_confidence": "reported",
+      "price_basis": "왓챠 웹 구독권 목록( 베이직 7,900원·프리미엄 12,900원, 12개월 79,900·129,900원). 앱 결제는 9,500·15,900원으로 더 비쌉니다.",
+      "usage_hint": "왓챠에서 본 작품, 지난 3개월에 몇 편인가요?",
+      "manage": {
+        "channel": "both",
+        "url": "https://www.watcha.com/account",
+        "url_status": 200,
+        "app_path": "왓챠 앱 > 더보기 > 이용권 > 구독 해지",
+        "steps": [
+          "watcha.com/account(또는 앱 이용권 화면)에 로그인합니다.",
+          "이용 중인 구독권에서 해지를 신청합니다.",
+          "만료일까지는 시청할 수 있다는 안내를 확인합니다."
+        ],
+        "timing": "결제일 전에 해지하면 다음 결제가 중단되고, 만료일까지 이용할 수 있습니다.",
+        "refund": "해지해도 남은 일수는 환불되지 않습니다. 즉시 중도 해지는 시청 편수 × 2,000원과 결제금액의 10%를 공제하고 돌려줍니다(왓챠 이용약관).",
+        "caution": "앱(구글플레이·앱스토어) 결제는 웹보다 비싸고, 해지·환불도 스토어에서만 됩니다. 12개월권은 11개월 이상 볼 때만 이득입니다.",
+        "phone": null
+      },
+      "sources": [
+        { "org": "왓챠", "title": "왓챠 구독권", "url": "https://www.watcha.com/pass", "http_status": 200, "checked_at": "2026-11-29", "content_reviewed": false },
+        { "org": "왓챠 고객센터", "title": "프리미엄 구독권과 베이직 구독권 차이", "url": "https://help.watcha.com/hc/ko/articles/900002284426", "http_status": 403, "checked_at": "2026-11-29", "content_reviewed": true }
+      ]
+    },
+    {
+      "id": "youtube-premium",
+      "name": "유튜브 프리미엄",
+      "aliases": ["YouTube Premium", "유튜브 뮤직 포함"],
+      "category": "ott",
+      "one_liner": "라이트(8,500원)로 내리면 음악 기능만 포기하고 월 6,400원이 줄어듭니다.",
+      "price": { "kind": "fixed", "monthly": 14900, "display": "월 8,500~14,900원" },
+      "plans": [
+        { "id": "lite", "name": "프리미엄 라이트", "monthly": 8500, "note": "동영상 광고 제거·백그라운드·저장(음악·Shorts 제외)" },
+        { "id": "premium", "name": "프리미엄", "monthly": 14900, "note": "유튜브 뮤직 포함 전체 기능" }
+      ],
+      "default_plan": "premium",
+      "price_confidence": "official",
+      "price_basis": "유튜브 공식 블로그(2026-01-30): 프리미엄 라이트 웹/Android 월 8,500원, 프리미엄 월 14,900원. iOS 인앱 결제는 19,500원입니다.",
+      "usage_hint": "유튜브 뮤직(음악)을 실제로 쓰고 있나요?",
+      "manage": {
+        "channel": "both",
+        "url": "https://www.youtube.com/paid_memberships",
+        "url_status": 200,
+        "app_path": "유튜브 앱 > 프로필 > 유료 멤버십 > 관리 > 멤버십 해지",
+        "steps": [
+          "youtube.com/paid_memberships에 로그인합니다.",
+          "프리미엄 항목에서 '멤버십 관리' → '해지'를 진행합니다.",
+          "해지 확인 메일과 이용 종료일을 확인합니다."
+        ],
+        "timing": "다음 결제 전에 해지하면 다음 청구가 나가지 않고, 결제된 기간 종료일까지 이용할 수 있습니다.",
+        "refund": "부분 환불은 없습니다. iOS로 결제했다면 Apple 구독에서, Android는 Google Play 정기 결제에서 해지해야 합니다.",
+        "caution": "가족 멤버십(최대 5명)은 대표 계정을 해지하면 전원이 끊깁니다. 뮤직만 필요하면 유튜브 뮤직 프리미엄(11,990원)이 더 쌉니다.",
+        "phone": null
+      },
+      "sources": [
+        { "org": "YouTube Blog", "title": "한국 이용자분들께 유튜브 프리미엄 라이트를 선보입니다(2026-01-30)", "url": "https://blog.youtube/intl/ko-kr/news-and-events/yt-premium-lite-kr/", "http_status": 200, "checked_at": "2026-11-29", "content_reviewed": true }
+      ]
+    },
+    {
+      "id": "youtube-music",
+      "name": "유튜브 뮤직 프리미엄",
+      "aliases": ["YouTube Music Premium"],
+      "category": "music",
+      "one_liner": "멜론·지니·FLO와 함께 쓰면 대부분 중복입니다.",
+      "price": { "kind": "fixed", "monthly": 11990, "display": "월 11,990원" },
+      "plans": [
+        { "id": "individual", "name": "개인", "monthly": 11990, "note": "음악 광고 제거·백그라운드·저장" }
+      ],
+      "default_plan": "individual",
+      "price_confidence": "official",
+      "price_basis": "유튜브 공식 블로그(2026-01-30): 유튜브 뮤직 프리미엄 웹/Android 월 11,990원.",
+      "usage_hint": "음악을 유튜브 뮤직에서만 듣나요, 다른 음악 앱도 쓰나요?",
+      "manage": {
+        "channel": "both",
+        "url": "https://www.youtube.com/paid_memberships",
+        "url_status": 200,
+        "app_path": "유튜브 앱 > 프로필 > 유료 멤버십 > 관리 > 멤버십 해지",
+        "steps": [
+          "youtube.com/paid_memberships에 로그인합니다.",
+          "유튜브 뮤직 프리미엄을 선택해 해지합니다.",
+          "같은 계정에 유튜브 프리미엄이 있으면 뮤직이 이미 포함되어 있는지 먼저 확인합니다."
+        ],
+        "timing": "다음 결제 전 해지. 결제된 기간 종료일까지 이용.",
+        "refund": "부분 환불 없음. 스토어 결제는 각 스토어 구독에서 해지.",
+        "caution": "유튜브 프리미엄을 쓰고 있다면 뮤직 프리미엄은 중복 결제입니다.",
+        "phone": null
+      },
+      "sources": [
+        { "org": "YouTube Blog", "title": "한국 이용자분들께 유튜브 프리미엄 라이트를 선보입니다(2026-01-30)", "url": "https://blog.youtube/intl/ko-kr/news-and-events/yt-premium-lite-kr/", "http_status": 200, "checked_at": "2026-11-29", "content_reviewed": true }
+      ]
+    },
+    {
+      "id": "coupang-wow",
+      "name": "쿠팡 와우 멤버십",
+      "aliases": ["로켓와우", "쿠팡플레이 포함"],
+      "category": "shopping",
+      "one_liner": "쿠팡플레이가 포함되어 있어 OTT를 따로 내고 있으면 겹칩니다.",
+      "price": { "kind": "fixed", "monthly": 7890, "display": "월 7,890원" },
+      "plans": [
+        { "id": "wow", "name": "와우 멤버십", "monthly": 7890, "note": "로켓배송·반품·쿠팡플레이·쿠팡이츠 무료배달" }
+      ],
+      "default_plan": "wow",
+      "price_confidence": "reported",
+      "price_basis": "쿠팡 공식 발표(2024-04-12): 신규 가입 2024-04-13부터 월 7,890원, 기존 회원 2024-08부터 적용. 2026-11-29 현재 인상 발표는 확인되지 않았습니다.",
+      "usage_hint": "한 달에 로켓배송을 몇 번 쓰나요? (3번 미만이면 회비가 아깝습니다)",
+      "manage": {
+        "channel": "app",
+        "url": null,
+        "url_status": 403,
+        "app_path": "쿠팡 앱 > 마이쿠팡 > 와우 멤버십 > 해지하기",
+        "steps": [
+          "쿠팡 앱에서 마이쿠팡 > 와우 멤버십으로 들어갑니다.",
+          "'해지하기'를 누르고 안내에 따라 진행합니다.",
+          "해지 완료 문자·화면과 종료 예정일을 확인합니다."
+        ],
+        "timing": "언제든 해지할 수 있고 약정·위약금이 없습니다. 결제일은 가입한 날짜와 같은 날입니다.",
+        "refund": "해당 월에 혜택을 한 번도 쓰지 않았다면 그달 회비를 전액 돌려받습니다. 한 번이라도 썼다면 환불은 없고 종료 예정일까지 혜택이 이어집니다.",
+        "caution": "쿠팡 웹은 자동화 접속을 차단해(curl 403) 링크 확인이 불가능했습니다. 앱 경로로만 안내합니다. 쿠팡플레이만 보려고 와우를 유지하고 있다면, 와우를 끊고 OTT 하나만 남기는 편이 쌉니다.",
+        "phone": null
+      },
+      "sources": [
+        { "org": "쿠팡 뉴스룸", "title": "쿠팡, 와우 멤버십 월 7890원으로 변경(2024-04-12)", "url": "https://news.coupang.com/archives/38866/", "http_status": 403, "checked_at": "2026-11-29", "content_reviewed": false },
+        { "org": "쿠팡플레이", "title": "고객센터 FAQ", "url": "https://www.coupangplay.com/faq", "http_status": 200, "checked_at": "2026-11-29", "content_reviewed": false }
+      ]
+    },
+    {
+      "id": "naver-plus",
+      "name": "네이버플러스 멤버십",
+      "aliases": ["N+ 멤버십", "네이버 멤버십"],
+      "category": "shopping",
+      "one_liner": "매달 고르는 디지털 콘텐츠(넷플릭스 광고형 등)를 안 쓰면 절반은 버리는 셈.",
+      "price": { "kind": "fixed", "monthly": 4900, "display": "월 4,900원(연 46,800원)" },
+      "plans": [
+        { "id": "monthly", "name": "월간", "monthly": 4900, "note": "가입일 기준 매월 결제" },
+        { "id": "yearly", "name": "연간", "monthly": 3900, "note": "46,800원 일시 결제(월 환산 3,900원)" }
+      ],
+      "default_plan": "monthly",
+      "price_confidence": "official",
+      "price_basis": "네이버플러스 멤버십 안내(2026-11-29). 연간 중도 해지 시 정가 월 4,900원 기준으로 사용분을 공제합니다.",
+      "usage_hint": "네이버 쇼핑 적립과 디지털 콘텐츠를 실제로 쓰고 있나요?",
+      "manage": {
+        "channel": "both",
+        "url": "https://help.naver.com/service/23168/contents/20281?lang=ko",
+        "url_status": 200,
+        "app_path": "네이버 앱 > 마이 > 톱니바퀴 > 멤버십 해지하기",
+        "steps": [
+          "네이버플러스 '마이 멤버십' > 설정 > '네이버플러스 멤버십 관리'로 들어갑니다.",
+          "'해지하기'에서 '정기결제 해지'(다음 결제만 중단) 또는 '멤버십 즉시 종료'(환불)를 고릅니다.",
+          "환불 예상 금액과 회수될 포인트를 확인한 뒤 완료합니다."
+        ],
+        "timing": "결제일 다음 날부터 7일 이내에 혜택을 하나도 쓰지 않았다면 청약철회(전액)가 가능합니다. 이후에는 정기결제 해지만 가능합니다.",
+        "refund": "7일이 지난 뒤 디지털 콘텐츠를 쓰지 않았다면 마지막 결제액의 90%(위약금 10% 공제)를 환불받습니다. 콘텐츠를 한 번이라도 쓰면 즉시 종료가 안 됩니다.",
+        "caution": "넷플릭스 혜택은 광고형 스탠다드만 무료이고, 광고 없는 요금제로 올리면 추가 요금이 붙습니다(금액은 네이버 마이 멤버십 화면에서 확인). 이미 넷플릭스를 따로 결제 중이라면 연결 시 기존 이용권이 광고형으로 바뀝니다.",
+        "phone": "1599-1399"
+      },
+      "sources": [
+        { "org": "네이버", "title": "네이버플러스 멤버십 가입 안내(요금·결제 유의사항)", "url": "https://nid.naver.com/membership/join", "http_status": 200, "checked_at": "2026-11-29", "content_reviewed": true },
+        { "org": "네이버 고객센터", "title": "네이버플러스 멤버십 해지 및 환불 요청", "url": "https://help.naver.com/service/23168/contents/20281?lang=ko", "http_status": 200, "checked_at": "2026-11-29", "content_reviewed": true }
+      ]
+    },
+    {
+      "id": "melon",
+      "name": "멜론",
+      "aliases": ["Melon"],
+      "category": "music",
+      "one_liner": "음악 앱 2~3개를 동시에 내고 있다면 여기서 한 개가 사라져야 합니다.",
+      "price": { "kind": "fixed", "monthly": 8690, "display": "월 7,590~15,950원" },
+      "plans": [
+        { "id": "mobile", "name": "모바일 스트리밍클럽", "monthly": 7590, "note": "휴대폰·태블릿 전용" },
+        { "id": "streaming", "name": "스트리밍클럽", "monthly": 8690, "note": "PC 포함 무제한 듣기" },
+        { "id": "plus", "name": "스트리밍 플러스", "monthly": 11990, "note": "무제한 듣기 + 오프라인 재생" },
+        { "id": "hifi", "name": "Hi-Fi 스트리밍클럽", "monthly": 13200, "note": "FLAC 음질" }
+      ],
+      "default_plan": "streaming",
+      "price_confidence": "official",
+      "price_basis": "멜론 전체 이용권 페이지(2026-11-29 확인). 30일권은 정기결제보다 100원 비쌉니다.",
+      "usage_hint": "지난 3개월에 멜론에서 음악을 몇 번 들었나요?",
+      "manage": {
+        "channel": "both",
+        "url": "https://help.melon.com/customer/faq/informFaq.htm?faqId=2212",
+        "url_status": 200,
+        "app_path": "멜론 앱 > 내정보 > 이용권/쿠폰/캐시 > 변경/해지 > 결제방법 변경/해지",
+        "steps": [
+          "멜론 PC웹은 내정보 > 멜론이용권/결제정보 > 멜론이용권 > 이용권 해지신청으로 들어갑니다.",
+          "모바일 앱·모바일웹은 내정보 > 이용권/쿠폰/캐시 > 변경/해지에서 해지합니다.",
+          "'정기결제해지'를 고르면 다음 결제예정일까지 이용할 수 있습니다."
+        ],
+        "timing": "정기결제해지는 다음 결제예정일까지 이용하고 그날 자동결제가 멈춥니다.",
+        "refund": "중도해지는 신청 즉시 이용이 중단되고 사용분을 뺀 금액을 현금으로 환불합니다. 결제일로부터 7일 이내·사용 이력이 없으면 결제취소(전액)를 요청할 수 있습니다.",
+        "caution": "구글 인앱 결제는 구글플레이에서만, 앱스토어 결제는 애플에서만 해지됩니다. 통신사 제휴 상품(멜론 익스트리밍 등)은 통신사에서 해지해야 합니다.",
+        "phone": "1566-7727"
+      },
+      "sources": [
+        { "org": "멜론", "title": "전체 이용권(요금)", "url": "https://www.melon.com/buy/pamphlet/all.htm", "http_status": 200, "checked_at": "2026-11-29", "content_reviewed": true },
+        { "org": "멜론 고객센터", "title": "이용권 해지 종류와 경로", "url": "https://help.melon.com/customer/faq/informFaq.htm?faqId=2212", "http_status": 200, "checked_at": "2026-11-29", "content_reviewed": true }
+      ]
+    },
+    {
+      "id": "genie",
+      "name": "지니뮤직",
+      "aliases": ["Genie", "지니"],
+      "category": "music",
+      "one_liner": "KT 지니팩·멤버십으로 묶여 있으면 통신사에서 해지해야 합니다.",
+      "price": { "kind": "fixed", "monthly": 9240, "display": "월 5,280~11,990원" },
+      "plans": [
+        { "id": "smart", "name": "스마트 음악감상", "monthly": 8140, "note": "스마트폰·패드 전용" },
+        { "id": "music", "name": "음악감상", "monthly": 9240, "note": "PC 포함" },
+        { "id": "safe", "name": "데이터 세이프 음악감상", "monthly": 11990, "note": "오프라인 재생" }
+      ],
+      "default_plan": "music",
+      "price_confidence": "official",
+      "price_basis": "지니 이용권 구매 페이지(2026-11-29 확인). 할인 상품(예: 12개월 6,270원)은 기간 종료 후 정상가로 전환됩니다.",
+      "usage_hint": "지난 3개월에 지니에서 음악을 몇 번 들었나요?",
+      "manage": {
+        "channel": "both",
+        "url": "https://pay.genie.co.kr/cancel/myProductCancel",
+        "url_status": 200,
+        "app_path": "지니 앱 > 우측 상단 사람 아이콘 > 이용권 정보 > 자동결제 해지",
+        "steps": [
+          "지니 앱 또는 웹사이트에서 우측 상단 사람 아이콘 > 이용권 정보로 들어갑니다.",
+          "정기결제 해지·취소 신청에서 이용권을 선택합니다.",
+          "해지 완료 문구와 만료일을 확인합니다."
+        ],
+        "timing": "자동결제를 해지해도 이용권 만료일까지 사용할 수 있습니다.",
+        "refund": "사용하지 않은 이용권은 결제 후 7일 이내 전액 환불. 사용 중이면 이용량을 기준으로 차감 후 환불하며, 고객센터(1577-5337)나 1:1 문의로 신청합니다.",
+        "caution": "통신사 부가서비스(지니팩 등)는 지니가 아니라 통신사에서 해지해야 합니다. 지니 혜택이 포함된 통신사 상품과 지니 이용권을 함께 쓰면 요금이 중복됩니다.",
+        "phone": "1577-5337"
+      },
+      "sources": [
+        { "org": "지니뮤직", "title": "이용권 구매(요금)", "url": "https://pay.genie.co.kr/product/f_Product_Sub/monthly", "http_status": 200, "checked_at": "2026-11-29", "content_reviewed": true },
+        { "org": "지니뮤직", "title": "이용권 해지", "url": "https://pay.genie.co.kr/cancel/myProductCancel", "http_status": 200, "checked_at": "2026-11-29", "content_reviewed": true }
+      ]
+    },
+    {
+      "id": "flo",
+      "name": "FLO",
+      "aliases": ["플로", "music-flo"],
+      "category": "music",
+      "one_liner": "멜론과 같은 가격 구조. 두 개를 같이 쓰면 하나는 거의 안 듣습니다.",
+      "price": { "kind": "fixed", "monthly": 8690, "display": "월 5,280~11,990원" },
+      "plans": [
+        { "id": "mobile", "name": "모바일 무제한 듣기", "monthly": 7590, "note": "모바일 전용" },
+        { "id": "all", "name": "무제한 듣기", "monthly": 8690, "note": "PC·AI 스피커 포함" },
+        { "id": "offline", "name": "무제한 듣기+오프라인 재생", "monthly": 11990, "note": "오프라인 저장" }
+      ],
+      "default_plan": "all",
+      "price_confidence": "official",
+      "price_basis": "FLO 이용권 페이지(2026-11-29 확인). 12개월 정기결제는 78,540·89,760·123,420원.",
+      "usage_hint": "지난 3개월에 FLO에서 음악을 몇 번 들었나요?",
+      "manage": {
+        "channel": "both",
+        "url": "https://www.music-flo.com/purchase/general",
+        "url_status": 200,
+        "app_path": "FLO 앱 > 이용권 > 나의 이용권 > 상세보기",
+        "steps": [
+          "FLO 앱은 이용권 > 나의 이용권 > 상세보기로 들어갑니다.",
+          "웹은 이용권 메뉴 > 나의 이용권 > 상세보기에서 해지합니다.",
+          "해지 완료와 이용 종료일을 확인합니다."
+        ],
+        "timing": "결제일 전에 해지하면 다음 결제가 중단되고, 결제된 기간 종료일까지 이용합니다.",
+        "refund": "정기결제 해지는 다음 결제를 멈추는 절차로, 이미 결제된 금액의 자동 환불은 없습니다. 환불은 고객센터(1599-6034) 문의.",
+        "caution": "T멤버십 할인은 연 6회까지만 적용되고 해가 바뀌면 다시 적용해야 합니다. 결제수단·프로모션에 따라 금액이 달라질 수 있습니다.",
+        "phone": "1599-6034"
+      },
+      "sources": [
+        { "org": "FLO", "title": "이용권 구매(일반)", "url": "https://www.music-flo.com/purchase/general", "http_status": 200, "checked_at": "2026-11-29", "content_reviewed": true }
+      ]
+    },
+    {
+      "id": "spotify",
+      "name": "스포티파이",
+      "aliases": ["Spotify"],
+      "category": "music",
+      "one_liner": "네이버플러스 멤버십 콘텐츠 혜택으로 '베이직'을 무료로 받을 수 있습니다.",
+      "price": { "kind": "fixed", "monthly": 11990, "display": "월 6,600~17,985원" },
+      "plans": [
+        { "id": "basic", "name": "프리미엄 베이직", "monthly": 8690, "note": "스트리밍 전용, 다운로드 불가" },
+        { "id": "individual", "name": "프리미엄 개인", "monthly": 11990, "note": "다운로드·무손실" },
+        { "id": "student", "name": "프리미엄 학생", "monthly": 6600, "note": "재학 인증 필요" },
+        { "id": "duo", "name": "프리미엄 듀오", "monthly": 17985, "note": "같은 주소 2명" }
+      ],
+      "default_plan": "individual",
+      "price_confidence": "official",
+      "price_basis": "스포티파이 코리아 프리미엄 페이지(2026-11-29 확인). 2021년 출시 이후 한국 요금은 인상되지 않았습니다(2026-01 보도).",
+      "usage_hint": "지난 3개월에 스포티파이에서 음악을 몇 번 들었나요?",
+      "manage": {
+        "channel": "both",
+        "url": "https://www.spotify.com/kr-ko/account/subscription/",
+        "url_status": 200,
+        "app_path": "스포티파이 앱 > 설정 > 계정 > 구독 > 프리미엄 취소",
+        "steps": [
+          "spotify.com/account/subscription에 로그인합니다.",
+          "'프리미엄 취소'를 선택하고 안내에 따라 진행합니다.",
+          "무료(Free)로 전환되었는지 확인합니다."
+        ],
+        "timing": "다음 결제일 전에 취소하면 다음 청구가 나가지 않고, 결제된 기간 종료일까지 프리미엄을 쓸 수 있습니다.",
+        "refund": "이미 결제된 기간의 환불은 원칙적으로 없습니다(스포티파이 환불 정책의 예외 조항은 고객센터 확인).",
+        "caution": "학생 요금은 12개월마다 재인증이 필요하고, 인증이 만료되면 자동으로 개인 요금이 청구됩니다. 애플 결제는 Apple 구독에서 해지해야 합니다.",
+        "phone": null
+      },
+      "sources": [
+        { "org": "Spotify", "title": "Premium 요금(대한민국)", "url": "https://www.spotify.com/kr-ko/premium/", "http_status": 200, "checked_at": "2026-11-29", "content_reviewed": true },
+        { "org": "Spotify 고객센터", "title": "프리미엄 변경 또는 취소", "url": "https://support.spotify.com/kr-ko/article/change-or-cancel-premium/", "http_status": 200, "checked_at": "2026-11-29", "content_reviewed": true }
+      ]
+    },
+    {
+      "id": "icloud-plus",
+      "name": "iCloud+",
+      "aliases": ["아이클라우드", "Apple iCloud"],
+      "category": "cloud",
+      "one_liner": "200GB(4,400원)를 혼자 쓰고 있다면, 가족 공유로 나눠 쓰면 그대로 절반이 됩니다.",
+      "price": { "kind": "fixed", "monthly": 4400, "display": "월 1,100~88,000원" },
+      "plans": [
+        { "id": "50gb", "name": "50GB", "monthly": 1100, "note": "사진 수천 장" },
+        { "id": "200gb", "name": "200GB", "monthly": 4400, "note": "가족 5명과 공유 가능" },
+        { "id": "2tb", "name": "2TB", "monthly": 14000, "note": "가족 사진·영상" }
+      ],
+      "default_plan": "200gb",
+      "price_confidence": "official",
+      "price_basis": "Apple 지원 'iCloud+ 요금제 및 가격'(대한민국, 2026-09-29 게시). 2024-08-21 이후 신규 가입자 기준.",
+      "usage_hint": "iCloud 저장공간을 실제로 얼마나 쓰고 있나요? (설정 > Apple 계정 > iCloud에서 확인)",
+      "manage": {
+        "channel": "both",
+        "url": "https://support.apple.com/ko-kr/118428",
+        "url_status": 200,
+        "app_path": "iPhone 설정 > 맨 위 이름 > iCloud > 저장공간 관리 > 요금제 변경/다운그레이드",
+        "steps": [
+          "iPhone 설정 > 이름 > iCloud > 저장공간 관리로 들어갑니다.",
+          "'요금제 변경'에서 더 낮은 요금제나 무료(5GB)를 선택합니다.",
+          "변경은 현재 결제 기간이 끝난 뒤 적용됩니다."
+        ],
+        "timing": "해지·다운그레이드는 현재 결제 기간이 끝날 때 적용됩니다. 다음 기간 시작 24시간 전까지 취소해야 갱신되지 않습니다.",
+        "refund": "부분 환불은 없습니다. 다만 Apple 구독은 구입 후 7일 이내 환불 요청이 가능합니다(Apple 미디어 서비스 약관).",
+        "caution": "용량을 줄이면 초과분이 생겨 새 사진·백업이 멈출 수 있습니다. 줄이기 전에 사진을 내려받거나 정리하세요. 가족 공유(최대 5명)를 쓰면 200GB를 나눠 쓸 수 있습니다.",
+        "phone": null
+      },
+      "sources": [
+        { "org": "Apple 지원", "title": "iCloud+ 요금제 및 가격", "url": "https://support.apple.com/ko-kr/108047", "http_status": 200, "checked_at": "2026-11-29", "content_reviewed": true },
+        { "org": "Apple 지원", "title": "Apple 구독 취소 또는 변경하기", "url": "https://support.apple.com/ko-kr/118428", "http_status": 200, "checked_at": "2026-11-29", "content_reviewed": true }
+      ]
+    },
+    {
+      "id": "google-one",
+      "name": "Google One",
+      "aliases": ["구글 원", "Google AI Plus"],
+      "category": "cloud",
+      "one_liner": "AI 요금제(11,900원)로 올라간 뒤 저장공간만 쓰고 있다면 Basic으로 내리세요.",
+      "price": { "kind": "fixed", "monthly": 2400, "display": "월 2,400~29,000원" },
+      "plans": [
+        { "id": "basic", "name": "Basic 100GB", "monthly": 2400, "note": "저장공간만" },
+        { "id": "ai-plus", "name": "Google AI Plus 2TB", "monthly": 11900, "note": "저장공간 + Gemini" },
+        { "id": "ai-pro", "name": "Google AI Pro 5TB", "monthly": 29000, "note": "저장공간 + Gemini 확장" }
+      ],
+      "default_plan": "basic",
+      "price_confidence": "official",
+      "price_basis": "Google One 요금제 페이지(한국, 2026-11-29 확인). 연간 결제는 최대 16% 저렴합니다.",
+      "usage_hint": "드라이브·포토 저장공간과 Gemini를 실제로 쓰고 있나요?",
+      "manage": {
+        "channel": "both",
+        "url": "https://one.google.com/about/plans",
+        "url_status": 200,
+        "app_path": "Google One 앱 > 설정 > 요금제 변경/구독 취소",
+        "steps": [
+          "one.google.com에 로그인해 요금제를 엽니다.",
+          "'요금제 변경'에서 더 낮은 요금제를 고르거나 '구독 취소'를 누릅니다.",
+          "적용일과 남은 저장공간 처리 안내를 확인합니다."
+        ],
+        "timing": "취소하면 결제 기간 종료일까지 사용할 수 있고, 그 뒤에는 무료 15GB로 돌아갑니다.",
+        "refund": "취소 시 남은 기간의 환불은 Google 정책에 따릅니다(국가·결제 경로별 차이). 환불은 Google One 고객센터에서 확인하세요.",
+        "caution": "용량이 15GB를 넘으면 Gmail 수신·드라이브 업로드가 멈추고, 2년이 지나면 콘텐츠가 삭제될 수 있습니다. 사진·메일을 먼저 정리하세요.",
+        "phone": null
+      },
+      "sources": [
+        { "org": "Google One", "title": "요금제 및 가격(대한민국)", "url": "https://one.google.com/about/plans?hl=ko&gl=KR", "http_status": 200, "checked_at": "2026-11-29", "content_reviewed": true },
+        { "org": "Google One 고객센터", "title": "요금제 취소", "url": "https://support.google.com/googleone/answer/9004015?hl=ko", "http_status": 200, "checked_at": "2026-11-29", "content_reviewed": true }
+      ]
+    },
+    {
+      "id": "chatgpt-plus",
+      "name": "ChatGPT Plus",
+      "aliases": ["챗지피티 플러스", "OpenAI"],
+      "category": "ai",
+      "one_liner": "한 달에 몇 번 안 쓰면 국내 구독 중 단가가 가장 센 누수입니다.",
+      "price": { "kind": "fixed", "monthly": 29000, "display": "월 13,000~29,000원" },
+      "plans": [
+        { "id": "go", "name": "Go", "monthly": 13000, "note": "가벼운 사용" },
+        { "id": "plus", "name": "Plus", "monthly": 29000, "note": "고급 모델·도구" }
+      ],
+      "default_plan": "plus",
+      "price_confidence": "official",
+      "price_basis": "ChatGPT 가격 페이지(한국, 부가세 포함). 웹에서 원화로 결제하면 환율과 무관하게 29,000원이 청구됩니다.",
+      "usage_hint": "지난 2주 동안 ChatGPT를 며칠 썼나요?",
+      "manage": {
+        "channel": "both",
+        "url": "https://help.openai.com/ko-kr/articles/7232927-how-do-i-cancel-my-chatgpt-plus-subscription",
+        "url_status": 200,
+        "app_path": "ChatGPT 앱 > 설정 > 구독 > 구독 취소",
+        "steps": [
+          "chatgpt.com에 로그인해 설정 > 결제로 들어갑니다.",
+          "구독 취소를 선택하고 안내에 따라 진행합니다.",
+          "확인 메일과 이용 종료일을 확인합니다."
+        ],
+        "timing": "다음 결제일 전에 취소하면 다음 청구가 나가지 않고, 결제된 기간 종료일까지 Plus를 쓸 수 있습니다.",
+        "refund": "부분 환불은 원칙적으로 없습니다. 앱 결제는 Apple·Google 스토어 구독에서 취소해야 합니다.",
+        "caution": "앱에서 결제하면 스토어 수수료가 붙어 웹보다 비쌀 수 있습니다. 이미 앱으로 결제 중이라면 웹 요금으로 바꾸려면 해지 후 결제 주기가 끝난 뒤 다시 구독해야 합니다.",
+        "phone": null
+      },
+      "sources": [
+        { "org": "OpenAI", "title": "ChatGPT 플랜 및 가격", "url": "https://chatgpt.com/ko-KR/pricing/", "http_status": 200, "checked_at": "2026-11-29", "content_reviewed": true },
+        { "org": "OpenAI 도움말", "title": "ChatGPT Plus 구독 취소 방법", "url": "https://help.openai.com/ko-kr/articles/7232927-how-do-i-cancel-my-chatgpt-plus-subscription", "http_status": 200, "checked_at": "2026-11-29", "content_reviewed": true }
+      ]
+    },
+    {
+      "id": "skt-coloring",
+      "name": "컬러링·V컬러링",
+      "aliases": ["통화연결음", "부가서비스"],
+      "category": "telecom",
+      "one_liner": "월 990원이라 눈에 안 띄지만, 10년이면 12만원입니다.",
+      "price": { "kind": "fixed", "monthly": 990, "display": "월 990원(V컬러링 3,300원)" },
+      "plans": [
+        { "id": "coloring", "name": "컬러링", "monthly": 990, "note": "음성 컬러링" },
+        { "id": "v-coloring", "name": "V 컬러링", "monthly": 3300, "note": "영상 컬러링(음성 컬러링 무료 포함)" }
+      ],
+      "default_plan": "coloring",
+      "price_confidence": "official",
+      "price_basis": "SKT T world 상품·FAQ(2026-11-29 확인). 콘텐츠(음원) 변경 시 건당 1,430~1,760원이 별도로 붙습니다.",
+      "usage_hint": "내가 설정한 컬러링을 최근에 바꿨거나 신경 쓰고 있나요?",
+      "manage": {
+        "channel": "both",
+        "url": "https://m.tworld.co.kr/customer/faq/view?faq_Id=0000000011",
+        "url_status": 200,
+        "app_path": "T world 앱 > 전체 메뉴 > 나의 가입정보 > 나의 부가서비스",
+        "steps": [
+          "T world 앱에서 전체 메뉴 > 나의 가입정보 > 나의 부가서비스를 엽니다.",
+          "컬러링 또는 V 컬러링을 찾아 해지를 진행합니다.",
+          "해지 완료 문자와 다음 청구서에서 빠졌는지 확인합니다."
+        ],
+        "timing": "월 중 해지하면 이용한 날짜만큼 일할 과금됩니다.",
+        "refund": "일할 정산이라 별도 환불 절차는 없습니다. 해지 후 48시간 안에 다시 가입하면 기본음과 구매 내역이 복원됩니다.",
+        "caution": "V 컬러링을 해지하면 함께 제공되던 무료 음성 컬러링도 같이 해지됩니다. KT·LG U+ 이용자는 각 통신사 앱(마이KT, U+ 고객센터)에서 같은 방식으로 확인하세요.",
+        "phone": "114 (SKT 휴대폰에서 무료)"
+      },
+      "sources": [
+        { "org": "SKT T world", "title": "컬러링 서비스 이용요금 FAQ", "url": "https://m.tworld.co.kr/customer/faq/view?faq_Id=0000000011", "http_status": 200, "checked_at": "2026-11-29", "content_reviewed": true },
+        { "org": "SKT T world", "title": "V 컬러링 상품 안내(가입/해지 경로)", "url": "https://m.tworld.co.kr/product/callplan?prod_id=NA00007017", "http_status": 200, "checked_at": "2026-11-29", "content_reviewed": true }
+      ]
+    },
+    {
+      "id": "mobile-content-charge",
+      "name": "휴대폰 소액결제·콘텐츠 이용료",
+      "aliases": ["소액결제", "콘텐츠 이용료", "휴대폰 결제"],
+      "category": "telecom",
+      "one_liner": "통신요금에 섞여 있어 가장 찾기 어려운 누수. 이용내역을 열어보고 원천차단할 수 있습니다.",
+      "price": { "kind": "variable", "monthly": 0, "display": "청구서 금액에 따라 다름" },
+      "plans": [
+        { "id": "variable", "name": "이번 달 청구액 직접 입력", "monthly": 0, "note": "통신요금 고지서의 '소액결제·콘텐츠 이용료' 항목" }
+      ],
+      "default_plan": "variable",
+      "price_confidence": "variable",
+      "price_basis": "금액이 정해져 있지 않아 통신요금 고지서의 해당 항목을 직접 확인해야 합니다.",
+      "usage_hint": "이번 달 소액결제·콘텐츠 이용료가 얼마였는지 알고 있나요?",
+      "manage": {
+        "channel": "both",
+        "url": "https://help.kt.com/servicetip/ServiceTipInfo.do?idx=1037",
+        "url_status": 200,
+        "app_path": "SKT: T world > 나의 요금 > 휴대폰 결제 > 이용 내역 / KT: 마이KT > 요금/서비스 > 요금조회 > 휴대폰결제 내역 / LG U+: U+ 앱 > 요금/납부 조회 > 휴대폰 소액결제",
+        "steps": [
+          "통신사 앱에서 휴대폰 결제·소액결제 이용 내역을 엽니다.",
+          "모르는 결제처가 있으면 해당 서비스에서 구독을 해지합니다.",
+          "더 이상 쓰지 않는다면 '원천차단'을 켭니다(KT 마이KT·SKT T world·U+ 모두 제공)."
+        ],
+        "timing": "원천차단은 즉시 적용됩니다. 이미 발생한 결제는 결제처에서 해지해야 멈춥니다.",
+        "refund": "결제 취소·환불은 결제대행사(서비스 제공처) 기준입니다. 통신사는 결제 내역만 보여줍니다.",
+        "caution": "통신요금에 찍힌 금액이 모두 통신사 부가서비스는 아닙니다. T우주 같은 구독, 휴대폰 결제, 콘텐츠 이용료는 확인·해지 메뉴가 각각 다릅니다.",
+        "phone": "114"
+      },
+      "sources": [
+        { "org": "SKT T world", "title": "휴대폰 결제 내역 확인 방법", "url": "https://m.tworld.co.kr/customer/faq/view?faq_Id=1000051853", "http_status": 200, "checked_at": "2026-11-29", "content_reviewed": true },
+        { "org": "KT", "title": "소액결제 원천차단", "url": "https://help.kt.com/servicetip/ServiceTipInfo.do?idx=1037", "http_status": 200, "checked_at": "2026-11-29", "content_reviewed": true }
+      ]
+    },
+    {
+      "id": "apple-subscriptions",
+      "name": "Apple 구독 점검",
+      "aliases": ["앱스토어 정기결제", "iPhone 구독"],
+      "category": "store",
+      "one_liner": "아이폰에서 결제한 구독은 서비스 앱이 아니라 '설정 > 구독'에 모여 있습니다.",
+      "price": { "kind": "none", "monthly": 0, "display": "구독 금액은 각 항목 참조" },
+      "plans": [
+        { "id": "check", "name": "구독 목록 확인(무료)", "monthly": 0, "note": "금액 0원, 점검 항목" }
+      ],
+      "default_plan": "check",
+      "price_confidence": "variable",
+      "price_basis": "자체 요금 없음. 이 목록에 있는 구독의 금액이 실제 누수액입니다.",
+      "usage_hint": "이번 달 Apple 구독 목록을 확인했나요?",
+      "manage": {
+        "channel": "app",
+        "url": "https://support.apple.com/ko-kr/118428",
+        "url_status": 200,
+        "app_path": "iPhone 설정 > 맨 위 이름 > 구독",
+        "steps": [
+          "iPhone 설정에서 맨 위 본인 이름을 누르고 '구독'으로 들어갑니다.",
+          "결제 중인 구독과 다음 결제일을 확인합니다.",
+          "필요 없는 구독은 '구독 취소'를 누릅니다."
+        ],
+        "timing": "다음 갱신 24시간 전까지 취소해야 다음 결제가 나가지 않습니다.",
+        "refund": "취소는 다음 결제만 막습니다. 이미 결제된 금액은 reportaproblem.apple.com에서 별도로 환불을 요청해야 합니다.",
+        "caution": "앱을 삭제해도 구독은 남습니다. 가족 공유로 가입한 구독은 가족 대표 계정에서 확인해야 합니다.",
+        "phone": null
+      },
+      "sources": [
+        { "org": "Apple 지원", "title": "Apple 구독 취소 또는 변경하기", "url": "https://support.apple.com/ko-kr/118428", "http_status": 200, "checked_at": "2026-11-29", "content_reviewed": true },
+        { "org": "Apple 지원", "title": "앱 또는 콘텐츠 환불 요청하기", "url": "https://support.apple.com/ko-kr/118223", "http_status": 200, "checked_at": "2026-11-29", "content_reviewed": true }
+      ]
+    },
+    {
+      "id": "google-play-subscriptions",
+      "name": "Google Play 구독 점검",
+      "aliases": ["구글플레이 정기결제", "안드로이드 구독"],
+      "category": "store",
+      "one_liner": "안드로이드에서 결제한 구독은 Play 스토어 '정기 결제'에 모여 있습니다.",
+      "price": { "kind": "none", "monthly": 0, "display": "구독 금액은 각 항목 참조" },
+      "plans": [
+        { "id": "check", "name": "정기 결제 목록 확인(무료)", "monthly": 0, "note": "금액 0원, 점검 항목" }
+      ],
+      "default_plan": "check",
+      "price_confidence": "variable",
+      "price_basis": "자체 요금 없음. 목록에 있는 구독의 금액이 실제 누수액입니다.",
+      "usage_hint": "이번 달 Google Play 정기 결제 목록을 확인했나요?",
+      "manage": {
+        "channel": "both",
+        "url": "https://play.google.com/store/account/subscriptions",
+        "url_status": 200,
+        "app_path": "Play 스토어 앱 > 프로필 > 결제 및 정기 결제 > 정기 결제",
+        "steps": [
+          "play.google.com/store/account/subscriptions에 접속하거나 Play 스토어 앱 > 프로필 > 결제 및 정기 결제로 들어갑니다.",
+          "결제 중인 정기 결제와 다음 결제일을 확인합니다.",
+          "필요 없는 항목은 '정기 결제 취소'를 누릅니다."
+        ],
+        "timing": "다음 갱신 48시간 전까지 취소해야 다음 결제가 나가지 않습니다(Google 안내).",
+        "refund": "취소는 다음 결제만 막고, 이미 결제한 기간은 그대로 이용합니다. 환불은 결제 후 48시간 이내에만 Google에서 가능하고, 이후에는 개발자에게 요청해야 합니다.",
+        "caution": "앱을 삭제해도 정기 결제는 취소되지 않습니다. 여러 Google 계정을 쓴다면 계정을 바꿔 가며 확인하세요.",
+        "phone": null
+      },
+      "sources": [
+        { "org": "Google Play 고객센터", "title": "정기 결제 취소, 일시중지, 변경하기", "url": "https://support.google.com/googleplay/answer/7018481?hl=ko", "http_status": 200, "checked_at": "2026-11-29", "content_reviewed": true },
+        { "org": "Google Play 고객센터", "title": "인앱 구매(정기 결제 포함) 환불 정책", "url": "https://support.google.com/googleplay/answer/15574908?hl=ko", "http_status": 200, "checked_at": "2026-11-29", "content_reviewed": true }
+      ]
+    }
+  ],
+  "bundles": [
+    {
+      "id": "bundle-tving-wavve",
+      "name": "티빙 X 웨이브 더블 스탠다드",
+      "requires": ["tving", "wavve"],
+      "regular_monthly": 24400,
+      "bundle_monthly": 15000,
+      "saving_monthly": 9400,
+      "note": "티빙 13,500원 + 웨이브 10,900원 = 24,400원 → 더블 15,000원. 웹에서만 가입 가능(앱 구매 불가).",
+      "url": "https://www.tving.com/bill/subscription/plan",
+      "source": "티빙 이용권 페이지(더블 스탠다드 월 15,000원·정가 24,400원)"
+    },
+    {
+      "id": "bundle-tving-disney",
+      "name": "티빙 X 디즈니+ 더블",
+      "requires": ["tving", "disney-plus"],
+      "regular_monthly": 23400,
+      "bundle_monthly": 18000,
+      "saving_monthly": 5400,
+      "note": "티빙 페이지 표시 정가 23,400원(구 디즈니+ 요금 기준) → 18,000원. 디즈니+ 신규 요금(11,500원) 기준으로는 최대 7,000원 차이.",
+      "url": "https://www.tving.com/bill/subscription/plan",
+      "source": "티빙 이용권 페이지(더블(디즈니+) 월 18,000원·정가 23,400원)"
+    },
+    {
+      "id": "bundle-naver-netflix",
+      "name": "네이버플러스 넷플릭스 혜택",
+      "requires": ["naver-plus", "netflix"],
+      "regular_monthly": 7000,
+      "bundle_monthly": 0,
+      "saving_monthly": 7000,
+      "note": "네이버플러스 디지털 콘텐츠로 넷플릭스 '광고형 스탠다드'(월 7,000원)를 추가 요금 없이 이용. 넷플릭스 스탠다드(13,500원)를 해지하고 이 혜택으로 옮기면 월 13,500원이 줄지만 광고를 봐야 합니다. 광고 없는 요금제로 올리려면 추가 요금이 붙습니다.",
+      "url": "https://nid.naver.com/membership/join",
+      "source": "네이버플러스 멤버십 안내(콘텐츠 혜택·업그레이드 요금)"
+    }
+  ],
+  "overlap_rules": [
+    {
+      "id": "music-overlap",
+      "category": "music",
+      "label": "음악 구독 중복",
+      "min_count": 2,
+      "message": "음악 구독을 2개 이상 결제하고 있습니다. 실제로는 한 곳만 듣는 경우가 대부분이라, 가장 안 듣는 하나를 끊는 것만으로 월 요금이 그대로 줄어듭니다.",
+      "strategy": "keep_most_expensive"
+    },
+    {
+      "id": "ott-overlap",
+      "category": "ott",
+      "label": "OTT 3개 이상",
+      "min_count": 3,
+      "message": "OTT를 3개 이상 결제하고 있습니다. 한 달에 다 보기 어려운 조합이니, 이번 달 볼 작품이 있는 곳만 남기고 나머지는 해지하거나 번들로 묶으세요.",
+      "strategy": "none"
+    }
+  ]
+}
