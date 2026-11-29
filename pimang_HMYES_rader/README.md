@@ -32,13 +32,14 @@ https://barobogi.github.io/AI_idea/pimang_HMYES_rader/
 이 폴더에는 공개 웹 실행에 꼭 필요한 위 4개 파일만 둡니다.
 
 - 최초 반영: `pimang-sandbox` PR #13358 (2026-11-29 머지)
+- 2026-11-29 지역 문항 선택지 오류 수정(아래 표의 `app.js` 값이 수정본). 같은 수정을 원본 `HMYES/app.js`에도 반영했습니다.
 - 4개 파일은 원본 `HMYES/`와 바이트 단위로 동일합니다(아래 sha256으로 확인 가능).
 
 | 파일 | sha256 (2026-11-29 동기화 기준) |
 |---|---|
 | `index.html` | `24d33872db8514f00dc842d0c64e75114110c79173a842c67dc7c0bac8943e31` |
 | `styles.css` | `68d805bd53d2eadff29e66289286a9a9c094f91b7e1cca0a232a142b13937547` |
-| `app.js` | `923ba062ea987a7a17eee7f89d7e9d52c099d288f5e153ccfc260c6d3ff6cfeb` |
+| `app.js` | `2d1db541d7dcdb7966dc80ed21ec7913ceb1e030e511867f89203d7061cd0250` |
 | `benefits.seed.json` | `4d8559ffd5617586886834b11cd52cc735658a63efdc1e6897a58b07d83664d6` |
 
 ## 갱신 방법
