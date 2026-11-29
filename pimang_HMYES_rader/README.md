@@ -33,14 +33,15 @@ https://barobogi.github.io/AI_idea/pimang_HMYES_rader/
 
 - 최초 반영: `pimang-sandbox` PR #13358 (2026-11-29 머지)
 - 2026-11-29 지역 문항 선택지 오류 수정(아래 표의 `app.js` 값이 수정본). 같은 수정을 원본 `HMYES/app.js`에도 반영했습니다.
+- 2026-11-29 후속 개선 3건(자녀장려금 단독가구 ⚪, 근로자 휴가지원사업·두루누리 대상 직종, 종료·마감 사업 🟢 제외) 반영 — `app.js`·`benefits.seed.json` 갱신, 같은 수정을 원본 `HMYES/`에도 넣었습니다. 근거·검증은 원본 `HMYES/patch_notes_2026-11-29_improvements.md`.
 - 4개 파일은 원본 `HMYES/`와 바이트 단위로 동일합니다(아래 sha256으로 확인 가능).
 
 | 파일 | sha256 (2026-11-29 동기화 기준) |
 |---|---|
 | `index.html` | `24d33872db8514f00dc842d0c64e75114110c79173a842c67dc7c0bac8943e31` |
 | `styles.css` | `68d805bd53d2eadff29e66289286a9a9c094f91b7e1cca0a232a142b13937547` |
-| `app.js` | `2d1db541d7dcdb7966dc80ed21ec7913ceb1e030e511867f89203d7061cd0250` |
-| `benefits.seed.json` | `4d8559ffd5617586886834b11cd52cc735658a63efdc1e6897a58b07d83664d6` |
+| `app.js` | `aaeeae636d1270b1f8ebe5623260d41c278c7cca2245e8c3705f25c8eaf597f2` |
+| `benefits.seed.json` | `58ee80baedf1b095fe24383a6bbbcd7e9d037f5585c0d1e7da58347891f1333a` |
 
 ## 갱신 방법
 

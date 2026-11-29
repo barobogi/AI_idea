@@ -7,7 +7,7 @@
  *    마감일 캘린더 저장(.ics)과 '다음 공고 확인 방법' 링크만 제공한다. 받지 않은 이메일을 약속하지 않는다.
  *  - 결제·구독·가격 표기·제휴 링크는 넣지 않는다.
  *
- * 이 파일의 순수 함수(evaluateItem, runDiagnosis, sortResults, renderCard, renderGroups,
+ * 이 파일의 순수 함수(closedNotice, evaluateItem, runDiagnosis, sortResults, cardHtml, renderGroups,
  * buildHash, parseHash, buildIcs, daysUntil …)는 DOM 없이도 실행되어 테스트에 쓰인다.
  */
 
@@ -246,12 +246,36 @@ function ageText(min, max) {
 /* ────────────────────────── 매칭 엔진 ────────────────────────── */
 
 /**
+ * '지금은 신청할 수 없는 상태'인지 판단해 ⚪ 사유 줄로 돌려준다.
+ *  - application.status: "closed"(종료·마감)는 그대로 마감
+ *  - status: "closing"이어도 종료일이 지났으면 마감으로 본다(데이터 갱신 전 기간에도 🟢 오분류를 막는다)
+ * 마감·종료된 사업을 🟢 '받을 가능성 높음'에 두면 사용자가 헛수고를 하므로, 조건 충족 여부와 별개로 ⚪로 보낸다.
+ */
+export function closedNotice(item, today = todayKst()) {
+  const app = item.application || {};
+  const end = app.window && app.window.end;
+  if (app.status === 'closed') {
+    return {
+      label: '접수 상태',
+      val: end ? `마감·종료(마감일 ${end}) — 지금은 신청할 수 없습니다` : '마감·종료 — 지금은 신청할 수 없습니다',
+    };
+  }
+  if (app.status === 'closing') {
+    const d = end ? daysUntil(end, today) : null;
+    if (d != null && d < 0) {
+      return { label: '접수 상태', val: `마감일(${end})이 지났습니다 — 지금은 신청할 수 없습니다` };
+    }
+  }
+  return null;
+}
+
+/**
  * 항목 1건을 3분류한다.
- *  하드 조건(불일치하면 ⚪): 하는 일 · 나이 범위 · 지역 · 주거 형태 · 직원 수 · 필수 플래그
- *  소프트 조건(불일치하면 🟡): 소득 상한 · 가구 형태 · 미응답 플래그
+ *  하드 조건(불일치하면 ⚪): 접수 상태(종료·마감) · 하는 일 · 나이 범위 · 지역 · 주거 형태 · 직원 수 · 필수 플래그 · 대상 아닌 가구
+ *  소프트 조건(불일치하면 🟡): 소득 상한 · 가구 형태 · 미응답 플래그 · 서술형 확인 조건(match.soft)
  *  ⚪는 "이건 당신 대상이 아닙니다"를 이유와 함께 보여주기 위한 것이고, 🟡는 "하나만 확인하면 됩니다"다.
  */
-export function evaluateItem(item, answers) {
+export function evaluateItem(item, answers, today = todayKst()) {
   const m = item.match || {};
   const a = answers || {};
   const hard = [];
@@ -348,6 +372,15 @@ export function evaluateItem(item, answers) {
     }
   }
 
+  // 서술형 확인 조건(match.soft) — 기계 판정이 안 되는 제도별 요건. jobs를 적으면 그 직업에게만 적용한다.
+  if (Array.isArray(m.soft)) {
+    for (const s of m.soft) {
+      if (!s || !s.val) continue;
+      if (Array.isArray(s.jobs) && s.jobs.length && (!a.job || !s.jobs.includes(a.job))) continue;
+      soft.push({ label: s.label || '확인 조건', val: s.val });
+    }
+  }
+
   // 소득 상한(소프트)
   const inc = m.income;
   if (inc && inc.max_krw_by_household && a.household) {
@@ -364,6 +397,11 @@ export function evaluateItem(item, answers) {
         soft.push({ label: '소득', val: `${label} — 기준 ${basis}${krw(max)}과 구간이 겹침, 정확한 소득 확인` });
       }
     }
+  }
+
+  // 대상이 아닌 가구(사유를 데이터에 적어 둔 경우 — 예: 자녀장려금 단독가구)
+  if (m.household_excluded && a.household && m.household_excluded[a.household]) {
+    hard.push({ label: '가구', val: m.household_excluded[a.household] });
   }
 
   // 가구 형태(소프트)
@@ -383,16 +421,20 @@ export function evaluateItem(item, answers) {
     });
   }
 
+  // 접수 상태(종료·마감)는 다른 조건보다 먼저 보여 준다 — 🟢 후보에서 빼는 것이 목적이다
+  const closed = closedNotice(item, today);
+  if (closed) hard.unshift(closed);
+
   const verdict = hard.length ? 'excluded' : soft.length ? 'check' : 'match';
   return { verdict, hard, soft, ok, lines: [...soft, ...ok], manual: Array.isArray(m.manual) ? m.manual : [] };
 }
 
 /** 목록 전체를 3분류한다. */
-export function runDiagnosis(items, answers) {
+export function runDiagnosis(items, answers, today = todayKst()) {
   const buckets = { match: [], check: [], excluded: [] };
   const evaluated = [];
   for (const item of items) {
-    const ev = evaluateItem(item, answers);
+    const ev = evaluateItem(item, answers, today);
     buckets[ev.verdict].push(item);
     evaluated.push({ item, ...ev });
   }
@@ -935,7 +977,7 @@ export function createApp(env = {}) {
 
   function finish() {
     if (Array.isArray(state.answers.flags) && !state.answers.flags.length) state.answers.flags = null;
-    const result = runDiagnosis(state.data.items, state.answers);
+    const result = runDiagnosis(state.data.items, state.answers, state.today);
     renderResult(result);
     show('result');
   }
@@ -987,7 +1029,7 @@ export function createApp(env = {}) {
       return;
     }
     state.mode = 'browse';
-    const evaluated = state.data.items.map((item) => ({ item, ...evaluateItem(item, state.answers || {}) }));
+    const evaluated = state.data.items.map((item) => ({ item, ...evaluateItem(item, state.answers || {}, state.today) }));
     const counts = countByVerdict(evaluated);
     const setText = (id, v) => {
       const el = doc.getElementById(id);
@@ -1005,7 +1047,9 @@ export function createApp(env = {}) {
     if (legend) legend.hidden = true;
     const meta = doc.getElementById('resultMeta');
     if (meta) {
-      const applyNow = state.data.items.filter((i) => ['closing', 'open', 'reopening'].includes(i.application.status)).length;
+      const applyNow = state.data.items.filter(
+        (i) => ['closing', 'open', 'reopening'].includes(i.application.status) && !closedNotice(i, state.today),
+      ).length;
       meta.textContent = `${state.today} 기준 · 전체 ${state.data.items.length}건(진단 없이 보기) · 지금 신청 가능 ${applyNow}건`;
     }
     const box = doc.getElementById('resultGroups');
@@ -1023,7 +1067,7 @@ export function createApp(env = {}) {
 
   function rerender() {
     if (state.mode === 'browse') return browse();
-    const result = runDiagnosis(state.data.items, state.answers);
+    const result = runDiagnosis(state.data.items, state.answers, state.today);
     renderResult(result);
   }
 
@@ -1228,7 +1272,7 @@ export function createApp(env = {}) {
       if (fromHash) {
         state.answers = fromHash;
         state.shared = true;
-        renderResult(runDiagnosis(data.items, fromHash));
+        renderResult(runDiagnosis(data.items, fromHash, state.today));
         show('result');
         return;
       }
