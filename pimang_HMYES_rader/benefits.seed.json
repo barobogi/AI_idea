@@ -13,6 +13,9 @@
     "benefit.amount_confidence": "official(공식 안내에 금액 명시) | estimated(공식 자료 기반 추정·구간) | needs_check(금액 미확인, 공고 확인 필요)",
     "application.status": "open(접수중) | closing(마감임박, 45일 이내) | closed(마감) | reopening(마감 후 재개 예정) | periodic(정기 접수, 회차별 공고)",
     "match.*": "자가진단 답변 코드와 대조하는 기계 판정 조건. null 또는 빈 배열은 '제한 없음'",
+    "match.soft": "기계 판정이 안 되는 서술형 확인 조건 [{label, val, jobs?}] — 결과 카드에서 🟡 확인 사유로 보인다. jobs를 적으면 그 직업에게만 적용",
+    "match.household_excluded": "제도상 대상이 아닌 가구 코드 → 사유(문자열). 그 가구는 소득과 무관하게 ⚪(해당 없음)로 분류된다",
+    "match.income.max_krw_by_household": "가구형태별 소득 상한(원). 0원 같은 자리표시자를 쓰지 말고, 대상이 아닌 가구는 match.household_excluded로 적는다",
     "match.manual": "기계 판정 불가 → 결과 카드에 '직접 확인 필요' 문구로 노출",
     "source.content_reviewed": "true = 담당자가 원문 내용까지 대조함 / false = URL 접속만 확인(내용 미대조)",
     "source.checked_at": "URL 및 내용을 마지막으로 확인한 날짜(YYYY-MM-DD). 갱신 주기 14일"
@@ -97,8 +100,9 @@
         "residence": [],
         "age": null,
         "job": ["employee", "sole_proprietor", "freelancer"],
-        "income": { "basis": "부부합산 총소득", "max_krw_by_household": { "single": 0, "couple_single_income": 70000000, "couple_dual_income": 70000000 }, "note": "단독가구는 해당 없음(자녀가 있으면 홑벌이·맞벌이 가구)" },
+        "income": { "basis": "부부합산 총소득", "max_krw_by_household": { "couple_single_income": 70000000, "couple_dual_income": 70000000 }, "note": "단독가구는 소득 상한 대신 match.household_excluded로 제외한다(0원 인코딩 금지)" },
         "household": ["couple_single_income", "couple_dual_income", "single_parent"],
+        "household_excluded": { "single": "부양자녀가 있는 가구 대상 — 단독가구는 해당 없음(자녀가 있으면 홑벌이·맞벌이·한부모 가구)" },
         "flags_all": [],
         "flags_any": [],
         "manual": ["18세 미만 부양자녀(연간소득금액 100만원 이하)가 있어야 함", "가구원 전체 재산 2.4억원 미만"]
@@ -126,7 +130,8 @@
         "title": "근로·자녀장려금 신청기간 및 방법",
         "url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=238977&mi=40397",
         "checked_at": "2026-11-29",
-        "content_reviewed": true
+        "content_reviewed": true,
+        "content_review_note": "2026-11-29 재확인: 자녀장려금은 부양자녀가 있는 가구(홑벌이·맞벌이·한부모)가 대상이라 단독가구는 소득과 무관하게 해당 없음. 단독가구 소득상한을 0원으로 인코딩해 🟡 '0원 이하'가 노출되던 문제를 없애고, 가구 형태로 ⚪ 처리하도록 데이터를 고쳤다."
       },
       "tags": ["자녀", "환급", "저소득"]
     },
@@ -330,10 +335,10 @@
       "id": "durunuri-social-insurance",
       "name": "두루누리 사회보험료 지원",
       "category": "insurance",
-      "one_liner": "10인 미만 사업장의 국민연금·고용보험료 80%를 사업주와 근로자 모두에게 지원",
+      "one_liner": "10인 미만 사업장 근로자·사업주와 예술인·노무제공자의 국민연금·고용보험료 80%를 지원",
       "benefit": {
         "type": "보험료 지원",
-        "amount_text": "국민연금·고용보험료의 80% 지원(월평균보수 270만원 미만 신규가입 근로자)",
+        "amount_text": "국민연금·고용보험료의 80% 지원(월평균보수 270만원 미만 근로자·사업주, 예술인·노무제공자는 고용보험료만)",
         "amount_max_krw": null,
         "amount_confidence": "official",
         "tax_year_note": "건강보험·산재보험은 이 지원 대상이 아님"
@@ -341,13 +346,18 @@
       "match": {
         "residence": [],
         "age": null,
-        "job": ["sole_proprietor"],
+        "job": ["employee", "sole_proprietor", "freelancer"],
         "income": null,
         "household": [],
         "employees": ["1-4", "5-9"],
         "flags_all": [],
         "flags_any": [],
-        "manual": ["근로자 10명 미만 사업장", "근로자가 신규가입자(직전 1년간 관련 자격취득 이력 없음)", "월평균보수 270만원 미만"]
+        "soft": [
+          { "label": "사업장·가입", "val": "근로자 10명 미만 사업장 + 신규가입(지원신청일 직전 1년간 국민연금·고용보험 가입 이력 없음)", "jobs": ["employee"] },
+          { "label": "보수 수준", "val": "월평균보수 270만원 미만", "jobs": ["employee", "freelancer"] },
+          { "label": "자격 유형", "val": "예술인·노무제공자로 고용보험에 가입한 경우만(10명 이상 사업도 지원, 일반 프리랜서는 대상 아님)", "jobs": ["freelancer"] }
+        ],
+        "manual": ["사업주도 직원이 있어야 신청 가능(직원 없는 1인 자영업자는 대상 아님)", "예술인·노무제공자는 고용보험료만 지원", "사업주 본인 보험료와 재산 6억원 이상·종합소득 4,300만원 이상은 지원 제외", "근로자는 직접 신청할 수 없고 사업주가 신청(회사 담당자에게 확인)"]
       },
       "application": {
         "status": "open",
@@ -364,16 +374,17 @@
         "documents": ["보험관계성립신고서·자격취득신고서(미가입)", "보험료지원신청서(기존 가입)"],
         "difficulty": 3,
         "minutes": 20,
-        "trap": "직원이 없는 1인 자영업자는 이 사업 대상이 아니다. 1인 사업자는 자영업자 고용보험료 지원을 봐야 한다."
+        "trap": "직원이 없는 1인 자영업자는 대상이 아니고, 사업주 본인 보험료도 지원되지 않는다. 1인 사업자는 자영업자 고용보험료 지원을 봐야 한다."
       },
       "source": {
         "org": "근로복지공단·국민연금공단",
         "title": "두루누리 사회보험 지원",
         "url": "https://www.4insure.or.kr",
         "checked_at": "2026-11-29",
-        "content_reviewed": true
+        "content_reviewed": true,
+        "content_review_note": "2026-11-29 재확인: 고용24 제도안내(사업장 규모·보수 요건)와 2026년 두루누리 운영지침, 4대보험 포털 기준 — 근로자 10명 미만 사업의 근로자·예술인·노무제공자 중 월평균보수 270만원 미만인 사람과 그 사업주가 대상이고, 예술인·노무제공자는 고용보험료만 지원(10명 이상 사업도 가능). 근로자는 신규가입자에 한정, 사용자 본인 보험료는 제외. 대상을 개인사업자로만 두던 match.job을 직장인·예술인·노무제공자까지 넓혔다."
       },
-      "tags": ["사업주", "직원있음", "보험료"]
+      "tags": ["직장인", "사업주", "보험료", "예술인"]
     },
     {
       "id": "work24-youth-employment-incentive",
@@ -439,13 +450,16 @@
       "match": {
         "residence": [],
         "age": null,
-        "job": ["sole_proprietor"],
+        "job": ["employee", "sole_proprietor"],
         "income": null,
         "household": [],
-        "employees": ["1-4", "5-9", "10+"],
+        "employees": ["0", "1-4", "5-9"],
         "flags_all": [],
         "flags_any": [],
-        "manual": ["중소기업·소상공인·비영리민간단체·사회복지법인·시설 소속 근로자", "기업 단위로 신청(개인 신청 불가)", "2026년 모집 10만명 내외 선착순"]
+        "soft": [
+          { "label": "소속 기업", "val": "중소·중견기업·소상공인·비영리민간단체·사회복지법인·시설 근로자 — 대기업(상호출자제한기업집단)·공공기관·공무원은 대상 아님", "jobs": ["employee"] }
+        ],
+        "manual": ["기업 단위로 신청 — 회사 담당자가 누리집에서 참여 신청(근로자 개인 신청 불가)", "소상공인은 대표·임원도 참여 가능(중소기업확인서 기업 구분 '소상공인')", "전문직(의사·변호사·회계사 등)은 대표·근로자 모두 참여 불가", "2026년 모집 14만5천명 내외 선착순"]
       },
       "application": {
         "status": "closing",
@@ -463,16 +477,17 @@
         "documents": ["중소기업확인서(중소기업현황정보시스템 발급)", "비영리·사회복지의 경우 등록증·고유번호증"],
         "difficulty": 3,
         "minutes": 30,
-        "trap": "근로자 개인이 직접 신청할 수 없다. 직원이 없는 1인 사업자는 대상이 아니며, 직원 1명이라도 있어야 기업 자격이 생긴다."
+        "trap": "근로자 개인이 직접 신청할 수 없다 — 회사(기업)가 먼저 참여해야 한다. 대기업·공공기관·공무원과 전문직은 대상이 아니고, 소상공인은 대표도 참여할 수 있다."
       },
       "source": {
         "org": "문화체육관광부·한국관광공사",
         "title": "2026 근로자 휴가지원사업 참여기업 모집",
         "url": "https://vacation.visitkorea.or.kr",
         "checked_at": "2026-11-29",
-        "content_reviewed": true
+        "content_reviewed": true,
+        "content_review_note": "2026-11-29 재확인: 참여대상은 중견·중소기업, 소상공인, 비영리민간단체, 사회복지법인·시설 근로자이고 소상공인은 대표·임원도 참여 가능(직원 없는 1인 소상공인 포함). 대기업·공공기관·공무원·전문직은 제외. 모집인원을 14만5천명 내외로 정정(기존 10만명 표기). 원문: 참여기업 모집공고(수정) 및 누리집 참여대상 안내."
       },
-      "tags": ["사업주", "직원있음", "여행", "포인트"]
+      "tags": ["직장인", "사업주", "여행", "포인트"]
     },
     {
       "id": "work24-national-employment-support",
