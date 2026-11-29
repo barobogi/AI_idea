@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>구독료 누수 레이더 — 1분 체크 | 안 쓰는 구독 찾기</title>
+<meta name="description" content="쓰지 않는 구독·자동결제를 1분 만에 찾아 월·연 절감액을 계산하고, 공식 해지 경로와 결제일 알림까지 알려드립니다. 로그인 없이 브라우저에서만 계산합니다.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0f766e">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="./" aria-label="구독료 누수 레이더 홈">
+      <span class="brand-mark" aria-hidden="true">◔</span>
+      <span class="brand-text">구독료 누수 레이더</span>
+      <span class="brand-tag">무료</span>
+    </a>
+    <button type="button" class="ghost-btn" id="checklistBtn" aria-expanded="false" aria-controls="checklistPanel">
+      체크리스트 <span class="pill-count" id="checklistCount" aria-hidden="true">0</span>    </button>
+  </div>
+  <p class="gov-notice wrap">결제 대행·제휴 서비스가 <strong>아닙니다</strong> · 공개된 공식 요금·해지 안내를 요약한 무료 정보 서비스</p>
+  <ol class="steps-bar wrap" id="steps" hidden>
+    <li><span class="step-no">1</span> 구독 고르기</li>
+    <li><span class="step-no">2</span> 빈도 체크</li>
+    <li><span class="step-no">3</span> 결과·해지 경로</li>
+  </ol>
+</header>
+
+<main id="main" class="wrap">
+
+  <section id="errorPanel" class="panel error-panel" hidden aria-live="assertive">
+    <h2>데이터를 불러오지 못했습니다</h2>
+    <p id="errorDetail">잠시 후 다시 시도해 주세요.</p>
+    <button type="button" class="btn" id="retryBtn" onclick="location.reload()">다시 불러오기</button>
+  </section>
+
+  <!-- 랜딩 -->
+  <section id="view-landing" class="view" aria-labelledby="landingTitle">
+    <div class="hero">
+      <p class="eyebrow">구독료·자동결제 누수 레이더</p>
+      <h1 id="landingTitle">안 쓰는데<br>매달 빠져나가는 돈</h1>
+      <p class="hero-sub">쓰는 구독을 고르고 사용 빈도만 답하면 1분. 월·연 절감액과 공식 해지 경로를 한 번에 정리합니다. 로그인 없이, 답변은 브라우저 밖으로 나가지 않습니다.</p>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-primary btn-lg" id="startBtn">1분 체크 시작</button>
+      </div>
+      <ul class="hero-points">
+        <li><span aria-hidden="true">✓</span> 20개 항목 공식 요금</li>
+        <li><span aria-hidden="true">✓</span> 공식 해지 경로 링크</li>
+        <li><span aria-hidden="true">✓</span> 결제일 3일 전 알림(.ics)</li>
+      </ul>
+    </div>
+
+    <section class="panel stat-panel" aria-labelledby="statTitle">
+      <div class="panel-head">
+        <h2 id="statTitle">이 서비스가 계산하는 범위</h2>
+        <p class="muted" id="dataDate">데이터 기준일 확인 중…</p>
+      </div>
+      <ul class="stat-row">
+        <li><b id="statItems">–</b><span>점검 항목</span></li>
+        <li><b id="statMin">–</b><span>가장 싼 조합 월 합계</span></li>
+        <li><b id="statMax">–</b><span>가장 비싼 조합 월 합계</span></li>
+      </ul>
+      <p class="muted small">합계는 아래 20개 항목의 공식 요금을 더한 값입니다. 실제 사용자의 평균이 아니라, ‘이만큼 겹쳐 쓰면 이만큼 나간다’는 계산 예시입니다.</p>
+    </section>
+
+    <section class="panel how-panel" aria-labelledby="howTitle">
+      <h2 id="howTitle">이렇게 동작합니다</h2>
+      <ol class="steps3">
+        <li><strong>고르기</strong><span>쓰고 있는 구독·멤버십을 탭합니다. 이름·연락처·카드번호는 받지 않습니다.</span></li>
+        <li><strong>빈도 체크</strong><span>“거의 안 씀”부터 “거의 매일”까지, 항목마다 한 번씩만 답합니다.</span></li>
+        <li><strong>정리</strong><span>🔴 해지 추천 / 🟡 점검 / 🟢 유지로 나누고, 절감액과 해지 경로·환불 주의사항을 붙여 드립니다.</span></li>
+      </ol>
+    </section>
+
+    <section class="panel why-panel" aria-labelledby="whyTitle">
+      <h2 id="whyTitle">왜 새는지, 세 가지만</h2>
+      <ul class="why-list">
+        <li><strong>앱을 지워도 결제는 남습니다.</strong><span>해지는 서비스 앱이 아니라 결제한 곳(홈페이지·앱스토어·구글플레이)에서 해야 합니다.</span></li>
+        <li><strong>무료 체험이 정가로 바뀝니다.</strong><span>체험 종료 24시간(애플)·48시간(구글) 전에 취소해야 다음 결제를 막을 수 있습니다.</span></li>
+        <li><strong>같은 콘텐츠를 두 번 냅니다.</strong><span>음악 앱 2개, 넷플릭스+네이버플러스, 티빙+웨이브 조합이 대표적입니다. 이 서비스가 그 조합을 찾아냅니다.</span></li>
+      </ul>
+    </section>
+  </section>
+
+  <!-- 1단계: 고르기 -->
+  <section id="view-pick" class="view" hidden aria-labelledby="pickTitle">
+    <div class="view-head">
+      <h1 id="pickTitle">지금 결제 중인 구독을 모두 고르세요</h1>
+      <p class="muted">카드·통신요금 명세서를 옆에 두고 보면 빠릅니다. 고른 항목 <b id="pickCount">0</b>개</p>
+    </div>
+    <div id="pickList" class="pick-list"></div>
+    <p class="muted small" id="pickEmpty">아직 고른 항목이 없습니다. 하나 이상 골라야 다음으로 넘어갑니다.</p>
+    <nav class="flow-nav">
+      <button type="button" class="btn btn-quiet" id="pickBack">← 처음으로</button>
+      <button type="button" class="btn btn-primary" id="pickNext" disabled>사용 빈도 체크 →</button>
+    </nav>
+  </section>
+
+  <!-- 2단계: 사용 빈도 -->
+  <section id="view-usage" class="view" hidden aria-labelledby="usageTitle">
+    <div class="view-head">
+      <h1 id="usageTitle">지난 3개월, 실제로 몇 번 썼나요?</h1>
+      <p class="muted">정확하지 않아도 됩니다. 기억나는 대로 고르세요. <b id="usageProgress">0 / 0 답변</b></p>
+      <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+        <span class="progress-fill" id="usageFill"></span>
+      </div>
+    </div>
+    <div id="usageList" class="usage-list"></div>
+    <p class="muted small" id="usageNote">모든 항목에 답하면 결과를 볼 수 있습니다.</p>
+    <nav class="flow-nav">
+      <button type="button" class="btn btn-quiet" id="usageBack">← 항목 다시 고르기</button>
+      <button type="button" class="btn btn-primary" id="usageNext" disabled>결과 보기 →</button>
+    </nav>
+  </section>
+
+  <!-- 3단계: 결과 -->
+  <section id="view-result" class="view" hidden aria-labelledby="resultTitle">
+    <div class="result-head">
+      <p class="eyebrow">1분 체크 결과</p>
+      <h1 id="resultTitle">지금 끊으면 <span class="num" id="totalMonthly">0원</span>이 남습니다</h1>
+      <p class="result-sub">월 <b id="totalMonthlyInline">–</b> · 1년 <b id="totalAnnual">0원</b> · 점검 항목까지 정리하면 최대 월 <b id="maxSaving">0원</b></p>
+      <p class="muted small" id="resultMeta"></p>
+      <ul class="legend" id="resultCounts"></ul>
+    </div>
+
+    <div class="toolbar">
+      <div class="toolbar-actions">
+        <button type="button" class="btn btn-sm btn-primary" id="icsBtn">다음 결제일 알림(.ics) 받기</button>
+        <button type="button" class="btn btn-sm btn-quiet" id="shareBtn">결과 링크 복사</button>
+        <button type="button" class="btn btn-sm btn-quiet" id="restartBtn">다시 체크</button>
+      </div>
+      <p class="muted small">결제일을 넣은 항목은 결제 3일 전 저녁 알림으로 저장됩니다. 결제일을 모르면 말일 반복 점검 알림 1건이 담깁니다.</p>
+    </div>
+
+    <div id="extras" class="extras" hidden></div>
+    <div id="resultGroups" class="groups" aria-live="polite"></div>
+
+    <section class="panel note-panel" aria-labelledby="noteTitle">
+      <h2 id="noteTitle">절감액 계산 기준</h2>
+      <ul class="note-list">
+        <li>모든 금액은 각 사업자 공식 페이지의 <strong>부가세 포함 1개월 요금</strong>입니다(2026-11-29 확인).</li>
+        <li>🔴 해지 추천은 “지난 3개월에 거의 안 씀”으로 답한 항목만입니다. 🟡 점검의 금액은 ‘해지하면 줄어드는 후보’로, 합계에 넣지 않았습니다.</li>
+        <li>앱(인앱) 결제는 웹 결제보다 비쌀 수 있습니다. 카드 명세서 금액과 다르면 결제 경로를 먼저 확인하세요.</li>
+        <li>이 서비스는 해지를 대신 하지 않습니다. 공식 경로로 직접 해야 하고, 최종 조건은 사업자 안내가 기준입니다.</li>
+      </ul>
+    </section>
+  </section>
+
+</main>
+
+<aside id="checklistPanel" class="drawer" hidden aria-labelledby="clTitle">
+  <div class="drawer-head">
+    <h2 id="clTitle">해지 체크리스트</h2>
+    <button type="button" class="icon-btn" id="closeChecklist" aria-label="체크리스트 닫기">✕</button>
+  </div>
+  <p class="muted small">담은 항목의 해지 절차를 체크하면 이 브라우저(localStorage)에 저장됩니다. 로그인은 필요 없습니다.</p>
+  <div id="checklistBody"></div>
+</aside>
+<div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="legal">
+      이 서비스는 사업자·결제대행사와 무관한 <strong>무료 정보 서비스</strong>입니다.
+      공개된 공식 요금·해지 안내를 요약해 제공하며, 최종 요금·환불·해지 조건은 각 사업자의 공식 안내가 기준입니다.
+      데이터 기준일 <span id="footerDataDate">확인 중</span>.
+    </p>
+    <p class="legal small">
+      개인정보: 체크 결과는 서버로 전송되지 않고 브라우저에서만 계산됩니다. 쿠키·분석 도구를 사용하지 않습니다.
+      체크리스트와 결제일은 localStorage에만 저장되고, 공유 링크의 답변은 URL의 <code>#</code> 뒤에만 담겨 서버·CDN 로그에 남지 않습니다.
+    </p>
+    <p class="legal small">
+      데이터·수정 제안: 시드 <code>subscriptions.seed.json</code> · 검증기 <code>validate_subscriptions.py</code>
+    </p>
+  </div>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
