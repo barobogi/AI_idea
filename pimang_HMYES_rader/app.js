@@ -45,13 +45,13 @@ const EMPLOYEE_LABELS = { '0': '직원 없음', '1-4': '1~4명', '5-9': '5~9명'
 
 const INCOME_LABELS = {
   '0': '소득 없음',
-  '1-1200': '1,200만원 이하',
+  '1-1200': '1,200만원 미만',
   '1200-2200': '1,200~2,200만원',
   '2200-3200': '2,200~3,200만원',
   '3200-4400': '3,200~4,400만원',
   '4400-6000': '4,400~6,000만원',
   '6000-8000': '6,000~8,000만원',
-  '8000+': '8,000만원 초과',
+  '8000+': '8,000만원 이상',
 };
 
 const AGE_LABELS = {
@@ -71,13 +71,19 @@ const FLAG_LABELS = {
   disabled: '장애인',
   single_parent: '한부모',
   multi_child: '다자녀',
+  child_under_18: '18세 미만 자녀',
+  elderly_65plus: '65세 이상 부모 동거',
+  elderly_self: '만 65세 이상(본인)',
   low_credit: '저신용·연체',
   closed_business: '폐업 경험',
   artist: '예술인',
   no_home: '무주택',
   pregnant_or_infant: '임신·7세 이하 자녀',
-  elderly_65plus: '65세 이상 부모 동거',
+  none_of_above: '해당 없음(위 항목 모두 아님)',
 };
+
+/** '이미 있는 자녀'를 뜻하는 선택 문항 코드 — 18세 미만 자녀·다자녀·임신·영유아. */
+export const CHILD_FLAGS = ['child_under_18', 'multi_child', 'pregnant_or_infant'];
 
 const CATEGORY_LABELS = {
   refund: '환급',
@@ -101,14 +107,13 @@ const STATUS_RANK = { closing: 0, reopening: 1, open: 2, periodic: 3, closed: 4 
 
 /* ────────────────────────── 문항 정의 ────────────────────────── */
 
+/*
+ * 지역 문항은 넣지 않는다. 2026-11-30 Ru 검토에서 19개 제도가 모두 전국 대상이라
+ * 지역 답변이 결과를 바꾸지 않는다는 점이 확인됐다(217,600개 조합 중 0개 변화).
+ * 쓰지 않는 값을 묻지 않는 것이 개인정보 최소 수집 원칙에도 맞는다.
+ * 지역 한정 제도를 데이터에 추가할 때는 QUESTIONS에 다시 넣고 answer_codes.residence를 쓴다.
+ */
 export const QUESTIONS = [
-  {
-    key: 'region',
-    title: '어디에 사시나요?',
-    hint: '시·도까지만 묻습니다. 주소·동 단위는 받지 않습니다.',
-    type: 'select',
-    required: true,
-  },
   {
     key: 'age',
     title: '나이는 어떻게 되세요?',
@@ -139,7 +144,7 @@ export const QUESTIONS = [
   {
     key: 'income',
     title: '지난해 연 소득(세전)은?',
-    hint: '부부가 함께 소득이 있으면 합산해서 골라 주세요. 대략이어도 됩니다.',
+    hint: '부부가 함께 소득이 있으면 합산해서 골라 주세요. 제도마다 보는 기준이 달라요 — 근로장려금은 부부합산 총소득, 월세 세액공제·청년미래적금은 본인 총급여 기준입니다. 대략이어도 됩니다.',
     type: 'radio',
     required: true,
     options: Object.keys(INCOME_LABELS).map((v) => ({ value: v, label: INCOME_LABELS[v] })),
@@ -165,13 +170,31 @@ export const QUESTIONS = [
   {
     key: 'flags',
     title: '해당되는 것을 모두 골라 주세요',
-    hint: '선택 문항입니다. 건너뛰어도 결과가 나오고, 고르면 더 정확해집니다.',
+    hint: '선택 문항입니다. 건너뛰면 "모르는 것"으로 두고 조건 확인(🟡)으로 보여 드리고, 고르면 결과가 더 정확해집니다. 해당이 없으면 맨 아래 "해당 없음"을 골라 주세요.',
     type: 'checkbox',
     required: false,
     options: Object.keys(FLAG_LABELS).map((v) => ({ value: v, label: FLAG_LABELS[v] })),
     columns: 2,
   },
 ];
+
+/**
+ * 홈·진행 안내에 쓰는 실제 문항 수. 화면 문구를 하드코딩하지 않고 문항 정의에서 세어
+ * "6문항"과 "7문항"이 어긋나는 일(Ru 검토 1-7)이 생기지 않게 한다.
+ */
+export function questionSummary() {
+  const required = QUESTIONS.filter((q) => q.required && !q.onlyIf).length;
+  const optional = QUESTIONS.filter((q) => !q.required).length;
+  const conditional = QUESTIONS.filter((q) => q.required && q.onlyIf).length;
+  return { required, optional, conditional, max: required + optional + conditional };
+}
+
+/** 문항 수 안내 문구 — 홈과 진행 화면이 같은 값을 쓴다. */
+export function questionSummaryText() {
+  const s = questionSummary();
+  const extra = s.conditional ? ` · 개인사업자는 직원 수 문항이 더해져 최대 ${s.max}문항` : '';
+  return `필수 ${s.required}문항 + 선택 ${s.optional}문항${extra}`;
+}
 
 /* ────────────────────────── 순수 유틸 ────────────────────────── */
 
@@ -282,13 +305,25 @@ export function evaluateItem(item, answers, today = todayKst()) {
   const soft = [];
   const ok = [];
 
-  // 하는 일
+  // 하는 일 — '대상 직업'을 넓게 열어 둔 제도(EITC 등)는 하드 제외하지 않고 확인 사유로 남긴다
   if (Array.isArray(m.job) && m.job.length) {
     if (!a.job || !m.job.includes(a.job)) {
       const mine = a.job ? JOB_LABELS[a.job] : '미응답';
       hard.push({ label: '하는 일', val: `${mine} — ${m.job.map((j) => JOB_LABELS[j] || j).join('·')} 대상` });
     } else {
       ok.push({ label: '하는 일', val: JOB_LABELS[a.job] });
+    }
+  }
+  // 하는 일(확인) — 지금 하는 일이 대상 목록에 없어도 지난해 소득이 있으면 대상일 수 있는 제도.
+  // 예) 학생·구직 중·주부도 2025년 근로소득이 있으면 근로·자녀장려금 대상이 될 수 있다(국세청 안내).
+  if (m.job_confirm && typeof m.job_confirm === 'object') {
+    const listed = Array.isArray(m.job_confirm.jobs) ? m.job_confirm.jobs : [];
+    const label = m.job_confirm.label || '하는 일';
+    const hit = a.job && listed.includes(a.job);
+    if (hit) {
+      ok.push({ label, val: JOB_LABELS[a.job] });
+    } else if (m.job_confirm.val) {
+      soft.push({ label, val: m.job_confirm.val });
     }
   }
 
@@ -372,6 +407,24 @@ export function evaluateItem(item, answers, today = todayKst()) {
     }
   }
 
+  // 부양자녀 요건(자녀장려금) — 선택 문항 미응답과 "자녀 없음"을 구분한다
+  if (m.child_required && typeof m.child_required === 'object') {
+    const label = m.child_required.label || '부양자녀';
+    const impliedByHousehold = a.household === 'single_parent';
+    const flags = a.flags;
+    if (impliedByHousehold) {
+      ok.push({ label, val: '한부모 가구 — 부양자녀 기준 확인' });
+    } else if (Array.isArray(flags)) {
+      if (flags.some((f) => CHILD_FLAGS.includes(f))) {
+        ok.push({ label, val: '18세 미만 자녀 있음' });
+      } else {
+        hard.push({ label, val: m.child_required.none_val || '18세 미만 부양자녀 없음 — 대상 아님' });
+      }
+    } else {
+      soft.push({ label, val: m.child_required.soft_val || '18세 미만 부양자녀 여부 확인(선택 문항 미응답)' });
+    }
+  }
+
   // 서술형 확인 조건(match.soft) — 기계 판정이 안 되는 제도별 요건. jobs를 적으면 그 직업에게만 적용한다.
   if (Array.isArray(m.soft)) {
     for (const s of m.soft) {
@@ -381,21 +434,33 @@ export function evaluateItem(item, answers, today = todayKst()) {
     }
   }
 
-  // 소득 상한(소프트)
+  // 소득 상한·하한 — 가구형태별 상한(max_krw_by_household)과 전역 상한(max_krw)을 모두 본다.
+  //  strict:true(상한이 확정된 제도)면 명백한 초과를 ⚪로, strict가 아니면 🟡(가구원 수 등 확인)로 둔다.
   const inc = m.income;
-  if (inc && inc.max_krw_by_household && a.household) {
-    const max = inc.max_krw_by_household[a.household];
+  if (inc && a.household) {
+    const byHh = inc.max_krw_by_household || null;
+    const byJob = inc.max_krw_by_job || null;
+    let cap = null;
+    if (byJob && a.job && byJob[a.job] != null) cap = byJob[a.job];
+    else if (byHh && byHh[a.household] != null) cap = byHh[a.household];
+    else if (inc.max_krw != null) cap = inc.max_krw;
     const band = incomeRange(a.income);
-    if (max != null && band) {
+    if (cap != null && band) {
       const label = INCOME_LABELS[a.income] || a.income;
       const basis = inc.basis ? `${inc.basis} ` : '';
-      if (band[1] <= max) {
-        ok.push({ label: '소득', val: `${label} ≤ ${basis}${krw(max)}` });
-      } else if (band[0] > max) {
-        soft.push({ label: '소득', val: `${label} — 기준 ${basis}${krw(max)} 이하 (초과 가능)` });
+      const limit = `${basis}${krw(cap)} 미만`;
+      if (band[1] <= cap) {
+        ok.push({ label: '소득', val: `${label} — 기준 ${limit} 충족` });
+      } else if (band[0] >= cap) {
+        const val = `${label} — 기준 ${limit} (초과)`;
+        if (inc.strict === true) hard.push({ label: '소득', val });
+        else soft.push({ label: '소득', val: `${val} — 가구원 수·소득 기준 확인` });
       } else {
-        soft.push({ label: '소득', val: `${label} — 기준 ${basis}${krw(max)}과 구간이 겹침, 정확한 소득 확인` });
+        soft.push({ label: '소득', val: `${label} — 기준 ${limit}과 구간이 겹침, 정확한 소득 확인` });
       }
+    }
+    if (inc.min_krw && band && band[1] < inc.min_krw) {
+      hard.push({ label: '소득', val: inc.min_label || `${INCOME_LABELS[a.income] || a.income} — 소득이 있어야 대상` });
     }
   }
 
@@ -648,7 +713,7 @@ export function cardHtml(item, ev, ctx) {
 }
 
 const GROUP_META = {
-  match: { icon: '🟢', title: '받을 가능성 높음', desc: '내 조건을 모두 충족합니다' },
+  match: { icon: '🟢', title: '받을 가능성 높음', desc: '조건 대부분 충족 — 아래 ‘직접 확인’ 항목만 보면 됩니다' },
   check: { icon: '🟡', title: '조건 확인 필요', desc: '하나만 확인하면 됩니다' },
   excluded: { icon: '⚪', title: '해당 없음', desc: '이유를 숨기지 않습니다' },
 };
@@ -748,7 +813,7 @@ export function parseHash(hash, data) {
   } else if (p.has('flags')) {
     answers.flags = [];
   }
-  const complete = ['region', 'age', 'job', 'income', 'household', 'housing'].every((k) => answers[k]);
+  const complete = ['age', 'job', 'income', 'household', 'housing'].every((k) => answers[k]);
   if (!complete) return null;
   if (answers.job === 'sole_proprietor' && !answers.employees) answers.employees = '0';
   return answers;
@@ -801,6 +866,7 @@ export function createApp(env = {}) {
     sort: 'deadline',
     resultTab: 'relevant', // relevant | none (결과 화면 탭)
     shared: false,
+    flagsExplicit: false, // 선택 문항에서 "해당 없음"을 직접 골랐는지(건너뜀과 구분)
     today: todayKst(),
   };
 
@@ -928,7 +994,9 @@ export function createApp(env = {}) {
         <select class="select" id="q-${q.key}" name="${q.key}"><option value="">선택해 주세요</option>${opts.join('')}</select>`;
     } else {
       const multi = q.type === 'checkbox';
-      const checked = multi ? Array.isArray(current) && current : null;
+      const explicitNone = multi && q.key === 'flags' && state.flagsExplicit;
+      const rawChecked = multi ? (Array.isArray(current) ? current : explicitNone ? ['none_of_above'] : []) : [];
+      const checked = multi ? rawChecked : null;
       field = `<div class="options ${q.columns === 2 ? 'two-col' : ''}" role="${multi ? 'group' : 'radiogroup'}" aria-labelledby="q-${q.key}">${q.options
         .map((o) => {
           const isOn = multi ? !!(checked && checked.includes(o.value)) : current === o.value;
@@ -974,6 +1042,24 @@ export function createApp(env = {}) {
         return;
       }
     }
+    // 선택 문항(flags): "해당 없음"을 고른 경우와 아무것도 고르지 않고 건너뛴 경우를 구분한다.
+    //  - 해당 없음 → [] (명시적 없음: 수급자 전제 제도를 ⚪로 내린다)
+    //  - 건너뜀 → null (모름: 🟡로 남겨 "확인 필요"로 보여 준다)
+    if (q && q.key === 'flags') {
+      const raw = Array.isArray(state.answers.flags) ? state.answers.flags : [];
+      const picked = raw.filter((f) => f && f !== 'none_of_above');
+      if (raw.includes('none_of_above')) {
+        state.answers.flags = [];
+        state.flagsExplicit = true;
+      } else if (picked.length) {
+        state.answers.flags = picked;
+        state.flagsExplicit = false;
+      } else if (state.flagsExplicit) {
+        state.answers.flags = [];
+      } else {
+        state.answers.flags = null;
+      }
+    }
     if (q && q.key === 'job' && state.answers.job !== 'sole_proprietor') delete state.answers.employees;
     state.step += 1;
     if (state.step >= buildSteps().length) return finish();
@@ -1008,12 +1094,16 @@ export function createApp(env = {}) {
     state.step = 0;
     state.resultTab = 'relevant';
     state.shared = false;
+    state.flagsExplicit = Array.isArray(initial.flags) && initial.flags.length === 0;
     show('quiz');
     renderQuestion();
   }
 
   function finish() {
-    if (Array.isArray(state.answers.flags) && !state.answers.flags.length) state.answers.flags = null;
+    if (Array.isArray(state.answers.flags)) {
+      const picked = state.answers.flags.filter((f) => f && f !== 'none_of_above');
+      state.answers.flags = picked.length ? picked : state.flagsExplicit ? [] : null;
+    }
     state.resultTab = 'relevant';
     const result = runDiagnosis(state.data.items, state.answers, state.today);
     renderResult(result);
@@ -1139,6 +1229,12 @@ export function createApp(env = {}) {
   }
 
   function renderLanding() {
+    // 문항 수 안내를 문항 정의에서 계산해 넣는다(홈 문구와 진행 표시가 어긋나지 않게).
+    const summaryText = questionSummaryText();
+    const hero = doc.getElementById('heroQuestionSummary');
+    if (hero) hero.textContent = summaryText;
+    const how = doc.getElementById('howCount');
+    if (how) how.textContent = `필수 ${questionSummary().required}문항`;
     const closing = state.data.items
       .filter((i) => i.application.status === 'closing')
       .map((i) => ({ item: i, d: daysUntil(i.application.window && i.application.window.end, state.today) }))
@@ -1167,6 +1263,14 @@ export function createApp(env = {}) {
       .pop();
     if (date) date.textContent = `데이터 기준일 ${latest} · 총 ${state.data.items.length}건`;
     if (fdate) fdate.textContent = latest || state.today;
+    const feedback = doc.getElementById('feedbackLink');
+    const feedbackUrl = state.data.feedback && state.data.feedback.url;
+    if (feedback && feedbackUrl) {
+      feedback.href = feedbackUrl;
+      feedback.hidden = false;
+      feedback.rel = 'noopener noreferrer';
+      feedback.target = '_blank';
+    }
   }
 
   function downloadIcs(item) {
@@ -1193,7 +1297,7 @@ export function createApp(env = {}) {
 
   function share() {
     const url = location.origin + location.pathname + buildHash(state.answers);
-    const done = () => toast('결과 링크를 복사했습니다');
+    const done = () => toast('결과 링크를 복사했습니다 — 링크에 나이대·소득 구간이 담깁니다');
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(url).then(done).catch(() => fallback());
     } else fallback();

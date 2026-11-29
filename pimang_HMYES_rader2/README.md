@@ -27,7 +27,7 @@ https://barobogi.github.io/AI_idea/pimang_HMYES_rader2/
 | `index.html` | 랜딩 → 고르기 → 빈도 → 결과 4개 뷰, 체크리스트 드로어, 법적 고지 |
 | `styles.css` | 모바일 우선(360px) 카드형 UI, 다크모드, 인쇄 스타일 |
 | `app.js` | 시드 로드 · 판정 규칙(3분류) · 절감액 계산 · 카드 렌더 · 공유 URL · 체크리스트 · .ics |
-| `subscriptions.seed.json` | 콘텐츠 데이터(20개 항목 · 요금제·공식 해지 경로·환불·주의·출처, 2026-11-29 기준) |
+| `subscriptions.seed.json` | 콘텐츠 데이터(20개 항목 · 요금제·공식 해지 경로·환불·주의·출처, 요금 확인일 2026-11-29) |
 | `README.md` | 이 안내 |
 
 ## 원본 관리 위치
@@ -44,13 +44,14 @@ https://barobogi.github.io/AI_idea/pimang_HMYES_rader2/
 | 날짜 | 내용 |
 |---|---|
 | 2026-11-30 | HMYES_rader #2 최초 공개 배포(무료 v1.0). 원본 `pimang-sandbox` PR #13362의 `HMYES/rader2/`와 4개 파일 동일 |
+| 2026-11-30 (2차) | Ru 검토 반영: 소액결제 문항·ChatGPT 기간 정리, 절감액 합계 포함 여부 구분, 결제일 1~31일, 요금 근거(공식/보도/직접 입력) 표시, 네이버 멤버십 명칭 변경, 정보 오류 제보 링크. 4개 파일 갱신 |
 
-| 파일 | sha256 (2026-11-30 동기화 기준) |
+| 파일 | sha256 (2026-11-30 동기화 기준(2차)) |
 |---|---|
-| `index.html` | `cde9df0a9c618ce9a4379b0e8d88b74a644720a0e493989919cbfd48d24d101f` |
-| `styles.css` | `80b638c9c08d35122062b4d8507705ca86c3ddc3726383f991261e6684c8d075` |
-| `app.js` | `b3517a872ec663726ee004ebcfaa11f5b61d759189ea91a4985d00edae2c2d64` |
-| `subscriptions.seed.json` | `698d7021d9cfd2e469a2ee7e4689dd37f96a952bf63a1f4e06d1d5d39fbeaa06` |
+| `index.html` | `c8b400025d491f95dd0e9e21e23ba5662b1736c427d9847191824b92fb16dfd7` |
+| `styles.css` | `b008fbbbd064c7fc349f2844e4810a24009afd97459e9d9f18eae6cbdde50054` |
+| `app.js` | `a35db3caf267312bc9fae070c3ce1ffc5061a03b78974877fbc7b0210624775e` |
+| `subscriptions.seed.json` | `b632a5ac002e09bb238fef82608b0e7bfe225379642a2479db388a11c4b413f8` |
 
 ## 갱신 방법
 
