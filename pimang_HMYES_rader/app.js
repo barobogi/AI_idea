@@ -632,6 +632,15 @@ export function buildHash(answers) {
   return '#q=' + p.toString();
 }
 
+/** 문항 key → 시드 `answer_codes` key (두 이름이 다른 문항만 적는다). */
+const CODE_ALIAS = { region: 'residence', age: 'age_band', income: 'income_band_man_krw' };
+
+/** 시드 answer_codes에서 문항 key의 선택지 목록을 꺼낸다. */
+export function answerCodesFor(codes, key) {
+  const list = (codes || {})[CODE_ALIAS[key] || key];
+  return Array.isArray(list) ? list : [];
+}
+
 export function parseHash(hash, data) {
   if (!hash) return null;
   let s = String(hash).replace(/^#/, '');
@@ -642,8 +651,8 @@ export function parseHash(hash, data) {
   const one = (key) => {
     const v = p.get(key);
     if (!v) return undefined;
-    const allowed = codes[key === 'employees' ? 'employees' : key === 'age' ? 'age_band' : key === 'income' ? 'income_band_man_krw' : key === 'housing' ? 'housing' : key === 'household' ? 'household' : key === 'job' ? 'job' : 'residence'];
-    if (Array.isArray(allowed) && !allowed.includes(v)) return undefined;
+    const allowed = answerCodesFor(codes, key);
+    if (allowed.length && !allowed.includes(v)) return undefined;
     return v;
   };
   const answers = {
@@ -834,7 +843,7 @@ export function createApp(env = {}) {
     const current = state.answers[q.key];
     let field = '';
     if (q.type === 'select') {
-      const opts = (state.data.answer_codes[q.key] || []).map(
+      const opts = answerCodesFor(state.data.answer_codes, q.key).map(
         (v) => `<option value="${esc(v)}" ${current === v ? 'selected' : ''}>${esc(v)}</option>`,
       );
       field = `<label class="sr-only" for="q-${q.key}">${esc(q.title)}</label>
