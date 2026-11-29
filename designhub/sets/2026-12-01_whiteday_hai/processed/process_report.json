@@ -1,0 +1,442 @@
+[
+ {
+  "file": "wd_bear_candybasket",
+  "size": [
+   718,
+   1158
+  ],
+  "pad": 71,
+  "margin_px": 71,
+  "white_opaque_px": 13791,
+  "semi_bright_px": 7924
+ },
+ {
+  "file": "wd_boy_candy_machine",
+  "size": [
+   908,
+   1005
+  ],
+  "pad": 62,
+  "margin_px": 62,
+  "white_opaque_px": 27884,
+  "semi_bright_px": 10482
+ },
+ {
+  "file": "wd_boy_marshmallow",
+  "size": [
+   436,
+   1145
+  ],
+  "pad": 70,
+  "margin_px": 70,
+  "white_opaque_px": 14206,
+  "semi_bright_px": 6128
+ },
+ {
+  "file": "wd_boy_open_gift",
+  "size": [
+   638,
+   1134
+  ],
+  "pad": 70,
+  "margin_px": 70,
+  "white_opaque_px": 15882,
+  "semi_bright_px": 7703
+ },
+ {
+  "file": "wd_candy_basket",
+  "size": [
+   812,
+   1005
+  ],
+  "pad": 62,
+  "margin_px": 62,
+  "white_opaque_px": 66319,
+  "semi_bright_px": 6565
+ },
+ {
+  "file": "wd_candy_bouquet",
+  "size": [
+   949,
+   1095
+  ],
+  "pad": 67,
+  "margin_px": 67,
+  "white_opaque_px": 17438,
+  "semi_bright_px": 8091
+ },
+ {
+  "file": "wd_candy_necklace",
+  "size": [
+   896,
+   1107
+  ],
+  "pad": 68,
+  "margin_px": 68,
+  "white_opaque_px": 305926,
+  "semi_bright_px": 7787
+ },
+ {
+  "file": "wd_card",
+  "size": [
+   765,
+   1022
+  ],
+  "pad": 63,
+  "margin_px": 63,
+  "white_opaque_px": 24954,
+  "semi_bright_px": 5952
+ },
+ {
+  "file": "wd_cat_candyshop",
+  "size": [
+   889,
+   1041
+  ],
+  "pad": 64,
+  "margin_px": 64,
+  "white_opaque_px": 77584,
+  "semi_bright_px": 8049
+ },
+ {
+  "file": "wd_cat_ribbon_gift",
+  "size": [
+   756,
+   1075
+  ],
+  "pad": 66,
+  "margin_px": 66,
+  "white_opaque_px": 21660,
+  "semi_bright_px": 7471
+ },
+ {
+  "file": "wd_choco_cookie",
+  "size": [
+   950,
+   948
+  ],
+  "pad": 58,
+  "margin_px": 58,
+  "white_opaque_px": 13903,
+  "semi_bright_px": 6501
+ },
+ {
+  "file": "wd_couple_share_choco",
+  "size": [
+   956,
+   1144
+  ],
+  "pad": 70,
+  "margin_px": 70,
+  "white_opaque_px": 35210,
+  "semi_bright_px": 11158
+ },
+ {
+  "file": "wd_dog_cake",
+  "size": [
+   810,
+   1130
+  ],
+  "pad": 69,
+  "margin_px": 69,
+  "white_opaque_px": 60742,
+  "semi_bright_px": 8974
+ },
+ {
+  "file": "wd_duck_candy_necklace",
+  "size": [
+   796,
+   1133
+  ],
+  "pad": 70,
+  "margin_px": 70,
+  "white_opaque_px": 18392,
+  "semi_bright_px": 8264
+ },
+ {
+  "file": "wd_fairy_stars",
+  "size": [
+   941,
+   1158
+  ],
+  "pad": 71,
+  "margin_px": 71,
+  "white_opaque_px": 23525,
+  "semi_bright_px": 12230
+ },
+ {
+  "file": "wd_fox_choco_making",
+  "size": [
+   748,
+   1145
+  ],
+  "pad": 70,
+  "margin_px": 70,
+  "white_opaque_px": 13975,
+  "semi_bright_px": 8548
+ },
+ {
+  "file": "wd_girl_bouquet",
+  "size": [
+   607,
+   1158
+  ],
+  "pad": 71,
+  "margin_px": 71,
+  "white_opaque_px": 18036,
+  "semi_bright_px": 7015
+ },
+ {
+  "file": "wd_girl_choco",
+  "size": [
+   543,
+   1158
+  ],
+  "pad": 71,
+  "margin_px": 71,
+  "white_opaque_px": 17698,
+  "semi_bright_px": 6438
+ },
+ {
+  "file": "wd_girl_rose_wreath",
+  "size": [
+   670,
+   1158
+  ],
+  "pad": 71,
+  "margin_px": 71,
+  "white_opaque_px": 15804,
+  "semi_bright_px": 7585
+ },
+ {
+  "file": "wd_hamster_ribbon",
+  "size": [
+   863,
+   915
+  ],
+  "pad": 56,
+  "margin_px": 56,
+  "white_opaque_px": 12249,
+  "semi_bright_px": 6788
+ },
+ {
+  "file": "wd_konpeito",
+  "size": [
+   912,
+   688
+  ],
+  "pad": 56,
+  "margin_px": 56,
+  "white_opaque_px": 10952,
+  "semi_bright_px": 6298
+ },
+ {
+  "file": "wd_lamb_tea",
+  "size": [
+   956,
+   1141
+  ],
+  "pad": 70,
+  "margin_px": 70,
+  "white_opaque_px": 25485,
+  "semi_bright_px": 8593
+ },
+ {
+  "file": "wd_marshmallow",
+  "size": [
+   880,
+   912
+  ],
+  "pad": 56,
+  "margin_px": 56,
+  "white_opaque_px": 19397,
+  "semi_bright_px": 6557
+ },
+ {
+  "file": "wd_marshmallow_cup",
+  "size": [
+   900,
+   1069
+  ],
+  "pad": 66,
+  "margin_px": 66,
+  "white_opaque_px": 29573,
+  "semi_bright_px": 8117
+ },
+ {
+  "file": "wd_marshmallow_skewer",
+  "size": [
+   460,
+   1134
+  ],
+  "pad": 70,
+  "margin_px": 70,
+  "white_opaque_px": 15681,
+  "semi_bright_px": 5879
+ },
+ {
+  "file": "wd_panda_letter",
+  "size": [
+   720,
+   1041
+  ],
+  "pad": 64,
+  "margin_px": 64,
+  "white_opaque_px": 10445,
+  "semi_bright_px": 6951
+ },
+ {
+  "file": "wd_penguin_roast",
+  "size": [
+   944,
+   1041
+  ],
+  "pad": 64,
+  "margin_px": 64,
+  "white_opaque_px": 16805,
+  "semi_bright_px": 10177
+ },
+ {
+  "file": "wd_rabbit_whiterose",
+  "size": [
+   622,
+   1154
+  ],
+  "pad": 71,
+  "margin_px": 71,
+  "white_opaque_px": 16859,
+  "semi_bright_px": 7890
+ },
+ {
+  "file": "wd_squirrel_skewer",
+  "size": [
+   914,
+   1059
+  ],
+  "pad": 65,
+  "margin_px": 65,
+  "white_opaque_px": 15391,
+  "semi_bright_px": 8285
+ },
+ {
+  "file": "wd_star_garland",
+  "size": [
+   1094,
+   534
+  ],
+  "pad": 67,
+  "margin_px": 67,
+  "white_opaque_px": 40599,
+  "semi_bright_px": 8769
+ },
+ {
+  "file": "wd_white_balloon",
+  "size": [
+   714,
+   1123
+  ],
+  "pad": 69,
+  "margin_px": 69,
+  "white_opaque_px": 18316,
+  "semi_bright_px": 6541
+ },
+ {
+  "file": "wd_white_bouquet",
+  "size": [
+   1002,
+   1130
+  ],
+  "pad": 69,
+  "margin_px": 69,
+  "white_opaque_px": 24151,
+  "semi_bright_px": 8216
+ },
+ {
+  "file": "wd_white_cake",
+  "size": [
+   901,
+   966
+  ],
+  "pad": 59,
+  "margin_px": 59,
+  "white_opaque_px": 16035,
+  "semi_bright_px": 6991
+ },
+ {
+  "file": "wd_white_candle",
+  "size": [
+   776,
+   976
+  ],
+  "pad": 60,
+  "margin_px": 60,
+  "white_opaque_px": 10773,
+  "semi_bright_px": 6462
+ },
+ {
+  "file": "wd_white_chocolate",
+  "size": [
+   884,
+   948
+  ],
+  "pad": 58,
+  "margin_px": 58,
+  "white_opaque_px": 24728,
+  "semi_bright_px": 9413
+ },
+ {
+  "file": "wd_white_gift_bag",
+  "size": [
+   817,
+   1060
+  ],
+  "pad": 65,
+  "margin_px": 65,
+  "white_opaque_px": 15957,
+  "semi_bright_px": 6761
+ },
+ {
+  "file": "wd_white_gift_box",
+  "size": [
+   886,
+   966
+  ],
+  "pad": 59,
+  "margin_px": 59,
+  "white_opaque_px": 46903,
+  "semi_bright_px": 6695
+ },
+ {
+  "file": "wd_white_macaron",
+  "size": [
+   806,
+   829
+  ],
+  "pad": 51,
+  "margin_px": 51,
+  "white_opaque_px": 12042,
+  "semi_bright_px": 5728
+ },
+ {
+  "file": "wd_white_ribbon",
+  "size": [
+   1060,
+   1078
+  ],
+  "pad": 66,
+  "margin_px": 66,
+  "white_opaque_px": 60805,
+  "semi_bright_px": 12444
+ },
+ {
+  "file": "wd_white_rose",
+  "size": [
+   806,
+   1094
+  ],
+  "pad": 67,
+  "margin_px": 67,
+  "white_opaque_px": 22184,
+  "semi_bright_px": 9573
+ }
+]
