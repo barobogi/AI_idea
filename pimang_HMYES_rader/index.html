@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>지원금 레이더 — 1분 자가진단 | 놓치기 쉬운 지원금·환급금</title>
+<meta name="description" content="6문항 1분. 내 조건에 맞는 지원금·환급금을 마감 임박순으로 보여주고, 공식 신청처 링크와 체크리스트까지 붙여주는 무료 정보 서비스입니다. 정부 서비스가 아닙니다.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0f766e">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="./" aria-label="지원금 레이더 홈">
+      <span class="brand-mark" aria-hidden="true">◎</span>
+      <span class="brand-text">지원금 레이더</span>
+      <span class="brand-tag">무료</span>
+    </a>
+    <button type="button" class="ghost-btn" id="checklistBtn" aria-expanded="false" aria-controls="checklistPanel">
+      체크리스트 <span class="pill-count" id="checklistCount" aria-hidden="true">0</span>
+    </button>
+  </div>
+  <p class="gov-notice wrap">정부·공공기관이 운영하는 서비스가 <strong>아닙니다</strong> · 공개된 공식 안내를 요약한 무료 정보 서비스</p>
+</header>
+
+<main id="main" class="wrap">
+
+  <!-- 실패 안내 -->
+  <section id="errorPanel" class="panel error-panel" hidden aria-live="assertive">
+    <h2>데이터를 불러오지 못했습니다</h2>
+    <p id="errorDetail">잠시 후 다시 시도해 주세요.</p>
+    <button type="button" class="btn" id="retryBtn">다시 불러오기</button>
+  </section>
+
+  <!-- 랜딩 -->
+  <section id="view-landing" class="view" aria-labelledby="landingTitle">
+    <div class="hero">
+      <p class="eyebrow">놓치기 쉬운 지원금·환급금 레이더</p>
+      <h1 id="landingTitle">내가 받을 수 있는데<br>모르고 지나가는 돈</h1>
+      <p class="hero-sub">6문항, 1분. 로그인 없이 내 조건으로 정리해 드립니다. 답변은 브라우저 밖으로 나가지 않습니다.</p>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-primary btn-lg" id="startBtn">1분 자가진단 시작</button>
+        <button type="button" class="btn btn-quiet" id="browseBtn">진단 없이 전체 목록 보기</button>
+      </div>
+      <ul class="hero-points">
+        <li><span aria-hidden="true">✓</span> 마감 임박순 정렬</li>
+        <li><span aria-hidden="true">✓</span> 공식 신청처 링크</li>
+        <li><span aria-hidden="true">✓</span> 서류·절차 체크리스트</li>
+      </ul>
+    </div>
+
+    <section class="panel closing-panel" aria-labelledby="closingTitle">
+      <div class="panel-head">
+        <h2 id="closingTitle">지금 마감 임박 <span class="num" id="closingCount">–</span>건</h2>
+        <p class="muted" id="dataDate">데이터 기준일 확인 중…</p>
+      </div>
+      <ul class="closing-list" id="closingList">
+        <li class="skeleton-line" aria-hidden="true"></li>
+        <li class="skeleton-line" aria-hidden="true"></li>
+        <li class="skeleton-line" aria-hidden="true"></li>
+      </ul>
+      <p class="muted small">진단을 하면 내 조건에 맞는 항목만 골라 마감순으로 보여 드립니다.</p>
+    </section>
+
+    <section class="panel how-panel" aria-labelledby="howTitle">
+      <h2 id="howTitle">이렇게 동작합니다</h2>
+      <ol class="steps3">
+        <li><strong>6문항</strong><span>지역·나이·하는 일·소득·가구·주거만 묻습니다. 주소·이름·연락처는 받지 않습니다.</span></li>
+        <li><strong>3분류 결과</strong><span>🟢 받을 가능성 높음 / 🟡 조건 확인 필요 / ⚪ 해당 없음(이유 표시)으로 나눠 보여 드립니다.</span></li>
+        <li><strong>공식 신청처로</strong><span>신청은 각 기관에서 직접 합니다. 저희는 공식 링크와 준비물만 정리합니다.</span></li>
+      </ol>
+    </section>
+  </section>
+
+  <!-- 진단 -->
+  <section id="view-quiz" class="view" hidden aria-labelledby="quizTitle">
+    <h2 id="quizTitle" class="sr-only">1분 자가진단</h2>
+    <div class="quiz-top">
+      <button type="button" class="link-btn" id="quizExit">← 그만두기</button>
+      <p class="quiz-progress-text" id="quizProgressText">6문항 중 1번째 · 약 60초 남음</p>
+    </div>
+    <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+      <span class="progress-fill" id="progressFill"></span>
+    </div>
+    <form id="quizForm" novalidate>
+      <div id="quizBody"></div>
+      <div class="quiz-nav">
+        <button type="button" class="btn btn-quiet" id="backBtn">이전</button>
+        <button type="submit" class="btn btn-primary" id="nextBtn">다음</button>
+      </div>
+      <p class="muted small privacy-note">답변은 이 브라우저 안에서만 계산됩니다. 서버로 전송하지 않습니다.</p>
+    </form>
+  </section>
+
+  <!-- 결과 -->
+  <section id="view-result" class="view" hidden aria-labelledby="resultTitle">
+    <div id="sharedBanner" class="banner" hidden>
+      공유받은 결과입니다. <button type="button" class="link-btn" id="sharedRestart">내 조건으로 다시 진단</button>
+    </div>
+
+    <div class="result-head">
+      <h1 id="resultTitle"><span id="resultTitleText">내 조건에 맞는 지원금</span> <span class="num" id="matchTotal">0</span>건</h1>
+      <p class="muted" id="resultMeta"></p>
+      <ul class="legend" id="legendBox">
+        <li><span class="badge b-match">🟢</span> 받을 가능성 높음 <b id="cntMatch">0</b></li>
+        <li><span class="badge b-check">🟡</span> 조건 확인 필요 <b id="cntCheck">0</b></li>
+        <li><span class="badge b-none">⚪</span> 해당 없음 <b id="cntExcluded">0</b></li>
+      </ul>
+    </div>
+
+    <div class="toolbar">
+      <label class="sort-label" for="sortSelect">정렬</label>
+      <select id="sortSelect" class="select">
+        <option value="deadline">마감 임박순</option>
+        <option value="easy">쉬운 것부터</option>
+        <option value="amount">금액 큰 것부터</option>
+      </select>
+      <div class="toolbar-actions">
+        <button type="button" class="btn btn-quiet btn-sm" id="shareBtn">결과 링크 복사</button>
+        <button type="button" class="btn btn-quiet btn-sm" id="restartBtn">다시 진단</button>
+      </div>
+    </div>
+
+    <div id="resultGroups" class="groups" aria-live="polite"></div>
+
+    <section class="panel feedback" id="feedbackPanel" aria-labelledby="fbTitle">
+      <h2 id="fbTitle">오늘 처음 알게 된 항목이 있나요?</h2>
+      <p class="muted small">한 번의 응답이 이 서비스를 더 정확하게 만듭니다. 응답은 이 브라우저에만 저장되고 서버로 보내지 않습니다.</p>
+      <div class="feedback-actions" id="feedbackActions">
+        <button type="button" class="btn btn-sm" data-knew="y">있어요</button>
+        <button type="button" class="btn btn-sm" data-knew="n">없어요 (모두 알고 있었어요)</button>
+      </div>
+      <p class="feedback-thanks" id="feedbackThanks" hidden>고맙습니다. 응답을 이 브라우저에 저장했습니다.</p>
+    </section>
+  </section>
+
+</main>
+
+<!-- 체크리스트 -->
+<aside id="checklistPanel" class="drawer" hidden aria-labelledby="clTitle">
+  <div class="drawer-head">
+    <h2 id="clTitle">내 체크리스트</h2>
+    <button type="button" class="icon-btn" id="closeChecklist" aria-label="체크리스트 닫기">✕</button>
+  </div>
+  <p class="muted small">담은 항목의 서류·절차를 체크하면 이 브라우저(localStorage)에 저장됩니다. 로그인은 필요 없습니다.</p>
+  <div id="checklistBody"></div>
+</aside>
+<div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="legal">
+      이 서비스는 정부·공공기관이 운영하는 서비스가 <strong>아닙니다.</strong>
+      공개된 공식 안내를 요약해 제공하는 무료 정보 서비스이며, 최종 자격·금액·기간은 각 기관의 공식 안내가 기준입니다.
+      세무·법률 자문을 제공하지 않습니다. 데이터 기준일 <span id="footerDataDate">확인 중</span>.
+    </p>
+    <p class="legal small">
+      개인정보: 진단 답변은 서버로 전송되지 않고 브라우저에서만 계산됩니다. 쿠키·분석 도구를 사용하지 않습니다.
+      체크리스트는 이 브라우저의 localStorage에만 저장되고, 공유 링크의 답변은 URL의 <code>#</code> 뒤에만 담겨 서버·CDN 로그에 남지 않습니다.
+      일부 항목은 내용 대조 전이며 카드에 <em>내용 미대조</em>로 표시됩니다.
+    </p>
+    <p class="legal small">
+      데이터·수정 제안: 이 저장소의 <code>HMYES/benefits.seed.json</code> · 검증기 <code>HMYES/validate_benefits.py</code>
+    </p>
+  </div>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
