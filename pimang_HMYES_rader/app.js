@@ -490,6 +490,41 @@ export function sortResults(items, mode = 'deadline') {
   return list;
 }
 
+/* ────────────────────────── 결과 탭 ────────────────────────── */
+
+/** 결과 화면 탭: relevant = 해당 항목(🟢+🟡), none = 해당 없음(⚪). 기본은 relevant. */
+export const RESULT_TAB_KEYS = ['relevant', 'none'];
+
+/** 탭별로 그릴 그룹 목록. ⚪는 절대 '해당 항목' 탭에 섞이지 않는다. */
+export function groupsForTab(tab) {
+  return tab === 'none' ? ['excluded'] : ['match', 'check'];
+}
+
+/** 상단 탭 목록 HTML (role="tablist" / role="tab" + 로빙 tabindex). */
+export function resultTabsHtml(counts, active = 'relevant') {
+  const total = { relevant: counts.match + counts.check, none: counts.excluded };
+  const tabs = [
+    { key: 'relevant', label: '해당 항목' },
+    { key: 'none', label: '해당 없음' },
+  ];
+  const html = tabs
+    .map((t) => {
+      const on = t.key === active;
+      return `<button type="button" class="tab" role="tab" id="tab-${t.key}" data-tab="${t.key}" aria-selected="${on ? 'true' : 'false'}" aria-controls="resultGroups" tabindex="${on ? '0' : '-1'}"><span class="tab-label">${t.label}</span> <span class="tab-count">(${total[t.key]})</span></button>`;
+    })
+    .join('');
+  return `<div class="tablist" role="tablist" aria-label="진단 결과 분류">${html}</div>`;
+}
+
+/** 탭에 보여줄 카드가 0건일 때의 안내. 다른 탭으로 넘어가는 버튼을 둔다. */
+export function tabEmptyHtml(tab, counts) {
+  const relevant = counts.match + counts.check;
+  if (tab === 'none') {
+    return `<div class="empty tab-empty"><p><strong>해당 없음으로 분류된 항목이 없습니다.</strong></p><p class="small">지금 답변에서는 모든 항목이 받을 가능성이 있거나 조건 확인이 필요합니다.</p><button type="button" class="btn btn-sm" data-act="tab" data-tab="relevant">해당 항목 탭 보기 (${relevant})</button></div>`;
+  }
+  return `<div class="empty tab-empty"><p><strong>조건에 맞는 항목이 없습니다.</strong></p><p class="small">답변을 조금 바꾸면 결과가 달라질 수 있습니다. 해당 없음으로 분류된 항목과 그 이유는 따로 볼 수 있습니다.</p><div class="empty-actions"><button type="button" class="btn btn-sm btn-primary" data-act="tab" data-tab="none">해당 없음 탭 보기 (${counts.excluded})</button><button type="button" class="btn btn-sm btn-quiet" data-act="browse">전체 목록 보기</button></div></div>`;
+}
+
 /* ────────────────────────── 표시 조각 ────────────────────────── */
 
 export function statusChip(item, today) {
@@ -764,6 +799,7 @@ export function createApp(env = {}) {
     steps: [],
     mode: 'quiz', // quiz | browse
     sort: 'deadline',
+    resultTab: 'relevant', // relevant | none (결과 화면 탭)
     shared: false,
     today: todayKst(),
   };
@@ -970,6 +1006,7 @@ export function createApp(env = {}) {
     state.mode = 'quiz';
     state.answers = { ...initial };
     state.step = 0;
+    state.resultTab = 'relevant';
     state.shared = false;
     show('quiz');
     renderQuestion();
@@ -977,12 +1014,23 @@ export function createApp(env = {}) {
 
   function finish() {
     if (Array.isArray(state.answers.flags) && !state.answers.flags.length) state.answers.flags = null;
+    state.resultTab = 'relevant';
     const result = runDiagnosis(state.data.items, state.answers, state.today);
     renderResult(result);
     show('result');
   }
 
-  function renderResult(result) {
+  /** 탭 전환: 같은 진단 결과를 다시 그리되 보고 있는 탭만 바꾼다. */
+  function setResultTab(tab, opts = {}) {
+    if (!RESULT_TAB_KEYS.includes(tab)) return;
+    if (state.mode === 'browse' || !state.data) return;
+    state.resultTab = tab;
+    renderResult(runDiagnosis(state.data.items, state.answers, state.today), { resetFeedback: false });
+    const btn = doc.getElementById(`tab-${tab}`);
+    if (opts.focus !== false && btn && typeof btn.focus === 'function') btn.focus();
+  }
+
+  function renderResult(result, opts = {}) {
     const counts = countByVerdict(result.evaluated);
     const total = counts.match + counts.check;
     const setText = (id, v) => {
@@ -1005,16 +1053,26 @@ export function createApp(env = {}) {
       const doneClose = total - applyNow;
       meta.textContent = `${state.today} 기준 · 지금 신청 가능 ${applyNow}건 · 마감·종료 ${doneClose}건 · 공식 안내 요약(최종 기준은 각 기관 안내)`;
     }
+    const tab = RESULT_TAB_KEYS.includes(state.resultTab) ? state.resultTab : 'relevant';
+    state.resultTab = tab;
+    const tabsBox = doc.getElementById('resultTabs');
+    if (tabsBox) {
+      tabsBox.hidden = false;
+      tabsBox.innerHTML = resultTabsHtml(counts, tab);
+    }
     const altOf = buildAlternatives(result.evaluated);
-    const groups = renderGroups(result.evaluated, { sort: state.sort, today: state.today, altOf, browse: false });
+    const groups = renderGroups(result.evaluated, { sort: state.sort, today: state.today, altOf, groups: groupsForTab(tab) });
     const box = doc.getElementById('resultGroups');
     if (box) {
-      box.innerHTML =
-        groups ||
-        `<div class="empty"><p><strong>조건에 맞는 항목이 없습니다.</strong></p><p class="small">답변을 조금 바꾸면 결과가 달라질 수 있습니다. 아래에서 전체 목록도 볼 수 있습니다.</p><button type="button" class="btn btn-sm" data-act="browse">전체 목록 보기</button></div>`;
+      if (typeof box.setAttribute === 'function') {
+        box.setAttribute('role', 'tabpanel');
+        box.setAttribute('aria-labelledby', `tab-${tab}`);
+      }
+      box.innerHTML = groups || tabEmptyHtml(tab, counts);
     }
     const shared = doc.getElementById('sharedBanner');
     if (shared) shared.hidden = !state.shared;
+    if (opts.resetFeedback === false) return;
     const feedback = doc.getElementById('feedbackPanel');
     if (feedback) feedback.hidden = false;
     const thanks = doc.getElementById('feedbackThanks');
@@ -1052,8 +1110,17 @@ export function createApp(env = {}) {
       ).length;
       meta.textContent = `${state.today} 기준 · 전체 ${state.data.items.length}건(진단 없이 보기) · 지금 신청 가능 ${applyNow}건`;
     }
+    const tabsBox = doc.getElementById('resultTabs');
+    if (tabsBox) {
+      tabsBox.hidden = true;
+      tabsBox.innerHTML = '';
+    }
     const box = doc.getElementById('resultGroups');
     if (box) {
+      if (typeof box.removeAttribute === 'function') {
+        box.removeAttribute('role');
+        box.removeAttribute('aria-labelledby');
+      }
       box.innerHTML = `<section class="group"><div class="group-head"><h2>전체 목록 <span class="num">${state.data.items.length}</span>건</h2><span class="desc">마감 임박순</span></div><div class="card-list">${sortResults(state.data.items, state.sort)
         .map((item) => cardHtml(item, { verdict: 'check', hard: [], soft: [], ok: [], lines: [], manual: [] }, { today: state.today, altOf: {}, browse: true }))
         .join('')}</div></section>`;
@@ -1226,9 +1293,34 @@ export function createApp(env = {}) {
         } else if (act === 'goto') {
           const el = doc.getElementById(`item-${btn.dataset.target}`);
           if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else if (act === 'tab') {
+          setResultTab(btn.dataset.tab);
         } else if (act === 'browse') {
           browse();
         }
+      });
+    }
+    const tabsBox = $('#resultTabs');
+    if (tabsBox) {
+      tabsBox.addEventListener('click', (e) => {
+        const btn = e.target && typeof e.target.closest === 'function' ? e.target.closest('[data-tab]') : null;
+        if (btn) setResultTab(btn.dataset.tab);
+      });
+      tabsBox.addEventListener('keydown', (e) => {
+        const arrow = e.key === 'ArrowLeft' || e.key === 'ArrowRight';
+        if (!arrow && e.key !== 'Home' && e.key !== 'End') return;
+        if (typeof e.preventDefault === 'function') e.preventDefault();
+        let next = state.resultTab === 'relevant' ? 'none' : 'relevant';
+        if (e.key === 'Home') next = 'relevant';
+        if (e.key === 'End') next = 'none';
+        setResultTab(next);
+      });
+    }
+    const legendBox = $('#legendBox');
+    if (legendBox) {
+      legendBox.addEventListener('click', (e) => {
+        const btn = e.target && typeof e.target.closest === 'function' ? e.target.closest('[data-tab]') : null;
+        if (btn) setResultTab(btn.dataset.tab);
       });
     }
     const clBody = $('#checklistBody');
@@ -1287,7 +1379,7 @@ export function createApp(env = {}) {
 
   bind();
   load();
-  return { state, load, startQuiz, browse, rerender, next, back, finish, renderChecklist };
+  return { state, load, startQuiz, browse, rerender, next, back, finish, renderChecklist, setResultTab };
 }
 
 if (typeof window !== 'undefined' && typeof document !== 'undefined') {
