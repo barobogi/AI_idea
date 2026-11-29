@@ -1,12 +1,13 @@
 {
   "schema_version": "1.0.0",
   "dataset_name": "HMYES_rader #1 지원금·환급금 시드 데이터셋",
-  "updated_at": "2026-11-29",
+  "updated_at": "2026-11-30",
   "checked_at": "2026-11-29",
   "checked_by": "비비팀(비비님 팀)",
   "maintainer": "HMYES_rader #1 4팀 공동 (데이터 검증 총괄: 영옥님 팀)",
   "license_note": "각 항목의 지식재산권은 원 배포기관에 있음. 원문 링크와 확인일을 항상 함께 표시할 것.",
   "disclaimer": "본 데이터는 정부·공공기관 공식 안내를 요약한 참고 정보입니다. 최종 자격·금액·기간은 반드시 항목별 공식 신청처에서 확인해야 하며, 본 서비스는 정부 공식 서비스가 아닙니다.",
+  "feedback": { "label": "정보 오류 제보", "url": "https://github.com/barobogi/AI_idea/issues/new" },
   "field_definitions": {
     "id": "영문 소문자·숫자·하이픈. 기관 접두어 + 사업명 (예: nts-earned-income-tax-credit)",
     "category": "refund(환급) | grant(지원금) | insurance(보험료지원) | tax_credit(세액공제·감면) | loan(융자) | voucher(바우처) | asset(자산형성) | training(훈련·교육) | employment(취업지원)",
@@ -17,6 +18,11 @@
     "match.household_excluded": "제도상 대상이 아닌 가구 코드 → 사유(문자열). 그 가구는 소득과 무관하게 ⚪(해당 없음)로 분류된다",
     "match.income.max_krw_by_household": "가구형태별 소득 상한(원). 0원 같은 자리표시자를 쓰지 말고, 대상이 아닌 가구는 match.household_excluded로 적는다",
     "match.manual": "기계 판정 불가 → 결과 카드에 '직접 확인 필요' 문구로 노출",
+    "match.job_confirm": "{\"jobs\": [...], \"label\": \"하는 일\", \"val\": \"...\"} — 지금 하는 일이 목록에 없어도 지난해 소득이 있으면 대상일 수 있는 제도(예: 학생·주부의 근로장려금). 목록에 있으면 통과, 없으면 🟡 확인 사유로 보인다",
+    "match.child_required": "{\"label\": \"부양자녀\", \"none_val\": \"...\", \"soft_val\": \"...\"} — 18세 미만 부양자녀 요건. 한부모 가구이거나 선택 문항에 18세 미만 자녀·다자녀·임신·영유아가 있으면 충족, 선택 문항에서 \"해당 없음\"을 골랐으면 ⚪, 건너뛰었으면 🟡",
+    "match.income.max_krw": "가구형태와 무관한 소득 상한(원). max_krw_by_household에 해당 가구 값이 없을 때 쓰는 기본 상한",
+    "match.income.strict": "true = 소득 상한이 확정된 제도. 구간 하한이 상한 이상이면 ⚪(해당 없음). false/생략 = 🟡(가구원 수·소득 기준 확인)",
+    "match.income.min_krw": "소득 하한(원). 구간 상한이 이 값보다 작으면 ⚪(예: 지난해 소득 0원이면 근로장려금 대상 아님). min_label로 사유 문구를 적는다",
     "source.content_reviewed": "true = 담당자가 원문 내용까지 대조함 / false = URL 접속만 확인(내용 미대조)",
     "source.checked_at": "URL 및 내용을 마지막으로 확인한 날짜(YYYY-MM-DD). 갱신 주기 14일"
   },
@@ -28,7 +34,7 @@
     "household": ["single", "couple_single_income", "couple_dual_income", "single_parent", "extended"],
     "housing": ["owner", "jeonse", "monthly_rent", "other"],
     "employees": ["0", "1-4", "5-9", "10+"],
-    "flags": ["basic_livelihood", "near_poor", "disabled", "single_parent", "multi_child", "low_credit", "closed_business", "artist", "no_home", "pregnant_or_infant", "elderly_65plus"]
+    "flags": ["basic_livelihood", "near_poor", "disabled", "single_parent", "multi_child", "child_under_18", "elderly_65plus", "elderly_self", "low_credit", "closed_business", "artist", "no_home", "pregnant_or_infant", "none_of_above"]
   },
   "items": [
     {
@@ -38,7 +44,7 @@
       "one_liner": "일하는 저소득 가구에 최대 330만원을 세금 환급 형태로 돌려주는 제도",
       "benefit": {
         "type": "현금(환급)",
-        "amount_text": "단독가구 최대 165만원 / 홑벌이 최대 285만원 / 맞벌이 최대 330만원 (최소 3만원)",
+        "amount_text": "정기신청 기준 단독 최대 165만원 / 홑벌이 285만원 / 맞벌이 330만원(최소 3만원) · 기한 후 신청(12/1까지)은 산정액의 95% 지급 — 맞벌이 최대 약 313.5만원",
         "amount_max_krw": 3300000,
         "amount_confidence": "official",
         "tax_year_note": "2026년 신청분은 2025년 귀속 소득 기준. 2027년 9월 신청분(2026년 귀속)부터 최대 180·310·360만원으로 확대 예정."
@@ -46,22 +52,26 @@
       "match": {
         "residence": [],
         "age": null,
-        "job": ["employee", "sole_proprietor", "freelancer"],
+        "job": [],
+        "job_confirm": { "jobs": ["employee", "sole_proprietor", "freelancer"], "label": "하는 일", "val": "지난해(2025년) 근로·사업·종교인 소득이 있었는지 확인 — 학생·구직 중·주부·퇴직자도 소득이 있으면 대상이 될 수 있습니다" },
         "income": {
           "basis": "부부합산 총소득(근로·사업·종교인소득)",
-          "max_krw_by_household": { "single": 22000000, "couple_single_income": 32000000, "couple_dual_income": 44000000 },
-          "note": "가구형태별 기준이 다름"
+          "max_krw_by_household": { "single": 22000000, "couple_single_income": 32000000, "couple_dual_income": 44000000, "single_parent": 32000000 },
+          "strict": true,
+          "min_krw": 1,
+          "min_label": "지난해 소득 없음 — 2025년 근로·사업·종교인 소득이 있어야 대상입니다",
+          "note": "가구형태별 기준이 다르고 상한은 '미만'. 한부모 가구는 홑벌이(3,200만원 미만) 기준"
         },
-        "household": ["single", "couple_single_income", "couple_dual_income"],
+        "household": ["single", "couple_single_income", "couple_dual_income", "single_parent"],
         "flags_all": [],
         "flags_any": [],
-        "manual": ["가구원 전체 재산 합계 2.4억원 미만(2025.6.1 기준)", "전문직 사업자(그 배우자 포함)는 신청 불가"]
+        "manual": ["가구원 전체 재산 합계 2.4억원 미만(2025.6.1 기준) — 1.7억원 이상~2.4억원 미만이면 산정액의 50%만 지급", "전문직 사업자(그 배우자 포함)는 신청 불가"]
       },
       "application": {
         "status": "closing",
-        "status_text": "2025년 귀속분 기한 후 신청 2026-12-01 마감 (D-2)",
+        "status_text": "2025년 귀속분 기한 후 신청 2026-12-01 마감 · 지급 예정 2027-01-15(산정액의 95%)",
         "window": { "start": "2026-05-01", "end": "2026-12-01", "recur": "정기 5.1~6.1 / 반기 9.1~9.15·3.1~3.15 / 기한 후 ~12.1" },
-        "next_open": null,
+        "next_open": "2027-05-01",
         "channel": "홈택스(PC·모바일), ARS 1544-9944, 서면",
         "url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=238977&mi=40397",
         "alt_url": "https://www.gov.kr/portal/service/serviceInfo/105100000001",
@@ -73,14 +83,15 @@
         "documents": ["(안내문 미수신 시) 근무처 발급 소득확인서 등 증빙"],
         "difficulty": 2,
         "minutes": 10,
-        "trap": "5월 정기신청을 놓쳐도 12월 1일까지 '기한 후 신청'이 가능하다. 12월 1일이 지나면 그해분은 영구히 못 받는다."
+        "trap": "5월 정기신청을 놓쳐도 12월 1일까지 '기한 후 신청'이 가능하지만 산정액의 95%만 받는다(5% 감액, 지급 2027-01-15). 12월 1일이 지나면 그해분은 영구히 못 받는다."
       },
       "source": {
         "org": "국세청",
-        "title": "근로·자녀장려금 신청기간 및 방법",
-        "url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=238977&mi=40397",
-        "checked_at": "2026-11-29",
-        "content_reviewed": true
+        "title": "5월에 놓친 근로·자녀장려금, 12.1.까지 '꼭' 신청(보도참고자료 2026-11-02)",
+        "url": "https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?nttSn=1355806",
+        "checked_at": "2026-11-30",
+        "content_reviewed": true,
+        "content_review_note": "2026-11-30 원문 대조: 12/1 마감, 기한 후 신청은 산정액 95%(5% 감액) 2027-01-15 지급, 재산 1.7억~2.4억 미만 50% 지급, 소득 상한은 '미만'(단독 2,200·홑벌이 3,200·맞벌이 4,400만원), 퇴직·시간제·일용 청년도 2025년 소득이 있으면 대상."
       },
       "tags": ["저소득", "직장인", "1인사업자", "프리랜서", "환급"]
     },
@@ -91,7 +102,7 @@
       "one_liner": "18세 미만 자녀를 둔 가구에 자녀 1명당 최대 100만원을 환급",
       "benefit": {
         "type": "현금(환급)",
-        "amount_text": "부양자녀 1명당 최소 50만원 ~ 최대 100만원",
+        "amount_text": "부양자녀 1명당 최소 50만원 ~ 최대 100만원 · 기한 후 신청(12/1까지)은 산정액의 95% 지급",
         "amount_max_krw": 1000000,
         "amount_confidence": "official",
         "tax_year_note": "자녀 1명 기준 금액. 자녀 수만큼 합산."
@@ -99,19 +110,21 @@
       "match": {
         "residence": [],
         "age": null,
-        "job": ["employee", "sole_proprietor", "freelancer"],
-        "income": { "basis": "부부합산 총소득", "max_krw_by_household": { "couple_single_income": 70000000, "couple_dual_income": 70000000 }, "note": "단독가구는 소득 상한 대신 match.household_excluded로 제외한다(0원 인코딩 금지)" },
+        "job": [],
+        "job_confirm": { "jobs": ["employee", "sole_proprietor", "freelancer"], "label": "하는 일", "val": "지난해(2025년) 근로·사업·종교인 소득이 있었는지 확인 — 퇴직·시간제 근로자도 대상이 될 수 있습니다" },
+        "income": { "basis": "부부합산 총소득", "max_krw_by_household": { "couple_single_income": 70000000, "couple_dual_income": 70000000, "single_parent": 70000000 }, "strict": true, "min_krw": 1, "min_label": "지난해 소득 없음 — 2025년 근로·사업·종교인 소득이 있어야 대상입니다", "note": "단독가구는 소득 상한 대신 match.household_excluded로 제외한다(0원 인코딩 금지). 한부모도 7,000만원 미만 상한이 같다" },
         "household": ["couple_single_income", "couple_dual_income", "single_parent"],
         "household_excluded": { "single": "부양자녀가 있는 가구 대상 — 단독가구는 해당 없음(자녀가 있으면 홑벌이·맞벌이·한부모 가구)" },
+        "child_required": { "label": "부양자녀", "none_val": "18세 미만 부양자녀 없음 — 대상 아님", "soft_val": "18세 미만 부양자녀 여부 확인 — 선택 문항에서 '18세 미만 자녀'를 골라 주세요" },
         "flags_all": [],
         "flags_any": [],
-        "manual": ["18세 미만 부양자녀(연간소득금액 100만원 이하)가 있어야 함", "가구원 전체 재산 2.4억원 미만"]
+        "manual": ["18세 미만 부양자녀(연간소득금액 100만원 이하)가 있어야 함", "가구원 전체 재산 2.4억원 미만 — 1.7억원 이상~2.4억원 미만이면 산정액의 50%만 지급"]
       },
       "application": {
         "status": "closing",
-        "status_text": "2025년 귀속분 기한 후 신청 2026-12-01 마감 (D-2)",
+        "status_text": "2025년 귀속분 기한 후 신청 2026-12-01 마감 · 지급 예정 2027-01-15(산정액의 95%)",
         "window": { "start": "2026-05-01", "end": "2026-12-01", "recur": "근로장려금과 동일 일정" },
-        "next_open": null,
+        "next_open": "2027-05-01",
         "channel": "홈택스(PC·모바일), ARS 1544-9944",
         "url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=238977&mi=40397",
         "alt_url": "https://www.gov.kr/portal/service/serviceInfo/105100000001",
@@ -299,10 +312,10 @@
         "job": ["sole_proprietor"],
         "income": null,
         "household": [],
-        "employees": ["0", "1-4", "5-9"],
+        "employees": ["0", "1-4"],
         "flags_all": [],
         "flags_any": [],
-        "manual": ["소상공인기본법상 소상공인(상시근로자 5인 미만, 제조·건설·운수·광업은 10인 미만)", "유흥·전문·금융·보험·부동산업 등 제외업종 아님", "세부 자금별 요건(업력·신용·매출) 확인 필요"]
+        "manual": ["소상공인기본법상 소상공인(상시근로자 5인 미만, 제조·건설·운수·광업은 10인 미만 — 제조업 등은 직원 5~9명도 가능, 업종 확인)", "유흥·전문·금융·보험·부동산업 등 제외업종 아님", "세부 자금별 요건(업력·신용·매출) 확인 필요"]
       },
       "application": {
         "status": "open",
@@ -347,7 +360,7 @@
         "residence": [],
         "age": null,
         "job": ["employee", "sole_proprietor", "freelancer"],
-        "income": null,
+        "income": { "basis": "사업주 본인 종합소득", "max_krw": null, "max_krw_by_job": { "sole_proprietor": 43000000 }, "note": "사업주 본인 종합소득 4,300만원 이상이면 지원 제외(근로자·예술인은 해당 없음)" },
         "household": [],
         "employees": ["1-4", "5-9"],
         "flags_all": [],
@@ -505,7 +518,7 @@
         "residence": [],
         "age": { "min": 15, "max": 69 },
         "job": ["jobseeker", "freelancer", "none", "student"],
-        "income": { "basis": "가구·본인 소득(중위소득 대비)", "max_krw_by_household": { "single": null, "couple_single_income": null, "couple_dual_income": null }, "note": "Ⅰ유형 본인·가구 중위 60% 이하(청년 가구 120%), Ⅱ유형 가구 중위 100% 이하(청년은 소득 무관)" },
+        "income": { "basis": "가구 기준 중위소득 100%(1인 기준 연 3,077만원)", "max_krw_by_household": { "single": null, "couple_single_income": null, "couple_dual_income": null }, "max_krw": 30770000, "note": "Ⅰ유형 본인·가구 중위 60% 이하(청년 가구 120%), Ⅱ유형 가구 중위 100% 이하. 가구원 수가 많으면 상한이 올라가므로 초과 구간은 🟡로 확인" },
         "household": [],
         "flags_all": [],
         "flags_any": [],
@@ -562,8 +575,8 @@
       },
       "application": {
         "status": "closed",
-        "status_text": "1차 가입기간 2026-11-16~11-27 종료. 다음 가입기간은 서민금융진흥원 공지 확인 필요",
-        "window": { "start": "2026-11-16", "end": "2026-11-27", "recur": "회차별 모집" },
+        "status_text": "2차 가입신청(2026-10-07~10-16) 종료 · 신청 통과자의 계좌개설(2026-11-16~11-27)도 종료 · 3차 모집은 2027년 추진(예산 확정 후, 미확정)",
+        "window": { "start": "2026-10-07", "end": "2026-10-16", "recur": "회차별 모집 — 2차 신청 10.7~10.16, 심사 10.19~11.13, 계좌개설 11.16~11.27" },
         "next_open": null,
         "channel": "취급 금융기관 앱(비대면)",
         "url": "https://ylaccount.kinfa.or.kr/main",
@@ -579,10 +592,11 @@
       },
       "source": {
         "org": "서민금융진흥원",
-        "title": "청년미래적금 상품 안내",
-        "url": "https://ylaccount.kinfa.or.kr/main",
-        "checked_at": "2026-11-29",
-        "content_reviewed": true
+        "title": "청년미래적금 상품 안내(가입·계좌개설 기간)",
+        "url": "https://fill4young.kinfa.or.kr/yfs/main",
+        "checked_at": "2026-11-30",
+        "content_reviewed": true,
+        "content_review_note": "2026-11-30 원문 대조: 2차 가입신청 2026-10-07~10-16(금융위 2026-10-15), 가입심사 10-19~11-13, 계좌개설 11-16~11-27. 3차 모집은 2027년 예산 확정 후 추진(미확정). 기존 \"1차 가입기간 11/16~11/27\" 표기는 신청이 아니라 계좌개설 기간을 잘못 옮긴 것."
       },
       "tags": ["청년", "자산형성", "적금", "비과세"]
     },
@@ -654,7 +668,7 @@
         "income": null,
         "household": [],
         "flags_all": ["basic_livelihood"],
-        "flags_any": ["elderly_65plus", "disabled", "pregnant_or_infant", "single_parent", "multi_child"],
+        "flags_any": ["elderly_65plus", "elderly_self", "disabled", "pregnant_or_infant", "single_parent", "multi_child"],
         "manual": ["생계·의료·주거·교육급여 중 하나 이상 수급", "세대원 특성 기준(65세 이상, 7세 이하, 장애인, 임산부, 중증질환자, 한부모, 다자녀 등) 충족"]
       },
       "application": {
@@ -705,6 +719,7 @@
         "household": [],
         "flags_all": [],
         "flags_any": [],
+        "soft": [{ "label": "재학 여부", "val": "대학·대학원 재학생(수업연한 2년 이상)·고1~2는 제외 — 휴학·졸업생·졸업 예정자는 신청 가능", "jobs": ["student"] }],
         "manual": ["공무원·사립학교 교직원, 75세 이상, 월 임금 300만원 이상 대규모기업의 만 45세 미만 근로자 등 제외 대상이 아님", "대학·대학원 재학생(졸업까지 수업연한 2년 이상)·고등학교 1~2학년은 제외", "현재 다른 부처·지자체 훈련비 지원을 중복으로 받고 있지 않음"]
       },
       "application": {
@@ -802,7 +817,7 @@
         "income": null,
         "household": [],
         "flags_all": [],
-        "flags_any": [],
+        "flags_any": ["closed_business"],
         "manual": ["폐업(예정) 소상공인이고 사업 운영기간이 60일 이상", "기폐업자는 폐업일이 2023.1.1 이후", "점포철거비는 유상임차·상업시설 용도여야 함(자가건물·무상임차 불가)", "업종 제한(금융·보험·부동산 등) 아님"]
       },
       "application": {
@@ -856,7 +871,7 @@
       },
       "application": {
         "status": "closing",
-        "status_text": "2026년 발급 2026-11-30 마감 (D-1) — 카드 사용은 12-31까지",
+        "status_text": "2026년 발급 2026-11-30 마감 — 카드 사용은 12-31까지",
         "window": { "start": "2026-02-02", "end": "2026-11-30", "recur": "연 1회(2월~11월 발급)" },
         "next_open": null,
         "channel": "문화누리카드 누리집(mnuri.kr)·모바일 앱·주민센터·ARS 1544-3412",
@@ -896,11 +911,13 @@
       "match": {
         "residence": [],
         "age": null,
-        "job": ["employee", "sole_proprietor", "freelancer"],
+        "job": [],
+        "job_confirm": { "jobs": ["employee", "sole_proprietor", "freelancer"], "label": "하는 일", "val": "지난해 근로·사업소득이 있었는지 확인 — 학생 알바·퇴직자도 과다 납부했으면 신청할 수 있습니다" },
         "income": null,
         "household": [],
         "flags_all": [],
         "flags_any": [],
+        "soft": [{ "label": "환급액", "val": "직장인도 신청할 수 있지만 원천징수영수증의 결정세액이 0원이면 환급액이 없습니다 — 실제 환급 여부 확인" }],
         "manual": ["해당 연도 원천징수영수증 73번 '결정세액'이 0원이면 환급액 없음", "회사가 지급명세서를 제출해야 홈택스에서 조회됨", "과다 납부 사실을 입증할 자료 필요(필요 시 무료 세무 상담 126)"]
       },
       "application": {

@@ -28,6 +28,13 @@ const USAGE_LABELS = {
 
 const VERDICT_RANK = { cancel: 0, review: 1, keep: 2 };
 
+/** 요금 근거 수준 — 카드에 작게 표시해 "공식/보도/직접 입력"을 구분한다. */
+const PRICE_CONFIDENCE_LABELS = {
+  official: '공식 요금',
+  reported: '보도 기준',
+  variable: '직접 입력',
+};
+
 /* ────────────────────────── 공통 유틸 ────────────────────────── */
 
 export function krw(n) {
@@ -113,6 +120,12 @@ export function evaluateItem(item, ans) {
   } else {
     verdict = 'keep';
     reason = `${USAGE_LABELS[usage]} 쓰고 있어 요금만큼 쓰고 있습니다.`;
+  }
+
+  // 청구액 직접 입력(변동 요금) 항목은 "구독을 쓴다/안 쓴다" 대신 청구 내역 확인을 안내한다.
+  // (Ru 검토 2-1: 금액 질문에 사용 빈도 선택지를 붙여 생기던 혼동을 정리)
+  if (!storeCheck && item.price.kind === 'variable' && monthly > 0 && verdict !== 'cancel') {
+    reason = `이번 달 ${krw(monthly)}이 청구됐습니다. 내역에서 모르는 결제처가 있는지 확인하고, 안 쓰는 결제는 원천차단하세요.`;
   }
 
   // 더 싼 요금제 제안 (해지 대상이 아닐 때만)
@@ -515,7 +528,6 @@ export function createApp(env = {}) {
     const evaluation = evaluateAll(state.data, state.answers);
     state.evaluation = evaluation;
     const t = evaluation.totals;
-
     const headline = $('#totalMonthly');
     if (headline) headline.textContent = krw(t.cancelMonthly);
     const inline = $('#totalMonthlyInline');
@@ -537,6 +549,7 @@ export function createApp(env = {}) {
     if (meta) meta.textContent = `고른 항목 ${t.selected}개 · 월 구독료 합계 ${krw(t.monthlyTotal)} · ${state.shared ? '공유받은 결과' : '내 결과'}`;
 
     renderExtras(evaluation);
+    const bundleHints = bundleHintsOf(evaluation);
 
     const groups = $('#resultGroups');
     if (!groups) return;
@@ -554,12 +567,26 @@ export function createApp(env = {}) {
         <section class="group group-${v}" aria-labelledby="g-${v}">
           <h2 id="g-${v}">${titles[v]} <span class="num">${list.length}</span></h2>
           <p class="muted small">${subs[v]}</p>
-          <div class="cards">${list.map((ev) => cardHtml(ev)).join('')}</div>
+          <div class="cards">${list.map((ev) => cardHtml(ev, bundleHints[ev.id])).join('')}</div>
         </section>`;
     }).join('');
 
     bindCards();
     renderChecklist();
+  }
+
+  /** 같은 항목에 여러 번들이 걸리면 절감이 가장 큰 것 하나만 카드에 보여 준다. */
+  function bundleHintsOf(evaluation) {
+    const out = {};
+    for (const b of evaluation.bundles) {
+      for (const id of b.requires) {
+        const saving = b.saving_monthly || 0;
+        if (!out[id] || saving > out[id].saving) {
+          out[id] = { id: b.id, name: b.name, saving, regular: b.regular_monthly, bundle: b.bundle_monthly };
+        }
+      }
+    }
+    return out;
   }
 
   function renderExtras(evaluation) {
@@ -584,24 +611,34 @@ export function createApp(env = {}) {
           <p class="small"><a href="${esc(b.url)}" target="_blank" rel="noopener noreferrer">공식 안내 보기</a> · ${esc(b.source)}</p>
         </article>`).join(''));
     }
+    const bundleNote = evaluation.bundles.length
+      ? `<p class="muted small extras-note">번들·중복 절감은 위 ‘지금 끊으면’ 합계에 넣지 않았습니다.</p>`
+      : '';
     box.innerHTML = parts.length
-      ? `<h2 class="extras-title">같이 보면 좋은 조합</h2>${parts.join('')}`
+      ? `<h2 class="extras-title">같이 보면 좋은 조합</h2>${bundleNote}${parts.join('')}`
       : '';
     box.hidden = parts.length === 0;
   }
 
-  function cardHtml(ev) {
+  function cardHtml(ev, bundleHint) {
     const it = ev.item;
     const m = it.manage;
     const chip = ev.verdict === 'cancel' ? '🔴 해지 추천' : ev.verdict === 'review' ? '🟡 점검 필요' : '🟢 유지';
+    // 절감액은 세 종류(해지·다운그레이드·번들)를 한 줄씩 구분하고, 합계 포함 여부를 명시한다.
     const saving = ev.verdict === 'cancel' && ev.monthly > 0
-      ? `<p class="saving">끊으면 월 <b>${krw(ev.monthly)}</b> · 1년 <b>${krw(ev.monthly * 12)}</b> 절감</p>`
+      ? `<p class="saving">끊으면 월 <b>${krw(ev.monthly)}</b> · 1년 <b>${krw(ev.monthly * 12)}</b> 절감 <span class="muted small">(합계 포함)</span></p>`
       : ev.verdict === 'review' && ev.monthly > 0
-        ? `<p class="saving">해지하면 월 <b>${krw(ev.monthly)}</b> 절감 후보</p>`
+        ? `<p class="saving">해지하면 월 <b>${krw(ev.monthly)}</b> 절감 후보 <span class="muted small">(합계 미포함)</span></p>`
         : '';
-    const downgrade = ev.downgrade
-      ? `<p class="tip">↓ ‘${esc(ev.downgrade.plan.name)}’로 내리면 월 <b>${krw(ev.downgrade.saving)}</b> 절감</p>`
+    const bundle = bundleHint
+      ? `<p class="tip">↳ ‘${esc(bundleHint.name)}’ 번들로 옮기면 월 <b>${krw(bundleHint.saving)}</b> 절감 후보 (${krw(bundleHint.regular)} → ${krw(bundleHint.bundle)}, 합계 미포함)</p>`
       : '';
+    // 번들로 옮길 수 있는 항목이면 다운그레이드 제안을 따로 내지 않아 숫자가 서로 어긋나지 않게 한다.
+    const downgrade = ev.downgrade && !bundleHint
+      ? `<p class="tip">↓ ‘${esc(ev.downgrade.plan.name)}’로 내리면 월 <b>${krw(ev.downgrade.saving)}</b> 절감 (합계 미포함)</p>`
+      : '';
+    const confidence = PRICE_CONFIDENCE_LABELS[it.price_confidence] || '요금 확인';
+    const checkedAt = it.sources && it.sources[0] ? it.sources[0].checked_at : '';
     const payday = Number(state.paydays[ev.id]) || '';
     const link = m.url
       ? `<a class="btn btn-sm btn-quiet" href="${esc(m.url)}" target="_blank" rel="noopener noreferrer">공식 해지·관리 페이지</a>`
@@ -612,11 +649,13 @@ export function createApp(env = {}) {
           <div>
             <span class="chip-verdict">${chip}</span>
             <h3>${esc(it.name)} <span class="muted small">${esc(ev.plan.name)}</span></h3>
+            <p class="price-evidence small"><span class="price-chip">${esc(confidence)}</span><span class="muted"> 확인 ${esc(checkedAt)}</span></p>
           </div>
           <p class="card-price">${ev.monthly > 0 ? krw(ev.monthly) + '<span class="muted small">/월</span>' : '<span class="muted small">금액 확인</span>'}</p>
         </header>
         <p class="card-reason">${esc(ev.reason)}</p>
         ${saving}
+        ${bundle}
         ${downgrade}
         <details class="card-more">
           <summary>해지 경로와 주의사항</summary>
@@ -636,7 +675,7 @@ export function createApp(env = {}) {
           <label class="payday-label">결제일
             <select class="select select-sm" data-payday="${esc(ev.id)}">
               <option value="">모름</option>
-              ${Array.from({ length: 28 }, (_, i) => i + 1).map((d) => `<option value="${d}" ${Number(payday) === d ? 'selected' : ''}>${d}일</option>`).join('')}
+              ${Array.from({ length: 31 }, (_, i) => i + 1).map((d) => `<option value="${d}" ${Number(payday) === d ? 'selected' : ''}>${d}일</option>`).join('')}
             </select>
           </label>
           ${link}
@@ -907,10 +946,30 @@ export function createApp(env = {}) {
     if (b) b.textContent = krw(maxSum);
     const c = $('#statMin');
     if (c) c.textContent = krw(minSum);
-    const d = $('#dataDate');
-    if (d) d.textContent = `데이터 기준일 ${state.data.checked_at}`;
+    // "20개 항목 공식 요금"이라고 단정하지 않고, 근거 수준을 세어 보여 준다.
+    const byConf = items.reduce((acc, i) => {
+      const k = i.price_confidence || 'variable';
+      acc[k] = (acc[k] || 0) + 1;
+      return acc;
+    }, {});
+    const hero = $('#heroPriceNote');
+    if (hero) hero.textContent = `${items.length}개 항목 공개 요금`;
+    const priceNote = $('#statPriceNote');
+    if (priceNote) {
+      priceNote.textContent = `합계는 ${items.length}개 항목의 공개 요금(공식 ${byConf.official || 0}개 · 보도 기준 ${byConf.reported || 0}개 · 직접 입력 ${byConf.variable || 0}개)을 더한 값입니다. 실제 사용자의 평균이 아니라 ‘이만큼 겹쳐 쓰면 이만큼 나간다’는 계산 예시입니다.`;
+    }
+    const statDate = $('#dataDate');
+    if (statDate) statDate.textContent = `데이터 기준일 ${state.data.checked_at}`;
     const f = $('#footerDataDate');
     if (f) f.textContent = state.data.checked_at;
+    const feedback = $('#feedbackLink');
+    const feedbackUrl = state.data.feedback && state.data.feedback.url;
+    if (feedback && feedbackUrl) {
+      feedback.href = feedbackUrl;
+      feedback.hidden = false;
+      feedback.rel = 'noopener noreferrer';
+      feedback.target = '_blank';
+    }
   }
 
   bind();

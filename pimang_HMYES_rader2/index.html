@@ -49,7 +49,7 @@
         <button type="button" class="btn btn-primary btn-lg" id="startBtn">1분 체크 시작</button>
       </div>
       <ul class="hero-points">
-        <li><span aria-hidden="true">✓</span> 20개 항목 공식 요금</li>
+        <li><span aria-hidden="true">✓</span> <span id="heroPriceNote">20개 항목 공개 요금</span></li>
         <li><span aria-hidden="true">✓</span> 공식 해지 경로 링크</li>
         <li><span aria-hidden="true">✓</span> 결제일 3일 전 알림(.ics)</li>
       </ul>
@@ -65,7 +65,7 @@
         <li><b id="statMin">–</b><span>가장 싼 조합 월 합계</span></li>
         <li><b id="statMax">–</b><span>가장 비싼 조합 월 합계</span></li>
       </ul>
-      <p class="muted small">합계는 아래 20개 항목의 공식 요금을 더한 값입니다. 실제 사용자의 평균이 아니라, ‘이만큼 겹쳐 쓰면 이만큼 나간다’는 계산 예시입니다.</p>
+      <p class="muted small" id="statPriceNote">합계는 아래 항목의 공개 요금을 더한 값입니다. 실제 사용자의 평균이 아니라, ‘이만큼 겹쳐 쓰면 이만큼 나간다’는 계산 예시입니다.</p>
     </section>
 
     <section class="panel how-panel" aria-labelledby="howTitle">
@@ -134,7 +134,8 @@
         <button type="button" class="btn btn-sm btn-quiet" id="shareBtn">결과 링크 복사</button>
         <button type="button" class="btn btn-sm btn-quiet" id="restartBtn">다시 체크</button>
       </div>
-      <p class="muted small">결제일을 넣은 항목은 결제 3일 전 저녁 알림으로 저장됩니다. 결제일을 모르면 말일 반복 점검 알림 1건이 담깁니다.</p>
+      <p class="muted small" id="shareNote">결과 링크에는 고른 구독과 사용 빈도가 담깁니다. 카드·이름·연락처는 담기지 않습니다.</p>
+      <p class="muted small">결제일을 넣은 항목은 결제 3일 전 저녁 알림으로 저장됩니다. 결제일을 모르면 말일 반복 점검 알림 1건이 담깁니다. 29~31일 결제는 그 달 마지막 날로 계산합니다.</p>
     </div>
 
     <div id="extras" class="extras" hidden></div>
@@ -176,6 +177,7 @@
     </p>
     <p class="legal small">
       데이터·수정 제안: 시드 <code>subscriptions.seed.json</code> · 검증기 <code>validate_subscriptions.py</code>
+      · <a id="feedbackLink" href="#" hidden>정보 오류 제보</a>
     </p>
   </div>
 </footer>

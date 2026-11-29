@@ -365,6 +365,13 @@ main { padding: 16px 0 40px; }
 .card-review .chip-verdict { background: var(--review-bg); border-color: var(--review-line); color: var(--review); }
 .card-keep .chip-verdict { background: var(--keep-bg); border-color: var(--keep-line); color: var(--keep); }
 .card-price { flex: 0 0 auto; margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* 요금 근거 수준(공식·보도·직접 입력) — 카드마다 작게 표시 */
+.price-evidence { margin: .35em 0 0; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.price-chip {
+  display: inline-block; font-size: .68rem; font-weight: 700; padding: 2px 7px;
+  border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); color: var(--text-2);
+}
+.extras-note { margin: 0 0 .6em; }
 .card-reason { font-size: .84rem; color: var(--text-2); margin: .5em 0 .4em; }
 .saving {
   font-size: .86rem; margin: 0 0 .3em; font-variant-numeric: tabular-nums;

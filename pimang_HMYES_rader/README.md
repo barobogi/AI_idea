@@ -22,7 +22,7 @@ https://barobogi.github.io/AI_idea/pimang_HMYES_rader/
 | `index.html` | 랜딩·진단·결과 3개 뷰(결과 화면 `해당 항목`/`해당 없음` 탭), 체크리스트 드로어, 법적 고지 |
 | `styles.css` | 모바일 우선(360px) 카드형 UI, 다크모드, 인쇄 스타일 |
 | `app.js` | 데이터 로드 · 매칭 룰 엔진 · 정렬 · 결과 탭 · 카드 렌더 · 공유 URL · 체크리스트 · .ics |
-| `benefits.seed.json` | 콘텐츠 데이터(스키마 v1.0, 2026-11-29 시드 19건) |
+| `benefits.seed.json` | 콘텐츠 데이터(스키마 v1.0, 2026-11-30 기준 시드 19건) |
 | `README.md` | 이 안내 |
 
 ## 원본 관리 위치
@@ -35,14 +35,15 @@ https://barobogi.github.io/AI_idea/pimang_HMYES_rader/
 - 2026-11-29 지역 문항 선택지 오류 수정(아래 표의 `app.js` 값이 수정본). 같은 수정을 원본 `HMYES/app.js`에도 반영했습니다.
 - 2026-11-29 후속 개선 3건(자녀장려금 단독가구 ⚪, 근로자 휴가지원사업·두루누리 대상 직종, 종료·마감 사업 🟢 제외) 반영 — `app.js`·`benefits.seed.json` 갱신, 같은 수정을 원본 `HMYES/`에도 넣었습니다. 근거·검증은 원본 `HMYES/patch_notes_2026-11-29_improvements.md`.
 - 2026-11-29 결과 화면을 `해당 항목`(🟢+🟡) / `해당 없음`(⚪) **2개 탭**으로 분리했습니다(기본 탭 `해당 항목`, ⚪는 `해당 없음` 탭에서만). 상단 요약 칩(🟢/🟡/⚪)을 누르면 해당 탭으로 이동합니다. `index.html`·`styles.css`·`app.js` 갱신 — 기록은 원본 `HMYES/patch_notes_2026-11-29_result_tabs.md`.
+- 2026-11-30 Ru(실사용자) 검토 반영: 근로·자녀장려금 기한 후 신청 95%(5% 감액)·2027-01-15 지급·재산 1.7억~2.4억 50% 구간, 청년미래적금 신청/계좌개설 기간 분리, D-day 하드코딩 제거, 문항 수 자동 계산, 선택 문항 "해당 없음" 추가, 지역 문항 제거(결과에 영향 없음), 🟢 과다 판정(개인사업자·자녀장려금·경정청구) 정리. `index.html`·`app.js`·`benefits.seed.json` 갱신 — 상세는 원본 `HMYES/README.md` 2026-11-30 절.
 - 4개 파일은 원본 `HMYES/`와 바이트 단위로 동일합니다(아래 sha256으로 확인 가능).
 
-| 파일 | sha256 (2026-11-29 동기화 기준) |
+| 파일 | sha256 (2026-11-30 동기화 기준) |
 |---|---|
-| `index.html` | `ee19fccb9d51dc904fc05d95546cd3199e8c1e755c45dece8b9e3903499a2b94` |
+| `index.html` | `d9b2e6f680d290ae2e1b09332f68c799dc29b7c3b5810bef3531cc6c25403403` |
 | `styles.css` | `263f6c972a6d13c9edf06490df02e1b13da29c19b432326446d411d26f65356a` |
-| `app.js` | `8f025bb9b0256b32a06563ddd5f3a29e976ab6d06071c3d318fa79e80997795f` |
-| `benefits.seed.json` | `58ee80baedf1b095fe24383a6bbbcd7e9d037f5585c0d1e7da58347891f1333a` |
+| `app.js` | `1818f19310832859baa453505fd6aab02910a2a0513f3a2af26523ef9e275017` |
+| `benefits.seed.json` | `8a9733efd906d5266aba4884e98545a7de5517b5845454b5001326ce18ff9f0a` |
 
 ## 갱신 방법
 

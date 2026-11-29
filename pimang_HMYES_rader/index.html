@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>지원금 레이더 — 1분 자가진단 | 놓치기 쉬운 지원금·환급금</title>
-<meta name="description" content="6문항 1분. 내 조건에 맞는 지원금·환급금을 마감 임박순으로 보여주고, 공식 신청처 링크와 체크리스트까지 붙여주는 무료 정보 서비스입니다. 정부 서비스가 아닙니다.">
+<meta name="description" content="필수 5문항·선택 1문항, 약 1분. 내 조건에 맞는 지원금·환급금을 마감 임박순으로 보여주고, 공식 신청처 링크와 체크리스트까지 붙여주는 무료 정보 서비스입니다. 정부 서비스가 아닙니다.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#0f766e">
 <link rel="stylesheet" href="styles.css">
@@ -41,7 +41,7 @@
     <div class="hero">
       <p class="eyebrow">놓치기 쉬운 지원금·환급금 레이더</p>
       <h1 id="landingTitle">내가 받을 수 있는데<br>모르고 지나가는 돈</h1>
-      <p class="hero-sub">6문항, 1분. 로그인 없이 내 조건으로 정리해 드립니다. 답변은 브라우저 밖으로 나가지 않습니다.</p>
+      <p class="hero-sub"><span id="heroQuestionSummary">필수 5문항 + 선택 1문항</span>, 약 1분. 로그인 없이 내 조건으로 정리해 드립니다. 답변은 브라우저 밖으로 나가지 않습니다.</p>
       <div class="hero-actions">
         <button type="button" class="btn btn-primary btn-lg" id="startBtn">1분 자가진단 시작</button>
         <button type="button" class="btn btn-quiet" id="browseBtn">진단 없이 전체 목록 보기</button>
@@ -69,7 +69,7 @@
     <section class="panel how-panel" aria-labelledby="howTitle">
       <h2 id="howTitle">이렇게 동작합니다</h2>
       <ol class="steps3">
-        <li><strong>6문항</strong><span>지역·나이·하는 일·소득·가구·주거만 묻습니다. 주소·이름·연락처는 받지 않습니다.</span></li>
+        <li><strong id="howCount">필수 5문항</strong><span>나이·하는 일·소득·가구·주거만 묻습니다. 선택 문항 1개는 건너뛰어도 됩니다. 주소·이름·연락처는 받지 않습니다.</span></li>
         <li><strong>3분류 결과</strong><span>🟢 받을 가능성 높음 / 🟡 조건 확인 필요 / ⚪ 해당 없음(이유 표시)으로 나눠 보여 드립니다.</span></li>
         <li><strong>공식 신청처로</strong><span>신청은 각 기관에서 직접 합니다. 저희는 공식 링크와 준비물만 정리합니다.</span></li>
       </ol>
@@ -81,7 +81,7 @@
     <h2 id="quizTitle" class="sr-only">1분 자가진단</h2>
     <div class="quiz-top">
       <button type="button" class="link-btn" id="quizExit">← 그만두기</button>
-      <p class="quiz-progress-text" id="quizProgressText">6문항 중 1번째 · 약 60초 남음</p>
+      <p class="quiz-progress-text" id="quizProgressText">문항을 준비하는 중…</p>
     </div>
     <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
       <span class="progress-fill" id="progressFill"></span>
@@ -123,6 +123,7 @@
         <button type="button" class="btn btn-quiet btn-sm" id="shareBtn">결과 링크 복사</button>
         <button type="button" class="btn btn-quiet btn-sm" id="restartBtn">다시 진단</button>
       </div>
+      <p class="muted small" id="shareNote">결과 링크에는 나이대·소득 구간·가구 형태가 담깁니다. 이름·연락처는 담기지 않습니다.</p>
     </div>
 
     <div class="result-tabs" id="resultTabs" hidden></div>
@@ -167,6 +168,7 @@
     </p>
     <p class="legal small">
       데이터·수정 제안: 이 저장소의 <code>HMYES/benefits.seed.json</code> · 검증기 <code>HMYES/validate_benefits.py</code>
+      · <a id="feedbackLink" href="#" hidden>정보 오류 제보</a>
     </p>
   </div>
 </footer>
