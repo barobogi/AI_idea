@@ -65,25 +65,50 @@ const AGE_LABELS = {
   '70+': '만 70세 이상',
 };
 
+/*
+ * 선택 문항(플래그) 코드.
+ *  - '한부모'는 가구 형태 문항에서 이미 묻는다. 같은 것을 두 번 묻던 문제(Ru 재검토 N6)를 없애기 위해
+ *    선택 문항에서는 빼고, 판정할 때 household=single_parent를 한부모 플래그로 자동 반영한다(flagSet).
+ *  - '임신·7세 이하 자녀'를 하나로 묶으면 임신만 한 사람도 자녀가 있는 것으로 처리된다(Ru 재검토 N2).
+ *    임신과 7세 이하 자녀를 나눠 부양자녀 판정에 쓰는 것은 실제 자녀뿐이다.
+ */
 const FLAG_LABELS = {
   basic_livelihood: '기초생활수급자',
   near_poor: '차상위계층',
   disabled: '장애인',
-  single_parent: '한부모',
   multi_child: '다자녀',
   child_under_18: '18세 미만 자녀',
+  infant_under_7: '7세 이하 자녀',
+  pregnant: '임신 중',
   elderly_65plus: '65세 이상 부모 동거',
   elderly_self: '만 65세 이상(본인)',
   low_credit: '저신용·연체',
   closed_business: '폐업 경험',
   artist: '예술인',
   no_home: '무주택',
-  pregnant_or_infant: '임신·7세 이하 자녀',
   none_of_above: '해당 없음(위 항목 모두 아님)',
 };
 
-/** '이미 있는 자녀'를 뜻하는 선택 문항 코드 — 18세 미만 자녀·다자녀·임신·영유아. */
-export const CHILD_FLAGS = ['child_under_18', 'multi_child', 'pregnant_or_infant'];
+/** 가구 형태에서 이미 답한 값을 플래그로 옮겨 쓰는 코드(중복 문항 방지). */
+const FLAG_FROM_HOUSEHOLD = { single_parent: 'single_parent' };
+
+/** 선택 문항에 없지만 가구 형태에서 자동으로 넘어오는 플래그 코드 — 테스트·검증기가 참고한다. */
+export const HOUSEHOLD_FLAG_CODES = Object.keys(FLAG_FROM_HOUSEHOLD);
+
+/** 화면 표시용 플래그 이름 — 가구 형태에서 오는 한부모도 이름이 나오게 한다. */
+const FLAG_DISPLAY_LABELS = { ...FLAG_LABELS, single_parent: HOUSEHOLD_LABELS.single_parent };
+
+function flagLabel(code) {
+  return FLAG_DISPLAY_LABELS[code] || code;
+}
+
+/** 이전 공유 링크의 플래그 코드 → 지금 코드. (링크가 깨지지 않게 복원 시에만 쓴다) */
+export const LEGACY_FLAG_ALIASES = {
+  pregnant_or_infant: ['pregnant', 'infant_under_7'],
+};
+
+/** '이미 있는 자녀'를 뜻하는 선택 문항 코드 — 18세 미만 자녀·다자녀·7세 이하 자녀. 임신은 자녀가 아니다. */
+export const CHILD_FLAGS = ['child_under_18', 'multi_child', 'infant_under_7'];
 
 const CATEGORY_LABELS = {
   refund: '환급',
@@ -170,7 +195,7 @@ export const QUESTIONS = [
   {
     key: 'flags',
     title: '해당되는 것을 모두 골라 주세요',
-    hint: '선택 문항입니다. 건너뛰면 "모르는 것"으로 두고 조건 확인(🟡)으로 보여 드리고, 고르면 결과가 더 정확해집니다. 해당이 없으면 맨 아래 "해당 없음"을 골라 주세요.',
+    hint: '선택 문항입니다. 건너뛰면 "모르는 것"으로 두고 조건 확인(🟡)으로 보여 드리고, 고르면 결과가 더 정확해집니다. 해당이 없으면 맨 아래 "해당 없음"을 골라 주세요. (한부모는 앞의 가구 형태에서 고르면 자동 반영됩니다)',
     type: 'checkbox',
     required: false,
     options: Object.keys(FLAG_LABELS).map((v) => ({ value: v, label: FLAG_LABELS[v] })),
@@ -269,6 +294,29 @@ function ageText(min, max) {
 /* ────────────────────────── 매칭 엔진 ────────────────────────── */
 
 /**
+ * 판정에 쓰는 플래그 집합.
+ *  - 답하지 않았으면(건너뜀) null — "모름"과 "해당 없음"을 구분한다.
+ *  - 가구 형태에서 고른 한부모는 한부모 플래그로 자동 반영한다(선택 문항에서 되묻지 않으므로).
+ *  - 이전 공유 링크의 '임신·7세 이하 자녀'는 임신과 7세 이하 자녀로 나눠 복원한다.
+ */
+export function flagSet(answers) {
+  const a = answers || {};
+  if (!Array.isArray(a.flags)) return null;
+  const set = new Set(a.flags.filter((f) => f && f !== 'none_of_above'));
+  for (const f of [...set]) {
+    const alias = LEGACY_FLAG_ALIASES[f];
+    if (alias) {
+      set.delete(f);
+      alias.forEach((x) => set.add(x));
+    }
+  }
+  for (const [hh, flag] of Object.entries(FLAG_FROM_HOUSEHOLD)) {
+    if (a.household === hh) set.add(flag);
+  }
+  return set;
+}
+
+/**
  * '지금은 신청할 수 없는 상태'인지 판단해 ⚪ 사유 줄로 돌려준다.
  *  - application.status: "closed"(종료·마감)는 그대로 마감
  *  - status: "closing"이어도 종료일이 지났으면 마감으로 본다(데이터 갱신 전 기간에도 🟢 오분류를 막는다)
@@ -353,16 +401,32 @@ export function evaluateItem(item, answers, today = todayKst()) {
   }
 
   // 직원 수(개인사업자에게만 물었으므로 그 외 직업은 판정에서 제외)
+  //  employees_confirm.values에 있는 구간은 업종에 따라 대상이 갈리므로 ⚪로 막지 않고 🟡로 남긴다.
+  const employeeUncertain =
+    m.employees_confirm && Array.isArray(m.employees_confirm.values) ? m.employees_confirm.values : [];
   if (Array.isArray(m.employees) && m.employees.length && a.job === 'sole_proprietor') {
     if (!a.employees) {
       soft.push({ label: '직원 수', val: `${m.employees.map((e) => EMPLOYEE_LABELS[e] || e).join('·')} 사업장 대상 — 직원 수 확인 필요` });
-    } else if (!m.employees.includes(a.employees)) {
+    } else if (!m.employees.includes(a.employees) && !employeeUncertain.includes(a.employees)) {
       hard.push({
         label: '직원 수',
         val: `${EMPLOYEE_LABELS[a.employees] || a.employees} — ${m.employees.map((e) => EMPLOYEE_LABELS[e] || e).join('·')} 사업장 대상`,
       });
     } else {
       ok.push({ label: '직원 수', val: EMPLOYEE_LABELS[a.employees] || a.employees });
+    }
+  }
+
+  // 직원 수(확인) — 업종에 따라 경계값이 달라 하드 제외하면 안 되는 구간(예: 제조업의 5~9명).
+  //  ⚪로 막으면 카드의 '직접 확인' 문구와 어긋나므로 🟡 확인 사유로 남긴다(Ru 재검토 N5).
+  if (m.employees_confirm && typeof m.employees_confirm === 'object' && a.job === 'sole_proprietor') {
+    const ec = m.employees_confirm;
+    const vals = employeeUncertain;
+    const label = ec.label || '직원 수';
+    if (!a.employees) {
+      soft.push({ label, val: ec.missing_val || ec.val || '직원 수 확인 필요' });
+    } else if (vals.includes(a.employees)) {
+      soft.push({ label, val: ec.val || '직원 수 기준 확인 필요' });
     }
   }
 
@@ -379,49 +443,55 @@ export function evaluateItem(item, answers, today = todayKst()) {
   }
 
   // 필수 플래그
+  const flagset = flagSet(a);
   if (Array.isArray(m.flags_all) && m.flags_all.length) {
-    const flags = a.flags;
-    if (!Array.isArray(flags)) {
-      soft.push({ label: '자격 조건', val: `${m.flags_all.map((f) => FLAG_LABELS[f] || f).join('·')} 여부 확인 필요` });
-    } else if (!m.flags_all.every((f) => flags.includes(f))) {
-      const missing = m.flags_all.filter((f) => !flags.includes(f));
-      hard.push({ label: '자격 조건', val: `${missing.map((f) => FLAG_LABELS[f] || f).join('·')} 아님 — 대상 아님` });
+    if (!flagset) {
+      soft.push({ label: '자격 조건', val: `${m.flags_all.map((f) => flagLabel(f)).join('·')} 여부 확인 필요` });
+    } else if (!m.flags_all.every((f) => flagset.has(f))) {
+      const missing = m.flags_all.filter((f) => !flagset.has(f));
+      hard.push({ label: '자격 조건', val: `${missing.map((f) => flagLabel(f)).join('·')} 아님 — 대상 아님` });
     } else {
-      ok.push({ label: '자격 조건', val: m.flags_all.map((f) => FLAG_LABELS[f] || f).join('·') });
+      ok.push({ label: '자격 조건', val: m.flags_all.map((f) => flagLabel(f)).join('·') });
     }
   }
 
   // 택1 플래그
   if (Array.isArray(m.flags_any) && m.flags_any.length) {
-    const flags = a.flags;
-    if (!Array.isArray(flags)) {
-      soft.push({ label: '자격 조건', val: `${m.flags_any.map((f) => FLAG_LABELS[f] || f).join(' / ')} 중 하나인지 확인 필요` });
-    } else if (!m.flags_any.some((f) => flags.includes(f))) {
+    if (!flagset) {
+      soft.push({ label: '자격 조건', val: `${m.flags_any.map((f) => flagLabel(f)).join(' / ')} 중 하나인지 확인 필요` });
+    } else if (!m.flags_any.some((f) => flagset.has(f))) {
       hard.push({
         label: '자격 조건',
-        val: `${m.flags_any.map((f) => FLAG_LABELS[f] || f).join(' / ')} 중 해당 없음 — 대상 아님`,
+        val: `${m.flags_any.map((f) => flagLabel(f)).join(' / ')} 중 해당 없음 — 대상 아님`,
       });
     } else {
-      const hit = m.flags_any.filter((f) => flags.includes(f));
-      ok.push({ label: '자격 조건', val: hit.map((f) => FLAG_LABELS[f] || f).join('·') });
+      const hit = m.flags_any.filter((f) => flagset.has(f));
+      ok.push({ label: '자격 조건', val: hit.map((f) => flagLabel(f)).join('·') });
     }
   }
 
-  // 부양자녀 요건(자녀장려금) — 선택 문항 미응답과 "자녀 없음"을 구분한다
+  // 부양자녀 요건(자녀장려금) — 선택 문항 미응답과 "자녀 없음"을 구분한다.
+  //  한부모 가구라는 사실만으로 🟢을 주지 않는다(Ru 재검토 N1: 한부모 + 해당 없음 → 자녀장려금 🟢 버그).
+  //  🟢은 '18세 미만 자녀·다자녀·7세 이하 자녀'를 실제로 골랐을 때만, 임신만이면 🟡, 둘 다 아니면 ⚪.
   if (m.child_required && typeof m.child_required === 'object') {
     const label = m.child_required.label || '부양자녀';
-    const impliedByHousehold = a.household === 'single_parent';
-    const flags = a.flags;
-    if (impliedByHousehold) {
-      ok.push({ label, val: '한부모 가구 — 부양자녀 기준 확인' });
-    } else if (Array.isArray(flags)) {
-      if (flags.some((f) => CHILD_FLAGS.includes(f))) {
-        ok.push({ label, val: '18세 미만 자녀 있음' });
-      } else {
-        hard.push({ label, val: m.child_required.none_val || '18세 미만 부양자녀 없음 — 대상 아님' });
-      }
+    const cr = m.child_required;
+    const flags = Array.isArray(a.flags) ? a.flags : null;
+    const hasChild = !!flagset && CHILD_FLAGS.some((f) => flagset.has(f));
+    const pregnantOnly = !!flagset && flagset.has('pregnant') && !hasChild;
+    if (hasChild) {
+      ok.push({ label, val: cr.child_val || '18세 미만 자녀 있음' });
+    } else if (flags && flags.length === 0) {
+      hard.push({ label, val: cr.none_val || '18세 미만 부양자녀 없음 — 대상 아님' });
+    } else if (pregnantOnly) {
+      soft.push({ label, val: cr.pregnant_val || '임신 중 — 부양자녀는 출생 후 확인(출생하면 신청할 수 있습니다)' });
+    } else if (flags && flags.includes('single_parent')) {
+      // 이전 공유 링크: 선택 문항에 한부모만 있던 답 — 자녀 여부는 확인 필요로 남긴다
+      soft.push({ label, val: cr.soft_val || '18세 미만 부양자녀 여부 확인' });
+    } else if (flags) {
+      hard.push({ label, val: cr.none_val || '18세 미만 부양자녀 없음 — 대상 아님' });
     } else {
-      soft.push({ label, val: m.child_required.soft_val || '18세 미만 부양자녀 여부 확인(선택 문항 미응답)' });
+      soft.push({ label, val: cr.soft_val || '18세 미만 부양자녀 여부 확인(선택 문항 미응답)' });
     }
   }
 
@@ -723,6 +793,8 @@ export function renderGroups(evaluated, opts = {}) {
   const mode = opts.sort || 'deadline';
   const today = opts.today;
   const groups = opts.groups || ['match', 'check', 'excluded'];
+  // 🟢이 0건이어도 "받을 게 없다"로 읽히지 않게 🟡 그룹 안내를 바꾼다(Ru 재검토 N10).
+  const hasMatch = evaluated.some((e) => e.verdict === 'match');
   let html = '';
   for (const key of groups) {
     const rows = evaluated.filter((e) => (opts.browse ? true : e.verdict === key));
@@ -730,8 +802,11 @@ export function renderGroups(evaluated, opts = {}) {
     const list = sortResults(rows.map((r) => r.item), mode);
     const byId = new Map(rows.map((r) => [r.item.id, r]));
     const meta = GROUP_META[key];
+    const desc = key === 'check' && !hasMatch && !opts.browse
+      ? '하나만 확인하면 받을 수 있습니다 — 🟢 항목이 없어도 아래에서 확인해 보세요'
+      : meta.desc;
     html += `<section class="group" data-group="${key}">
-  <div class="group-head"><h2>${meta.icon} ${meta.title} <span class="num">${list.length}</span>건</h2><span class="desc">${meta.desc}</span></div>
+  <div class="group-head"><h2>${meta.icon} ${meta.title} <span class="num">${list.length}</span>건</h2><span class="desc">${desc}</span></div>
   <div class="card-list">${list.map((item) => cardHtml(item, byByIdItem(byId, item), { today, altOf: opts.altOf })).join('')}</div>
 </section>`;
     if (opts.browse) break; // browse 모드에서는 그룹을 하나만 그린다
@@ -809,7 +884,8 @@ export function parseHash(hash, data) {
   const rawFlags = p.get('flags');
   if (rawFlags != null) {
     const allowed = codes.flags || [];
-    answers.flags = rawFlags.split(',').filter((f) => f && allowed.includes(f));
+    const legacy = Object.keys(LEGACY_FLAG_ALIASES);
+    answers.flags = rawFlags.split(',').filter((f) => f && (allowed.includes(f) || legacy.includes(f)));
   } else if (p.has('flags')) {
     answers.flags = [];
   }

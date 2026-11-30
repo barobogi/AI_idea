@@ -19,7 +19,8 @@
     "match.income.max_krw_by_household": "가구형태별 소득 상한(원). 0원 같은 자리표시자를 쓰지 말고, 대상이 아닌 가구는 match.household_excluded로 적는다",
     "match.manual": "기계 판정 불가 → 결과 카드에 '직접 확인 필요' 문구로 노출",
     "match.job_confirm": "{\"jobs\": [...], \"label\": \"하는 일\", \"val\": \"...\"} — 지금 하는 일이 목록에 없어도 지난해 소득이 있으면 대상일 수 있는 제도(예: 학생·주부의 근로장려금). 목록에 있으면 통과, 없으면 🟡 확인 사유로 보인다",
-    "match.child_required": "{\"label\": \"부양자녀\", \"none_val\": \"...\", \"soft_val\": \"...\"} — 18세 미만 부양자녀 요건. 한부모 가구이거나 선택 문항에 18세 미만 자녀·다자녀·임신·영유아가 있으면 충족, 선택 문항에서 \"해당 없음\"을 골랐으면 ⚪, 건너뛰었으면 🟡",
+    "match.child_required": "{\"label\": \"부양자녀\", \"child_val\": \"...\", \"none_val\": \"...\", \"soft_val\": \"...\", \"pregnant_val\": \"...\"} — 18세 미만 부양자녀 요건. 선택 문항에서 18세 미만 자녀·다자녀·7세 이하 자녀를 골랐을 때만 🟢, 임신만이면 🟡, \"해당 없음\"이면 ⚪, 건너뛰었으면 🟡. 한부모 가구라는 사실만으로는 🟢이 아니다",
+    "match.employees_confirm": "{\"values\": [...], \"label\": \"직원 수\", \"val\": \"...\"} — 업종에 따라 대상이 갈리는 직원 수 구간. match.employees의 ⚪ 제외에서 빼고 🟡 확인 사유로 보인다",
     "match.income.max_krw": "가구형태와 무관한 소득 상한(원). max_krw_by_household에 해당 가구 값이 없을 때 쓰는 기본 상한",
     "match.income.strict": "true = 소득 상한이 확정된 제도. 구간 하한이 상한 이상이면 ⚪(해당 없음). false/생략 = 🟡(가구원 수·소득 기준 확인)",
     "match.income.min_krw": "소득 하한(원). 구간 상한이 이 값보다 작으면 ⚪(예: 지난해 소득 0원이면 근로장려금 대상 아님). min_label로 사유 문구를 적는다",
@@ -34,7 +35,7 @@
     "household": ["single", "couple_single_income", "couple_dual_income", "single_parent", "extended"],
     "housing": ["owner", "jeonse", "monthly_rent", "other"],
     "employees": ["0", "1-4", "5-9", "10+"],
-    "flags": ["basic_livelihood", "near_poor", "disabled", "single_parent", "multi_child", "child_under_18", "elderly_65plus", "elderly_self", "low_credit", "closed_business", "artist", "no_home", "pregnant_or_infant", "none_of_above"]
+    "flags": ["basic_livelihood", "near_poor", "disabled", "multi_child", "child_under_18", "infant_under_7", "pregnant", "elderly_65plus", "elderly_self", "low_credit", "closed_business", "artist", "no_home", "none_of_above"]
   },
   "items": [
     {
@@ -115,7 +116,7 @@
         "income": { "basis": "부부합산 총소득", "max_krw_by_household": { "couple_single_income": 70000000, "couple_dual_income": 70000000, "single_parent": 70000000 }, "strict": true, "min_krw": 1, "min_label": "지난해 소득 없음 — 2025년 근로·사업·종교인 소득이 있어야 대상입니다", "note": "단독가구는 소득 상한 대신 match.household_excluded로 제외한다(0원 인코딩 금지). 한부모도 7,000만원 미만 상한이 같다" },
         "household": ["couple_single_income", "couple_dual_income", "single_parent"],
         "household_excluded": { "single": "부양자녀가 있는 가구 대상 — 단독가구는 해당 없음(자녀가 있으면 홑벌이·맞벌이·한부모 가구)" },
-        "child_required": { "label": "부양자녀", "none_val": "18세 미만 부양자녀 없음 — 대상 아님", "soft_val": "18세 미만 부양자녀 여부 확인 — 선택 문항에서 '18세 미만 자녀'를 골라 주세요" },
+        "child_required": { "label": "부양자녀", "child_val": "18세 미만 자녀(또는 7세 이하 자녀·다자녀) 확인", "pregnant_val": "임신 중 — 부양자녀 요건은 출생 후 충족됩니다. 출생 후 자녀장려금 신청 가능", "none_val": "18세 미만 부양자녀 없음 — 대상 아님", "soft_val": "18세 미만 부양자녀 여부 확인 — 선택 문항에서 '18세 미만 자녀'를 골라 주세요" },
         "flags_all": [],
         "flags_any": [],
         "manual": ["18세 미만 부양자녀(연간소득금액 100만원 이하)가 있어야 함", "가구원 전체 재산 2.4억원 미만 — 1.7억원 이상~2.4억원 미만이면 산정액의 50%만 지급"]
@@ -266,6 +267,7 @@
         "employees": ["0", "1-4"],
         "flags_all": [],
         "flags_any": [],
+        "soft": [{ "label": "가입 조건", "val": "자영업자 고용보험에 가입한 사업주만 지원 — 미가입이면 먼저 가입해야 합니다(가입 후 1년 경과 등 세부 요건 확인)" }],
         "manual": ["자영업자 고용보험 가입자여야 함", "업종별 소상공인 매출 기준 충족"]
       },
       "application": {
@@ -313,6 +315,7 @@
         "income": null,
         "household": [],
         "employees": ["0", "1-4"],
+        "employees_confirm": { "values": ["5-9"], "label": "직원 수", "val": "상시근로자 5인 미만이 원칙 — 제조·건설·운수·광업은 10인 미만까지 소상공인(업종 확인)" },
         "flags_all": [],
         "flags_any": [],
         "manual": ["소상공인기본법상 소상공인(상시근로자 5인 미만, 제조·건설·운수·광업은 10인 미만 — 제조업 등은 직원 5~9명도 가능, 업종 확인)", "유흥·전문·금융·보험·부동산업 등 제외업종 아님", "세부 자금별 요건(업력·신용·매출) 확인 필요"]
@@ -418,8 +421,10 @@
         "income": null,
         "household": [],
         "employees": ["5-9", "10+"],
+        "employees_confirm": { "values": ["1-4"], "label": "직원 수", "val": "우선지원대상기업은 5인 이상이 원칙 — 지식서비스·청년창업기업 등은 1인 이상도 가능(업종 확인)" },
         "flags_all": [],
         "flags_any": [],
+        "soft": [{ "label": "청년 채용", "val": "2026년에 만 15~34세 청년을 정규직으로 새로 채용한 사업장만 대상 — 채용 후 3개월 안에 참여신청해야 하므로 채용 전에 먼저 승인받으세요" }],
         "manual": ["고용보험 피보험자 5인 이상 우선지원대상기업(지식서비스·청년창업기업 등은 1인 이상)", "2026.1.1~12.31 내 청년 채용", "청년을 채용한 날부터 3개월 이내 참여신청"]
       },
       "application": {
@@ -470,7 +475,8 @@
         "flags_all": [],
         "flags_any": [],
         "soft": [
-          { "label": "소속 기업", "val": "중소·중견기업·소상공인·비영리민간단체·사회복지법인·시설 근로자 — 대기업(상호출자제한기업집단)·공공기관·공무원은 대상 아님", "jobs": ["employee"] }
+          { "label": "소속 기업", "val": "중소·중견기업·소상공인·비영리민간단체·사회복지법인·시설 근로자 — 대기업(상호출자제한기업집단)·공공기관·공무원은 대상 아님", "jobs": ["employee"] },
+          { "label": "사업자 참여", "val": "소상공인 대표·임원도 참여 가능(직원 없는 1인 포함) — 전문직(의사·변호사·회계사 등)과 일부 업종은 대상 아님, 중소기업확인서 필요", "jobs": ["sole_proprietor"] }
         ],
         "manual": ["기업 단위로 신청 — 회사 담당자가 누리집에서 참여 신청(근로자 개인 신청 불가)", "소상공인은 대표·임원도 참여 가능(중소기업확인서 기업 구분 '소상공인')", "전문직(의사·변호사·회계사 등)은 대표·근로자 모두 참여 불가", "2026년 모집 14만5천명 내외 선착순"]
       },
@@ -522,6 +528,7 @@
         "household": [],
         "flags_all": [],
         "flags_any": [],
+        "soft": [{ "label": "재학 여부", "val": "재학생은 참여 제한 — 휴학·방학 중이거나 야간·사이버·방송통신대 재학생이면 신청 가능", "jobs": ["student"] }],
         "manual": ["주 30시간 이상 근로 중이거나 월 사업소득 250만원 이상이면 참여 불가", "실업급여·생계급여 수급 중이면 참여 불가", "2026년 기준중위소득 1인가구 월 2,564,238원"]
       },
       "application": {
@@ -668,7 +675,7 @@
         "income": null,
         "household": [],
         "flags_all": ["basic_livelihood"],
-        "flags_any": ["elderly_65plus", "elderly_self", "disabled", "pregnant_or_infant", "single_parent", "multi_child"],
+        "flags_any": ["elderly_65plus", "elderly_self", "disabled", "pregnant", "infant_under_7", "single_parent", "multi_child"],
         "manual": ["생계·의료·주거·교육급여 중 하나 이상 수급", "세대원 특성 기준(65세 이상, 7세 이하, 장애인, 임산부, 중증질환자, 한부모, 다자녀 등) 충족"]
       },
       "application": {
@@ -917,7 +924,7 @@
         "household": [],
         "flags_all": [],
         "flags_any": [],
-        "soft": [{ "label": "환급액", "val": "직장인도 신청할 수 있지만 원천징수영수증의 결정세액이 0원이면 환급액이 없습니다 — 실제 환급 여부 확인" }],
+        "soft": [{ "label": "환급액", "val": "최근 5년 안에 낸 세금이 있으면 신청할 수 있습니다 — 원천징수영수증의 결정세액이 0원이면 환급액이 없습니다" }],
         "manual": ["해당 연도 원천징수영수증 73번 '결정세액'이 0원이면 환급액 없음", "회사가 지급명세서를 제출해야 홈택스에서 조회됨", "과다 납부 사실을 입증할 자료 필요(필요 시 무료 세무 상담 126)"]
       },
       "application": {
