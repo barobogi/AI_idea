@@ -45,13 +45,14 @@ https://barobogi.github.io/AI_idea/pimang_HMYES_rader2/
 |---|---|
 | 2026-11-30 | HMYES_rader #2 최초 공개 배포(무료 v1.0). 원본 `pimang-sandbox` PR #13362의 `HMYES/rader2/`와 4개 파일 동일 |
 | 2026-11-30 (2차) | Ru 검토 반영: 소액결제 문항·ChatGPT 기간 정리, 절감액 합계 포함 여부 구분, 결제일 1~31일, 요금 근거(공식/보도/직접 입력) 표시, 네이버 멤버십 명칭 변경, 정보 오류 제보 링크. 4개 파일 갱신 |
+| 2026-11-30 (3차) | Ru 재검토 잔여 이슈(N7·N8·N9) 반영: 번들 절감액을 사용자가 고른 요금제로 계산(네이버+넷플릭스 스탠다드 13,500원, 광고형이면 7,000원 — 카드 안 숫자 일치), 광고형 전환 대가 표시, 비싼 번들 제안 제외, 결과 하단 금액 근거 문구를 실제 구성(공식 14·보도 3·직접 입력 3, 2026-11-29 일괄 확인)과 일치, "ChatGPT Plus Plus" 중복 제거. `app.js`·`index.html`·`subscriptions.seed.json` 갱신 |
 
-| 파일 | sha256 (2026-11-30 동기화 기준(2차)) |
+| 파일 | sha256 (2026-11-30 3차 동기화 기준) |
 |---|---|
-| `index.html` | `c8b400025d491f95dd0e9e21e23ba5662b1736c427d9847191824b92fb16dfd7` |
+| `index.html` | `f80218aed7b1a400c6ecc095807a6eec77293550007f38ab40616454f1b61608` |
 | `styles.css` | `b008fbbbd064c7fc349f2844e4810a24009afd97459e9d9f18eae6cbdde50054` |
-| `app.js` | `a35db3caf267312bc9fae070c3ce1ffc5061a03b78974877fbc7b0210624775e` |
-| `subscriptions.seed.json` | `b632a5ac002e09bb238fef82608b0e7bfe225379642a2479db388a11c4b413f8` |
+| `app.js` | `ad9c854e1c28552260c893cccaf259c216b7cd87ae2ab74244543b4cd5f90113` |
+| `subscriptions.seed.json` | `cdaef5a23a58e17508942c33ae529ab16801113485a28f617a43bef4d7e67aa2` |
 
 ## 갱신 방법
 

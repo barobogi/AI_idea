@@ -88,6 +88,17 @@ export function planOf(item, planId) {
   return item.plans.find((p) => p.id === planId) || item.plans.find((p) => p.id === item.default_plan) || item.plans[0];
 }
 
+/**
+ * 화면에 쓸 요금제 이름. 항목 이름에 이미 들어 있으면 반복하지 않는다.
+ * (예: 'ChatGPT Plus' + 요금제 'Plus' → 'ChatGPT Plus Plus'가 되던 문제 — Ru 재검토 N9)
+ */
+export function planLabelOf(item, plan) {
+  const name = String(item.name || '');
+  const planName = String((plan && plan.name) || '');
+  if (!planName) return '';
+  return name.toLowerCase().includes(planName.toLowerCase()) ? '' : planName;
+}
+
 /** 항목 하나를 3분류로 판정한다. ans = { usage, plan, amount } */
 export function evaluateItem(item, ans) {
   if (!ans || !ans.usage) return null;
@@ -157,14 +168,42 @@ export function evaluateItem(item, ans) {
   };
 }
 
+/*
+ * 번들 절감액은 시드에 적힌 고정 정가가 아니라 **사용자가 고른 요금제 금액**으로 계산한다.
+ *  - bundle_total_monthly: 번들 전체 가격(예: 티빙+웨이브 더블 15,000원)
+ *  - replaces: 번들이 특정 항목을 다른 요금제로 바꿔주는 경우(예: 네이버 멤버십의 넷플릭스 광고형, 0원)
+ * 고정 숫자로 계산하면 베이직 요금제를 쓰는 사용자에게 없는 절감을 보여주고,
+ * 같은 카드에 13,500원과 7,000원이 같이 적히는 문제(Ru 재검토 N7)가 생긴다.
+ */
 export function findBundles(data, evaluated) {
   const byId = new Map(evaluated.map((e) => [e.id, e]));
-  return (data.bundles || []).filter((b) => {
+  const out = [];
+  for (const b of data.bundles || []) {
     const picked = b.requires.map((id) => byId.get(id));
-    if (picked.some((e) => !e)) return false;
+    if (picked.some((e) => !e)) continue;
     // 하나라도 해지 대상이면 묶을 이유가 없다
-    return picked.every((e) => e.verdict !== 'cancel');
-  });
+    if (!picked.every((e) => e.verdict !== 'cancel')) continue;
+    const regular = picked.reduce((s, e) => s + e.monthly, 0);
+    let bundled = 0;
+    if (Number.isFinite(b.bundle_total_monthly)) {
+      bundled = b.bundle_total_monthly;
+    } else {
+      for (const e of picked) {
+        const rep = (b.replaces || {})[e.id];
+        if (!rep) bundled += e.monthly;
+        else if (Number.isFinite(rep.monthly)) bundled += rep.monthly;
+        else if (rep.plan_id) {
+          const p = e.item.plans.find((x) => x.id === rep.plan_id);
+          bundled += p ? p.monthly : e.monthly;
+        } else bundled += e.monthly;
+      }
+    }
+    const saving = regular - bundled;
+    // 지금 고른 요금제보다 비싼 번들은 절감으로 보여주지 않는다
+    if (saving <= 0) continue;
+    out.push({ ...b, regular_monthly: regular, bundle_monthly: bundled, saving_monthly: saving, picked: picked.map((e) => ({ id: e.id, name: e.item.name, monthly: e.monthly })) });
+  }
+  return out;
 }
 
 export function findOverlaps(data, evaluated) {
@@ -335,7 +374,7 @@ function hashString(s) {
   return h;
 }
 
-/** 결과에서 알림 이벤트 목록을 만든다. paydays: {itemId: 1~28} */
+/** 결과에서 알림 이벤트 목록을 만든다. paydays: {itemId: 1~31} (29~31일은 그 달 말일) */
 export function buildReminders(evaluated, paydays, now = new Date()) {
   const today = todayKst(now);
   const entries = [];
@@ -350,7 +389,7 @@ export function buildReminders(evaluated, paydays, now = new Date()) {
       uid: `hmr2-${ev.id}-${payIso}`,
       title: `${ev.item.name} 해지 전 마지막 점검 (결제일 ${payIso.slice(5).replace('-', '/')})`,
       date,
-      description: `${ev.item.name} ${ev.plan.name} ${krw(ev.monthly)}. 결제일 3일 전입니다. 계속 쓸지 정하고, 끊을 거면 ${ev.item.manage.app_path || '공식 페이지'}에서 해지하세요.`,
+      description: `${ev.item.name}${planLabelOf(ev.item, ev.plan) ? ' ' + planLabelOf(ev.item, ev.plan) : ''} ${krw(ev.monthly)}. 결제일 3일 전입니다. 계속 쓸지 정하고, 끊을 거면 ${ev.item.manage.app_path || '공식 페이지'}에서 해지하세요.`,
     });
   }
   return entries;
@@ -582,7 +621,7 @@ export function createApp(env = {}) {
       for (const id of b.requires) {
         const saving = b.saving_monthly || 0;
         if (!out[id] || saving > out[id].saving) {
-          out[id] = { id: b.id, name: b.name, saving, regular: b.regular_monthly, bundle: b.bundle_monthly };
+          out[id] = { id: b.id, name: b.name, saving, regular: b.regular_monthly, bundle: b.bundle_monthly, tradeoff: b.tradeoff || '' };
         }
       }
     }
@@ -607,7 +646,8 @@ export function createApp(env = {}) {
         <article class="extra extra-bundle">
           <h3>${esc(b.name)}</h3>
           <p>${esc(b.note)}</p>
-          <p class="extra-saving">묶으면 월 <b>${krw(b.saving_monthly)}</b> 절감 (${krw(b.regular_monthly)} → ${krw(b.bundle_monthly)})</p>
+          <p class="extra-saving">묶으면 월 <b>${krw(b.saving_monthly)}</b> 절감 (지금 ${krw(b.regular_monthly)} → ${krw(b.bundle_monthly)})</p>
+          ${b.tradeoff ? `<p class="small">↳ ${esc(b.tradeoff)}</p>` : ''}
           <p class="small"><a href="${esc(b.url)}" target="_blank" rel="noopener noreferrer">공식 안내 보기</a> · ${esc(b.source)}</p>
         </article>`).join(''));
     }
@@ -631,7 +671,7 @@ export function createApp(env = {}) {
         ? `<p class="saving">해지하면 월 <b>${krw(ev.monthly)}</b> 절감 후보 <span class="muted small">(합계 미포함)</span></p>`
         : '';
     const bundle = bundleHint
-      ? `<p class="tip">↳ ‘${esc(bundleHint.name)}’ 번들로 옮기면 월 <b>${krw(bundleHint.saving)}</b> 절감 후보 (${krw(bundleHint.regular)} → ${krw(bundleHint.bundle)}, 합계 미포함)</p>`
+      ? `<p class="tip">↳ ‘${esc(bundleHint.name)}’ 번들로 옮기면 월 <b>${krw(bundleHint.saving)}</b> 절감 후보 (지금 ${krw(bundleHint.regular)} → ${krw(bundleHint.bundle)}, 합계 미포함)${bundleHint.tradeoff ? `<br><span class="muted small">${esc(bundleHint.tradeoff)}</span>` : ''}</p>`
       : '';
     // 번들로 옮길 수 있는 항목이면 다운그레이드 제안을 따로 내지 않아 숫자가 서로 어긋나지 않게 한다.
     const downgrade = ev.downgrade && !bundleHint
@@ -648,7 +688,7 @@ export function createApp(env = {}) {
         <header class="card-head">
           <div>
             <span class="chip-verdict">${chip}</span>
-            <h3>${esc(it.name)} <span class="muted small">${esc(ev.plan.name)}</span></h3>
+            <h3>${esc(it.name)}${planLabelOf(it, ev.plan) ? ` <span class="muted small">${esc(planLabelOf(it, ev.plan))}</span>` : ''}</h3>
             <p class="price-evidence small"><span class="price-chip">${esc(confidence)}</span><span class="muted"> 확인 ${esc(checkedAt)}</span></p>
           </div>
           <p class="card-price">${ev.monthly > 0 ? krw(ev.monthly) + '<span class="muted small">/월</span>' : '<span class="muted small">금액 확인</span>'}</p>
