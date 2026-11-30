@@ -1,0 +1,442 @@
+[
+ {
+  "file": "pr_backpack",
+  "size": [
+   966,
+   1077
+  ],
+  "pad": 66,
+  "margin_px": 66,
+  "white_opaque_px": 21952,
+  "semi_bright_px": 7937
+ },
+ {
+  "file": "pr_banner",
+  "size": [
+   1095,
+   949
+  ],
+  "pad": 67,
+  "margin_px": 67,
+  "white_opaque_px": 28858,
+  "semi_bright_px": 12769
+ },
+ {
+  "file": "pr_bookmark",
+  "size": [
+   1122,
+   748
+  ],
+  "pad": 69,
+  "margin_px": 69,
+  "white_opaque_px": 54123,
+  "semi_bright_px": 10041
+ },
+ {
+  "file": "pr_calendar",
+  "size": [
+   912,
+   769
+  ],
+  "pad": 56,
+  "margin_px": 56,
+  "white_opaque_px": 10355,
+  "semi_bright_px": 6401
+ },
+ {
+  "file": "pr_crayons",
+  "size": [
+   914,
+   1042
+  ],
+  "pad": 64,
+  "margin_px": 64,
+  "white_opaque_px": 18222,
+  "semi_bright_px": 6987
+ },
+ {
+  "file": "pr_eraser",
+  "size": [
+   626,
+   802
+  ],
+  "pad": 49,
+  "margin_px": 49,
+  "white_opaque_px": 37072,
+  "semi_bright_px": 4876
+ },
+ {
+  "file": "pr_nametag",
+  "size": [
+   819,
+   740
+  ],
+  "pad": 50,
+  "margin_px": 50,
+  "white_opaque_px": 29450,
+  "semi_bright_px": 6493
+ },
+ {
+  "file": "pr_notebook",
+  "size": [
+   777,
+   970
+  ],
+  "pad": 60,
+  "margin_px": 60,
+  "white_opaque_px": 16631,
+  "semi_bright_px": 6236
+ },
+ {
+  "file": "pr_palette",
+  "size": [
+   858,
+   987
+  ],
+  "pad": 61,
+  "margin_px": 61,
+  "white_opaque_px": 13061,
+  "semi_bright_px": 6832
+ },
+ {
+  "file": "pr_pencil",
+  "size": [
+   664,
+   1095
+  ],
+  "pad": 67,
+  "margin_px": 67,
+  "white_opaque_px": 11263,
+  "semi_bright_px": 5698
+ },
+ {
+  "file": "pr_pencilcase",
+  "size": [
+   1077,
+   581
+  ],
+  "pad": 66,
+  "margin_px": 66,
+  "white_opaque_px": 8575,
+  "semi_bright_px": 5701
+ },
+ {
+  "file": "pr_ruler",
+  "size": [
+   1094,
+   391
+  ],
+  "pad": 67,
+  "margin_px": 67,
+  "white_opaque_px": 9060,
+  "semi_bright_px": 5251
+ },
+ {
+  "file": "pr_schoolbus",
+  "size": [
+   1105,
+   960
+  ],
+  "pad": 68,
+  "margin_px": 68,
+  "white_opaque_px": 14263,
+  "semi_bright_px": 7908
+ },
+ {
+  "file": "pr_schoolgate",
+  "size": [
+   1060,
+   836
+  ],
+  "pad": 65,
+  "margin_px": 65,
+  "white_opaque_px": 80240,
+  "semi_bright_px": 6915
+ },
+ {
+  "file": "pr_slippers",
+  "size": [
+   913,
+   888
+  ],
+  "pad": 56,
+  "margin_px": 56,
+  "white_opaque_px": 47760,
+  "semi_bright_px": 6755
+ },
+ {
+  "file": "pr_sneakers",
+  "size": [
+   949,
+   788
+  ],
+  "pad": 58,
+  "margin_px": 58,
+  "white_opaque_px": 38569,
+  "semi_bright_px": 6147
+ },
+ {
+  "file": "pr_stickers",
+  "size": [
+   908,
+   1133
+  ],
+  "pad": 70,
+  "margin_px": 70,
+  "white_opaque_px": 27514,
+  "semi_bright_px": 7402
+ },
+ {
+  "file": "pr_textbook",
+  "size": [
+   948,
+   917
+  ],
+  "pad": 58,
+  "margin_px": 58,
+  "white_opaque_px": 12149,
+  "semi_bright_px": 7009
+ },
+ {
+  "file": "pr_timetable",
+  "size": [
+   1158,
+   1119
+  ],
+  "pad": 71,
+  "margin_px": 71,
+  "white_opaque_px": 24888,
+  "semi_bright_px": 9065
+ },
+ {
+  "file": "pr_uniform",
+  "size": [
+   932,
+   1059
+  ],
+  "pad": 65,
+  "margin_px": 65,
+  "white_opaque_px": 14206,
+  "semi_bright_px": 7511
+ },
+ {
+  "file": "sc_bear_bag",
+  "size": [
+   861,
+   1133
+  ],
+  "pad": 70,
+  "margin_px": 70,
+  "white_opaque_px": 14312,
+  "semi_bright_px": 7967
+ },
+ {
+  "file": "sc_boy_name",
+  "size": [
+   759,
+   1094
+  ],
+  "pad": 67,
+  "margin_px": 67,
+  "white_opaque_px": 26693,
+  "semi_bright_px": 7975
+ },
+ {
+  "file": "sc_boy_sneakers",
+  "size": [
+   653,
+   1158
+  ],
+  "pad": 71,
+  "margin_px": 71,
+  "white_opaque_px": 17986,
+  "semi_bright_px": 8545
+ },
+ {
+  "file": "sc_boy_uniform",
+  "size": [
+   519,
+   1154
+  ],
+  "pad": 71,
+  "margin_px": 71,
+  "white_opaque_px": 14470,
+  "semi_bright_px": 7396
+ },
+ {
+  "file": "sc_cat_library",
+  "size": [
+   948,
+   884
+  ],
+  "pad": 58,
+  "margin_px": 58,
+  "white_opaque_px": 21924,
+  "semi_bright_px": 7888
+ },
+ {
+  "file": "sc_class_students",
+  "size": [
+   811,
+   1059
+  ],
+  "pad": 65,
+  "margin_px": 65,
+  "white_opaque_px": 30598,
+  "semi_bright_px": 11139
+ },
+ {
+  "file": "sc_desk_greet",
+  "size": [
+   948,
+   933
+  ],
+  "pad": 58,
+  "margin_px": 58,
+  "white_opaque_px": 28123,
+  "semi_bright_px": 8023
+ },
+ {
+  "file": "sc_dog_pencil",
+  "size": [
+   806,
+   1095
+  ],
+  "pad": 67,
+  "margin_px": 67,
+  "white_opaque_px": 20023,
+  "semi_bright_px": 8438
+ },
+ {
+  "file": "sc_duck_family",
+  "size": [
+   1076,
+   709
+  ],
+  "pad": 66,
+  "margin_px": 66,
+  "white_opaque_px": 24975,
+  "semi_bright_px": 11619
+ },
+ {
+  "file": "sc_family_photo",
+  "size": [
+   1003,
+   1130
+  ],
+  "pad": 69,
+  "margin_px": 69,
+  "white_opaque_px": 86549,
+  "semi_bright_px": 13963
+ },
+ {
+  "file": "sc_fox_board",
+  "size": [
+   987,
+   924
+  ],
+  "pad": 61,
+  "margin_px": 61,
+  "white_opaque_px": 17702,
+  "semi_bright_px": 7851
+ },
+ {
+  "file": "sc_friends_hands",
+  "size": [
+   1095,
+   792
+  ],
+  "pad": 67,
+  "margin_px": 67,
+  "white_opaque_px": 71138,
+  "semi_bright_px": 12545
+ },
+ {
+  "file": "sc_gate_wave",
+  "size": [
+   962,
+   1042
+  ],
+  "pad": 64,
+  "margin_px": 64,
+  "white_opaque_px": 65954,
+  "semi_bright_px": 9774
+ },
+ {
+  "file": "sc_girl_backpack",
+  "size": [
+   764,
+   1144
+  ],
+  "pad": 70,
+  "margin_px": 70,
+  "white_opaque_px": 24590,
+  "semi_bright_px": 10004
+ },
+ {
+  "file": "sc_girl_desk",
+  "size": [
+   776,
+   1113
+  ],
+  "pad": 68,
+  "margin_px": 68,
+  "white_opaque_px": 39122,
+  "semi_bright_px": 8986
+ },
+ {
+  "file": "sc_girl_timetable",
+  "size": [
+   944,
+   1023
+  ],
+  "pad": 63,
+  "margin_px": 63,
+  "white_opaque_px": 17990,
+  "semi_bright_px": 8223
+ },
+ {
+  "file": "sc_hamster_bag",
+  "size": [
+   1112,
+   985
+  ],
+  "pad": 68,
+  "margin_px": 68,
+  "white_opaque_px": 17261,
+  "semi_bright_px": 8423
+ },
+ {
+  "file": "sc_penguin_bus",
+  "size": [
+   914,
+   801
+  ],
+  "pad": 56,
+  "margin_px": 56,
+  "white_opaque_px": 61870,
+  "semi_bright_px": 8878
+ },
+ {
+  "file": "sc_playground",
+  "size": [
+   1113,
+   921
+  ],
+  "pad": 68,
+  "margin_px": 68,
+  "white_opaque_px": 37618,
+  "semi_bright_px": 7741
+ },
+ {
+  "file": "sc_rabbit_lunch",
+  "size": [
+   690,
+   1059
+  ],
+  "pad": 65,
+  "margin_px": 65,
+  "white_opaque_px": 14738,
+  "semi_bright_px": 7974
+ }
+]
