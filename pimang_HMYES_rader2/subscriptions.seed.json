@@ -2,10 +2,10 @@
   "schema_version": "1.0.0",
   "dataset_name": "HMYES_rader #2 구독료·자동결제 누수 레이더 시드 데이터셋",
   "updated_at": "2026-11-30",
-  "checked_at": "2026-11-29",
+  "checked_at": "2026-11-30",
   "checked_by": "비비팀(비비님 팀)",
   "currency": "KRW",
-  "price_basis": "부가세 포함 월 요금. 2026-11-29 확인.",
+  "price_basis": "부가세 포함 월 요금. 20개 항목은 2026-11-29 확인, OTT·멤버십 5건(넷플릭스·티빙·웨이브·디즈니+·네이버 멤버십)은 2026-11-30 공식 페이지로 재확인.",
   "disclaimer": "본 데이터는 각 사업자의 공개 요금·해지 안내를 요약한 참고 정보입니다. 최종 요금·환불·해지 조건은 반드시 항목별 공식 페이지나 앱 화면에서 확인해야 하며, 본 서비스는 어떤 사업자와도 제휴·대리 관계가 없습니다.",
   "feedback": { "label": "정보 오류 제보", "url": "https://github.com/barobogi/AI_idea/issues/new" },
   "notes": [
@@ -66,7 +66,7 @@
       ],
       "default_plan": "standard",
       "price_confidence": "reported",
-      "price_basis": "넷플릭스 코리아 요금제(2025-05-09 인상 이후 유지: 광고형 7,000원·스탠다드 13,500원·프리미엄 17,000원). 고객센터 요금 페이지는 접속 지역에 따라 달러로 표시되어 원화 금액은 가입 화면·보도로 대조했습니다.",
+      "price_basis": "넷플릭스 코리아 요금제(2026-11-30 재확인: 광고형 7,000원·스탠다드 13,500원·프리미엄 17,000원, 변동 없음). 고객센터 요금 페이지는 접속 지역에 따라 달러로 표시되어(광고형 $8.99·스탠다드 $19.99·프리미엄 $26.99) 원화 금액은 국내 요금 안내 자료(2026-11-18~27)로 대조했습니다.",
       "usage_hint": "지난 3개월 동안 넷플릭스를 몇 번 틀었나요?",
       "manage": {
         "channel": "both",
@@ -84,7 +84,7 @@
         "phone": null
       },
       "sources": [
-        { "org": "넷플릭스 고객센터", "title": "요금제 및 가격", "url": "https://help.netflix.com/ko/node/24926", "http_status": 200, "checked_at": "2026-11-29", "content_reviewed": true },
+        { "org": "넷플릭스 고객센터", "title": "요금제 및 가격", "url": "https://help.netflix.com/ko/node/24926", "http_status": 200, "checked_at": "2026-11-30", "content_reviewed": true },
         { "org": "ZDNet korea", "title": "광고 요금제 뛰어든 디즈니+…OTT 구독료 비교 (2026-10-31)", "url": "https://zdnet.co.kr/view/?no=20261030183118", "http_status": 200, "checked_at": "2026-11-29", "content_reviewed": true }
       ]
     },
@@ -103,7 +103,7 @@
       ],
       "default_plan": "standard",
       "price_confidence": "official",
-      "price_basis": "티빙 이용권 구독 페이지(2026-11-29 확인). 2026-10-06~2027-01-31 한시적으로 낮은 이용권에도 프리미엄 시청 기능이 적용됩니다.",
+      "price_basis": "티빙 이용권 구독 페이지(2026-11-30 재확인: 광고형 스탠다드 5,500원·베이직 9,500원·스탠다드 13,500원·프리미엄 17,000원, 더블 스탠다드 15,000원·정가 24,400원, 변동 없음). 2026-10-06~2027-01-31 한시적으로 낮은 이용권에도 프리미엄 시청 기능이 적용됩니다.",
       "usage_hint": "KBO·드라마·예능, 지난 3개월에 몇 번 봤나요?",
       "manage": {
         "channel": "both",
@@ -121,7 +121,7 @@
         "phone": null
       },
       "sources": [
-        { "org": "티빙", "title": "이용권 구독(요금·유의사항)", "url": "https://www.tving.com/bill/subscription/plan", "http_status": 200, "checked_at": "2026-11-29", "content_reviewed": true }
+        { "org": "티빙", "title": "이용권 구독(요금·유의사항)", "url": "https://www.tving.com/bill/subscription/plan", "http_status": 200, "checked_at": "2026-11-30", "content_reviewed": true }
       ]
     },
     {
@@ -139,7 +139,7 @@
       ],
       "default_plan": "standard",
       "price_confidence": "official",
-      "price_basis": "웨이브 이용권 구매 페이지(2026-11-29 확인). 12개월권은 79,000·109,000·139,000원(월 요금의 10개월분).",
+      "price_basis": "웨이브 이용권 구매 페이지(2026-11-30 재확인: 광고형 스탠다드 5,500원·베이직 7,900원·스탠다드 10,900원·프리미엄 13,900원, 변동 없음). 12개월권은 79,000·109,000·139,000원(월 요금의 10개월분).",
       "usage_hint": "지상파 예능·드라마 다시보기, 몇 번 봤나요?",
       "manage": {
         "channel": "both",
@@ -157,8 +157,8 @@
         "phone": null
       },
       "sources": [
-        { "org": "웨이브", "title": "이용권 구매(요금·구매 주의사항)", "url": "https://www.wavve.com/voucher/?voucher-type=wavve", "http_status": 200, "checked_at": "2026-11-29", "content_reviewed": true },
-        { "org": "웨이브 고객센터", "title": "Wavve x TVING 더블 이용권 출시 안내", "url": "https://www.wavve.com/customer/notice_view?noticeId=3720", "http_status": 200, "checked_at": "2026-11-29", "content_reviewed": true }
+        { "org": "웨이브", "title": "이용권 구매(요금·구매 주의사항)", "url": "https://www.wavve.com/voucher/?voucher-type=wavve", "http_status": 200, "checked_at": "2026-11-30", "content_reviewed": true },
+        { "org": "웨이브 고객센터", "title": "Wavve x TVING 더블 이용권 출시 안내", "url": "https://www.wavve.com/customer/notice_view?noticeId=3720", "http_status": 200, "checked_at": "2026-11-30", "content_reviewed": true }
       ]
     },
     {
@@ -175,7 +175,7 @@
       ],
       "default_plan": "standard",
       "price_confidence": "official",
-      "price_basis": "디즈니+ 멤버십 정책 변경 안내(2026-10-30). 2026-11-10 이전 가입자는 기존 요금(스탠다드 9,900원·프리미엄 13,900원)이 유지될 수 있습니다.",
+      "price_basis": "디즈니+ 멤버십 정책 변경 안내(2026-11-30 재확인: 신규 스탠다드 11,500원·프리미엄 16,500원·광고형 스탠다드 7,000원, 공지와 동일). 2026-11-10 이전 가입자는 기존 요금(스탠다드 9,900원·프리미엄 13,900원)이 유지될 수 있습니다.",
       "usage_hint": "마블·픽사·스타워즈, 지난 3개월에 몇 번 봤나요?",
       "manage": {
         "channel": "both",
@@ -193,8 +193,8 @@
         "phone": null
       },
       "sources": [
-        { "org": "디즈니+ 코리아", "title": "디즈니+ 멤버십 정책 변경 안내(2026-10-30)", "url": "https://www.disney.co.kr/notice/update-20261030", "http_status": 200, "checked_at": "2026-11-29", "content_reviewed": true },
-        { "org": "Disney+", "title": "Disney+ Korea 요금 안내", "url": "https://www.disneyplus.com/ko-kr", "http_status": 200, "checked_at": "2026-11-29", "content_reviewed": true }
+        { "org": "디즈니+ 코리아", "title": "디즈니+ 멤버십 정책 변경 안내(2026-10-30)", "url": "https://www.disney.co.kr/notice/update-20261030", "http_status": 200, "checked_at": "2026-11-30", "content_reviewed": true },
+        { "org": "Disney+", "title": "Disney+ Korea 요금 안내", "url": "https://www.disneyplus.com/ko-kr", "http_status": 200, "checked_at": "2026-11-30", "content_reviewed": true }
       ]
     },
     {
@@ -346,7 +346,7 @@
       ],
       "default_plan": "monthly",
       "price_confidence": "official",
-      "price_basis": "네이버 멤버십 안내(2026-11-29). 2026-12-01부터 네이버플러스 멤버십에서 명칭만 변경되고 요금·혜택은 그대로입니다(네이버 고객센터 공지 2026-11-17). 연간 중도 해지 시 정가 월 4,900원 기준으로 사용분을 공제합니다.",
+      "price_basis": "네이버 멤버십 안내(2026-11-30 재확인: 월 4,900원·연간 46,800원(월 환산 3,900원), 변동 없음). 2026-12-01부터 네이버플러스 멤버십에서 명칭만 변경되고 요금·혜택은 그대로입니다(네이버 고객센터 공지 2026-11-17). 연간 중도 해지 시 정가 월 4,900원 기준으로 사용분을 공제합니다.",
       "usage_hint": "네이버 쇼핑 적립과 디지털 콘텐츠를 실제로 쓰고 있나요?",
       "manage": {
         "channel": "both",
@@ -364,8 +364,8 @@
         "phone": "1599-1399"
       },
       "sources": [
-        { "org": "네이버", "title": "네이버 멤버십(구 네이버플러스 멤버십) 가입 안내(요금·결제 유의사항)", "url": "https://nid.naver.com/membership/join", "http_status": 200, "checked_at": "2026-11-29", "content_reviewed": true },
-        { "org": "네이버 고객센터", "title": "네이버플러스 멤버십 해지 및 환불 요청", "url": "https://help.naver.com/service/23168/contents/20281?lang=ko", "http_status": 200, "checked_at": "2026-11-29", "content_reviewed": true }
+        { "org": "네이버", "title": "네이버 멤버십(구 네이버플러스 멤버십) 가입 안내(요금·결제 유의사항)", "url": "https://nid.naver.com/membership/join", "http_status": 200, "checked_at": "2026-11-30", "content_reviewed": true },
+        { "org": "네이버 고객센터", "title": "네이버플러스 멤버십 해지 및 환불 요청", "url": "https://help.naver.com/service/23168/contents/20281?lang=ko", "http_status": 200, "checked_at": "2026-11-30", "content_reviewed": true }
       ]
     },
     {
@@ -781,7 +781,7 @@
       "id": "bundle-naver-netflix",
       "name": "네이버 멤버십 넷플릭스 혜택(구 네이버플러스)",
       "requires": ["naver-plus", "netflix"],
-      "replaces": { "netflix": { "plan_id": "ads", "monthly": 0 } },
+      "replaces": { "netflix": { "plan_id": "ads", "monthly": 0, "same_plan_tradeoff": "넷플릭스는 이미 광고형 스탠다드라 광고·화질 조건이 그대로입니다. 네이버 멤버십 요금은 그대로 내고, 절감액은 지금 넷플릭스 요금 전액입니다.", "same_plan_note": "이미 넷플릭스 ‘광고형 스탠다드’를 쓰고 있다면 네이버 멤버십의 콘텐츠 혜택으로 연결해도 광고·화질 조건이 그대로입니다. 넷플릭스를 따로 결제하지 않게 되므로 그 요금만큼 줄어듭니다." } },
       "tradeoff": "넷플릭스는 광고형 스탠다드로 바뀝니다(광고 없이 보려면 추가 요금). 네이버 멤버십 요금은 그대로 내고, 절감액은 지금 넷플릭스 요금 전액입니다.",
       "note": "네이버 멤버십의 디지털 콘텐츠 혜택으로 넷플릭스 ‘광고형 스탠다드’를 추가 요금 없이 이용합니다. 넷플릭스를 따로 결제 중이면 그 요금이 0원이 되지만, 광고가 붙고 화질·동시 시청이 광고형 기준으로 바뀝니다.",
       "url": "https://nid.naver.com/membership/join",

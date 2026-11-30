@@ -201,7 +201,28 @@ export function findBundles(data, evaluated) {
     const saving = regular - bundled;
     // 지금 고른 요금제보다 비싼 번들은 절감으로 보여주지 않는다
     if (saving <= 0) continue;
-    out.push({ ...b, regular_monthly: regular, bundle_monthly: bundled, saving_monthly: saving, picked: picked.map((e) => ({ id: e.id, name: e.item.name, monthly: e.monthly })) });
+    /*
+     * 이미 번들이 바꿔 주는 요금제를 쓰고 있으면 "광고형으로 바뀝니다" 같은 변경 안내를 띄우지 않는다
+     * (2026-11-30 재검증 4-나: 넷플릭스 광고형을 이미 쓰는 사용자에게 광고형 전환을 안내하던 문제).
+     * 바뀌는 게 없다는 사실과 남는 절감액만 말한다.
+     */
+    const samePlan = picked.find((e) => {
+      const rep = (b.replaces || {})[e.id];
+      return !!(rep && rep.plan_id && e.plan && e.plan.id === rep.plan_id);
+    });
+    const repl = samePlan ? b.replaces[samePlan.id] : null;
+    const note = repl && repl.same_plan_note ? repl.same_plan_note : b.note;
+    const tradeoff = repl ? (repl.same_plan_tradeoff || b.tradeoff) : b.tradeoff;
+    out.push({
+      ...b,
+      note,
+      tradeoff,
+      same_plan: !!samePlan,
+      regular_monthly: regular,
+      bundle_monthly: bundled,
+      saving_monthly: saving,
+      picked: picked.map((e) => ({ id: e.id, name: e.item.name, monthly: e.monthly })),
+    });
   }
   return out;
 }

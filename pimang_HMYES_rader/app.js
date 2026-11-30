@@ -102,10 +102,24 @@ function flagLabel(code) {
   return FLAG_DISPLAY_LABELS[code] || code;
 }
 
-/** 이전 공유 링크의 플래그 코드 → 지금 코드. (링크가 깨지지 않게 복원 시에만 쓴다) */
+/*
+ * 이전 공유 링크의 플래그 코드 → 지금 코드.
+ *  - 예전에는 '임신·7세 이하 자녀'가 한 칸이었고 지금은 '임신 중'과 '7세 이하 자녀' 두 칸이다.
+ *  - 두 코드로 복원하면 임신만 골랐던 링크에도 7세 이하 자녀가 더해져 자녀장려금이 🟢로 뜬다(2026-11-30 재검증 4-가).
+ *    과대 🟢을 만들지 않도록 '임신 중'으로만 복원하고, 7세 이하 자녀가 있으면 선택 문항에서 다시 고르도록 안내한다.
+ */
 export const LEGACY_FLAG_ALIASES = {
-  pregnant_or_infant: ['pregnant', 'infant_under_7'],
+  pregnant_or_infant: ['pregnant'],
 };
+
+/** 옛 코드('임신·7세 이하 자녀')가 담긴 공유 링크인지 — 화면에서 다시 골라 달라는 안내를 띄우는 데 쓴다. */
+export function hasLegacyFlags(hash) {
+  if (!hash) return false;
+  const s = String(hash).replace(/^#/, '').replace(/^q=/, '');
+  const raw = new URLSearchParams(s).get('flags');
+  if (raw == null) return false;
+  return raw.split(',').some((f) => !!LEGACY_FLAG_ALIASES[f]);
+}
 
 /** '이미 있는 자녀'를 뜻하는 선택 문항 코드 — 18세 미만 자녀·다자녀·7세 이하 자녀. 임신은 자녀가 아니다. */
 export const CHILD_FLAGS = ['child_under_18', 'multi_child', 'infant_under_7'];
@@ -195,7 +209,7 @@ export const QUESTIONS = [
   {
     key: 'flags',
     title: '해당되는 것을 모두 골라 주세요',
-    hint: '선택 문항입니다. 건너뛰면 "모르는 것"으로 두고 조건 확인(🟡)으로 보여 드리고, 고르면 결과가 더 정확해집니다. 해당이 없으면 맨 아래 "해당 없음"을 골라 주세요. (한부모는 앞의 가구 형태에서 고르면 자동 반영됩니다)',
+    hint: '선택 문항입니다. 건너뛰면 "모르는 것"으로 두고 조건 확인(🟡)으로 보여 드리고, 고르면 결과가 더 정확해집니다. 해당이 없으면 맨 아래 “해당 없음”을 골라 주세요(다른 항목을 고르면 “해당 없음”은 저절로 풀립니다). (한부모는 앞의 가구 형태에서 고르면 자동 반영됩니다)',
     type: 'checkbox',
     required: false,
     options: Object.keys(FLAG_LABELS).map((v) => ({ value: v, label: FLAG_LABELS[v] })),
@@ -317,6 +331,32 @@ export function flagSet(answers) {
 }
 
 /**
+ * 선택 문항(플래그)의 상호 배타 처리 — 2026-11-30 재검증 5.
+ *  - 일반 항목을 체크하면 '해당 없음'(none_of_above)을 해제한다.
+ *  - '해당 없음'을 체크하면 다른 항목을 모두 해제한다.
+ *  - 모르는 코드는 무시하고, '해당 없음'만 남았는지를 explicitNone으로 돌려준다(건너뜀과 구분).
+ * DOM 없이 실행되는 순수 함수라 테스트에서 그대로 부른다.
+ */
+export function toggleFlagSelection(current, value, checked) {
+  const known = new Set(Object.keys(FLAG_LABELS));
+  const set = new Set((Array.isArray(current) ? current : []).filter((f) => f && known.has(f)));
+  if (value && !known.has(value)) return { checked: [...set], explicitNone: set.has('none_of_above') };
+  if (checked) {
+    if (value === 'none_of_above') {
+      set.clear();
+      set.add('none_of_above');
+    } else {
+      set.delete('none_of_above');
+      set.add(value);
+    }
+  } else {
+    set.delete(value);
+  }
+  const explicitNone = set.has('none_of_above');
+  return { checked: explicitNone ? ['none_of_above'] : [...set], explicitNone };
+}
+
+/**
  * '지금은 신청할 수 없는 상태'인지 판단해 ⚪ 사유 줄로 돌려준다.
  *  - application.status: "closed"(종료·마감)는 그대로 마감
  *  - status: "closing"이어도 종료일이 지났으면 마감으로 본다(데이터 갱신 전 기간에도 🟢 오분류를 막는다)
@@ -344,7 +384,7 @@ export function closedNotice(item, today = todayKst()) {
  * 항목 1건을 3분류한다.
  *  하드 조건(불일치하면 ⚪): 접수 상태(종료·마감) · 하는 일 · 나이 범위 · 지역 · 주거 형태 · 직원 수 · 필수 플래그 · 대상 아닌 가구
  *  소프트 조건(불일치하면 🟡): 소득 상한 · 가구 형태 · 미응답 플래그 · 서술형 확인 조건(match.soft)
- *  ⚪는 "이건 당신 대상이 아닙니다"를 이유와 함께 보여주기 위한 것이고, 🟡는 "하나만 확인하면 됩니다"다.
+ *  ⚪는 "이건 당신 대상이 아닙니다"를 이유와 함께 보여주기 위한 것이고, 🟡는 "조건을 하나 더 확인하면 됩니다"다.
  */
 export function evaluateItem(item, answers, today = todayKst()) {
   const m = item.match || {};
@@ -479,17 +519,20 @@ export function evaluateItem(item, answers, today = todayKst()) {
     const flags = Array.isArray(a.flags) ? a.flags : null;
     const hasChild = !!flagset && CHILD_FLAGS.some((f) => flagset.has(f));
     const pregnantOnly = !!flagset && flagset.has('pregnant') && !hasChild;
+    const noChildVal = cr.no_child_val || '자녀 항목을 고르지 않았습니다 — 부양자녀 요건 미충족';
     if (hasChild) {
       ok.push({ label, val: cr.child_val || '18세 미만 자녀 있음' });
-    } else if (flags && flags.length === 0) {
-      hard.push({ label, val: cr.none_val || '18세 미만 부양자녀 없음 — 대상 아님' });
     } else if (pregnantOnly) {
-      soft.push({ label, val: cr.pregnant_val || '임신 중 — 부양자녀는 출생 후 확인(출생하면 신청할 수 있습니다)' });
+      soft.push({ label, val: cr.pregnant_val || '임신 중 — 부양자녀 요건은 출생 후 충족됩니다' });
+    } else if (flags && flags.length === 0) {
+      // '해당 없음'을 골랐거나 다른 항목 없이 넘어온 답 — 자녀 요건은 확인된 "없음"이다.
+      hard.push({ label, val: cr.none_val || noChildVal });
     } else if (flags && flags.includes('single_parent')) {
       // 이전 공유 링크: 선택 문항에 한부모만 있던 답 — 자녀 여부는 확인 필요로 남긴다
       soft.push({ label, val: cr.soft_val || '18세 미만 부양자녀 여부 확인' });
     } else if (flags) {
-      hard.push({ label, val: cr.none_val || '18세 미만 부양자녀 없음 — 대상 아님' });
+      // 자녀 외 항목만 골랐다 — 무엇을 고르지 않았는지 사유에 그대로 적는다(2026-11-30 재검증 3).
+      hard.push({ label, val: noChildVal });
     } else {
       soft.push({ label, val: cr.soft_val || '18세 미만 부양자녀 여부 확인(선택 문항 미응답)' });
     }
@@ -532,6 +575,13 @@ export function evaluateItem(item, answers, today = todayKst()) {
     if (inc.min_krw && band && band[1] < inc.min_krw) {
       hard.push({ label: '소득', val: inc.min_label || `${INCOME_LABELS[a.income] || a.income} — 소득이 있어야 대상` });
     }
+  }
+
+  // 지난해 소득이 없으면(문항에서 '소득 없음' 선택) 과다 납부한 세금도 없다 — 경정청구는 ⚪로 내린다.
+  //  다만 5년 치를 돌려받는 제도라 최근 5년 안에 낸 세금이 있으면 대상이 될 수 있으므로, 그 안내는 사유에 남긴다
+  //  (2026-11-30 재검증 2: 소득·납부가 모두 없는데 🟡로 남아 실제 기회처럼 보이던 문제).
+  if (m.income_none && typeof m.income_none === 'object' && a.income === '0') {
+    hard.push({ label: m.income_none.label || '소득', val: m.income_none.val || '지난해 소득 없음 — 대상 아님' });
   }
 
   // 대상이 아닌 가구(사유를 데이터에 적어 둔 경우 — 예: 자녀장려금 단독가구)
@@ -784,7 +834,9 @@ export function cardHtml(item, ev, ctx) {
 
 const GROUP_META = {
   match: { icon: '🟢', title: '받을 가능성 높음', desc: '조건 대부분 충족 — 아래 ‘직접 확인’ 항목만 보면 됩니다' },
-  check: { icon: '🟡', title: '조건 확인 필요', desc: '하나만 확인하면 됩니다' },
+  // 예전 🟡 그룹 안내는 받을 수 있다고 단정하는 문구였다. 조건을 확인해 보라는 안내로 완화한다
+  // (2026-11-30 재검증 2: 🟢 0건 화면).
+  check: { icon: '🟡', title: '조건 확인 필요', desc: '조건이 맞는지 확인해 보세요' },
   excluded: { icon: '⚪', title: '해당 없음', desc: '이유를 숨기지 않습니다' },
 };
 
@@ -803,7 +855,7 @@ export function renderGroups(evaluated, opts = {}) {
     const byId = new Map(rows.map((r) => [r.item.id, r]));
     const meta = GROUP_META[key];
     const desc = key === 'check' && !hasMatch && !opts.browse
-      ? '하나만 확인하면 받을 수 있습니다 — 🟢 항목이 없어도 아래에서 확인해 보세요'
+      ? '🟢 항목이 없어도 아래 항목의 조건이 맞는지 확인해 보세요'
       : meta.desc;
     html += `<section class="group" data-group="${key}">
   <div class="group-head"><h2>${meta.icon} ${meta.title} <span class="num">${list.length}</span>건</h2><span class="desc">${desc}</span></div>
@@ -884,8 +936,17 @@ export function parseHash(hash, data) {
   const rawFlags = p.get('flags');
   if (rawFlags != null) {
     const allowed = codes.flags || [];
-    const legacy = Object.keys(LEGACY_FLAG_ALIASES);
-    answers.flags = rawFlags.split(',').filter((f) => f && (allowed.includes(f) || legacy.includes(f)));
+    const out = [];
+    for (const f of rawFlags.split(',')) {
+      if (!f) continue;
+      if (allowed.includes(f)) {
+        if (!out.includes(f)) out.push(f);
+      } else if (LEGACY_FLAG_ALIASES[f]) {
+        // 옛 '임신·7세 이하 자녀' → '임신 중'만 복원한다(7세 이하 자녀는 다시 고르게 안내).
+        for (const x of LEGACY_FLAG_ALIASES[f]) if (allowed.includes(x) && !out.includes(x)) out.push(x);
+      }
+    }
+    answers.flags = out;
   } else if (p.has('flags')) {
     answers.flags = [];
   }
@@ -1091,6 +1152,21 @@ export function createApp(env = {}) {
     if (next) next.textContent = q.type === 'checkbox' ? (current && current.length ? '결과 보기' : '건너뛰고 결과 보기') : '다음';
     const first = body.querySelector('input, select');
     if (first) first.focus({ preventScroll: true });
+  }
+
+  /** 플래그 체크박스 DOM을 state에 맞춘다(상호 배타 처리 후 나머지 칸을 풀어 준다). */
+  function syncFlagCheckboxes(checked) {
+    const on = new Set(Array.isArray(checked) ? checked : []);
+    for (const el of $$('input[name="flags"]')) el.checked = on.has(el.value);
+  }
+
+  /** 선택 문항의 '다음' 버튼 문구를 지금 선택에 맞춘다. */
+  function updateNextLabel() {
+    const q = state.steps[state.step];
+    const nextBtn = doc.getElementById('nextBtn');
+    if (!q || !nextBtn || q.type !== 'checkbox') return;
+    const cur = state.answers[q.key];
+    nextBtn.textContent = cur && cur.length ? '결과 보기' : '건너뛰고 결과 보기';
   }
 
   function readCurrent() {
@@ -1441,6 +1517,21 @@ export function createApp(env = {}) {
         if (t.matches('select')) {
           state.answers[cur.key] = t.value;
         }
+        // 선택 문항(플래그): '해당 없음'과 일반 항목이 동시에 체크된 채 남지 않도록 상호 배타 처리한다
+        // (2026-11-30 재검증 5: '7세 이하 자녀' → '해당 없음' 순으로 누르면 두 칸이 모두 남았다).
+        if (t.matches('input[type="checkbox"]') && cur.key === 'flags') {
+          const base = Array.isArray(state.answers.flags)
+            ? state.answers.flags
+            : state.flagsExplicit
+              ? ['none_of_above']
+              : [];
+          const res = toggleFlagSelection(base, t.value, t.checked);
+          state.answers.flags = res.checked;
+          state.flagsExplicit = res.explicitNone;
+          syncFlagCheckboxes(res.checked);
+          updateNextLabel();
+          return;
+        }
         if (t.matches('input[type="radio"]')) {
           state.answers[cur.key] = t.value;
           // 라디오는 고르면 잠깐 뒤 자동으로 다음 문항
@@ -1544,6 +1635,9 @@ export function createApp(env = {}) {
       if (fromHash) {
         state.answers = fromHash;
         state.shared = true;
+        // 옛 공유 링크의 '임신·7세 이하 자녀'는 '임신 중'만 반영했음을 알려 준다(과대 🟢 방지).
+        const legacyNote = doc.getElementById('legacyFlagNote');
+        if (legacyNote) legacyNote.hidden = !hasLegacyFlags(location.hash);
         renderResult(runDiagnosis(data.items, fromHash, state.today));
         show('result');
         return;

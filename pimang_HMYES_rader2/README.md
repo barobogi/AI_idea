@@ -27,7 +27,7 @@ https://barobogi.github.io/AI_idea/pimang_HMYES_rader2/
 | `index.html` | 랜딩 → 고르기 → 빈도 → 결과 4개 뷰, 체크리스트 드로어, 법적 고지 |
 | `styles.css` | 모바일 우선(360px) 카드형 UI, 다크모드, 인쇄 스타일 |
 | `app.js` | 시드 로드 · 판정 규칙(3분류) · 절감액 계산 · 카드 렌더 · 공유 URL · 체크리스트 · .ics |
-| `subscriptions.seed.json` | 콘텐츠 데이터(20개 항목 · 요금제·공식 해지 경로·환불·주의·출처, 요금 확인일 2026-11-29) |
+| `subscriptions.seed.json` | 콘텐츠 데이터(20개 항목 · 요금제·공식 해지 경로·환불·주의·출처, 요금 확인일 2026-11-29 — OTT·멤버십 5건은 2026-11-30 재확인) |
 | `README.md` | 이 안내 |
 
 ## 원본 관리 위치
@@ -46,13 +46,14 @@ https://barobogi.github.io/AI_idea/pimang_HMYES_rader2/
 | 2026-11-30 | HMYES_rader #2 최초 공개 배포(무료 v1.0). 원본 `pimang-sandbox` PR #13362의 `HMYES/rader2/`와 4개 파일 동일 |
 | 2026-11-30 (2차) | Ru 검토 반영: 소액결제 문항·ChatGPT 기간 정리, 절감액 합계 포함 여부 구분, 결제일 1~31일, 요금 근거(공식/보도/직접 입력) 표시, 네이버 멤버십 명칭 변경, 정보 오류 제보 링크. 4개 파일 갱신 |
 | 2026-11-30 (3차) | Ru 재검토 잔여 이슈(N7·N8·N9) 반영: 번들 절감액을 사용자가 고른 요금제로 계산(네이버+넷플릭스 스탠다드 13,500원, 광고형이면 7,000원 — 카드 안 숫자 일치), 광고형 전환 대가 표시, 비싼 번들 제안 제외, 결과 하단 금액 근거 문구를 실제 구성(공식 14·보도 3·직접 입력 3, 2026-11-29 일괄 확인)과 일치, "ChatGPT Plus Plus" 중복 제거. `app.js`·`index.html`·`subscriptions.seed.json` 갱신 |
+| 2026-11-30 (4차) | Ru 재검증 남은 5건 반영: 이미 넷플릭스 광고형을 쓰면 "광고형으로 바뀝니다" 대신 "이미 광고형이라 조건 그대로"로 분기(`same_plan`), OTT·멤버십 5건 요금(네이버 멤버십·넷플릭스·티빙·웨이브·디즈니+)을 2026-11-30 공식 페이지로 재확인(변동 없음, 확인일갱신·푸터 문구 수정). `app.js`·`index.html`·`subscriptions.seed.json` 갱신 |
 
-| 파일 | sha256 (2026-11-30 3차 동기화 기준) |
+| 파일 | sha256 (2026-11-30 4차 동기화 기준) |
 |---|---|
-| `index.html` | `f80218aed7b1a400c6ecc095807a6eec77293550007f38ab40616454f1b61608` |
+| `index.html` | `9ced08efdef61ca65692001003a8281e0140771e1e0d2f29487d5bb4623f9b91` |
 | `styles.css` | `b008fbbbd064c7fc349f2844e4810a24009afd97459e9d9f18eae6cbdde50054` |
-| `app.js` | `ad9c854e1c28552260c893cccaf259c216b7cd87ae2ab74244543b4cd5f90113` |
-| `subscriptions.seed.json` | `cdaef5a23a58e17508942c33ae529ab16801113485a28f617a43bef4d7e67aa2` |
+| `app.js` | `f7dde1ddffefe781aeae6fc35e8d7d9f6d4c2a37b5ac5ec11c5d0739177e0838` |
+| `subscriptions.seed.json` | `0a1d7000da4f1c35ad1b6046939984320c65e3b89aa9f533d9e38434d5b91144` |
 
 ## 갱신 방법
 
