@@ -1,0 +1,442 @@
+[
+ {
+  "file": "m_baby_manse",
+  "size": [
+   1047,
+   1460
+  ],
+  "pad": 90,
+  "margin_px": 90,
+  "white_opaque_px": 22273,
+  "semi_bright_px": 11811
+ },
+ {
+  "file": "m_bear_flag",
+  "size": [
+   848,
+   1440
+  ],
+  "pad": 88,
+  "margin_px": 88,
+  "white_opaque_px": 97810,
+  "semi_bright_px": 11149
+ },
+ {
+  "file": "m_bear_patriot",
+  "size": [
+   1280,
+   1440
+  ],
+  "pad": 88,
+  "margin_px": 88,
+  "white_opaque_px": 81138,
+  "semi_bright_px": 12092
+ },
+ {
+  "file": "m_boy_bike",
+  "size": [
+   1194,
+   1379
+  ],
+  "pad": 85,
+  "margin_px": 85,
+  "white_opaque_px": 75360,
+  "semi_bright_px": 13365
+ },
+ {
+  "file": "m_boy_declaration",
+  "size": [
+   852,
+   1460
+  ],
+  "pad": 90,
+  "margin_px": 90,
+  "white_opaque_px": 19522,
+  "semi_bright_px": 11256
+ },
+ {
+  "file": "m_boy_manse",
+  "size": [
+   932,
+   1469
+  ],
+  "pad": 90,
+  "margin_px": 90,
+  "white_opaque_px": 56995,
+  "semi_bright_px": 10968
+ },
+ {
+  "file": "m_cat_flag",
+  "size": [
+   1145,
+   1370
+  ],
+  "pad": 84,
+  "margin_px": 84,
+  "white_opaque_px": 45612,
+  "semi_bright_px": 11105
+ },
+ {
+  "file": "m_couple_photo",
+  "size": [
+   1127,
+   1440
+  ],
+  "pad": 88,
+  "margin_px": 88,
+  "white_opaque_px": 30191,
+  "semi_bright_px": 10309
+ },
+ {
+  "file": "m_dog_flag",
+  "size": [
+   1270,
+   1352
+  ],
+  "pad": 83,
+  "margin_px": 83,
+  "white_opaque_px": 47381,
+  "semi_bright_px": 11829
+ },
+ {
+  "file": "m_dog_run",
+  "size": [
+   1551,
+   1023
+  ],
+  "pad": 95,
+  "margin_px": 95,
+  "white_opaque_px": 69512,
+  "semi_bright_px": 12219
+ },
+ {
+  "file": "m_family_manse",
+  "size": [
+   1422,
+   1151
+  ],
+  "pad": 87,
+  "margin_px": 87,
+  "white_opaque_px": 88522,
+  "semi_bright_px": 15677
+ },
+ {
+  "file": "m_fox_dance",
+  "size": [
+   1316,
+   1461
+  ],
+  "pad": 90,
+  "margin_px": 90,
+  "white_opaque_px": 64693,
+  "semi_bright_px": 13028
+ },
+ {
+  "file": "m_girl_draw",
+  "size": [
+   1081,
+   1374
+  ],
+  "pad": 84,
+  "margin_px": 84,
+  "white_opaque_px": 96723,
+  "semi_bright_px": 12937
+ },
+ {
+  "file": "m_girl_flag",
+  "size": [
+   1216,
+   1445
+  ],
+  "pad": 89,
+  "margin_px": 89,
+  "white_opaque_px": 57219,
+  "semi_bright_px": 13410
+ },
+ {
+  "file": "m_grandma",
+  "size": [
+   823,
+   1486
+  ],
+  "pad": 91,
+  "margin_px": 91,
+  "white_opaque_px": 68866,
+  "semi_bright_px": 10465
+ },
+ {
+  "file": "m_hanbok_girl",
+  "size": [
+   1024,
+   1440
+  ],
+  "pad": 88,
+  "margin_px": 88,
+  "white_opaque_px": 64577,
+  "semi_bright_px": 11220
+ },
+ {
+  "file": "m_kids_march",
+  "size": [
+   1614,
+   1049
+  ],
+  "pad": 99,
+  "margin_px": 99,
+  "white_opaque_px": 139447,
+  "semi_bright_px": 24739
+ },
+ {
+  "file": "m_magpie_manse",
+  "size": [
+   1318,
+   1125
+  ],
+  "pad": 81,
+  "margin_px": 81,
+  "white_opaque_px": 38825,
+  "semi_bright_px": 14534
+ },
+ {
+  "file": "m_penguin_hat",
+  "size": [
+   1284,
+   1291
+  ],
+  "pad": 79,
+  "margin_px": 79,
+  "white_opaque_px": 43901,
+  "semi_bright_px": 10493
+ },
+ {
+  "file": "m_rabbit_flag",
+  "size": [
+   1179,
+   1351
+  ],
+  "pad": 83,
+  "margin_px": 83,
+  "white_opaque_px": 60163,
+  "semi_bright_px": 13162
+ },
+ {
+  "file": "p_badge",
+  "size": [
+   1090,
+   1129
+  ],
+  "pad": 69,
+  "margin_px": 69,
+  "white_opaque_px": 28864,
+  "semi_bright_px": 7273
+ },
+ {
+  "file": "p_balloons",
+  "size": [
+   1078,
+   1350
+  ],
+  "pad": 83,
+  "margin_px": 83,
+  "white_opaque_px": 134118,
+  "semi_bright_px": 9704
+ },
+ {
+  "file": "p_declaration",
+  "size": [
+   1059,
+   1058
+  ],
+  "pad": 65,
+  "margin_px": 65,
+  "white_opaque_px": 13258,
+  "semi_bright_px": 8843
+ },
+ {
+  "file": "p_dongnimmun",
+  "size": [
+   1171,
+   1136
+  ],
+  "pad": 72,
+  "margin_px": 72,
+  "white_opaque_px": 25561,
+  "semi_bright_px": 11329
+ },
+ {
+  "file": "p_gat",
+  "size": [
+   1188,
+   1122
+  ],
+  "pad": 73,
+  "margin_px": 73,
+  "white_opaque_px": 65882,
+  "semi_bright_px": 8657
+ },
+ {
+  "file": "p_geongonggamri",
+  "size": [
+   1287,
+   1024
+  ],
+  "pad": 79,
+  "margin_px": 79,
+  "white_opaque_px": 47574,
+  "semi_bright_px": 16665
+ },
+ {
+  "file": "p_handkerchief",
+  "size": [
+   1189,
+   1170
+  ],
+  "pad": 73,
+  "margin_px": 73,
+  "white_opaque_px": 85180,
+  "semi_bright_px": 8411
+ },
+ {
+  "file": "p_headband",
+  "size": [
+   1231,
+   912
+  ],
+  "pad": 76,
+  "margin_px": 76,
+  "white_opaque_px": 53936,
+  "semi_bright_px": 8556
+ },
+ {
+  "file": "p_manse_flag",
+  "size": [
+   1261,
+   1131
+  ],
+  "pad": 77,
+  "margin_px": 77,
+  "white_opaque_px": 24316,
+  "semi_bright_px": 9837
+ },
+ {
+  "file": "p_mugunghwa",
+  "size": [
+   1078,
+   1356
+  ],
+  "pad": 83,
+  "margin_px": 83,
+  "white_opaque_px": 39456,
+  "semi_bright_px": 10591
+ },
+ {
+  "file": "p_mugunghwa_bouquet",
+  "size": [
+   1243,
+   1388
+  ],
+  "pad": 85,
+  "margin_px": 85,
+  "white_opaque_px": 49893,
+  "semi_bright_px": 12013
+ },
+ {
+  "file": "p_mugunghwa_wreath",
+  "size": [
+   1314,
+   1138
+  ],
+  "pad": 81,
+  "margin_px": 81,
+  "white_opaque_px": 210074,
+  "semi_bright_px": 9582
+ },
+ {
+  "file": "p_pagoda",
+  "size": [
+   1276,
+   1118
+  ],
+  "pad": 78,
+  "margin_px": 78,
+  "white_opaque_px": 66444,
+  "semi_bright_px": 9010
+ },
+ {
+  "file": "p_pinwheel",
+  "size": [
+   950,
+   1387
+  ],
+  "pad": 85,
+  "margin_px": 85,
+  "white_opaque_px": 26972,
+  "semi_bright_px": 10633
+ },
+ {
+  "file": "p_postcard",
+  "size": [
+   1497,
+   1066
+  ],
+  "pad": 92,
+  "margin_px": 92,
+  "white_opaque_px": 41630,
+  "semi_bright_px": 9290
+ },
+ {
+  "file": "p_ribbon",
+  "size": [
+   1203,
+   1108
+  ],
+  "pad": 74,
+  "margin_px": 74,
+  "white_opaque_px": 74327,
+  "semi_bright_px": 11246
+ },
+ {
+  "file": "p_sign",
+  "size": [
+   1309,
+   1406
+  ],
+  "pad": 86,
+  "margin_px": 86,
+  "white_opaque_px": 65106,
+  "semi_bright_px": 9747
+ },
+ {
+  "file": "p_stamp",
+  "size": [
+   1351,
+   999
+  ],
+  "pad": 83,
+  "margin_px": 83,
+  "white_opaque_px": 41969,
+  "semi_bright_px": 12399
+ },
+ {
+  "file": "p_taegeukgi",
+  "size": [
+   1048,
+   1113
+  ],
+  "pad": 68,
+  "margin_px": 68,
+  "white_opaque_px": 27061,
+  "semi_bright_px": 8010
+ },
+ {
+  "file": "p_teacup",
+  "size": [
+   1150,
+   974
+  ],
+  "pad": 71,
+  "margin_px": 71,
+  "white_opaque_px": 25130,
+  "semi_bright_px": 7365
+ }
+]
