@@ -6,7 +6,7 @@
 ## 1. 연결 결과
 
 - OSMF Attribution Guidelines 페이지: 열람 성공, 아래 원문 전사(영문 원문 그대로).
-- https://www.openstreetmap.org/copyright : 자동 fetch가 429 거부(2026-12-03 16:37 KST)로 미열람(?). 단 아래 지침 원문에 해당 URL의 역할과 표기 문구가 직접 나옴.
+- https://www.openstreetmap.org/copyright : 자동 fetch 429 거부(16:37 KST) 후 브라우저 재열람 성공(16:39 KST, HTTP 200). 해당 페이지 원문은 아래 3절 추가 전사.
 
 ## 2. Attribution Guidelines 원문 인용 (영문 그대로)
 
@@ -62,6 +62,24 @@
 
 > If attribution is presented to the user upon application startup, it does not need to be presented to the user every time the user looks at or interacts with the application.
 
-## 3. 미확인(?)
+## 3. openstreetmap.org/copyright 원문 (브라우저 열람, 2026-12-03 16:39 KST)
 
-- openstreetmap.org/copyright 페이지 자체는 자동 fetch 429 거부로 원문 미열람(?). 접속 시각 2026-12-03 16:37 KST. 지침 원문은 위 2절 그대로이며 브라우저 재열람으로 보완 가능.
+페이지 제목: "Copyright and License | OpenStreetMap"
+
+> OpenStreetMap provides open map data for thousands of websites, mobile apps, and hardware devices. OpenStreetMap is built by a community of people like you who contribute and maintain mapping data about roads, trails, cafés, railway stations, and much more, all over the world.
+
+> OpenStreetMap is open data, licensed under the Open Data Commons Open Database License (ODbL) by the OpenStreetMap Foundation (OSMF). In summary:
+
+> You are free to copy, distribute, transmit and adapt our data, as long as you credit OpenStreetMap and its contributors. If you alter or build upon our data, you may distribute the result only under the same license. The full legal code at Open Data Commons explains your rights and responsibilities.
+
+> Where you use OpenStreetMap data, you are required to do the following two things:
+
+> - Provide credit to OpenStreetMap by displaying our attribution notice.
+> - Make clear that the data is available under the Open Database License.
+
+- 페이지에는 지도 구석 표기 예시 이미지와 "In this example, the credit appears in the corner of the map:" 문장, 상세 표기 요건으로 OSMF Attribution Guidelines(위 2절 문서)로의 링크가 있음.
+- 이어지는 항목: 저작권 침해 안내(Takedown procedure, dmca.openstreetmap.org), 상표(OpenStreetMap·magnifying glass logo·State of the Map은 OSMF 등록 상표), 추가 서비스(API/Tile/Nominatim Usage Policy), 기여자·데이터 출처별 저작권 표기(국가별 목록).
+
+## 4. 미확인(?)
+
+- 3절 본문은 브라우저 화면 실측 전사로 16:39 KST 기준 확인. 예시 이미지 내부 문구(이미지 렌더)는 이미지 자체는 열람했으나 이미지 속 글자 전사는 하지 않음: 지침 원문(2절)의 "© OpenStreetMap contributors" 문구가 해당 예시 표기와 일치함.
