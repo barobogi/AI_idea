@@ -1,0 +1,442 @@
+[
+ {
+  "file": "g_ant_leader",
+  "size": [
+   1530,
+   940
+  ],
+  "pad": 94,
+  "margin_px": 94,
+  "white_opaque_px": 35928,
+  "semi_bright_px": 20123
+ },
+ {
+  "file": "g_bear_honey",
+  "size": [
+   1053,
+   1404
+  ],
+  "pad": 86,
+  "margin_px": 86,
+  "white_opaque_px": 20793,
+  "semi_bright_px": 9719
+ },
+ {
+  "file": "g_beekeeper",
+  "size": [
+   1085,
+   1697
+  ],
+  "pad": 104,
+  "margin_px": 104,
+  "white_opaque_px": 29562,
+  "semi_bright_px": 14644
+ },
+ {
+  "file": "g_boy_minari",
+  "size": [
+   1190,
+   1336
+  ],
+  "pad": 82,
+  "margin_px": 82,
+  "white_opaque_px": 47684,
+  "semi_bright_px": 11744
+ },
+ {
+  "file": "g_cat_stretch",
+  "size": [
+   1060,
+   1068
+  ],
+  "pad": 66,
+  "margin_px": 66,
+  "white_opaque_px": 25146,
+  "semi_bright_px": 12593
+ },
+ {
+  "file": "g_dog_puddle",
+  "size": [
+   1009,
+   1170
+  ],
+  "pad": 72,
+  "margin_px": 72,
+  "white_opaque_px": 47229,
+  "semi_bright_px": 11254
+ },
+ {
+  "file": "g_earthworm",
+  "size": [
+   838,
+   966
+  ],
+  "pad": 59,
+  "margin_px": 59,
+  "white_opaque_px": 13262,
+  "semi_bright_px": 6978
+ },
+ {
+  "file": "g_farmer_seed",
+  "size": [
+   908,
+   1395
+  ],
+  "pad": 86,
+  "margin_px": 86,
+  "white_opaque_px": 25283,
+  "semi_bright_px": 13312
+ },
+ {
+  "file": "g_fox_thunder",
+  "size": [
+   833,
+   1404
+  ],
+  "pad": 86,
+  "margin_px": 86,
+  "white_opaque_px": 34091,
+  "semi_bright_px": 13386
+ },
+ {
+  "file": "g_girl_willow",
+  "size": [
+   964,
+   1461
+  ],
+  "pad": 90,
+  "margin_px": 90,
+  "white_opaque_px": 36893,
+  "semi_bright_px": 12010
+ },
+ {
+  "file": "g_grandma_girl",
+  "size": [
+   1326,
+   1422
+  ],
+  "pad": 87,
+  "margin_px": 87,
+  "white_opaque_px": 48416,
+  "semi_bright_px": 13877
+ },
+ {
+  "file": "g_hedgehog",
+  "size": [
+   1146,
+   1386
+  ],
+  "pad": 85,
+  "margin_px": 85,
+  "white_opaque_px": 23668,
+  "semi_bright_px": 10725
+ },
+ {
+  "file": "g_kids_anthill",
+  "size": [
+   1550,
+   1158
+  ],
+  "pad": 95,
+  "margin_px": 95,
+  "white_opaque_px": 76382,
+  "semi_bright_px": 12531
+ },
+ {
+  "file": "g_ladybug",
+  "size": [
+   1368,
+   1224
+  ],
+  "pad": 84,
+  "margin_px": 84,
+  "white_opaque_px": 23906,
+  "semi_bright_px": 10719
+ },
+ {
+  "file": "g_mole",
+  "size": [
+   1077,
+   902
+  ],
+  "pad": 66,
+  "margin_px": 66,
+  "white_opaque_px": 13413,
+  "semi_bright_px": 7360
+ },
+ {
+  "file": "g_rabbit_thunder",
+  "size": [
+   840,
+   1370
+  ],
+  "pad": 84,
+  "margin_px": 84,
+  "white_opaque_px": 46187,
+  "semi_bright_px": 11090
+ },
+ {
+  "file": "g_snail",
+  "size": [
+   1440,
+   1041
+  ],
+  "pad": 88,
+  "margin_px": 88,
+  "white_opaque_px": 19640,
+  "semi_bright_px": 9843
+ },
+ {
+  "file": "g_snake",
+  "size": [
+   972,
+   1266
+  ],
+  "pad": 78,
+  "margin_px": 78,
+  "white_opaque_px": 14010,
+  "semi_bright_px": 8888
+ },
+ {
+  "file": "g_toad",
+  "size": [
+   1276,
+   1022
+  ],
+  "pad": 78,
+  "margin_px": 78,
+  "white_opaque_px": 13633,
+  "semi_bright_px": 8396
+ },
+ {
+  "file": "g_turtle",
+  "size": [
+   1314,
+   1123
+  ],
+  "pad": 81,
+  "margin_px": 81,
+  "white_opaque_px": 16167,
+  "semi_bright_px": 10391
+ },
+ {
+  "file": "p_apricot_branch",
+  "size": [
+   1368,
+   1129
+  ],
+  "pad": 84,
+  "margin_px": 84,
+  "white_opaque_px": 49541,
+  "semi_bright_px": 15890
+ },
+ {
+  "file": "p_bibimbap",
+  "size": [
+   1207,
+   1078
+  ],
+  "pad": 74,
+  "margin_px": 74,
+  "white_opaque_px": 13008,
+  "semi_bright_px": 8308
+ },
+ {
+  "file": "p_boksucho",
+  "size": [
+   1106,
+   1316
+  ],
+  "pad": 81,
+  "margin_px": 81,
+  "white_opaque_px": 81146,
+  "semi_bright_px": 13815
+ },
+ {
+  "file": "p_camellia",
+  "size": [
+   1081,
+   1113
+  ],
+  "pad": 68,
+  "margin_px": 68,
+  "white_opaque_px": 18861,
+  "semi_bright_px": 9072
+ },
+ {
+  "file": "p_chamnamul",
+  "size": [
+   1033,
+   1076
+  ],
+  "pad": 66,
+  "margin_px": 66,
+  "white_opaque_px": 20038,
+  "semi_bright_px": 8823
+ },
+ {
+  "file": "p_daffodil",
+  "size": [
+   816,
+   1369
+  ],
+  "pad": 84,
+  "margin_px": 84,
+  "white_opaque_px": 22343,
+  "semi_bright_px": 11642
+ },
+ {
+  "file": "p_dewleaf",
+  "size": [
+   963,
+   1060
+  ],
+  "pad": 65,
+  "margin_px": 65,
+  "white_opaque_px": 15267,
+  "semi_bright_px": 7224
+ },
+ {
+  "file": "p_grasspipe",
+  "size": [
+   425,
+   1096
+  ],
+  "pad": 67,
+  "margin_px": 67,
+  "white_opaque_px": 7684,
+  "semi_bright_px": 4859
+ },
+ {
+  "file": "p_gwaengi",
+  "size": [
+   700,
+   1133
+  ],
+  "pad": 70,
+  "margin_px": 70,
+  "white_opaque_px": 10148,
+  "semi_bright_px": 7211
+ },
+ {
+  "file": "p_homi",
+  "size": [
+   724,
+   1144
+  ],
+  "pad": 70,
+  "margin_px": 70,
+  "white_opaque_px": 10546,
+  "semi_bright_px": 7549
+ },
+ {
+  "file": "p_hwajeon",
+  "size": [
+   1205,
+   996
+  ],
+  "pad": 74,
+  "margin_px": 74,
+  "white_opaque_px": 16263,
+  "semi_bright_px": 7589
+ },
+ {
+  "file": "p_lark",
+  "size": [
+   981,
+   1077
+  ],
+  "pad": 66,
+  "margin_px": 66,
+  "white_opaque_px": 26309,
+  "semi_bright_px": 10565
+ },
+ {
+  "file": "p_lightning",
+  "size": [
+   855,
+   1223
+  ],
+  "pad": 75,
+  "margin_px": 75,
+  "white_opaque_px": 15576,
+  "semi_bright_px": 7942
+ },
+ {
+  "file": "p_namuljeon",
+  "size": [
+   1168,
+   1104
+  ],
+  "pad": 72,
+  "margin_px": 72,
+  "white_opaque_px": 11405,
+  "semi_bright_px": 7842
+ },
+ {
+  "file": "p_pasque",
+  "size": [
+   1064,
+   1234
+  ],
+  "pad": 76,
+  "margin_px": 76,
+  "white_opaque_px": 47269,
+  "semi_bright_px": 15428
+ },
+ {
+  "file": "p_soil",
+  "size": [
+   1043,
+   865
+  ],
+  "pad": 64,
+  "margin_px": 64,
+  "white_opaque_px": 14693,
+  "semi_bright_px": 8874
+ },
+ {
+  "file": "p_ssumbagwi",
+  "size": [
+   1073,
+   1298
+  ],
+  "pad": 80,
+  "margin_px": 80,
+  "white_opaque_px": 122596,
+  "semi_bright_px": 17572
+ },
+ {
+  "file": "p_tadpole",
+  "size": [
+   1478,
+   775
+  ],
+  "pad": 91,
+  "margin_px": 91,
+  "white_opaque_px": 12989,
+  "semi_bright_px": 9027
+ },
+ {
+  "file": "p_thundercloud",
+  "size": [
+   1075,
+   1076
+  ],
+  "pad": 66,
+  "margin_px": 66,
+  "white_opaque_px": 15674,
+  "semi_bright_px": 11022
+ },
+ {
+  "file": "p_violet",
+  "size": [
+   875,
+   1130
+  ],
+  "pad": 69,
+  "margin_px": 69,
+  "white_opaque_px": 22618,
+  "semi_bright_px": 11987
+ }
+]
