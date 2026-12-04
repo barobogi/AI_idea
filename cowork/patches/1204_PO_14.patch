@@ -1,0 +1,3369 @@
+diff --git a/ATTRIBUTION.md b/ATTRIBUTION.md
+index 167b8cd0..06fec5f5 100644
+--- a/ATTRIBUTION.md
++++ b/ATTRIBUTION.md
+@@ -38,8 +38,8 @@
+ 
+ ## 4. 공공 개방 데이터 및 건물 높이
+ - **데이터**: 건물 층수 및 높이 정보, 행정구역 코드 및 공공 문화재/지자체 기본 명칭
+-- **출처**: 국토교통부 건축물대장 표제부 지상층수 기반 추정 및 공공데이터포털(data.go.kr)
+-- **라이선스**: 공공누리(KOGL) 제1유형 (출처 표시)
++- **출처**: 국토교통부 건축물대장 표제부 지상층수 기반 추정 및 공공데이터포털(data.go.kr, 오픈API 15134735)
++- **라이선스**: 이용허락범위 제한 없음 (공공데이터포털 오픈API 15134735, 확인일 2026-12-04; 출처 표시는 유지)
+ 
+ ---
+ 
+diff --git a/b/11110/index.html b/b/11110/index.html
+index 0ab6240d..fbd6f4d1 100644
+--- a/b/11110/index.html
++++ b/b/11110/index.html
+@@ -3441,7 +3441,7 @@ function updateIntroInfo(){
+       <button class="inapp-act-btn accent" id="btn-indoor-3d" onclick="openIndoorFloorViewer()">🏢 실내 3D 층별 단면</button>
+     </div>
+     <div class="sheet-foot">
+-      <span id="sh-source">출처: OSM(ODbL) · 건축물대장(공공누리 제1유형) · Copernicus DEM · 기상청 단기예보(공공누리)</span>
++      <span id="sh-source">출처: OSM(ODbL) · 건축물대장(공공데이터포털 15134735, 이용허락범위 제한 없음) · Copernicus DEM · 기상청 단기예보(공공누리)</span>
+       <span id="sh-hours">상시 개방</span>
+     </div>
+   </div>
+diff --git a/b/11140/index.html b/b/11140/index.html
+index 4fc9294c..b5a5dfaf 100644
+--- a/b/11140/index.html
++++ b/b/11140/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/11170/index.html b/b/11170/index.html
+index 41a41190..834d322c 100644
+--- a/b/11170/index.html
++++ b/b/11170/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/11200/index.html b/b/11200/index.html
+index fc1d9708..af568cf2 100644
+--- a/b/11200/index.html
++++ b/b/11200/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/11215/index.html b/b/11215/index.html
+index e1cf3f05..e4a10e9b 100644
+--- a/b/11215/index.html
++++ b/b/11215/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/11230/index.html b/b/11230/index.html
+index 2720bf43..df5e62f6 100644
+--- a/b/11230/index.html
++++ b/b/11230/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/11260/index.html b/b/11260/index.html
+index 741aaafd..73093b7b 100644
+--- a/b/11260/index.html
++++ b/b/11260/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/11290/index.html b/b/11290/index.html
+index 1514ff39..e64c45c2 100644
+--- a/b/11290/index.html
++++ b/b/11290/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/11305/index.html b/b/11305/index.html
+index 994d88f3..990382ca 100644
+--- a/b/11305/index.html
++++ b/b/11305/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/11320/index.html b/b/11320/index.html
+index 880508ef..382448c4 100644
+--- a/b/11320/index.html
++++ b/b/11320/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/11350/index.html b/b/11350/index.html
+index d3a5f586..d4d02c38 100644
+--- a/b/11350/index.html
++++ b/b/11350/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/11380/index.html b/b/11380/index.html
+index d9d09e56..d504b67f 100644
+--- a/b/11380/index.html
++++ b/b/11380/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/11410/index.html b/b/11410/index.html
+index dc215d5c..035b58eb 100644
+--- a/b/11410/index.html
++++ b/b/11410/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/11440/index.html b/b/11440/index.html
+index 551abe90..36fe66b0 100644
+--- a/b/11440/index.html
++++ b/b/11440/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/11470/index.html b/b/11470/index.html
+index aab0d565..581ac940 100644
+--- a/b/11470/index.html
++++ b/b/11470/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/11500/index.html b/b/11500/index.html
+index 104f402d..d432c817 100644
+--- a/b/11500/index.html
++++ b/b/11500/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/11530/index.html b/b/11530/index.html
+index cab02b6f..088fd4aa 100644
+--- a/b/11530/index.html
++++ b/b/11530/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/11545/index.html b/b/11545/index.html
+index d9f19be5..297bac93 100644
+--- a/b/11545/index.html
++++ b/b/11545/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/11560/index.html b/b/11560/index.html
+index 65ca439a..c52e0966 100644
+--- a/b/11560/index.html
++++ b/b/11560/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/11590/index.html b/b/11590/index.html
+index 8b9b9206..c408021f 100644
+--- a/b/11590/index.html
++++ b/b/11590/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/11620/index.html b/b/11620/index.html
+index 801a92d6..b953be37 100644
+--- a/b/11620/index.html
++++ b/b/11620/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/11650/index.html b/b/11650/index.html
+index 20f20350..a8d817ed 100644
+--- a/b/11650/index.html
++++ b/b/11650/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/11680/index.html b/b/11680/index.html
+index 805f7235..a20f1ab0 100644
+--- a/b/11680/index.html
++++ b/b/11680/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/11710/index.html b/b/11710/index.html
+index e590fa60..f1bc69d8 100644
+--- a/b/11710/index.html
++++ b/b/11710/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/11740/index.html b/b/11740/index.html
+index 94084d6b..afe1f844 100644
+--- a/b/11740/index.html
++++ b/b/11740/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/12110/index.html b/b/12110/index.html
+index 04126743..c3b402d6 100644
+--- a/b/12110/index.html
++++ b/b/12110/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/12130/index.html b/b/12130/index.html
+index 302f1bc8..a06b7ae9 100644
+--- a/b/12130/index.html
++++ b/b/12130/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/12150/index.html b/b/12150/index.html
+index 0383c771..1e2c0375 100644
+--- a/b/12150/index.html
++++ b/b/12150/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/12170/index.html b/b/12170/index.html
+index d7e45521..f7737c94 100644
+--- a/b/12170/index.html
++++ b/b/12170/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/12190/index.html b/b/12190/index.html
+index 2a44abe6..cbf299bd 100644
+--- a/b/12190/index.html
++++ b/b/12190/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/12210/index.html b/b/12210/index.html
+index 456e0f8b..02778d22 100644
+--- a/b/12210/index.html
++++ b/b/12210/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/12240/index.html b/b/12240/index.html
+index 03473d88..b5332d89 100644
+--- a/b/12240/index.html
++++ b/b/12240/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/12270/index.html b/b/12270/index.html
+index e94f3a77..1002f6f4 100644
+--- a/b/12270/index.html
++++ b/b/12270/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/12300/index.html b/b/12300/index.html
+index 69643105..144dce89 100644
+--- a/b/12300/index.html
++++ b/b/12300/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/12330/index.html b/b/12330/index.html
+index 19388484..43014fb8 100644
+--- a/b/12330/index.html
++++ b/b/12330/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/12710/index.html b/b/12710/index.html
+index c1e24bc5..22e7cc81 100644
+--- a/b/12710/index.html
++++ b/b/12710/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/12720/index.html b/b/12720/index.html
+index 8f95ac92..b97fbde5 100644
+--- a/b/12720/index.html
++++ b/b/12720/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/12730/index.html b/b/12730/index.html
+index 6a083d85..9cf34dd6 100644
+--- a/b/12730/index.html
++++ b/b/12730/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/12740/index.html b/b/12740/index.html
+index fa84f54e..49244772 100644
+--- a/b/12740/index.html
++++ b/b/12740/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/12750/index.html b/b/12750/index.html
+index f6fd26da..7780e146 100644
+--- a/b/12750/index.html
++++ b/b/12750/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/12760/index.html b/b/12760/index.html
+index 5bf368dc..189a9e22 100644
+--- a/b/12760/index.html
++++ b/b/12760/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/12770/index.html b/b/12770/index.html
+index 50355daa..c83d72c4 100644
+--- a/b/12770/index.html
++++ b/b/12770/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/12780/index.html b/b/12780/index.html
+index b8678c6d..c4b60697 100644
+--- a/b/12780/index.html
++++ b/b/12780/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/12790/index.html b/b/12790/index.html
+index e00acca5..defddf43 100644
+--- a/b/12790/index.html
++++ b/b/12790/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/12800/index.html b/b/12800/index.html
+index 8ee7d4df..0165fc49 100644
+--- a/b/12800/index.html
++++ b/b/12800/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/12810/index.html b/b/12810/index.html
+index 70649875..344d122c 100644
+--- a/b/12810/index.html
++++ b/b/12810/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/12820/index.html b/b/12820/index.html
+index 177d2524..0f100c34 100644
+--- a/b/12820/index.html
++++ b/b/12820/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/12830/index.html b/b/12830/index.html
+index 36e920a3..f74d3a66 100644
+--- a/b/12830/index.html
++++ b/b/12830/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/12840/index.html b/b/12840/index.html
+index 94b51286..53242f59 100644
+--- a/b/12840/index.html
++++ b/b/12840/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/12850/index.html b/b/12850/index.html
+index ed1cf5a0..9888815b 100644
+--- a/b/12850/index.html
++++ b/b/12850/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/12860/index.html b/b/12860/index.html
+index 7939c14b..82d2d554 100644
+--- a/b/12860/index.html
++++ b/b/12860/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/12870/index.html b/b/12870/index.html
+index 210d2590..7df723da 100644
+--- a/b/12870/index.html
++++ b/b/12870/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/26110/index.html b/b/26110/index.html
+index 91919a45..2a0eca4d 100644
+--- a/b/26110/index.html
++++ b/b/26110/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/26140/index.html b/b/26140/index.html
+index b1f5d5bb..d3edcbbf 100644
+--- a/b/26140/index.html
++++ b/b/26140/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/26170/index.html b/b/26170/index.html
+index 97ddfa8a..59f746c9 100644
+--- a/b/26170/index.html
++++ b/b/26170/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/26200/index.html b/b/26200/index.html
+index 25ad7215..274c4475 100644
+--- a/b/26200/index.html
++++ b/b/26200/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/26230/index.html b/b/26230/index.html
+index 6e526ac0..5935af6c 100644
+--- a/b/26230/index.html
++++ b/b/26230/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/26260/index.html b/b/26260/index.html
+index 124cbb7e..e6607886 100644
+--- a/b/26260/index.html
++++ b/b/26260/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/26290/index.html b/b/26290/index.html
+index f91bada4..17f6d79c 100644
+--- a/b/26290/index.html
++++ b/b/26290/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/26320/index.html b/b/26320/index.html
+index 7fcf355b..ff8f3a4e 100644
+--- a/b/26320/index.html
++++ b/b/26320/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/26350/index.html b/b/26350/index.html
+index 45b7f6b4..5ec7bfea 100644
+--- a/b/26350/index.html
++++ b/b/26350/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/26380/index.html b/b/26380/index.html
+index ca6472c0..dda9892a 100644
+--- a/b/26380/index.html
++++ b/b/26380/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/26410/index.html b/b/26410/index.html
+index 5c4115d6..61220914 100644
+--- a/b/26410/index.html
++++ b/b/26410/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/26440/index.html b/b/26440/index.html
+index abc37193..e74c4618 100644
+--- a/b/26440/index.html
++++ b/b/26440/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/26470/index.html b/b/26470/index.html
+index 8d8d9719..0fc18ca1 100644
+--- a/b/26470/index.html
++++ b/b/26470/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/26500/index.html b/b/26500/index.html
+index 4a176347..122d81a2 100644
+--- a/b/26500/index.html
++++ b/b/26500/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/26530/index.html b/b/26530/index.html
+index 9cbe9c4c..6ed92e75 100644
+--- a/b/26530/index.html
++++ b/b/26530/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/26710/index.html b/b/26710/index.html
+index d8b228fc..026981ff 100644
+--- a/b/26710/index.html
++++ b/b/26710/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/27110/index.html b/b/27110/index.html
+index 1a30cd40..57bf1e97 100644
+--- a/b/27110/index.html
++++ b/b/27110/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/27140/index.html b/b/27140/index.html
+index 217cfad5..470d1e43 100644
+--- a/b/27140/index.html
++++ b/b/27140/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/27170/index.html b/b/27170/index.html
+index 7e24393b..de6ea672 100644
+--- a/b/27170/index.html
++++ b/b/27170/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/27200/index.html b/b/27200/index.html
+index afb4cc65..cb68d118 100644
+--- a/b/27200/index.html
++++ b/b/27200/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/27230/index.html b/b/27230/index.html
+index 7e91d975..9fd7f442 100644
+--- a/b/27230/index.html
++++ b/b/27230/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/27260/index.html b/b/27260/index.html
+index 41eeb004..6523d217 100644
+--- a/b/27260/index.html
++++ b/b/27260/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/27290/index.html b/b/27290/index.html
+index 602ee415..27cb9a15 100644
+--- a/b/27290/index.html
++++ b/b/27290/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/27710/index.html b/b/27710/index.html
+index 8ed1cde8..e952e306 100644
+--- a/b/27710/index.html
++++ b/b/27710/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/27720/index.html b/b/27720/index.html
+index db0c81f5..233867ac 100644
+--- a/b/27720/index.html
++++ b/b/27720/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/28125/index.html b/b/28125/index.html
+index e17559c4..a97ce9ce 100644
+--- a/b/28125/index.html
++++ b/b/28125/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/28155/index.html b/b/28155/index.html
+index d5cef753..c04634df 100644
+--- a/b/28155/index.html
++++ b/b/28155/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/28177/index.html b/b/28177/index.html
+index 477afee2..bc47d01c 100644
+--- a/b/28177/index.html
++++ b/b/28177/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/28185/index.html b/b/28185/index.html
+index 4388fe73..af38c344 100644
+--- a/b/28185/index.html
++++ b/b/28185/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/28200/index.html b/b/28200/index.html
+index 7166eeef..8c25d4fe 100644
+--- a/b/28200/index.html
++++ b/b/28200/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/28237/index.html b/b/28237/index.html
+index f6e3f4b3..e47c3feb 100644
+--- a/b/28237/index.html
++++ b/b/28237/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/28245/index.html b/b/28245/index.html
+index 4e0cc050..a846733a 100644
+--- a/b/28245/index.html
++++ b/b/28245/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/28275/index.html b/b/28275/index.html
+index be773e29..7d823c80 100644
+--- a/b/28275/index.html
++++ b/b/28275/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/28290/index.html b/b/28290/index.html
+index 5cc74536..c7152a7f 100644
+--- a/b/28290/index.html
++++ b/b/28290/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/28710/index.html b/b/28710/index.html
+index 192d6443..fda1fea9 100644
+--- a/b/28710/index.html
++++ b/b/28710/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/28720/index.html b/b/28720/index.html
+index c7473941..15cc3f1a 100644
+--- a/b/28720/index.html
++++ b/b/28720/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/30110/index.html b/b/30110/index.html
+index 8697c58a..aefea2c8 100644
+--- a/b/30110/index.html
++++ b/b/30110/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/30140/index.html b/b/30140/index.html
+index f3debd98..4c406d3e 100644
+--- a/b/30140/index.html
++++ b/b/30140/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/30170/index.html b/b/30170/index.html
+index 1f24ce0d..eeabf65f 100644
+--- a/b/30170/index.html
++++ b/b/30170/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/30200/index.html b/b/30200/index.html
+index 95152d43..0d0dbe6a 100644
+--- a/b/30200/index.html
++++ b/b/30200/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/30230/index.html b/b/30230/index.html
+index 731b637e..fc504656 100644
+--- a/b/30230/index.html
++++ b/b/30230/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/31110/index.html b/b/31110/index.html
+index a41a709e..e80c59ba 100644
+--- a/b/31110/index.html
++++ b/b/31110/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/31140/index.html b/b/31140/index.html
+index 24010b94..d16f5964 100644
+--- a/b/31140/index.html
++++ b/b/31140/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/31170/index.html b/b/31170/index.html
+index 28a5005c..1a066f8c 100644
+--- a/b/31170/index.html
++++ b/b/31170/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/31200/index.html b/b/31200/index.html
+index e811fe6f..0c180ad4 100644
+--- a/b/31200/index.html
++++ b/b/31200/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/31710/index.html b/b/31710/index.html
+index 16ed48c2..102fee57 100644
+--- a/b/31710/index.html
++++ b/b/31710/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/36110/index.html b/b/36110/index.html
+index 5fe6fa62..3982c813 100644
+--- a/b/36110/index.html
++++ b/b/36110/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/41111/index.html b/b/41111/index.html
+index bcfecbbb..95ba4238 100644
+--- a/b/41111/index.html
++++ b/b/41111/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/41113/index.html b/b/41113/index.html
+index d009d96b..35f0e04e 100644
+--- a/b/41113/index.html
++++ b/b/41113/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/41115/index.html b/b/41115/index.html
+index d2741fc2..a93f1ef1 100644
+--- a/b/41115/index.html
++++ b/b/41115/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/41117/index.html b/b/41117/index.html
+index 8e36fba2..861773a8 100644
+--- a/b/41117/index.html
++++ b/b/41117/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/41131/index.html b/b/41131/index.html
+index 2d1232bd..4690857b 100644
+--- a/b/41131/index.html
++++ b/b/41131/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/41133/index.html b/b/41133/index.html
+index 82456e4f..e12dcd29 100644
+--- a/b/41133/index.html
++++ b/b/41133/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/41135/index.html b/b/41135/index.html
+index 0dcac225..71f42cd5 100644
+--- a/b/41135/index.html
++++ b/b/41135/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/41150/index.html b/b/41150/index.html
+index 95dda2e5..3e720ad2 100644
+--- a/b/41150/index.html
++++ b/b/41150/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/41171/index.html b/b/41171/index.html
+index 3fa972d2..c3735ab5 100644
+--- a/b/41171/index.html
++++ b/b/41171/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/41173/index.html b/b/41173/index.html
+index aa1f0665..95bd65d8 100644
+--- a/b/41173/index.html
++++ b/b/41173/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/41192/index.html b/b/41192/index.html
+index cdbbf9ca..bfd50d20 100644
+--- a/b/41192/index.html
++++ b/b/41192/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/41194/index.html b/b/41194/index.html
+index e76e0e87..43c135f8 100644
+--- a/b/41194/index.html
++++ b/b/41194/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/41196/index.html b/b/41196/index.html
+index 557f06fc..01ac60bc 100644
+--- a/b/41196/index.html
++++ b/b/41196/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/41210/index.html b/b/41210/index.html
+index e6dc8348..a9d6ab42 100644
+--- a/b/41210/index.html
++++ b/b/41210/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/41220/index.html b/b/41220/index.html
+index d2eeccb8..e3113aa1 100644
+--- a/b/41220/index.html
++++ b/b/41220/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/41250/index.html b/b/41250/index.html
+index 3cfbce7e..3843c852 100644
+--- a/b/41250/index.html
++++ b/b/41250/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/41271/index.html b/b/41271/index.html
+index 276dd831..775b6280 100644
+--- a/b/41271/index.html
++++ b/b/41271/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/41273/index.html b/b/41273/index.html
+index 59bf5485..39b01b12 100644
+--- a/b/41273/index.html
++++ b/b/41273/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/41281/index.html b/b/41281/index.html
+index 79c57670..cc83d0e5 100644
+--- a/b/41281/index.html
++++ b/b/41281/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/41285/index.html b/b/41285/index.html
+index 42ff12e6..4953b3db 100644
+--- a/b/41285/index.html
++++ b/b/41285/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/41287/index.html b/b/41287/index.html
+index ce248f7c..cb92effc 100644
+--- a/b/41287/index.html
++++ b/b/41287/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/41290/index.html b/b/41290/index.html
+index c65b846f..9e4d96a3 100644
+--- a/b/41290/index.html
++++ b/b/41290/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/41310/index.html b/b/41310/index.html
+index 560670da..b83f51d1 100644
+--- a/b/41310/index.html
++++ b/b/41310/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/41360/index.html b/b/41360/index.html
+index e3c0d15f..58cb5e50 100644
+--- a/b/41360/index.html
++++ b/b/41360/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/41370/index.html b/b/41370/index.html
+index a0dc975c..d0e41a11 100644
+--- a/b/41370/index.html
++++ b/b/41370/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/41390/index.html b/b/41390/index.html
+index 74f2c535..64cc353d 100644
+--- a/b/41390/index.html
++++ b/b/41390/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/41410/index.html b/b/41410/index.html
+index c3fba53f..39e3b430 100644
+--- a/b/41410/index.html
++++ b/b/41410/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/41430/index.html b/b/41430/index.html
+index 8bacd2d8..93c8e0a1 100644
+--- a/b/41430/index.html
++++ b/b/41430/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/41450/index.html b/b/41450/index.html
+index d57446f3..18cb21e3 100644
+--- a/b/41450/index.html
++++ b/b/41450/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/41461/index.html b/b/41461/index.html
+index 4dbc2f0e..647eed08 100644
+--- a/b/41461/index.html
++++ b/b/41461/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/41463/index.html b/b/41463/index.html
+index 6798f250..929c7488 100644
+--- a/b/41463/index.html
++++ b/b/41463/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/41465/index.html b/b/41465/index.html
+index b9151e0e..608b03ad 100644
+--- a/b/41465/index.html
++++ b/b/41465/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/41480/index.html b/b/41480/index.html
+index 0902dd58..eefb64a2 100644
+--- a/b/41480/index.html
++++ b/b/41480/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/41500/index.html b/b/41500/index.html
+index e8ebd941..89774044 100644
+--- a/b/41500/index.html
++++ b/b/41500/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/41550/index.html b/b/41550/index.html
+index 26e30f33..02c6fbd1 100644
+--- a/b/41550/index.html
++++ b/b/41550/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/41570/index.html b/b/41570/index.html
+index 27c1cd8c..6b94b5db 100644
+--- a/b/41570/index.html
++++ b/b/41570/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/41591/index.html b/b/41591/index.html
+index 72ed0684..68662c94 100644
+--- a/b/41591/index.html
++++ b/b/41591/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/41593/index.html b/b/41593/index.html
+index e2c731e4..5063b3c2 100644
+--- a/b/41593/index.html
++++ b/b/41593/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/41595/index.html b/b/41595/index.html
+index 60292edd..2ae302fa 100644
+--- a/b/41595/index.html
++++ b/b/41595/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/41597/index.html b/b/41597/index.html
+index 6ee9105d..175254ad 100644
+--- a/b/41597/index.html
++++ b/b/41597/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/41610/index.html b/b/41610/index.html
+index be386520..514dd6c4 100644
+--- a/b/41610/index.html
++++ b/b/41610/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/41630/index.html b/b/41630/index.html
+index 064282c7..b0c28010 100644
+--- a/b/41630/index.html
++++ b/b/41630/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/41650/index.html b/b/41650/index.html
+index 049766d4..b4e24ec1 100644
+--- a/b/41650/index.html
++++ b/b/41650/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/41670/index.html b/b/41670/index.html
+index 77318f15..48b3db1c 100644
+--- a/b/41670/index.html
++++ b/b/41670/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/41800/index.html b/b/41800/index.html
+index 7ae3aede..6a502615 100644
+--- a/b/41800/index.html
++++ b/b/41800/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/41820/index.html b/b/41820/index.html
+index eb7cf387..3b03a0eb 100644
+--- a/b/41820/index.html
++++ b/b/41820/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/41830/index.html b/b/41830/index.html
+index 5010d97b..78c1754d 100644
+--- a/b/41830/index.html
++++ b/b/41830/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/43111/index.html b/b/43111/index.html
+index 29d21518..1a281bd4 100644
+--- a/b/43111/index.html
++++ b/b/43111/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/43112/index.html b/b/43112/index.html
+index 3a918845..2f7ee750 100644
+--- a/b/43112/index.html
++++ b/b/43112/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/43113/index.html b/b/43113/index.html
+index b4a4b5d0..dba9fc73 100644
+--- a/b/43113/index.html
++++ b/b/43113/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/43114/index.html b/b/43114/index.html
+index 30c4ed07..5134761b 100644
+--- a/b/43114/index.html
++++ b/b/43114/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/43130/index.html b/b/43130/index.html
+index 291cfe28..108a0655 100644
+--- a/b/43130/index.html
++++ b/b/43130/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/43150/index.html b/b/43150/index.html
+index d6125223..b8f9960c 100644
+--- a/b/43150/index.html
++++ b/b/43150/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/43720/index.html b/b/43720/index.html
+index f0ab172a..57172c38 100644
+--- a/b/43720/index.html
++++ b/b/43720/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/43730/index.html b/b/43730/index.html
+index 11c6ff2a..ef8241ad 100644
+--- a/b/43730/index.html
++++ b/b/43730/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/43740/index.html b/b/43740/index.html
+index b7cf02c4..c1725eb7 100644
+--- a/b/43740/index.html
++++ b/b/43740/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/43745/index.html b/b/43745/index.html
+index 6b550462..1d9cbae2 100644
+--- a/b/43745/index.html
++++ b/b/43745/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/43750/index.html b/b/43750/index.html
+index 78d64f06..7dc31127 100644
+--- a/b/43750/index.html
++++ b/b/43750/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/43760/index.html b/b/43760/index.html
+index fbe908f3..d7cf58de 100644
+--- a/b/43760/index.html
++++ b/b/43760/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/43770/index.html b/b/43770/index.html
+index 396058b7..93c62cba 100644
+--- a/b/43770/index.html
++++ b/b/43770/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/43800/index.html b/b/43800/index.html
+index 1fa23c90..4d9de1c9 100644
+--- a/b/43800/index.html
++++ b/b/43800/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/44131/index.html b/b/44131/index.html
+index 808ce149..ac25d84b 100644
+--- a/b/44131/index.html
++++ b/b/44131/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/44133/index.html b/b/44133/index.html
+index 9a45163c..1792bba6 100644
+--- a/b/44133/index.html
++++ b/b/44133/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/44150/index.html b/b/44150/index.html
+index dba0a903..e84c9b9a 100644
+--- a/b/44150/index.html
++++ b/b/44150/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/44180/index.html b/b/44180/index.html
+index bd67f34b..4ac8aac1 100644
+--- a/b/44180/index.html
++++ b/b/44180/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/44200/index.html b/b/44200/index.html
+index 57756828..2473a5e2 100644
+--- a/b/44200/index.html
++++ b/b/44200/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/44210/index.html b/b/44210/index.html
+index c92d732a..d6298d56 100644
+--- a/b/44210/index.html
++++ b/b/44210/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/44230/index.html b/b/44230/index.html
+index 1654a203..d0c86608 100644
+--- a/b/44230/index.html
++++ b/b/44230/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/44250/index.html b/b/44250/index.html
+index 5c7a2741..f26dd380 100644
+--- a/b/44250/index.html
++++ b/b/44250/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/44270/index.html b/b/44270/index.html
+index 97e8e3be..db2ce6df 100644
+--- a/b/44270/index.html
++++ b/b/44270/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/44710/index.html b/b/44710/index.html
+index be833e33..5a4c0d84 100644
+--- a/b/44710/index.html
++++ b/b/44710/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/44760/index.html b/b/44760/index.html
+index b7bfce90..47fd5a77 100644
+--- a/b/44760/index.html
++++ b/b/44760/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/44770/index.html b/b/44770/index.html
+index 6ed087a8..054df4c8 100644
+--- a/b/44770/index.html
++++ b/b/44770/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/44790/index.html b/b/44790/index.html
+index 0017db6d..88450339 100644
+--- a/b/44790/index.html
++++ b/b/44790/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/44800/index.html b/b/44800/index.html
+index 1d834ae6..91e808d2 100644
+--- a/b/44800/index.html
++++ b/b/44800/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/44810/index.html b/b/44810/index.html
+index fcb3fc53..ae65ced6 100644
+--- a/b/44810/index.html
++++ b/b/44810/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/44825/index.html b/b/44825/index.html
+index 11a84d3f..a895cef8 100644
+--- a/b/44825/index.html
++++ b/b/44825/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/47111/index.html b/b/47111/index.html
+index 2333fd68..d89fa810 100644
+--- a/b/47111/index.html
++++ b/b/47111/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/47113/index.html b/b/47113/index.html
+index eba4e2fa..eda12d3c 100644
+--- a/b/47113/index.html
++++ b/b/47113/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/47130/index.html b/b/47130/index.html
+index 178cca69..8bd57c9c 100644
+--- a/b/47130/index.html
++++ b/b/47130/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/47150/index.html b/b/47150/index.html
+index 0e3e0faa..7633386e 100644
+--- a/b/47150/index.html
++++ b/b/47150/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/47170/index.html b/b/47170/index.html
+index 58a42288..eb4356d3 100644
+--- a/b/47170/index.html
++++ b/b/47170/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/47190/index.html b/b/47190/index.html
+index 0d1f68f3..f6244bf9 100644
+--- a/b/47190/index.html
++++ b/b/47190/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/47210/index.html b/b/47210/index.html
+index d458220d..bd3a255b 100644
+--- a/b/47210/index.html
++++ b/b/47210/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/47230/index.html b/b/47230/index.html
+index f90f6cc0..50da0627 100644
+--- a/b/47230/index.html
++++ b/b/47230/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/47250/index.html b/b/47250/index.html
+index 41a3cf64..b7a8d2a5 100644
+--- a/b/47250/index.html
++++ b/b/47250/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/47280/index.html b/b/47280/index.html
+index 322c4c66..ace8c48a 100644
+--- a/b/47280/index.html
++++ b/b/47280/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/47290/index.html b/b/47290/index.html
+index c0fabd8a..953cb391 100644
+--- a/b/47290/index.html
++++ b/b/47290/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/47730/index.html b/b/47730/index.html
+index c62921b0..68cb6162 100644
+--- a/b/47730/index.html
++++ b/b/47730/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/47750/index.html b/b/47750/index.html
+index e8f1293d..4f2e7bca 100644
+--- a/b/47750/index.html
++++ b/b/47750/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/47760/index.html b/b/47760/index.html
+index 4dcd0933..473a1b4a 100644
+--- a/b/47760/index.html
++++ b/b/47760/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/47770/index.html b/b/47770/index.html
+index 1821c146..7bef5c26 100644
+--- a/b/47770/index.html
++++ b/b/47770/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/47820/index.html b/b/47820/index.html
+index 4f34e219..aa76e897 100644
+--- a/b/47820/index.html
++++ b/b/47820/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/47830/index.html b/b/47830/index.html
+index a4c37a3e..c45663db 100644
+--- a/b/47830/index.html
++++ b/b/47830/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/47840/index.html b/b/47840/index.html
+index 16215f68..01564dde 100644
+--- a/b/47840/index.html
++++ b/b/47840/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/47850/index.html b/b/47850/index.html
+index 3003f585..a0f9c51e 100644
+--- a/b/47850/index.html
++++ b/b/47850/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/47900/index.html b/b/47900/index.html
+index 6c207ceb..bfc3203b 100644
+--- a/b/47900/index.html
++++ b/b/47900/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/47920/index.html b/b/47920/index.html
+index 99a42a8f..f4388ee8 100644
+--- a/b/47920/index.html
++++ b/b/47920/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/47930/index.html b/b/47930/index.html
+index 874ae26c..963d5392 100644
+--- a/b/47930/index.html
++++ b/b/47930/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/47940/index.html b/b/47940/index.html
+index 3ed68b68..5b32661a 100644
+--- a/b/47940/index.html
++++ b/b/47940/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/48121/index.html b/b/48121/index.html
+index b060dd33..0bdc18f2 100644
+--- a/b/48121/index.html
++++ b/b/48121/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/48123/index.html b/b/48123/index.html
+index e8d362a3..339537ba 100644
+--- a/b/48123/index.html
++++ b/b/48123/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/48125/index.html b/b/48125/index.html
+index f98006d7..6cb810c0 100644
+--- a/b/48125/index.html
++++ b/b/48125/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/48127/index.html b/b/48127/index.html
+index 4537ea28..f723b23c 100644
+--- a/b/48127/index.html
++++ b/b/48127/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/48129/index.html b/b/48129/index.html
+index 052b1c89..8ee4ba55 100644
+--- a/b/48129/index.html
++++ b/b/48129/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/48170/index.html b/b/48170/index.html
+index 31548f81..eded815c 100644
+--- a/b/48170/index.html
++++ b/b/48170/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/48220/index.html b/b/48220/index.html
+index 35b02381..96d3bf75 100644
+--- a/b/48220/index.html
++++ b/b/48220/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/48240/index.html b/b/48240/index.html
+index a88ab4d7..5fe3eb06 100644
+--- a/b/48240/index.html
++++ b/b/48240/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/48250/index.html b/b/48250/index.html
+index 94f9e2fe..3334479a 100644
+--- a/b/48250/index.html
++++ b/b/48250/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/48270/index.html b/b/48270/index.html
+index 772b8add..8c2a9537 100644
+--- a/b/48270/index.html
++++ b/b/48270/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/48310/index.html b/b/48310/index.html
+index 05c82937..17f4aaa5 100644
+--- a/b/48310/index.html
++++ b/b/48310/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/48330/index.html b/b/48330/index.html
+index e0539721..f52a2a09 100644
+--- a/b/48330/index.html
++++ b/b/48330/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/48720/index.html b/b/48720/index.html
+index dd2ce641..9f22a4a0 100644
+--- a/b/48720/index.html
++++ b/b/48720/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/48730/index.html b/b/48730/index.html
+index 5031226c..57dea876 100644
+--- a/b/48730/index.html
++++ b/b/48730/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/48740/index.html b/b/48740/index.html
+index 19a65059..be04f062 100644
+--- a/b/48740/index.html
++++ b/b/48740/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/48820/index.html b/b/48820/index.html
+index 269a50fe..ba529c65 100644
+--- a/b/48820/index.html
++++ b/b/48820/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/48840/index.html b/b/48840/index.html
+index 6209766c..e046a1ba 100644
+--- a/b/48840/index.html
++++ b/b/48840/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/48850/index.html b/b/48850/index.html
+index f356b487..92689973 100644
+--- a/b/48850/index.html
++++ b/b/48850/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/48860/index.html b/b/48860/index.html
+index 6a28fb2e..4f3b7075 100644
+--- a/b/48860/index.html
++++ b/b/48860/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/48870/index.html b/b/48870/index.html
+index c52b4779..d48c83da 100644
+--- a/b/48870/index.html
++++ b/b/48870/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/48880/index.html b/b/48880/index.html
+index ed216c13..0e60bf5e 100644
+--- a/b/48880/index.html
++++ b/b/48880/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/48890/index.html b/b/48890/index.html
+index 24655b72..b7def89f 100644
+--- a/b/48890/index.html
++++ b/b/48890/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/50110/index.html b/b/50110/index.html
+index abe1f6fb..bbf16786 100644
+--- a/b/50110/index.html
++++ b/b/50110/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/50130/index.html b/b/50130/index.html
+index d83dc756..d193c5c7 100644
+--- a/b/50130/index.html
++++ b/b/50130/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/51110/index.html b/b/51110/index.html
+index 2de1241e..d6791bd9 100644
+--- a/b/51110/index.html
++++ b/b/51110/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/51130/index.html b/b/51130/index.html
+index 6444ac15..0320ee30 100644
+--- a/b/51130/index.html
++++ b/b/51130/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/51150/index.html b/b/51150/index.html
+index 43a268b7..fb2a358a 100644
+--- a/b/51150/index.html
++++ b/b/51150/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/51170/index.html b/b/51170/index.html
+index 88f0b477..e28c0a8e 100644
+--- a/b/51170/index.html
++++ b/b/51170/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/51190/index.html b/b/51190/index.html
+index 9bd41994..8e446e45 100644
+--- a/b/51190/index.html
++++ b/b/51190/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/51210/index.html b/b/51210/index.html
+index bc82c4a3..ea53d2c0 100644
+--- a/b/51210/index.html
++++ b/b/51210/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/51230/index.html b/b/51230/index.html
+index cc329301..9743608d 100644
+--- a/b/51230/index.html
++++ b/b/51230/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/51720/index.html b/b/51720/index.html
+index 1a34243d..2892b6e0 100644
+--- a/b/51720/index.html
++++ b/b/51720/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/51730/index.html b/b/51730/index.html
+index 2a231c6c..d4d0880e 100644
+--- a/b/51730/index.html
++++ b/b/51730/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/51750/index.html b/b/51750/index.html
+index 232fc275..bba76e27 100644
+--- a/b/51750/index.html
++++ b/b/51750/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/51760/index.html b/b/51760/index.html
+index 40a19e5e..e6b097db 100644
+--- a/b/51760/index.html
++++ b/b/51760/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/51770/index.html b/b/51770/index.html
+index 758f002e..82eda4f0 100644
+--- a/b/51770/index.html
++++ b/b/51770/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/51780/index.html b/b/51780/index.html
+index e0d56ae9..b71735f3 100644
+--- a/b/51780/index.html
++++ b/b/51780/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/51790/index.html b/b/51790/index.html
+index 2afdcd25..43f2a29f 100644
+--- a/b/51790/index.html
++++ b/b/51790/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/51800/index.html b/b/51800/index.html
+index a5bafe8e..bce09b72 100644
+--- a/b/51800/index.html
++++ b/b/51800/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/51810/index.html b/b/51810/index.html
+index 6af9c513..e97bf9b0 100644
+--- a/b/51810/index.html
++++ b/b/51810/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/51820/index.html b/b/51820/index.html
+index bcc8cd4f..e4666787 100644
+--- a/b/51820/index.html
++++ b/b/51820/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/51830/index.html b/b/51830/index.html
+index 86092371..b997b905 100644
+--- a/b/51830/index.html
++++ b/b/51830/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/52111/index.html b/b/52111/index.html
+index af013484..1954cfaa 100644
+--- a/b/52111/index.html
++++ b/b/52111/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/52113/index.html b/b/52113/index.html
+index 3b647d68..6f412878 100644
+--- a/b/52113/index.html
++++ b/b/52113/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/52130/index.html b/b/52130/index.html
+index 0cbe9d1c..b54608a1 100644
+--- a/b/52130/index.html
++++ b/b/52130/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/52140/index.html b/b/52140/index.html
+index c3ce96f3..ab773044 100644
+--- a/b/52140/index.html
++++ b/b/52140/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/52180/index.html b/b/52180/index.html
+index ea666fc7..2a8c688f 100644
+--- a/b/52180/index.html
++++ b/b/52180/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/52190/index.html b/b/52190/index.html
+index 66f956ff..a4228203 100644
+--- a/b/52190/index.html
++++ b/b/52190/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/52210/index.html b/b/52210/index.html
+index 321a2277..c6e1fd50 100644
+--- a/b/52210/index.html
++++ b/b/52210/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/52710/index.html b/b/52710/index.html
+index 88845da2..bdd7fef6 100644
+--- a/b/52710/index.html
++++ b/b/52710/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/52720/index.html b/b/52720/index.html
+index 7ccd300f..8996a28a 100644
+--- a/b/52720/index.html
++++ b/b/52720/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/52730/index.html b/b/52730/index.html
+index 022679b0..404a1a4b 100644
+--- a/b/52730/index.html
++++ b/b/52730/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/52740/index.html b/b/52740/index.html
+index 8bb5377c..7a36047e 100644
+--- a/b/52740/index.html
++++ b/b/52740/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/52750/index.html b/b/52750/index.html
+index a1de02d4..8ed7ca56 100644
+--- a/b/52750/index.html
++++ b/b/52750/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/52770/index.html b/b/52770/index.html
+index f6f2dae1..ff69fbc7 100644
+--- a/b/52770/index.html
++++ b/b/52770/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/52790/index.html b/b/52790/index.html
+index 7c9d5b69..6f1174d5 100644
+--- a/b/52790/index.html
++++ b/b/52790/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/b/52800/index.html b/b/52800/index.html
+index c3adf8b0..702d1d47 100644
+--- a/b/52800/index.html
++++ b/b/52800/index.html
+@@ -240,7 +240,7 @@
+ </div>
+ 
+ <footer id="attribution-bar">
+-  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
++  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+ <div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+ </footer>
+ 
+diff --git a/mobile/app.html b/mobile/app.html
+index c0db5683..b1550401 100644
+--- a/mobile/app.html
++++ b/mobile/app.html
+@@ -302,7 +302,7 @@ function renderRegions(f){
+   }
+ }
+ function renderInfo(){$('sh-title').textContent='정보';$('sh-sub').textContent='';
+-  $('sh-body').innerHTML='<div class="info">건물 정보: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형)<br><a href="../terms.html#sources">출처·라이선스 전문</a> · <a href="../privacy.html">개인정보 처리방침</a><br><br>한 손가락: 회전 · 두 손가락: 확대/이동 · 명소를 누르면 그 위치로 이동해요.</div>';}
++  $('sh-body').innerHTML='<div class="info">건물 정보: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음)<br><a href="../terms.html#sources">출처·라이선스 전문</a> · <a href="../privacy.html">개인정보 처리방침</a><br><br>한 손가락: 회전 · 두 손가락: 확대/이동 · 명소를 누르면 그 위치로 이동해요.</div>';}
+ function setTab(t){var prev=CUR_TAB;CUR_TAB=t;Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){b.className=b.getAttribute('data-t')===t?'on':'';});
+   $('q').placeholder=t==='region'?'지역·시도 검색':'명소 검색';$('q').setAttribute('aria-label',$('q').placeholder);
+   if(t==='region'&&prev!=='region')$('q').value='';
+diff --git a/terms.html b/terms.html
+index c0a3f8cf..96d92445 100644
+--- a/terms.html
++++ b/terms.html
+@@ -46,7 +46,7 @@ a:focus-visible{outline:3px solid #fff;border-radius:6px}
+ <p>본 서비스의 3D 공간 데이터는 법적으로 합법적인 공개 데이터 원천만을 사용하며, 각 원천의 라이선스를 엄격히 준수합니다:</p>
+ <ol>
+ <li><strong>건물 형상 및 도로·수계망</strong>: OpenStreetMap contributors (Open Database License, ODbL 1.0 준수).</li>
+-<li><strong>건물 층수 및 높이 정보</strong>: 국토교통부 건축물대장 표제부 지상층수 기반 추정 (공공누리 제1유형 · 출처표시).</li>
++<li><strong>건물 층수 및 높이 정보</strong>: 국토교통부 건축물대장 표제부 지상층수 기반 추정 (공공데이터포털 오픈API 15134735 · 이용허락범위 제한 없음 · 출처표시).</li>
+ <li><strong>기상 및 관측 정보</strong>: 기상청 단기예보 오픈데이터 표본 스냅샷 (공공누리 제1유형 · 상업 이용 합법).</li>
+ <li><strong>지형 고도 데이터</strong>: Copernicus DEM GLO-30 (ESA) 및 AWS Terrain Tiles 오픈 데이터셋. 필수 출처 표기: Copernicus DEM — © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. AWS Terrain Tiles(한국 지역 해당 원천) — Global ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration / United States 3DEP (formerly NED) and global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey. 상세 고지: <a href="ATTRIBUTION.md">출처·라이선스(ATTRIBUTION.md)</a>.</li>
+ </ol>
