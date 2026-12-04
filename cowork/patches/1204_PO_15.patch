@@ -1,0 +1,23 @@
+diff --git a/privacy.html b/privacy.html
+index b927d04d..575f8676 100644
+--- a/privacy.html
++++ b/privacy.html
+@@ -62,7 +62,17 @@ a:focus-visible{outline:3px solid #fff;border-radius:6px}
+ </section>
+ 
+ <section>
+-<h2>4. 개인정보 보호 문의 및 권익 침해 구제</h2>
++<h2>4. 현재 위치 기능(예정) 안내: 기기 안에서만 계산</h2>
++<ol>
++<li>추후 '현재 위치로 가까운 장소 보기' 기능을 제공하는 경우, 현재 위치(위도·경도)는 <strong>이용자 기기의 웹 브라우저 안에서만 얻고 계산합니다.</strong></li>
++<li>계산에 사용된 위치 값은 <strong>서버로 전송되지 않으며, 어디에도 저장·기록되지 않습니다.</strong></li>
++<li>위치 권한은 웹 브라우저가 이용자에게 직접 요청하는 방식으로 확인하며, 권한을 거부하면 해당 기능은 동작하지 않습니다.</li>
++<li>본 기능의 제공 여부와 세부 동작 방식은 정식 오픈 전 변경될 수 있습니다.</li>
++</ol>
++</section>
++
++<section>
++<h2>5. 개인정보 보호 문의 및 권익 침해 구제</h2>
+ <p>개인정보 보호 관련 문의나 요청 사항이 있으신 경우, 공식 공개 저장소의 이슈 채널을 통해 문의하실 수 있습니다.</p>
+ <p>문의처: <a href="https://github.com/barobogi/korea-3d-map-site/issues/new?template=error_report.yml" target="_blank" rel="noopener">GitHub Issues 공개 문의 채널</a></p>
+ </section>
