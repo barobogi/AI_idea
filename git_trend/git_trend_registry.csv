@@ -1,5 +1,8 @@
-﻿﻿issue_date,trend_id,repo_name,github_url,stars_today,architecture_summary,pdf_filename
+issue_date,trend_id,repo_name,github_url,stars_today,architecture_summary,pdf_filename
 2026-11-13,1113_Git_trend_#1,meta/astryx,https://github.com/meta/astryx,"+1,830 stars","Meta 8년 실전 검증 13,000+개 앱 구동 AI-Native 디자인 시스템 (React 19+, StyleX, CLI Vibe Tests)",1113_Git_trend_#1_meta_astryx.pdf
-2026-11-13,1113_Git_trend_#2,addyosmani/agent-skills,https://github.com/addyosmani/agent-skills,"+816 stars","Google Chrome 리드 발표 25개 시니어 엔지니어링 스킬셋 (Anti-rationalization 테이블, SDLC 6단계)",1113_Git_trend_#2_addyosmani_agent_skills.pdf
-2026-11-13,1113_Git_trend_#3,openai/codex-security,https://github.com/openai/codex-security,"+643 stars","OpenAI 공식 보안 자동화 도구 (CLI/SDK, 취약점 탐지/검증/자동패치, SARIF/Jira 연동)",1113_Git_trend_#3_openai_codex_security.pdf
+2026-11-13,1113_Git_trend_#2,addyosmani/agent-skills,https://github.com/addyosmani/agent-skills,+816 stars,"Google Chrome 리드 발표 25개 시니어 엔지니어링 스킬셋 (Anti-rationalization 테이블, SDLC 6단계)",1113_Git_trend_#2_addyosmani_agent_skills.pdf
+2026-11-13,1113_Git_trend_#3,openai/codex-security,https://github.com/openai/codex-security,+643 stars,"OpenAI 공식 보안 자동화 도구 (CLI/SDK, 취약점 탐지/검증/자동패치, SARIF/Jira 연동)",1113_Git_trend_#3_openai_codex_security.pdf
 2026-11-14,1114_Git_trend_#4,phd-level-research-prompt-pipeline,https://www.threads.com/share/BAZKW3aF9v,"+3,520 stars (Viral)","클로드 기반 7단계(지도교수, 연구조교, 비판자, 연구지도자, 작가, 심사위원, 컨설턴트) 멀티 페르소나 리서치 파이프라인",1114_Git_trend_#4_박사급_연구_프롬프트_7단계_파이프라인.pdf
+2026-12-05,1205_Git_trend_#1,mattpocock/skills,https://github.com/mattpocock/skills,+694 stars,"코딩 에이전트 작업 절차를 40개 SKILL.md로 고정한 개인 엔지니어링 스킬 모음 (user/model-invoked 2축, frontmatter CI 검사, plugin.json 1.3.2, MIT, main)",1205_Git_trend_#1_mattpocock_skills.pdf
+2026-12-05,1205_Git_trend_#2,bitcoin/bitcoin,https://github.com/bitcoin/bitcoin,+49 stars,"P2P 네트워크에서 블록·트랜잭션을 전부 검증하는 Bitcoin Core 개발 트리 (src 27개 모듈 4계층, 단위·functional·fuzz·sanitizer 테스트, CMake 32.99.0, MIT, master)",1205_Git_trend_#2_bitcoin_bitcoin.pdf
+2026-12-05,1205_Git_trend_#3,thesysdev/openui,https://github.com/thesysdev/openui,+231 stars,"모델이 UI를 스트리밍으로 그리도록 만든 OpenUI Lang과 20개 런타임 패키지 (React·Vue·Svelte·Angular, spec 픽스처 54개, JSON 대비 토큰 -52.8%, MIT, main)",1205_Git_trend_#3_thesysdev_openui.pdf
