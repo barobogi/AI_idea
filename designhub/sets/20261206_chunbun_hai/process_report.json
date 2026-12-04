@@ -1,0 +1,444 @@
+[
+ {
+  "file": "cb_bear_bouquet",
+  "size": [
+   1106,
+   1443
+  ],
+  "pad": 89,
+  "margin_px": 89,
+  "white_opaque_px": 23322,
+  "semi_bright_px": 10308
+ },
+ {
+  "file": "cb_boy_egg",
+  "size": [
+   756,
+   1461
+  ],
+  "pad": 90,
+  "margin_px": 90,
+  "white_opaque_px": 22091,
+  "semi_bright_px": 11461
+ },
+ {
+  "file": "cb_boy_plane",
+  "size": [
+   1030,
+   1350
+  ],
+  "pad": 83,
+  "margin_px": 83,
+  "white_opaque_px": 25810,
+  "semi_bright_px": 13299
+ },
+ {
+  "file": "cb_cat_flowermarket",
+  "size": [
+   1321,
+   1098
+  ],
+  "pad": 81,
+  "margin_px": 81,
+  "white_opaque_px": 74467,
+  "semi_bright_px": 9830
+ },
+ {
+  "file": "cb_cat_mat_nap",
+  "size": [
+   1168,
+   802
+  ],
+  "pad": 72,
+  "margin_px": 72,
+  "white_opaque_px": 10059,
+  "semi_bright_px": 6875
+ },
+ {
+  "file": "cb_dog_ball",
+  "size": [
+   1012,
+   1077
+  ],
+  "pad": 66,
+  "margin_px": 66,
+  "white_opaque_px": 40233,
+  "semi_bright_px": 10634
+ },
+ {
+  "file": "cb_dog_seed",
+  "size": [
+   895,
+   1280
+  ],
+  "pad": 79,
+  "margin_px": 79,
+  "white_opaque_px": 31718,
+  "semi_bright_px": 10115
+ },
+ {
+  "file": "cb_duck_flowerhat",
+  "size": [
+   1019,
+   1390
+  ],
+  "pad": 85,
+  "margin_px": 85,
+  "white_opaque_px": 31564,
+  "semi_bright_px": 11398
+ },
+ {
+  "file": "cb_family_picnic",
+  "size": [
+   1242,
+   1113
+  ],
+  "pad": 76,
+  "margin_px": 76,
+  "white_opaque_px": 24106,
+  "semi_bright_px": 11345
+ },
+ {
+  "file": "cb_fox_photo",
+  "size": [
+   1387,
+   1274
+  ],
+  "pad": 85,
+  "margin_px": 85,
+  "white_opaque_px": 43869,
+  "semi_bright_px": 13039
+ },
+ {
+  "file": "cb_girl_bench_book",
+  "size": [
+   1205,
+   1110
+  ],
+  "pad": 74,
+  "margin_px": 74,
+  "white_opaque_px": 25248,
+  "semi_bright_px": 10845
+ },
+ {
+  "file": "cb_girl_bike",
+  "size": [
+   1258,
+   1370
+  ],
+  "pad": 84,
+  "margin_px": 84,
+  "white_opaque_px": 113913,
+  "semi_bright_px": 13361
+ },
+ {
+  "file": "cb_girl_crown",
+  "size": [
+   980,
+   1460
+  ],
+  "pad": 90,
+  "margin_px": 90,
+  "white_opaque_px": 27549,
+  "semi_bright_px": 10246
+ },
+ {
+  "file": "cb_girl_sun_moon",
+  "size": [
+   702,
+   1422
+  ],
+  "pad": 87,
+  "margin_px": 87,
+  "white_opaque_px": 24762,
+  "semi_bright_px": 11839
+ },
+ {
+  "file": "cb_grandma_flower",
+  "size": [
+   1343,
+   1423
+  ],
+  "pad": 87,
+  "margin_px": 87,
+  "white_opaque_px": 58069,
+  "semi_bright_px": 16597
+ },
+ {
+  "file": "cb_grandpa_walk",
+  "size": [
+   1210,
+   1379
+  ],
+  "pad": 85,
+  "margin_px": 85,
+  "white_opaque_px": 35853,
+  "semi_bright_px": 16034
+ },
+ {
+  "file": "cb_panda_basket",
+  "size": [
+   894,
+   1350
+  ],
+  "pad": 83,
+  "margin_px": 83,
+  "white_opaque_px": 18694,
+  "semi_bright_px": 9382
+ },
+ {
+  "file": "cb_rabbit_water",
+  "size": [
+   804,
+   1076
+  ],
+  "pad": 66,
+  "margin_px": 66,
+  "white_opaque_px": 22545,
+  "semi_bright_px": 9972
+ },
+ {
+  "file": "cb_sheep_nap",
+  "size": [
+   1222,
+   935
+  ],
+  "pad": 75,
+  "margin_px": 75,
+  "white_opaque_px": 17507,
+  "semi_bright_px": 7454
+ },
+ {
+  "file": "cb_squirrel_garden",
+  "size": [
+   1082,
+   1113
+  ],
+  "pad": 68,
+  "margin_px": 68,
+  "white_opaque_px": 30330,
+  "semi_bright_px": 10026
+ },
+ {
+  "file": "p_chunbun_calendar",
+  "size": [
+   1168,
+   1090
+  ],
+  "pad": 72,
+  "margin_px": 72,
+  "white_opaque_px": 27518,
+  "semi_bright_px": 9263
+ },
+ {
+  "file": "p_egg",
+  "size": [
+   830,
+   1085
+  ],
+  "pad": 67,
+  "margin_px": 67,
+  "white_opaque_px": 83152,
+  "semi_bright_px": 6138
+ },
+ {
+  "file": "p_flower_crown",
+  "size": [
+   1586,
+   931
+  ],
+  "pad": 97,
+  "margin_px": 97,
+  "white_opaque_px": 197551,
+  "semi_bright_px": 10202
+ },
+ {
+  "file": "p_flower_garland",
+  "size": [
+   1332,
+   1157
+  ],
+  "pad": 82,
+  "margin_px": 82,
+  "white_opaque_px": 294884,
+  "semi_bright_px": 11799
+ },
+ {
+  "file": "p_flower_wreath",
+  "size": [
+   1319,
+   1299
+  ],
+  "pad": 81,
+  "margin_px": 81,
+  "white_opaque_px": 250094,
+  "semi_bright_px": 10634
+ },
+ {
+  "file": "p_flowerbasket",
+  "size": [
+   1208,
+   1297
+  ],
+  "pad": 80,
+  "margin_px": 80,
+  "white_opaque_px": 86182,
+  "semi_bright_px": 9310
+ },
+ {
+  "file": "p_freesia",
+  "size": [
+   1216,
+   1423
+  ],
+  "pad": 87,
+  "margin_px": 87,
+  "white_opaque_px": 85173,
+  "semi_bright_px": 15537
+ },
+ {
+  "file": "p_garden_shovel",
+  "size": [
+   700,
+   1358
+  ],
+  "pad": 65,
+  "margin_px": 83,
+  "white_opaque_px": 10661,
+  "semi_bright_px": 5762,
+  "upscaled_to_700": true
+ },
+ {
+  "file": "p_hyacinth",
+  "size": [
+   761,
+   1460
+  ],
+  "pad": 90,
+  "margin_px": 90,
+  "white_opaque_px": 27051,
+  "semi_bright_px": 9453
+ },
+ {
+  "file": "p_lilac",
+  "size": [
+   1045,
+   1462
+  ],
+  "pad": 90,
+  "margin_px": 90,
+  "white_opaque_px": 48270,
+  "semi_bright_px": 11185
+ },
+ {
+  "file": "p_lunchbox",
+  "size": [
+   1137,
+   1297
+  ],
+  "pad": 80,
+  "margin_px": 80,
+  "white_opaque_px": 19103,
+  "semi_bright_px": 9274
+ },
+ {
+  "file": "p_mat",
+  "size": [
+   1423,
+   1110
+  ],
+  "pad": 87,
+  "margin_px": 87,
+  "white_opaque_px": 21682,
+  "semi_bright_px": 8767
+ },
+ {
+  "file": "p_paper_plane",
+  "size": [
+   1242,
+   905
+  ],
+  "pad": 76,
+  "margin_px": 76,
+  "white_opaque_px": 12628,
+  "semi_bright_px": 7789
+ },
+ {
+  "file": "p_petal_cookie",
+  "size": [
+   1187,
+   979
+  ],
+  "pad": 73,
+  "margin_px": 73,
+  "white_opaque_px": 14392,
+  "semi_bright_px": 7567
+ },
+ {
+  "file": "p_sandwich",
+  "size": [
+   1315,
+   947
+  ],
+  "pad": 81,
+  "margin_px": 81,
+  "white_opaque_px": 23246,
+  "semi_bright_px": 8799
+ },
+ {
+  "file": "p_strawberry_basket",
+  "size": [
+   1219,
+   1314
+  ],
+  "pad": 81,
+  "margin_px": 81,
+  "white_opaque_px": 92303,
+  "semi_bright_px": 8821
+ },
+ {
+  "file": "p_strawberry_cake",
+  "size": [
+   988,
+   954
+  ],
+  "pad": 61,
+  "margin_px": 61,
+  "white_opaque_px": 14010,
+  "semi_bright_px": 6810
+ },
+ {
+  "file": "p_strawberry_milk",
+  "size": [
+   700,
+   1408
+  ],
+  "pad": 85,
+  "margin_px": 86,
+  "white_opaque_px": 14611,
+  "semi_bright_px": 7425,
+  "upscaled_to_700": true
+ },
+ {
+  "file": "p_sunrise",
+  "size": [
+   1065,
+   1082
+  ],
+  "pad": 66,
+  "margin_px": 66,
+  "white_opaque_px": 13248,
+  "semi_bright_px": 7572
+ },
+ {
+  "file": "p_wateringcan",
+  "size": [
+   1460,
+   1124
+  ],
+  "pad": 90,
+  "margin_px": 90,
+  "white_opaque_px": 73696,
+  "semi_bright_px": 11799
+ }
+]
