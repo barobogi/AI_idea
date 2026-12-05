@@ -1,0 +1,442 @@
+[
+ {
+  "file": "cm_boy_birdhouse",
+  "size": [
+   1059,
+   1423
+  ],
+  "pad": 87,
+  "margin_px": 87,
+  "white_opaque_px": 137880,
+  "semi_bright_px": 14157
+ },
+ {
+  "file": "cm_boy_seedling",
+  "size": [
+   1153,
+   1223
+  ],
+  "pad": 75,
+  "margin_px": 75,
+  "white_opaque_px": 34808,
+  "semi_bright_px": 11698
+ },
+ {
+  "file": "cm_boy_willow_boat",
+  "size": [
+   1205,
+   1108
+  ],
+  "pad": 74,
+  "margin_px": 74,
+  "white_opaque_px": 17738,
+  "semi_bright_px": 10180
+ },
+ {
+  "file": "cm_cat_laundry",
+  "size": [
+   1496,
+   1033
+  ],
+  "pad": 92,
+  "margin_px": 92,
+  "white_opaque_px": 70387,
+  "semi_bright_px": 23365
+ },
+ {
+  "file": "cm_cat_oriole",
+  "size": [
+   1120,
+   1305
+  ],
+  "pad": 80,
+  "margin_px": 80,
+  "white_opaque_px": 59743,
+  "semi_bright_px": 20073
+ },
+ {
+  "file": "cm_couple_pear_photo",
+  "size": [
+   1088,
+   1437
+  ],
+  "pad": 88,
+  "margin_px": 88,
+  "white_opaque_px": 86698,
+  "semi_bright_px": 14339
+ },
+ {
+  "file": "cm_dog_cuckoo",
+  "size": [
+   1196,
+   1267
+  ],
+  "pad": 78,
+  "margin_px": 78,
+  "white_opaque_px": 137698,
+  "semi_bright_px": 14374
+ },
+ {
+  "file": "cm_dog_roll_grass",
+  "size": [
+   1240,
+   1033
+  ],
+  "pad": 76,
+  "margin_px": 76,
+  "white_opaque_px": 24575,
+  "semi_bright_px": 9187
+ },
+ {
+  "file": "cm_dog_skipping_stones",
+  "size": [
+   1608,
+   1192
+  ],
+  "pad": 99,
+  "margin_px": 99,
+  "white_opaque_px": 42757,
+  "semi_bright_px": 14588
+ },
+ {
+  "file": "cm_family_grave",
+  "size": [
+   1277,
+   1104
+  ],
+  "pad": 78,
+  "margin_px": 78,
+  "white_opaque_px": 31048,
+  "semi_bright_px": 12966
+ },
+ {
+  "file": "cm_family_hiking",
+  "size": [
+   1534,
+   1101
+  ],
+  "pad": 94,
+  "margin_px": 94,
+  "white_opaque_px": 45711,
+  "semi_bright_px": 11404
+ },
+ {
+  "file": "cm_girl_birdfeed",
+  "size": [
+   1283,
+   1443
+  ],
+  "pad": 89,
+  "margin_px": 89,
+  "white_opaque_px": 64208,
+  "semi_bright_px": 17071
+ },
+ {
+  "file": "cm_girl_mugwort",
+  "size": [
+   1299,
+   1320
+  ],
+  "pad": 81,
+  "margin_px": 81,
+  "white_opaque_px": 44304,
+  "semi_bright_px": 11307
+ },
+ {
+  "file": "cm_girl_peach_blossom",
+  "size": [
+   1161,
+   1375
+  ],
+  "pad": 84,
+  "margin_px": 84,
+  "white_opaque_px": 95533,
+  "semi_bright_px": 21044
+ },
+ {
+  "file": "cm_girl_sketch",
+  "size": [
+   1091,
+   1260
+  ],
+  "pad": 77,
+  "margin_px": 77,
+  "white_opaque_px": 38530,
+  "semi_bright_px": 13354
+ },
+ {
+  "file": "cm_girl_willow",
+  "size": [
+   1092,
+   1461
+  ],
+  "pad": 90,
+  "margin_px": 90,
+  "white_opaque_px": 62605,
+  "semi_bright_px": 15508
+ },
+ {
+  "file": "cm_grandma_garden",
+  "size": [
+   1082,
+   1130
+  ],
+  "pad": 69,
+  "margin_px": 69,
+  "white_opaque_px": 39563,
+  "semi_bright_px": 9893
+ },
+ {
+  "file": "cm_kids_treasure",
+  "size": [
+   1426,
+   1105
+  ],
+  "pad": 88,
+  "margin_px": 88,
+  "white_opaque_px": 44638,
+  "semi_bright_px": 13187
+ },
+ {
+  "file": "cm_panda_sapling",
+  "size": [
+   890,
+   1369
+  ],
+  "pad": 84,
+  "margin_px": 84,
+  "white_opaque_px": 13260,
+  "semi_bright_px": 9115
+ },
+ {
+  "file": "cm_rabbit_willow_crown",
+  "size": [
+   905,
+   1404
+  ],
+  "pad": 86,
+  "margin_px": 86,
+  "white_opaque_px": 28831,
+  "semi_bright_px": 12076
+ },
+ {
+  "file": "p_bird_feeder",
+  "size": [
+   942,
+   1114
+  ],
+  "pad": 68,
+  "margin_px": 68,
+  "white_opaque_px": 79077,
+  "semi_bright_px": 7439
+ },
+ {
+  "file": "p_birdhouse",
+  "size": [
+   976,
+   1168
+  ],
+  "pad": 72,
+  "margin_px": 72,
+  "white_opaque_px": 12307,
+  "semi_bright_px": 8123
+ },
+ {
+  "file": "p_calendula",
+  "size": [
+   1005,
+   1406
+  ],
+  "pad": 86,
+  "margin_px": 86,
+  "white_opaque_px": 28233,
+  "semi_bright_px": 12405
+ },
+ {
+  "file": "p_cheongmyeong_calendar",
+  "size": [
+   1122,
+   1038
+  ],
+  "pad": 69,
+  "margin_px": 69,
+  "white_opaque_px": 22328,
+  "semi_bright_px": 8508
+ },
+ {
+  "file": "p_cherry_plate",
+  "size": [
+   931,
+   916
+  ],
+  "pad": 57,
+  "margin_px": 57,
+  "white_opaque_px": 16975,
+  "semi_bright_px": 8689
+ },
+ {
+  "file": "p_doreup_jeon",
+  "size": [
+   1314,
+   1138
+  ],
+  "pad": 81,
+  "margin_px": 81,
+  "white_opaque_px": 10413,
+  "semi_bright_px": 8422
+ },
+ {
+  "file": "p_floral_dress",
+  "size": [
+   1204,
+   1189
+  ],
+  "pad": 74,
+  "margin_px": 74,
+  "white_opaque_px": 29129,
+  "semi_bright_px": 10614
+ },
+ {
+  "file": "p_floral_parasol",
+  "size": [
+   1351,
+   1303
+  ],
+  "pad": 83,
+  "margin_px": 83,
+  "white_opaque_px": 20990,
+  "semi_bright_px": 11232
+ },
+ {
+  "file": "p_garden_gloves",
+  "size": [
+   1169,
+   1009
+  ],
+  "pad": 72,
+  "margin_px": 72,
+  "white_opaque_px": 13412,
+  "semi_bright_px": 8597
+ },
+ {
+  "file": "p_garden_scissors",
+  "size": [
+   900,
+   1059
+  ],
+  "pad": 65,
+  "margin_px": 65,
+  "white_opaque_px": 20194,
+  "semi_bright_px": 9172
+ },
+ {
+  "file": "p_ginkgo_sapling",
+  "size": [
+   817,
+   1298
+  ],
+  "pad": 80,
+  "margin_px": 80,
+  "white_opaque_px": 24658,
+  "semi_bright_px": 13096
+ },
+ {
+  "file": "p_hiking_backpack",
+  "size": [
+   1061,
+   1205
+  ],
+  "pad": 74,
+  "margin_px": 74,
+  "white_opaque_px": 31079,
+  "semi_bright_px": 8233
+ },
+ {
+  "file": "p_lavender_bunch",
+  "size": [
+   783,
+   1284
+  ],
+  "pad": 79,
+  "margin_px": 79,
+  "white_opaque_px": 38425,
+  "semi_bright_px": 10561
+ },
+ {
+  "file": "p_mugwort_bunch",
+  "size": [
+   999,
+   1094
+  ],
+  "pad": 67,
+  "margin_px": 67,
+  "white_opaque_px": 24454,
+  "semi_bright_px": 9306
+ },
+ {
+  "file": "p_mugwort_soup",
+  "size": [
+   1150,
+   960
+  ],
+  "pad": 71,
+  "margin_px": 71,
+  "white_opaque_px": 9959,
+  "semi_bright_px": 7602
+ },
+ {
+  "file": "p_pansy",
+  "size": [
+   924,
+   1241
+  ],
+  "pad": 76,
+  "margin_px": 76,
+  "white_opaque_px": 30220,
+  "semi_bright_px": 9441
+ },
+ {
+  "file": "p_peach_blossom_branch",
+  "size": [
+   1314,
+   1026
+  ],
+  "pad": 81,
+  "margin_px": 81,
+  "white_opaque_px": 38388,
+  "semi_bright_px": 14557
+ },
+ {
+  "file": "p_shepherds_purse",
+  "size": [
+   802,
+   1322
+  ],
+  "pad": 81,
+  "margin_px": 81,
+  "white_opaque_px": 39981,
+  "semi_bright_px": 15467
+ },
+ {
+  "file": "p_tree_nametag",
+  "size": [
+   925,
+   1133
+  ],
+  "pad": 70,
+  "margin_px": 70,
+  "white_opaque_px": 20227,
+  "semi_bright_px": 10001
+ },
+ {
+  "file": "p_willow_branch",
+  "size": [
+   1232,
+   1168
+  ],
+  "pad": 76,
+  "margin_px": 76,
+  "white_opaque_px": 131118,
+  "semi_bright_px": 18501
+ }
+]
