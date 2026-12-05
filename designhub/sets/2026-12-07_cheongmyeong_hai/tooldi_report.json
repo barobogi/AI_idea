@@ -1,0 +1,362 @@
+[
+ {
+  "file": "cm_boy_birdhouse",
+  "size": [
+   897,
+   1261
+  ],
+  "margin_px": 6,
+  "kb": 797
+ },
+ {
+  "file": "cm_boy_seedling",
+  "size": [
+   1015,
+   1085
+  ],
+  "margin_px": 6,
+  "kb": 744
+ },
+ {
+  "file": "cm_boy_willow_boat",
+  "size": [
+   1069,
+   972
+  ],
+  "margin_px": 6,
+  "kb": 938
+ },
+ {
+  "file": "cm_cat_laundry",
+  "size": [
+   1324,
+   861
+  ],
+  "margin_px": 6,
+  "kb": 750
+ },
+ {
+  "file": "cm_cat_oriole",
+  "size": [
+   972,
+   1157
+  ],
+  "margin_px": 6,
+  "kb": 885
+ },
+ {
+  "file": "cm_couple_pear_photo",
+  "size": [
+   924,
+   1273
+  ],
+  "margin_px": 6,
+  "kb": 975
+ },
+ {
+  "file": "cm_dog_cuckoo",
+  "size": [
+   1052,
+   1123
+  ],
+  "margin_px": 6,
+  "kb": 963
+ },
+ {
+  "file": "cm_dog_roll_grass",
+  "size": [
+   1100,
+   893
+  ],
+  "margin_px": 6,
+  "kb": 716
+ },
+ {
+  "file": "cm_dog_skipping_stones",
+  "size": [
+   1422,
+   1006
+  ],
+  "margin_px": 6,
+  "kb": 1507
+ },
+ {
+  "file": "cm_family_grave",
+  "size": [
+   1133,
+   960
+  ],
+  "margin_px": 6,
+  "kb": 944
+ },
+ {
+  "file": "cm_family_hiking",
+  "size": [
+   1358,
+   925
+  ],
+  "margin_px": 6,
+  "kb": 1598
+ },
+ {
+  "file": "cm_girl_birdfeed",
+  "size": [
+   1117,
+   1277
+  ],
+  "margin_px": 6,
+  "kb": 953
+ },
+ {
+  "file": "cm_girl_mugwort",
+  "size": [
+   1149,
+   1170
+  ],
+  "margin_px": 6,
+  "kb": 1191
+ },
+ {
+  "file": "cm_girl_peach_blossom",
+  "size": [
+   1005,
+   1219
+  ],
+  "margin_px": 6,
+  "kb": 962
+ },
+ {
+  "file": "cm_girl_sketch",
+  "size": [
+   949,
+   1118
+  ],
+  "margin_px": 6,
+  "kb": 899
+ },
+ {
+  "file": "cm_girl_willow",
+  "size": [
+   924,
+   1293
+  ],
+  "margin_px": 6,
+  "kb": 734
+ },
+ {
+  "file": "cm_grandma_garden",
+  "size": [
+   956,
+   1004
+  ],
+  "margin_px": 6,
+  "kb": 838
+ },
+ {
+  "file": "cm_kids_treasure",
+  "size": [
+   1262,
+   941
+  ],
+  "margin_px": 6,
+  "kb": 1363
+ },
+ {
+  "file": "cm_panda_sapling",
+  "size": [
+   734,
+   1213
+  ],
+  "margin_px": 6,
+  "kb": 456
+ },
+ {
+  "file": "cm_rabbit_willow_crown",
+  "size": [
+   745,
+   1244
+  ],
+  "margin_px": 6,
+  "kb": 562
+ },
+ {
+  "file": "p_bird_feeder",
+  "size": [
+   826,
+   1000
+  ],
+  "margin_px": 6,
+  "kb": 529
+ },
+ {
+  "file": "p_birdhouse",
+  "size": [
+   844,
+   1036
+  ],
+  "margin_px": 6,
+  "kb": 503
+ },
+ {
+  "file": "p_calendula",
+  "size": [
+   845,
+   1246
+  ],
+  "margin_px": 6,
+  "kb": 732
+ },
+ {
+  "file": "p_cheongmyeong_calendar",
+  "size": [
+   1000,
+   916
+  ],
+  "margin_px": 6,
+  "kb": 686
+ },
+ {
+  "file": "p_cherry_plate",
+  "size": [
+   1000,
+   982
+  ],
+  "margin_px": 6,
+  "kb": 652
+ },
+ {
+  "file": "p_doreup_jeon",
+  "size": [
+   1164,
+   988
+  ],
+  "margin_px": 6,
+  "kb": 1357
+ },
+ {
+  "file": "p_floral_dress",
+  "size": [
+   1068,
+   1053
+  ],
+  "margin_px": 6,
+  "kb": 778
+ },
+ {
+  "file": "p_floral_parasol",
+  "size": [
+   1197,
+   1149
+  ],
+  "margin_px": 6,
+  "kb": 510
+ },
+ {
+  "file": "p_garden_gloves",
+  "size": [
+   1037,
+   877
+  ],
+  "margin_px": 6,
+  "kb": 561
+ },
+ {
+  "file": "p_garden_scissors",
+  "size": [
+   831,
+   1000
+  ],
+  "margin_px": 6,
+  "kb": 313
+ },
+ {
+  "file": "p_ginkgo_sapling",
+  "size": [
+   669,
+   1150
+  ],
+  "margin_px": 6,
+  "kb": 377
+ },
+ {
+  "file": "p_hiking_backpack",
+  "size": [
+   925,
+   1069
+  ],
+  "margin_px": 6,
+  "kb": 612
+ },
+ {
+  "file": "p_lavender_bunch",
+  "size": [
+   637,
+   1138
+  ],
+  "margin_px": 6,
+  "kb": 503
+ },
+ {
+  "file": "p_mugwort_bunch",
+  "size": [
+   902,
+   1000
+  ],
+  "margin_px": 6,
+  "kb": 648
+ },
+ {
+  "file": "p_mugwort_soup",
+  "size": [
+   1020,
+   830
+  ],
+  "margin_px": 6,
+  "kb": 563
+ },
+ {
+  "file": "p_pansy",
+  "size": [
+   784,
+   1101
+  ],
+  "margin_px": 6,
+  "kb": 606
+ },
+ {
+  "file": "p_peach_blossom_branch",
+  "size": [
+   1164,
+   876
+  ],
+  "margin_px": 6,
+  "kb": 732
+ },
+ {
+  "file": "p_shepherds_purse",
+  "size": [
+   652,
+   1172
+  ],
+  "margin_px": 6,
+  "kb": 382
+ },
+ {
+  "file": "p_tree_nametag",
+  "size": [
+   797,
+   1005
+  ],
+  "margin_px": 6,
+  "kb": 334
+ },
+ {
+  "file": "p_willow_branch",
+  "size": [
+   1092,
+   1028
+  ],
+  "margin_px": 6,
+  "kb": 728
+ }
+]
