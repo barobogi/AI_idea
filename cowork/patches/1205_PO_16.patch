@@ -1,0 +1,203 @@
+diff --git a/mobile/app.html b/mobile/app.html
+index 1fde25b6..585d862c 100644
+--- a/mobile/app.html
++++ b/mobile/app.html
+@@ -624,5 +624,6 @@ main();
+ </script>
+ <script src="../vendor/sky.js?v=2"></script>
+ <script src="features.js?v=9"></script>
++<script src="parking.js?v=1"></script><!-- 1205_PO_16 주차정보 시안(표본) -->
+ </body>
+ </html>
+diff --git a/mobile/parking.js b/mobile/parking.js
+new file mode 100644
+index 00000000..91aa8a3a
+--- /dev/null
++++ b/mobile/parking.js
+@@ -0,0 +1,186 @@
++/* 1205_PO_16 주차정보 시안(표본 데이터) — 한국교통안전공단_주차정보 제공 API(data.go.kr 15099883) 규격 기반.
++   기술문서 주차정보시스템_기술문서_20261001.docx(FILE_000000007705370)의 3개 오퍼레이션 규격을 그대로 구현했다.
++   인증키는 window.__PARKING_API_KEY(환경변수 주입 자리)만 읽고, 코드·로그·저장소에 저장하지 않는다.
++   키가 없으면 표본 데이터(기술문서 예제 기반 재구성)로 시안 동작. 라이브 반영·적용은 만복이 한다. */
++(function(){
++'use strict';
++if(!window.THREE||!window.__renderer)return;
++var BASE='https://apis.data.go.kr/B553881/Parking_v1';
++var OPS={sttus:{op:'PrkSttusInfo_v1',list:'PrkSttusInfo'},opr:{op:'PrkOprInfo_v1',list:'PrkOprInfo'},rt:{op:'PrkRealtimeInfo_v1',list:'PrkRealtimeInfo'}};
++var DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
++var DAY_KO={Sunday:'일',Monday:'월',Tuesday:'화',Wednesday:'수',Thursday:'목',Friday:'금',Saturday:'토',Holiday:'휴일'};
++var LEVELS={free:{c:'#16a34a',t:'여유'},normal:{c:'#f59e0b',t:'보통'},busy:{c:'#f97316',t:'혼잡'},full:{c:'#dc2626',t:'만차'},none:{c:'#64748b',t:'정보없음'}};
++function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
++function num(v){var n=parseFloat(v);return isFinite(n)?n:null;}
++function hhmmss(v){var s=String(v||'');if(!/^\d{6}$/.test(s))return s||'';return s.slice(0,2)+':'+s.slice(2,4);}
++/* ===== 규격 파서 ===== */
++function parseEnvelope(j){
++  var s=typeof j==='string'?j:null;
++  if(s&&s.indexOf('<')===0&&s.indexOf('cmmMsgHeader')>=0){
++    var m=s.match(/<returnAuthMsg>([^<]+)<\/returnAuthMsg>/);return {ok:false,code:'PORTAL',msg:m?m[1]:'포털 오류'};
++  }
++  if(!j||typeof j!=='object')return {ok:false,code:'PARSE',msg:'응답 형식 오류'};
++  var rc=String(j.resultCode==null?'':j.resultCode);
++  if(rc&&rc!=='0'&&rc!=='00')return {ok:false,code:rc,msg:j.resultMsg||'결과 오류'};
++  return {ok:true,list:j.list||[]};
++}
++function normSttus(r){return {id:r.prk_center_id||'',name:r.prk_plce_nm||'',addr:r.prk_plce_adres||'',
++  lat:num(r.prk_plce_entrc_la),lon:num(r.prk_plce_entrc_lo),total:num(r.prk_cmprt_co),
++  fee:r.parkng_chrge_se_nm||'',agent:r.prk_manage_agent_nm||'',sido:r.prk_plce_adres_sido||'',sigungu:r.prk_plce_adres_sigungu||''};}
++function normRt(r){return {id:r.prk_center_id||'',rt_total:num(r.pkfc_ParkingLots_total),rt_avail:num(r.pkfc_Available_ParkingLots_total)};}
++function normOpr(r){var d={};DAYS.concat(['Holiday']).forEach(function(k){if(r[k])d[k]={s:hhmmss(r[k].opertn_start_time),e:hhmmss(r[k].opertn_end_time)};});
++  var b=r.basic_info||{},f=r.fxamt_info||{};
++  return {id:r.prk_center_id||'',freeTime:r.opertn_bs_free_time||'',days:d,
++    bsTime:b.parking_chrge_bs_time||'',bsFee:b.parking_chrge_bs_chrge||'',unitTime:b.parking_chrge_adit_unit_time||'',unitFee:b.parking_chrge_adit_unit_chrge||'',
++    dayFee:f.parking_chrge_one_day_chrge||'',monthFee:f.parking_chrge_mon_unit_chrge||''};}
++function level(e){
++  var total=e.rt_total!=null?e.rt_total:(e.total!=null?e.total:null),avail=e.rt_avail;
++  if(avail==null||total==null||total<=0)return 'none';
++  if(avail<=0)return 'full';
++  var r=avail/total;if(r>=0.3)return 'free';if(r>=0.1)return 'normal';return 'busy';/* 잔여율 기준(시안 정의, API 제공값 아님) */
++}
++/* ===== 실호출(인증키 필요, 브라우저 직접 호출) ===== */
++function key(){try{return window.__PARKING_API_KEY||'';}catch(e){return '';}}
++function buildUrl(kind,sigunguCd,page,num){
++  var q=['serviceKey='+encodeURIComponent(key()),'numOfRows='+num,'pageNo='+page,'format=2',
++    'sidoCd='+String(sigunguCd).slice(0,2),'sigunguCd='+sigunguCd];
++  return BASE+'/'+OPS[kind].op+'?'+q.join('&');
++}
++async function fetchAll(kind,sigunguCd,maxPages){
++  var out=[],page=1;maxPages=maxPages||3;
++  for(page=1;page<=maxPages;page++){
++    var r;try{r=await fetch(buildUrl(kind,sigunguCd,page,100));}catch(e){if(out.length)return out;throw new Error('네트워크/CORS 차단 가능: '+e.message);}
++    var t=await r.text();var j=null;try{j=JSON.parse(t);}catch(_){j=t;}
++    var env=parseEnvelope(j);if(!env.ok){if(page===1&&out.length===0)throw new Error('API 오류 '+env.code+': '+env.msg);break;}
++    if(!env.list||!env.list.length)break;
++    env.list.forEach(function(x){out.push(kind==='sttus'?normSttus(x):kind==='rt'?normRt(x):normOpr(x));});
++    await new Promise(function(res){setTimeout(res,120);});/* 30tps 여유 */
++  }
++  return out;
++}
++/* ===== 표본 데이터: 기술문서 예제 기반 재구성(실측 아님) ===== */
++function sample(){
++  return [
++   {id:'10000-11191-00001-00-1',name:'영종역일원(노상) 공영주차장',addr:'인천광역시 중구 운북동 464',lat:37.510818,lon:126.5241062448,
++    total:103,fee:'유료',agent:'공영',sido:'인천광역시',sigungu:'중구',rt_total:34,rt_avail:0,_sample:true,
++    freeTime:'0',days:{Sunday:{s:'09:00',e:'18:00'},Monday:{s:'09:00',e:'18:00'},Tuesday:{s:'09:00',e:'18:00'},Wednesday:{s:'09:00',e:'18:00'},Thursday:{s:'09:00',e:'18:00'},Friday:{s:'09:00',e:'18:00'},Saturday:{s:'09:00',e:'18:00'},Holiday:{s:'09:00',e:'18:00'}},
++    bsTime:'30',bsFee:'1200',unitTime:'10',unitFee:'0',dayFee:'10000',monthFee:'100000'},
++   {id:'10000-11191-00002-00-1',name:'공항신도시 공영주차장',addr:'인천광역시 중구 운서동 2818',lat:37.4942885427,lon:126.4818469914,
++    total:224,fee:'유료',agent:'공영',sido:'인천광역시',sigungu:'중구',rt_total:131,rt_avail:20,_sample:true,
++    freeTime:'0',days:{Sunday:{s:'09:00',e:'18:00'},Monday:{s:'09:00',e:'18:00'},Tuesday:{s:'09:00',e:'18:00'},Wednesday:{s:'09:00',e:'18:00'},Thursday:{s:'09:00',e:'18:00'},Friday:{s:'09:00',e:'18:00'},Saturday:{s:'09:00',e:'18:00'},Holiday:{s:'09:00',e:'18:00'}},
++    bsTime:'30',bsFee:'1200',unitTime:'10',unitFee:'0',dayFee:'10000',monthFee:'100000'}
++  ];
++}
++/* ===== 렌더 ===== */
++var PK=[],on=false,grp=null;
++function pxScale(px){return px*2*Math.tan(camera.fov*Math.PI/360)/innerHeight;}
++function pkTex(e){
++  var lv=LEVELS[level(e)],c=document.createElement('canvas');c.width=96;c.height=134;var x=c.getContext('2d');
++  x.beginPath();x.arc(48,44,40,0,Math.PI*2);x.fillStyle=lv.c;x.fill();x.lineWidth=5;x.strokeStyle='rgba(255,255,255,.95)';x.stroke();
++  x.fillStyle='#fff';x.font='bold 42px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('P',48,46);
++  var t2=e.rt_avail!=null?('잔여 '+e.rt_avail):level(e).t;
++  x.beginPath();if(x.roundRect)x.roundRect(2,92,92,36,17);else x.rect(2,92,92,36);
++  x.fillStyle='rgba(255,255,255,.96)';x.fill();x.strokeStyle='rgba(15,23,42,.2)';x.lineWidth=3;x.stroke();
++  x.fillStyle='#0f172a';x.font='bold 23px sans-serif';x.fillText(t2,48,111);
++  var tex=new THREE.CanvasTexture(c);tex.minFilter=THREE.LinearFilter;return tex;
++}
++function place(){
++  if(grp){scene.remove(grp);grp.children.forEach(function(ch){if(ch.material&&ch.material.map&&!ch.userData.keep)ch.material.map.dispose();if(ch.material)ch.material.dispose();});grp=null;}
++  if(!on)return;
++  grp=new THREE.Group();
++  PK.forEach(function(e){
++    if(!isFinite(e.lat)||!isFinite(e.lon))return;
++    var p=window.xz?xz(e.lon,e.lat):[0,0];var s=new THREE.Sprite(new THREE.SpriteMaterial({map:pkTex(e),depthTest:false,transparent:true,sizeAttenuation:false}));
++    s.scale.set(pxScale(40),pxScale(40)*134/96,1);s.position.set(p[0],5,p[1]);s.renderOrder=21;s.userData.pk=e;grp.add(s);
++  });
++  scene.add(grp);
++}
++function flyTo(e){var p=xz(e.lon,e.lat);goal={t:new THREE.Vector3(p[0],20,p[1]),d:600};pitch=0.9;}
++/* 탭(드래그 아님) 판정 후 화면좌표로 가까운 핀 찾기 */
++function pick(e){
++  var v=new THREE.Vector3(),best=null,bd=34;
++  grp&&grp.children.forEach(function(s){
++    v.copy(s.position).project(camera);
++    var x=(v.x*.5+.5)*innerWidth,y=(-v.y*.5+.5)*innerHeight;
++    if(v.z>=1||Math.abs(v.x)>1||Math.abs(v.y)>1)return;
++    var d=Math.hypot(e.clientX-x,e.clientY-y);if(d<bd){bd=d;best=s;}
++  });
++  return best;
++}
++function popup(e){
++  var lv=LEVELS[level(e)],dayKey=DAYS[(new Date().getDay())];
++  var days=Object.keys(e.days||{}).map(function(k){return DAY_KO[k]+' '+(e.days[k].s||'')+'~'+(e.days[k].e||'');}).join(' · ');
++  var fee=[];
++  if(e.bsFee)fee.push('기본 '+e.bsTime+'분 '+Number(e.bsFee).toLocaleString()+'원');
++  if(e.unitFee!==undefined&&e.bsFee)fee.push('추가 '+e.unitTime+'분 '+Number(e.unitFee).toLocaleString()+'원');
++  if(e.dayFee)fee.push('1일 '+Number(e.dayFee).toLocaleString()+'원');
++  if(e.monthFee)fee.push('월정액 '+Number(e.monthFee).toLocaleString()+'원');
++  var old=document.getElementById('pkPop');old&&old.remove();
++  var el=document.createElement('div');el.id='pkPop';
++  el.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(66px + env(safe-area-inset-bottom,0px));z-index:60;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border:1px solid rgba(15,23,42,.1);border-radius:20px;padding:14px 16px;box-shadow:0 8px 26px rgba(15,23,42,.18);font-family:inherit';
++  el.innerHTML='<div style="display:flex;align-items:flex-start;gap:8px">'
++   +'<div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(e.name)+'</div>'
++   +'<div style="font-size:12px;color:#64748b;margin-top:2px">'+esc(e.addr)+'</div></div>'
++   +'<button id="pkClose" style="border:0;background:#f1f5f9;border-radius:14px;width:36px;height:36px;font-size:15px;font-weight:800;color:#475569;flex-shrink:0">✕</button></div>'
++   +'<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">'
++   +'<span style="background:'+lv.c+';color:#fff;border-radius:10px;padding:3px 10px;font-size:12px;font-weight:800">'+lv.t+'</span>'
++   +'<span style="background:#f1f5f9;border-radius:10px;padding:3px 10px;font-size:12px;font-weight:700;color:#334155">'+(e.rt_avail!=null?'잔여 '+e.rt_avail+' / ':'')+'총 '+(e.rt_total!=null?e.rt_total:e.total||'-')+'면</span>'
++   +'<span style="background:#f1f5f9;border-radius:10px;padding:3px 10px;font-size:12px;font-weight:700;color:#334155">'+esc(e.fee||'')+(e.fee?' · ':'')+esc(e.agent||'')+'</span></div>'
++   +(fee.length?'<div style="font-size:12px;color:#334155;margin-top:8px">'+fee.map(esc).join(' · ')+'</div>':'')
++   +(days?'<div style="font-size:12px;color:#64748b;margin-top:6px">'+esc(days)+'</div>':'')
++   +'<div style="font-size:11px;color:#94a3b8;margin-top:8px;border-top:1px solid rgba(15,23,42,.08);padding-top:6px">'
++   +'출처: 한국교통안전공단 주차정보 제공 API(공공데이터포털 15099883) · 이용허락범위 제한 없음'
++   +(e._sample?'<br>※ 표본 데이터: 기술문서 예제 기반 재구성(실측 아님)':'')+'</div>';
++  document.body.appendChild(el);
++  var cb=document.getElementById('pkClose');if(cb)cb.onclick=function(){el.remove();};
++  return el;
++}
++/* ===== UI ===== */
++function ui(){
++  var fab=document.getElementById('fab');if(!fab||document.getElementById('pkBtn'))return;
++  var b=document.createElement('button');b.id='pkBtn';b.textContent='P';b.title='주차 시안(표본)';
++  b.style.cssText='border:1px solid rgba(15,23,42,.1);border-radius:50%;background:rgba(255,255,255,.94);color:#0369a1;font-weight:800;box-shadow:0 4px 12px rgba(15,23,42,.15)';
++  b.onclick=function(){toggle();};fab.appendChild(b);
++}
++function toggle(){
++  on=!on;var b=document.getElementById('pkBtn');if(b)b.style.background=on?'#e0f2fe':'rgba(255,255,255,.94)';
++  var p=document.getElementById('pkPop');p&&p.remove();
++  if(!on){place();return;}
++  var K=key();
++  if(K){
++    setState&&setState('주차 정보를 불러오는 중이에요');
++    Promise.all([fetchAll('sttus',CODE,3),fetchAll('rt',CODE,3)]).then(function(a){
++      var st=a[0],rt=a[1];var m={};st.forEach(function(x){m[x.id]=x;});rt.forEach(function(x){var t=m[x.id];if(t){t.rt_total=x.rt_total;t.rt_avail=x.rt_avail;}else m[x.id]=x;});
++      PK=Object.keys(m).map(function(k){return m[k];});PK.forEach(function(e){e._lv=level(e);});
++      setState&&setState('');place();
++    }).catch(function(er){setState&&setState('주차 정보 로딩 실패: '+er.message);setTimeout(function(){setState&&setState('');},4000);place();});
++  }else{
++    PK=sample();place();
++    if(PK[0])flyTo(PK[0]);
++    var old2=document.getElementById('pkPop');old2&&old2.remove();
++    var el=document.createElement('div');el.id='pkPop';el.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(66px + env(safe-area-inset-bottom,0px));z-index:60;background:rgba(255,255,255,.96);border:1px solid rgba(15,23,42,.1);border-radius:20px;padding:14px 16px;box-shadow:0 8px 26px rgba(15,23,42,.18)';
++    el.innerHTML='<div style="font-size:15px;font-weight:800">주차 시안 · 표본 데이터</div>'
++     +'<div style="font-size:12px;color:#334155;margin-top:6px;line-height:1.6">인증키가 아직 연결되지 않아 기술문서 예제 기반 표본 2곳으로 시안을 보여드려요. 핀을 누르면 상세 팝업이 열려요.</div>'
++     +PK.map(function(e,i){return '<div class="item" data-i="'+i+'" style="display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid rgba(15,23,42,.1);border-radius:14px;margin-top:8px;background:#fff">'
++       +'<div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:700">'+esc(e.name)+'</div><div style="font-size:12px;color:#64748b">'+esc(e.addr)+'</div></div>'
++       +'<span style="background:'+LEVELS[level(e)].c+';color:#fff;border-radius:10px;padding:3px 10px;font-size:12px;font-weight:800;flex-shrink:0">'+LEVELS[level(e)].t+'</span></div>';}).join('');
++    document.body.appendChild(el);
++    Array.prototype.forEach.call(el.querySelectorAll('.item'),function(n){n.onclick=function(){var e2=PK[Number(n.getAttribute('data-i'))];if(e2){flyTo(e2);popup(e2);}};});
++  }
++}
++/* 지역 전환 시 표시 유지: __switchRegion 감싸 재배치 */
++(function(){var sr=window.__switchRegion;if(!sr)return;window.__switchRegion=function(c){
++  var r=sr(c);if(on)setTimeout(function(){if(on)place();},900);return r;};})();
++/* 캔버스 탭 → 핀 선택 */
++(function(){var el=window.__renderer&&window.__renderer.domElement;if(!el)return;
++  var x0=0,y0=0,t0=0;
++  el.addEventListener('pointerdown',function(e){x0=e.clientX;y0=e.clientY;t0=Date.now();});
++  el.addEventListener('pointerup',function(e){
++    if(!on||!grp)return;
++    if(Math.hypot(e.clientX-x0,e.clientY-y0)>10||Date.now()-t0>400)return;
++    var s=pick(e);if(s&&s.userData.pk)popup(s.userData.pk);
++  });})();
++(function(){if(new URLSearchParams(location.search).get('pk'))setTimeout(function(){if(!on)toggle();},1500);})();
++function $(i){return document.getElementById(i);}
++setTimeout(ui,400);
++})();
