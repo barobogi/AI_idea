@@ -2,7 +2,8 @@
 # -*- coding: utf-8 -*-
 """
 1205_PO_12 · '물 명소인데 이동하면 물이 안 보임' 8곳 판정 스크립트
-기준: korea-3d-map-site main 317049b6 (b/<코드>/ground_m.json.gz, block.json)
+기준: korea-3d-map-site main 317049b6 (b/<코드>/ground_m.json.gz, block.json).
+재판정 2026-12-06: 만복 수정 271c7409 이후 main aa4b72e84 기준 28720(2,027m→212m)·50130(14,674m→246m) 재측정.
 입력: b/<코드>/ground_m.json.gz (layers.water · layers.stream) + OSM(ODbL, Overpass API)
 지오코딩 API 미사용. Overpass 질의는 반경 5km(natural=coastline/water, waterway).
 실행: python3 po12_water_audit.py <korea-3d-map-site 저장소 경로>
