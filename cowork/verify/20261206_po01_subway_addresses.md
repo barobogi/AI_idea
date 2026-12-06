@@ -135,28 +135,28 @@
 |---|---|---|---|---|---|
 | 28125_B08 | 신포역 | 인천광역시 제물포구 인중로 일원 | 인천시 중구 우현로 지하 3 | https://www.korail.com/com/userStation.do (POST schStr=역명&schOpt2=metro) | 2026-12-05 |
 | 28177_B24 | 숭의역 | 인천광역시 미추홀구 아암대로 일원 | 인천시 미추홀구 인주대로 지하 6 | https://www.korail.com/com/userStation.do (POST schStr=역명&schOpt2=metro) | 2026-12-05 |
-| 28200_B10 | 인천시청역 | 인천광역시 남동구 예술로 일원 | 인천광역시 남동구 구월로 지하 99 | https://www.ictr.or.kr/main/subway/subwayStation.do?stationId=221 | 2026-12-05 |
-| 28200_B11 | 남동구청역 | 인천광역시 남동구 인주대로 일원 | 인천광역시 남동구 인주대로 지하 889 | https://www.ictr.or.kr/main/subway/subwayStation.do?stationId=225 | 2026-12-05 |
-| 28200_B12 | 모래내시장역 | 인천광역시 남동구 구월로 일원 | 인천광역시 남동구 구월로 지하 255 | https://www.ictr.or.kr/main/subway/subwayStation.do?stationId=223 | 2026-12-05 |
+| 28200_B10 | 인천시청역 | 인천광역시 남동구 예술로 일원 | 인천광역시 남동구 구월로 지하 99 | https://www.ictr.or.kr/main/subway/subwayStation.do?line_no=2&station_no=221 | 2026-12-06 |
+| 28200_B11 | 남동구청역 | 인천광역시 남동구 인주대로 일원 | 인천광역시 남동구 인주대로 지하 889 | https://www.ictr.or.kr/main/subway/subwayStation.do?line_no=2&station_no=225 | 2026-12-06 |
+| 28200_B12 | 모래내시장역 | 인천광역시 남동구 구월로 일원 | 인천광역시 남동구 구월로 지하 255 | https://www.ictr.or.kr/main/subway/subwayStation.do?line_no=2&station_no=223 | 2026-12-06 |
 | 28200_B13 | 인천논현역 | 인천광역시 남동구 청능대로 567 | 인천광역시 남동구 청능대로 567 | https://www.korail.com/com/userStation.do (POST schStr=역명&schOpt2=metro) | 2026-12-05 |
-| 28200_B14 | 만수역 | 인천광역시 남동구 구월로 일원 | 인천광역시 남동구 구월로 지하 367 | https://www.ictr.or.kr/main/subway/subwayStation.do?stationId=224 | 2026-12-05 |
-| 28200_B15 | 운연역 | 인천광역시 남동구 매소홀로 일원 | 인천광역시 남동구 매소홀로 1229 | https://www.ictr.or.kr/main/subway/subwayStation.do?stationId=227 | 2026-12-05 |
-| 28200_B16 | 간석오거리역 | 인천광역시 남동구 백범로 일원 | 인천광역시 남동구 경인로 지하 642 | https://www.ictr.or.kr/main/subway/subwayStation.do?stationId=123 | 2026-12-05 |
+| 28200_B14 | 만수역 | 인천광역시 남동구 구월로 일원 | 인천광역시 남동구 구월로 지하 367 | https://www.ictr.or.kr/main/subway/subwayStation.do?line_no=2&station_no=224 | 2026-12-06 |
+| 28200_B15 | 운연역 | 인천광역시 남동구 매소홀로 일원 | 인천광역시 남동구 매소홀로 1229 | https://www.ictr.or.kr/main/subway/subwayStation.do?line_no=2&station_no=227 | 2026-12-06 |
+| 28200_B16 | 간석오거리역 | 인천광역시 남동구 백범로 일원 | 인천광역시 남동구 경인로 지하 642 | https://www.ictr.or.kr/main/subway/subwayStation.do?line_no=1&station_no=123 | 2026-12-06 |
 | 28200_B17 | 호구포역 | 인천광역시 남동구 호구포로 205 | 인천광역시 남동구 호구포로 205  | https://www.korail.com/com/userStation.do (POST schStr=역명&schOpt2=metro) | 2026-12-05 |
 | 28200_B18 | 남동인더스파크역 | 인천광역시 남동구 은청로 17 | 인천광역시 남동구 은청로 17   | https://www.korail.com/com/userStation.do (POST schStr=역명&schOpt2=metro) | 2026-12-05 |
-| 28237_B02 | 부평구청역 | 인천광역시 부평구 길주로 일원 | 인천광역시 부평구 길주로 527 | https://www.ictr.or.kr/main/subway/subwayStation.do?stationId=759 | 2026-12-05 |
-| 28237_B03 | 부평시장역 | 인천광역시 부평구 부평대로 일원 | 인천광역시 부평구 부평대로 지하 69 | https://www.ictr.or.kr/main/subway/subwayStation.do?stationId=119 | 2026-12-05 |
-| 28237_B04 | 부평삼거리역 | 인천광역시 부평구 경인로 일원 | 인천광역시 부평구 경인로 지하 765 | https://www.ictr.or.kr/main/subway/subwayStation.do?stationId=122 | 2026-12-05 |
-| 28237_B05 | 굴포천역 | 인천광역시 부평구 길주로 일원 | 인천광역시 부평구 길주로 623 | https://www.ictr.or.kr/main/subway/subwayStation.do?stationId=758 | 2026-12-05 |
-| 28237_B06 | 갈산역 | 인천광역시 부평구 부평대로 일원 | 인천광역시 부평구 부평대로 지하 286 | https://www.ictr.or.kr/main/subway/subwayStation.do?stationId=117 | 2026-12-05 |
-| 28237_B07 | 동수역 | 인천광역시 부평구 경인로 일원 | 인천광역시 부평구 경인로 지하 877 | https://www.ictr.or.kr/main/subway/subwayStation.do?stationId=121 | 2026-12-05 |
+| 28237_B02 | 부평구청역 | 인천광역시 부평구 길주로 일원 | 인천광역시 부평구 길주로 527 | https://www.ictr.or.kr/main/subway/subwayStation.do?line_no=807&station_no=759 | 2026-12-06 |
+| 28237_B03 | 부평시장역 | 인천광역시 부평구 부평대로 일원 | 인천광역시 부평구 부평대로 지하 69 | https://www.ictr.or.kr/main/subway/subwayStation.do?line_no=1&station_no=119 | 2026-12-06 |
+| 28237_B04 | 부평삼거리역 | 인천광역시 부평구 경인로 일원 | 인천광역시 부평구 경인로 지하 765 | https://www.ictr.or.kr/main/subway/subwayStation.do?line_no=1&station_no=122 | 2026-12-06 |
+| 28237_B05 | 굴포천역 | 인천광역시 부평구 길주로 일원 | 인천광역시 부평구 길주로 623 | https://www.ictr.or.kr/main/subway/subwayStation.do?line_no=807&station_no=758 | 2026-12-06 |
+| 28237_B06 | 갈산역 | 인천광역시 부평구 부평대로 일원 | 인천광역시 부평구 부평대로 지하 286 | https://www.ictr.or.kr/main/subway/subwayStation.do?line_no=1&station_no=117 | 2026-12-06 |
+| 28237_B07 | 동수역 | 인천광역시 부평구 경인로 일원 | 인천광역시 부평구 경인로 지하 877 | https://www.ictr.or.kr/main/subway/subwayStation.do?line_no=1&station_no=121 | 2026-12-06 |
 | 28237_B09 | 백운역 | 인천광역시 부평구 마장로55번길 일원 | 인천광역시 부평구 마장로 55번길 14 | https://www.korail.com/com/userStation.do (POST schStr=역명&schOpt2=metro) | 2026-12-05 |
 | 28237_B10 | 부개역 | 인천광역시 부평구 수변로 22 | 인천광역시 부평구 수변로22 | https://www.korail.com/com/userStation.do (POST schStr=역명&schOpt2=metro) | 2026-12-05 |
-| 28237_B11 | 산곡역 | 인천광역시 부평구 길주로 379 | 인천광역시 부평구 길주로 379 | https://www.ictr.or.kr/main/subway/subwayStation.do?stationId=760 | 2026-12-05 |
-| 28245_B21 | 계산역 | 인천광역시 계양구 경명대로 일원 | 인천광역시 계양구 경명대로 지하 1089 | https://www.ictr.or.kr/main/subway/subwayStation.do?stationId=114 | 2026-12-05 |
-| 28245_B22 | 작전역 | 인천광역시 계양구 계양대로 일원 | 인천광역시 계양구 계양대로 지하 73 | https://www.ictr.or.kr/main/subway/subwayStation.do?stationId=116 | 2026-12-05 |
-| 28245_B23 | 임학역 | 인천광역시 계양구 장제로 일원 | 인천광역시 계양구 장제로 지하 875 | https://www.ictr.or.kr/main/subway/subwayStation.do?stationId=113 | 2026-12-05 |
-| 28245_B24 | 박촌역 | 인천광역시 계양구 장제로 일원 | 인천광역시 계양구 장제로 992 | https://www.ictr.or.kr/main/subway/subwayStation.do?stationId=112 | 2026-12-05 |
+| 28237_B11 | 산곡역 | 인천광역시 부평구 길주로 379 | 인천광역시 부평구 길주로 379 | https://www.ictr.or.kr/main/subway/subwayStation.do?line_no=807&station_no=760 | 2026-12-06 |
+| 28245_B21 | 계산역 | 인천광역시 계양구 경명대로 일원 | 인천광역시 계양구 경명대로 지하 1089 | https://www.ictr.or.kr/main/subway/subwayStation.do?line_no=1&station_no=114 | 2026-12-06 |
+| 28245_B22 | 작전역 | 인천광역시 계양구 계양대로 일원 | 인천광역시 계양구 계양대로 지하 73 | https://www.ictr.or.kr/main/subway/subwayStation.do?line_no=1&station_no=116 | 2026-12-06 |
+| 28245_B23 | 임학역 | 인천광역시 계양구 장제로 일원 | 인천광역시 계양구 장제로 지하 875 | https://www.ictr.or.kr/main/subway/subwayStation.do?line_no=1&station_no=113 | 2026-12-06 |
+| 28245_B24 | 박촌역 | 인천광역시 계양구 장제로 일원 | 인천광역시 계양구 장제로 992 | https://www.ictr.or.kr/main/subway/subwayStation.do?line_no=1&station_no=112 | 2026-12-06 |
 
 ## 노트
 
@@ -166,4 +166,5 @@
 - 마곡나루역(9호선+공항철도): 블록 현재 주소(마곡중앙5로)가 9호선 측과 일치해 9호선 운영사 행을 기재. 공항철도(레일투루) 측 주소는 미확인.
 - 거제해맞이역: 동해선 광역전철(코레일) 역으로 코레일 자료 그대로 현재 address와 일치.
 - 시흥사거리역(11545_B07): 운영 중인 노선이 없어(신안산선 미개통) 운영기관 확인 근거가 없음 → '없음'.
+- 인천 17행(인천교통공사 근거)은 만복 검수 지적(PR #429 댓글 7438595302)을 반영해 2026-12-06에 근거 URL을 `line_no=…&station_no=…` 형식으로 교체하고 같은 페이지에서 주소를 재대조했다. 17행 전부 페이지 값이 기존 표의 원문과 동일(작전·부평구청·운연·모래내시장 포함) — 값 자체의 변경은 없었고 근거 URL만 바뀌었다. 코레일 POST 행 7건(신포·숭의·인천논현·호구포·남동인더스파크·백운·부개)은 만복이 확인 안 한 것으로 표기된 그대로다.
 - 인천교통공사 페이지의 주소 표기는 지번형 그대로인 곳이 있어(예: 검단호수공원역 불로동 608-16) 페이지 표기 원문 그대로 기재.
