@@ -1,0 +1,362 @@
+[
+ {
+  "file": "gg_boy_bamboo_shoot",
+  "size": [
+   1149,
+   1197
+  ],
+  "margin_px": 6,
+  "kb": 1193
+ },
+ {
+  "file": "gg_boy_tea_drying",
+  "size": [
+   860,
+   1006
+  ],
+  "margin_px": 6,
+  "kb": 797
+ },
+ {
+  "file": "gg_boy_waterwheel",
+  "size": [
+   1085,
+   941
+  ],
+  "margin_px": 6,
+  "kb": 1034
+ },
+ {
+  "file": "gg_cat_tea_aroma",
+  "size": [
+   796,
+   1218
+  ],
+  "margin_px": 6,
+  "kb": 513
+ },
+ {
+  "file": "gg_couple_bamboo_walk",
+  "size": [
+   1054,
+   1028
+  ],
+  "margin_px": 6,
+  "kb": 1211
+ },
+ {
+  "file": "gg_dog_peony",
+  "size": [
+   1068,
+   1184
+  ],
+  "margin_px": 6,
+  "kb": 778
+ },
+ {
+  "file": "gg_duck_paddy_ridge",
+  "size": [
+   1260,
+   876
+  ],
+  "margin_px": 6,
+  "kb": 1065
+ },
+ {
+  "file": "gg_egret_paddy",
+  "size": [
+   1132,
+   733
+  ],
+  "margin_px": 6,
+  "kb": 735
+ },
+ {
+  "file": "gg_family_planting",
+  "size": [
+   1389,
+   973
+  ],
+  "margin_px": 6,
+  "kb": 1583
+ },
+ {
+  "file": "gg_farmer_rest",
+  "size": [
+   1165,
+   926
+  ],
+  "margin_px": 6,
+  "kb": 1225
+ },
+ {
+  "file": "gg_farmer_seedbed",
+  "size": [
+   1005,
+   1005
+  ],
+  "margin_px": 6,
+  "kb": 902
+ },
+ {
+  "file": "gg_girl_barley_field",
+  "size": [
+   1194,
+   1230
+  ],
+  "margin_px": 6,
+  "kb": 1607
+ },
+ {
+  "file": "gg_girl_seedling_tray",
+  "size": [
+   691,
+   1294
+  ],
+  "margin_px": 6,
+  "kb": 743
+ },
+ {
+  "file": "gg_girl_tea_leaves",
+  "size": [
+   1002,
+   1172
+  ],
+  "margin_px": 6,
+  "kb": 1057
+ },
+ {
+  "file": "gg_girl_tea_rain",
+  "size": [
+   1356,
+   942
+  ],
+  "margin_px": 6,
+  "kb": 1031
+ },
+ {
+  "file": "gg_girl_wisteria",
+  "size": [
+   1094,
+   1276
+  ],
+  "margin_px": 6,
+  "kb": 1337
+ },
+ {
+  "file": "gg_grandpa_gogu_tea",
+  "size": [
+   1012,
+   1180
+  ],
+  "margin_px": 6,
+  "kb": 702
+ },
+ {
+  "file": "gg_panda_tea_basket",
+  "size": [
+   844,
+   1260
+  ],
+  "margin_px": 6,
+  "kb": 782
+ },
+ {
+  "file": "gg_rabbit_peony",
+  "size": [
+   1143,
+   1252
+  ],
+  "margin_px": 6,
+  "kb": 674
+ },
+ {
+  "file": "gg_squirrel_potato",
+  "size": [
+   1133,
+   942
+  ],
+  "margin_px": 6,
+  "kb": 945
+ },
+ {
+  "file": "p_apple_snail",
+  "size": [
+   1101,
+   926
+  ],
+  "margin_px": 6,
+  "kb": 652
+ },
+ {
+  "file": "p_bamboo_drying_tray",
+  "size": [
+   1086,
+   893
+  ],
+  "margin_px": 6,
+  "kb": 1215
+ },
+ {
+  "file": "p_bamboo_shoot",
+  "size": [
+   700,
+   1277
+  ],
+  "margin_px": 6,
+  "kb": 505
+ },
+ {
+  "file": "p_bamboo_teacup",
+  "size": [
+   1000,
+   829
+  ],
+  "margin_px": 6,
+  "kb": 576
+ },
+ {
+  "file": "p_barley_ears",
+  "size": [
+   797,
+   1181
+  ],
+  "margin_px": 6,
+  "kb": 699
+ },
+ {
+  "file": "p_barley_rice_bowl",
+  "size": [
+   1000,
+   928
+  ],
+  "margin_px": 6,
+  "kb": 613
+ },
+ {
+  "file": "p_butterbur",
+  "size": [
+   987,
+   1006
+  ],
+  "margin_px": 6,
+  "kb": 652
+ },
+ {
+  "file": "p_gogu_calendar",
+  "size": [
+   983,
+   1000
+  ],
+  "margin_px": 6,
+  "kb": 658
+ },
+ {
+  "file": "p_gogu_teapot",
+  "size": [
+   1181,
+   908
+  ],
+  "margin_px": 6,
+  "kb": 406
+ },
+ {
+  "file": "p_heron",
+  "size": [
+   676,
+   1244
+  ],
+  "margin_px": 6,
+  "kb": 308
+ },
+ {
+  "file": "p_poppy",
+  "size": [
+   861,
+   1231
+  ],
+  "margin_px": 6,
+  "kb": 678
+ },
+ {
+  "file": "p_potato_jeon",
+  "size": [
+   1100,
+   853
+  ],
+  "margin_px": 6,
+  "kb": 969
+ },
+ {
+  "file": "p_rain_jar",
+  "size": [
+   801,
+   1183
+  ],
+  "margin_px": 6,
+  "kb": 570
+ },
+ {
+  "file": "p_seed_potato",
+  "size": [
+   1000,
+   851
+  ],
+  "margin_px": 6,
+  "kb": 521
+ },
+ {
+  "file": "p_seedbed_tray",
+  "size": [
+   1356,
+   653
+  ],
+  "margin_px": 6,
+  "kb": 1018
+ },
+ {
+  "file": "p_snack_basket",
+  "size": [
+   983,
+   1000
+  ],
+  "margin_px": 6,
+  "kb": 911
+ },
+ {
+  "file": "p_straw_hat",
+  "size": [
+   1357,
+   782
+  ],
+  "margin_px": 6,
+  "kb": 859
+ },
+ {
+  "file": "p_tea_dasik",
+  "size": [
+   1000,
+   803
+  ],
+  "margin_px": 6,
+  "kb": 627
+ },
+ {
+  "file": "p_tea_leaves",
+  "size": [
+   1000,
+   882
+  ],
+  "margin_px": 6,
+  "kb": 558
+ },
+ {
+  "file": "p_wisteria_flower",
+  "size": [
+   588,
+   1212
+  ],
+  "margin_px": 6,
+  "kb": 512
+ }
+]
