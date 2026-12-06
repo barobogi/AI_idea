@@ -1,0 +1,187 @@
+{
+ "tag": "after",
+ "region": "11140",
+ "cam": "near",
+ "query": "덕수궁",
+ "url": "http://127.0.0.1:40859/mobile/app.html?r=11140",
+ "shots": {
+  "1x": {
+   "console_errors": [],
+   "console_warnings": [
+    [
+     "warning",
+     "Scripts \"build/three.js\" and \"build/three.min.js\" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation"
+    ]
+   ],
+   "pageerrors": [],
+   "failed_requests": [],
+   "marker_icon_responses": [
+    [
+     "icons/marker_v2/icon_marker_station.png",
+     200
+    ],
+    [
+     "icons/marker_v2/icon_marker_park.png",
+     200
+    ],
+    [
+     "icons/marker_v2/icon_marker_museum.png",
+     200
+    ],
+    [
+     "icons/marker_v2/icon_marker_palace.png",
+     200
+    ],
+    [
+     "icons/marker_v2/icon_marker_attraction.png",
+     200
+    ],
+    [
+     "icons/marker_v2/icon_marker_library.png",
+     200
+    ],
+    [
+     "icons/marker_v2/icon_marker_heritage.png",
+     200
+    ],
+    [
+     "icons/marker_v2/icon_marker_market.png",
+     200
+    ],
+    [
+     "icons/marker_v2/icon_marker_stadium.png",
+     200
+    ]
+   ],
+   "focus": {
+    "name": "덕수궁",
+    "cat": "역사/궁궐",
+    "kind": "palace"
+   },
+   "state": {
+    "camera": {
+     "x": -1639.5,
+     "y": 597.9,
+     "z": 60.4
+    },
+    "target": {
+     "x": -1931,
+     "z": -347.9
+    },
+    "dist": 760,
+    "yaw": 0.62,
+    "pitch": 0.85,
+    "markers": 25,
+    "textures": [
+     "palace",
+     "station",
+     "museum",
+     "park",
+     "market",
+     "attraction",
+     "library",
+     "heritage",
+     "stadium"
+    ],
+    "markerSprites": 25,
+    "brokenTextures": [],
+    "iconPx": 34,
+    "dpr": 1,
+    "canvas": [
+     412,
+     915
+    ]
+   },
+   "dpr": 1
+  },
+  "2x": {
+   "console_errors": [],
+   "console_warnings": [
+    [
+     "warning",
+     "Scripts \"build/three.js\" and \"build/three.min.js\" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation"
+    ]
+   ],
+   "pageerrors": [],
+   "failed_requests": [],
+   "marker_icon_responses": [
+    [
+     "icons/marker_v2/icon_marker_station.png",
+     200
+    ],
+    [
+     "icons/marker_v2/icon_marker_museum.png",
+     200
+    ],
+    [
+     "icons/marker_v2/icon_marker_palace.png",
+     200
+    ],
+    [
+     "icons/marker_v2/icon_marker_park.png",
+     200
+    ],
+    [
+     "icons/marker_v2/icon_marker_attraction.png",
+     200
+    ],
+    [
+     "icons/marker_v2/icon_marker_market.png",
+     200
+    ],
+    [
+     "icons/marker_v2/icon_marker_heritage.png",
+     200
+    ],
+    [
+     "icons/marker_v2/icon_marker_stadium.png",
+     200
+    ],
+    [
+     "icons/marker_v2/icon_marker_library.png",
+     200
+    ]
+   ],
+   "focus": {
+    "name": "덕수궁",
+    "cat": "역사/궁궐",
+    "kind": "palace"
+   },
+   "state": {
+    "camera": {
+     "x": -1639.5,
+     "y": 597.9,
+     "z": 60.4
+    },
+    "target": {
+     "x": -1931,
+     "z": -347.9
+    },
+    "dist": 760,
+    "yaw": 0.62,
+    "pitch": 0.85,
+    "markers": 25,
+    "textures": [
+     "palace",
+     "station",
+     "museum",
+     "park",
+     "market",
+     "attraction",
+     "library",
+     "heritage",
+     "stadium"
+    ],
+    "markerSprites": 25,
+    "brokenTextures": [],
+    "iconPx": 34,
+    "dpr": 2,
+    "canvas": [
+     618,
+     1372
+    ]
+   },
+   "dpr": 2
+  }
+ }
+}

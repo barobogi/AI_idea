@@ -1,0 +1,324 @@
+{
+ "device_viewport": "412x915 (CSS px), is_mobile, has_touch, ko-KR",
+ "browser": "Chromium headless (Playwright) + SwiftShader WebGL",
+ "server": "local static server over a copy of barobogi/korea-3d-map-site (main 91833c4)",
+ "captures": [
+  {
+   "capture": "after_11110_default",
+   "region": "11110",
+   "cam": "default",
+   "query": "",
+   "focus": {
+    "name": "종로구",
+    "kinds": {
+     "park": 6,
+     "station": 18,
+     "heritage": 7,
+     "attraction": 9
+    }
+   },
+   "console_errors": 0,
+   "pageerrors": 0,
+   "failed_requests": 0,
+   "icon_requests": 4,
+   "icon_non_200": [],
+   "textures": [
+    "park",
+    "station",
+    "heritage",
+    "attraction"
+   ],
+   "broken_textures": [],
+   "markers": 40,
+   "marker_sprites": 40,
+   "camera": {
+    "x": 447.2,
+    "y": 921.5,
+    "z": 653.6
+   },
+   "dist": 1200,
+   "pitch": 0.85,
+   "canvas": [
+    412,
+    915
+   ],
+   "x2": null
+  },
+  {
+   "capture": "after_11140_default",
+   "region": "11140",
+   "cam": "default",
+   "query": "",
+   "focus": {
+    "name": "중구",
+    "kinds": {
+     "palace": 1,
+     "station": 3,
+     "museum": 4,
+     "park": 5,
+     "market": 2,
+     "attraction": 7,
+     "library": 1,
+     "heritage": 1,
+     "stadium": 1
+    }
+   },
+   "console_errors": 0,
+   "pageerrors": 0,
+   "failed_requests": 0,
+   "icon_requests": 9,
+   "icon_non_200": [],
+   "textures": [
+    "palace",
+    "station",
+    "museum",
+    "park",
+    "market",
+    "attraction",
+    "library",
+    "heritage",
+    "stadium"
+   ],
+   "broken_textures": [],
+   "markers": 25,
+   "marker_sprites": 25,
+   "camera": {
+    "x": 447.2,
+    "y": 921.5,
+    "z": 653.6
+   },
+   "dist": 1200,
+   "pitch": 0.85,
+   "canvas": [
+    412,
+    915
+   ],
+   "x2": null
+  },
+  {
+   "capture": "after_11140_near_덕수궁",
+   "region": "11140",
+   "cam": "near",
+   "query": "덕수궁",
+   "focus": {
+    "name": "덕수궁",
+    "cat": "역사/궁궐",
+    "kind": "palace"
+   },
+   "console_errors": 0,
+   "pageerrors": 0,
+   "failed_requests": 0,
+   "icon_requests": 9,
+   "icon_non_200": [],
+   "textures": [
+    "palace",
+    "station",
+    "museum",
+    "park",
+    "market",
+    "attraction",
+    "library",
+    "heritage",
+    "stadium"
+   ],
+   "broken_textures": [],
+   "markers": 25,
+   "marker_sprites": 25,
+   "camera": {
+    "x": -1639.5,
+    "y": 597.9,
+    "z": 60.4
+   },
+   "dist": 760,
+   "pitch": 0.85,
+   "canvas": [
+    412,
+    915
+   ],
+   "x2": {
+    "console_errors": 0,
+    "failed_requests": 0,
+    "canvas": [
+     618,
+     1372
+    ],
+    "broken_textures": []
+   }
+  },
+  {
+   "capture": "afterfix_11110_default",
+   "region": "11110",
+   "cam": "default",
+   "query": "",
+   "focus": {
+    "name": "종로구",
+    "kinds": {
+     "park": 6,
+     "station": 6,
+     "heritage": 19,
+     "attraction": 9
+    }
+   },
+   "console_errors": 0,
+   "pageerrors": 0,
+   "failed_requests": 0,
+   "icon_requests": 4,
+   "icon_non_200": [],
+   "textures": [
+    "park",
+    "station",
+    "heritage",
+    "attraction"
+   ],
+   "broken_textures": [],
+   "markers": 40,
+   "marker_sprites": 40,
+   "camera": {
+    "x": 447.2,
+    "y": 921.5,
+    "z": 653.6
+   },
+   "dist": 1200,
+   "pitch": 0.85,
+   "canvas": [
+    412,
+    915
+   ],
+   "x2": null
+  },
+  {
+   "capture": "before_11110_default",
+   "region": "11110",
+   "cam": "default",
+   "query": "",
+   "focus": {
+    "name": "종로구",
+    "kinds": {
+     "park": 6,
+     "station": 18,
+     "heritage": 7,
+     "attraction": 9
+    }
+   },
+   "console_errors": 0,
+   "pageerrors": 0,
+   "failed_requests": 0,
+   "icon_requests": 4,
+   "icon_non_200": [],
+   "textures": [
+    "park",
+    "station",
+    "heritage",
+    "attraction"
+   ],
+   "broken_textures": [],
+   "markers": 40,
+   "marker_sprites": 40,
+   "camera": {
+    "x": 447.2,
+    "y": 921.5,
+    "z": 653.6
+   },
+   "dist": 1200,
+   "pitch": 0.85,
+   "canvas": [
+    412,
+    915
+   ],
+   "x2": null
+  },
+  {
+   "capture": "before_11140_default",
+   "region": "11140",
+   "cam": "default",
+   "query": "",
+   "focus": {
+    "name": "중구",
+    "kinds": {
+     "palace": 1,
+     "station": 3,
+     "museum": 4,
+     "park": 5,
+     "market": 2,
+     "attraction": 7,
+     "library": 1,
+     "heritage": 1,
+     "stadium": 1
+    }
+   },
+   "console_errors": 0,
+   "pageerrors": 0,
+   "failed_requests": 0,
+   "icon_requests": 9,
+   "icon_non_200": [],
+   "textures": [
+    "palace",
+    "station",
+    "museum",
+    "park",
+    "market",
+    "attraction",
+    "library",
+    "heritage",
+    "stadium"
+   ],
+   "broken_textures": [],
+   "markers": 25,
+   "marker_sprites": 25,
+   "camera": {
+    "x": 447.2,
+    "y": 921.5,
+    "z": 653.6
+   },
+   "dist": 1200,
+   "pitch": 0.85,
+   "canvas": [
+    412,
+    915
+   ],
+   "x2": null
+  },
+  {
+   "capture": "before_11140_near_덕수궁",
+   "region": "11140",
+   "cam": "near",
+   "query": "덕수궁",
+   "focus": {
+    "name": "덕수궁",
+    "cat": "역사/궁궐",
+    "kind": "palace"
+   },
+   "console_errors": 0,
+   "pageerrors": 0,
+   "failed_requests": 0,
+   "icon_requests": 9,
+   "icon_non_200": [],
+   "textures": [
+    "palace",
+    "station",
+    "museum",
+    "park",
+    "market",
+    "attraction",
+    "library",
+    "heritage",
+    "stadium"
+   ],
+   "broken_textures": [],
+   "markers": 25,
+   "marker_sprites": 25,
+   "camera": {
+    "x": -1639.5,
+    "y": 597.9,
+    "z": 60.4
+   },
+   "dist": 760,
+   "pitch": 0.85,
+   "canvas": [
+    412,
+    915
+   ],
+   "x2": null
+  }
+ ]
+}

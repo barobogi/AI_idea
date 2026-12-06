@@ -1,0 +1,168 @@
+{
+ "site": "barobogi/korea-3d-map-site",
+ "open_regions_total": 256,
+ "regions_read": 256,
+ "skipped_regions": [],
+ "markers_counted": 7385,
+ "per_kind": {
+  "palace": 3,
+  "temple": 26,
+  "museum": 102,
+  "library": 28,
+  "campus": 62,
+  "stadium": 24,
+  "themepark": 14,
+  "spa": 2,
+  "beach": 24,
+  "bridge": 24,
+  "market": 60,
+  "viewpoint": 1,
+  "park": 1172,
+  "station": 4741,
+  "heritage": 17
+ },
+ "attraction_fallback": 1085,
+ "kinds_with_zero": [],
+ "distinct_categories_per_kind": {
+  "palace": 3,
+  "temple": 4,
+  "museum": 10,
+  "library": 2,
+  "campus": 5,
+  "stadium": 10,
+  "themepark": 9,
+  "spa": 2,
+  "beach": 5,
+  "bridge": 3,
+  "market": 11,
+  "viewpoint": 1,
+  "park": 54,
+  "station": 40,
+  "heritage": 12
+ },
+ "sample_categories": {
+  "palace": [
+   "역사/궁궐",
+   "역사/궁지",
+   "체육/양궁장"
+  ],
+  "temple": [
+   "문화/사찰",
+   "문화유산/사찰",
+   "문화유산/향교",
+   "역사/향교"
+  ],
+  "museum": [
+   "과학/과학관",
+   "과학/박물관",
+   "문화/과학관",
+   "문화/기념관",
+   "문화/미술관",
+   "문화/박물관"
+  ],
+  "library": [
+   "교육/구립도서관",
+   "문화/도서관"
+  ],
+  "campus": [
+   "교육/사관학교",
+   "교육/캠퍼스",
+   "교육/학교",
+   "국제학교/교육시설",
+   "글로벌캠퍼스/대학도시"
+  ],
+  "stadium": [
+   "경기장/주경기장",
+   "수영장/경기장",
+   "야구장/스포츠",
+   "체육/경기장",
+   "체육/야구장",
+   "체육/운동장"
+  ],
+  "themepark": [
+   "공원/식물원",
+   "과학/랜드마크",
+   "관광/랜드마크",
+   "교량/관문랜드마크",
+   "문화/아쿠아리움",
+   "여가/놀이공원"
+  ],
+  "spa": [
+   "공원/온천공원",
+   "관광/온천"
+  ],
+  "beach": [
+   "공원/해변공원",
+   "공원/해안공원",
+   "관광/해안산책로",
+   "자연/해변",
+   "자연/해안"
+  ],
+  "bridge": [
+   "교량/하천",
+   "교량/한강",
+   "교량/해협"
+  ],
+  "market": [
+   "도매시장/유통",
+   "상권/도매시장",
+   "상권/수산시장",
+   "상권/시장",
+   "상권/야시장",
+   "상권/약령시장"
+  ],
+  "viewpoint": [
+   "상업/전망대"
+  ],
+  "park": [
+   "공원/광장",
+   "공원/근린",
+   "공원/근린공원",
+   "공원/기념공원",
+   "공원/꽃밭",
+   "공원/도시공원"
+  ],
+  "station": [
+   "거리/역사",
+   "광역환승/도시철도",
+   "교통/경전철",
+   "교통/공항",
+   "교통/공항터미널",
+   "교통/도시철도"
+  ],
+  "heritage": [
+   "고대토성/유적",
+   "고분군/유적",
+   "마을/한옥",
+   "문화/한옥공연장",
+   "문화/한옥마을",
+   "문화/한옥식당"
+  ]
+ },
+ "reorder_heritage_before_station": {
+  "changed_markers": 3854,
+  "by_transition": {
+   "station->heritage": 3822,
+   "palace->heritage": 2,
+   "park->heritage": 9,
+   "museum->heritage": 11,
+   "market->heritage": 6,
+   "temple->heritage": 3,
+   "themepark->heritage": 1
+  },
+  "examples": [
+   "종로구 · 경복궁 근정전 (국보) (역사/문화): station -> heritage",
+   "종로구 · 경복궁 경회루 (국보) (역사/문화): station -> heritage",
+   "종로구 · 경복궁 광화문 (정문) (역사/문화): station -> heritage",
+   "종로구 · 경복궁 향원정 및 취향교 (보물) (역사/문화): station -> heritage",
+   "종로구 · 청와대 본관 및 영빈관 (역사/문화): station -> heritage",
+   "종로구 · 창덕궁 인정전 (국보) (역사/문화): station -> heritage",
+   "종로구 · 창덕궁 후원 부용정 및 주합루 (보물) (역사/문화): station -> heritage",
+   "종로구 · 창덕궁 낙선재 (보물) (역사/문화): station -> heritage",
+   "종로구 · 종묘 정전 (국보 / 유네스코 세계유산) (역사/문화): station -> heritage",
+   "종로구 · 종묘 영녕전 (보물) (역사/문화): station -> heritage",
+   "종로구 · 광화문광장 충무공 이순신 동상 (역사/광장): station -> heritage",
+   "종로구 · 광화문광장 세종대왕 동상 (역사/광장): station -> heritage"
+  ]
+ }
+}

@@ -1,0 +1,107 @@
+{
+ "tag": "after",
+ "region": "11140",
+ "cam": "default",
+ "query": "",
+ "url": "http://127.0.0.1:56593/mobile/app.html?r=11140",
+ "shots": {
+  "1x": {
+   "console_errors": [],
+   "console_warnings": [
+    [
+     "warning",
+     "Scripts \"build/three.js\" and \"build/three.min.js\" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation"
+    ]
+   ],
+   "pageerrors": [],
+   "failed_requests": [],
+   "marker_icon_responses": [
+    [
+     "icons/marker_v2/icon_marker_museum.png",
+     200
+    ],
+    [
+     "icons/marker_v2/icon_marker_station.png",
+     200
+    ],
+    [
+     "icons/marker_v2/icon_marker_palace.png",
+     200
+    ],
+    [
+     "icons/marker_v2/icon_marker_park.png",
+     200
+    ],
+    [
+     "icons/marker_v2/icon_marker_market.png",
+     200
+    ],
+    [
+     "icons/marker_v2/icon_marker_attraction.png",
+     200
+    ],
+    [
+     "icons/marker_v2/icon_marker_heritage.png",
+     200
+    ],
+    [
+     "icons/marker_v2/icon_marker_library.png",
+     200
+    ],
+    [
+     "icons/marker_v2/icon_marker_stadium.png",
+     200
+    ]
+   ],
+   "focus": {
+    "name": "중구",
+    "kinds": {
+     "palace": 1,
+     "station": 3,
+     "museum": 4,
+     "park": 5,
+     "market": 2,
+     "attraction": 7,
+     "library": 1,
+     "heritage": 1,
+     "stadium": 1
+    }
+   },
+   "state": {
+    "camera": {
+     "x": 447.2,
+     "y": 921.5,
+     "z": 653.6
+    },
+    "target": {
+     "x": 0,
+     "z": 0
+    },
+    "dist": 1200,
+    "yaw": 0.6,
+    "pitch": 0.85,
+    "markers": 25,
+    "textures": [
+     "palace",
+     "station",
+     "museum",
+     "park",
+     "market",
+     "attraction",
+     "library",
+     "heritage",
+     "stadium"
+    ],
+    "markerSprites": 25,
+    "brokenTextures": [],
+    "iconPx": 34,
+    "dpr": 1,
+    "canvas": [
+     412,
+     915
+    ]
+   },
+   "dpr": 1
+  }
+ }
+}

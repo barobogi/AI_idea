@@ -1,0 +1,652 @@
+{
+ "criterion": "128x128 PNG / RGBA / transparent background",
+ "icons": [
+  {
+   "file": "icon_marker_palace.png",
+   "checks": {
+    "png": true,
+    "size_128": true,
+    "rgba": true,
+    "corners_transparent": true,
+    "has_transparent_px": true,
+    "has_opaque_px": true,
+    "not_clipped": true,
+    "tail_opaque": true
+   },
+   "format": "PNG",
+   "mode": "RGBA",
+   "size": [
+    128,
+    128
+   ],
+   "stats": {
+    "transparent_px": 9944,
+    "opaque_px": 6107,
+    "partial_px": 333,
+    "alpha_coverage_pct": 39.31,
+    "bbox": [
+     24,
+     10,
+     104,
+     123
+    ],
+    "corner_alphas": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tail_alpha": 255
+   },
+   "pass": true
+  },
+  {
+   "file": "icon_marker_temple.png",
+   "checks": {
+    "png": true,
+    "size_128": true,
+    "rgba": true,
+    "corners_transparent": true,
+    "has_transparent_px": true,
+    "has_opaque_px": true,
+    "not_clipped": true,
+    "tail_opaque": true
+   },
+   "format": "PNG",
+   "mode": "RGBA",
+   "size": [
+    128,
+    128
+   ],
+   "stats": {
+    "transparent_px": 9940,
+    "opaque_px": 6111,
+    "partial_px": 333,
+    "alpha_coverage_pct": 39.33,
+    "bbox": [
+     24,
+     9,
+     104,
+     123
+    ],
+    "corner_alphas": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tail_alpha": 255
+   },
+   "pass": true
+  },
+  {
+   "file": "icon_marker_museum.png",
+   "checks": {
+    "png": true,
+    "size_128": true,
+    "rgba": true,
+    "corners_transparent": true,
+    "has_transparent_px": true,
+    "has_opaque_px": true,
+    "not_clipped": true,
+    "tail_opaque": true
+   },
+   "format": "PNG",
+   "mode": "RGBA",
+   "size": [
+    128,
+    128
+   ],
+   "stats": {
+    "transparent_px": 9934,
+    "opaque_px": 6117,
+    "partial_px": 333,
+    "alpha_coverage_pct": 39.37,
+    "bbox": [
+     24,
+     10,
+     104,
+     123
+    ],
+    "corner_alphas": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tail_alpha": 255
+   },
+   "pass": true
+  },
+  {
+   "file": "icon_marker_library.png",
+   "checks": {
+    "png": true,
+    "size_128": true,
+    "rgba": true,
+    "corners_transparent": true,
+    "has_transparent_px": true,
+    "has_opaque_px": true,
+    "not_clipped": true,
+    "tail_opaque": true
+   },
+   "format": "PNG",
+   "mode": "RGBA",
+   "size": [
+    128,
+    128
+   ],
+   "stats": {
+    "transparent_px": 9944,
+    "opaque_px": 6107,
+    "partial_px": 333,
+    "alpha_coverage_pct": 39.31,
+    "bbox": [
+     24,
+     10,
+     104,
+     123
+    ],
+    "corner_alphas": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tail_alpha": 255
+   },
+   "pass": true
+  },
+  {
+   "file": "icon_marker_campus.png",
+   "checks": {
+    "png": true,
+    "size_128": true,
+    "rgba": true,
+    "corners_transparent": true,
+    "has_transparent_px": true,
+    "has_opaque_px": true,
+    "not_clipped": true,
+    "tail_opaque": true
+   },
+   "format": "PNG",
+   "mode": "RGBA",
+   "size": [
+    128,
+    128
+   ],
+   "stats": {
+    "transparent_px": 9944,
+    "opaque_px": 6107,
+    "partial_px": 333,
+    "alpha_coverage_pct": 39.31,
+    "bbox": [
+     24,
+     10,
+     104,
+     123
+    ],
+    "corner_alphas": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tail_alpha": 255
+   },
+   "pass": true
+  },
+  {
+   "file": "icon_marker_stadium.png",
+   "checks": {
+    "png": true,
+    "size_128": true,
+    "rgba": true,
+    "corners_transparent": true,
+    "has_transparent_px": true,
+    "has_opaque_px": true,
+    "not_clipped": true,
+    "tail_opaque": true
+   },
+   "format": "PNG",
+   "mode": "RGBA",
+   "size": [
+    128,
+    128
+   ],
+   "stats": {
+    "transparent_px": 9944,
+    "opaque_px": 6107,
+    "partial_px": 333,
+    "alpha_coverage_pct": 39.31,
+    "bbox": [
+     24,
+     10,
+     104,
+     123
+    ],
+    "corner_alphas": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tail_alpha": 255
+   },
+   "pass": true
+  },
+  {
+   "file": "icon_marker_themepark.png",
+   "checks": {
+    "png": true,
+    "size_128": true,
+    "rgba": true,
+    "corners_transparent": true,
+    "has_transparent_px": true,
+    "has_opaque_px": true,
+    "not_clipped": true,
+    "tail_opaque": true
+   },
+   "format": "PNG",
+   "mode": "RGBA",
+   "size": [
+    128,
+    128
+   ],
+   "stats": {
+    "transparent_px": 9944,
+    "opaque_px": 6107,
+    "partial_px": 333,
+    "alpha_coverage_pct": 39.31,
+    "bbox": [
+     24,
+     10,
+     104,
+     123
+    ],
+    "corner_alphas": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tail_alpha": 255
+   },
+   "pass": true
+  },
+  {
+   "file": "icon_marker_spa.png",
+   "checks": {
+    "png": true,
+    "size_128": true,
+    "rgba": true,
+    "corners_transparent": true,
+    "has_transparent_px": true,
+    "has_opaque_px": true,
+    "not_clipped": true,
+    "tail_opaque": true
+   },
+   "format": "PNG",
+   "mode": "RGBA",
+   "size": [
+    128,
+    128
+   ],
+   "stats": {
+    "transparent_px": 9944,
+    "opaque_px": 6107,
+    "partial_px": 333,
+    "alpha_coverage_pct": 39.31,
+    "bbox": [
+     24,
+     10,
+     104,
+     123
+    ],
+    "corner_alphas": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tail_alpha": 255
+   },
+   "pass": true
+  },
+  {
+   "file": "icon_marker_beach.png",
+   "checks": {
+    "png": true,
+    "size_128": true,
+    "rgba": true,
+    "corners_transparent": true,
+    "has_transparent_px": true,
+    "has_opaque_px": true,
+    "not_clipped": true,
+    "tail_opaque": true
+   },
+   "format": "PNG",
+   "mode": "RGBA",
+   "size": [
+    128,
+    128
+   ],
+   "stats": {
+    "transparent_px": 9887,
+    "opaque_px": 6146,
+    "partial_px": 351,
+    "alpha_coverage_pct": 39.65,
+    "bbox": [
+     23,
+     10,
+     104,
+     123
+    ],
+    "corner_alphas": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tail_alpha": 255
+   },
+   "pass": true
+  },
+  {
+   "file": "icon_marker_bridge.png",
+   "checks": {
+    "png": true,
+    "size_128": true,
+    "rgba": true,
+    "corners_transparent": true,
+    "has_transparent_px": true,
+    "has_opaque_px": true,
+    "not_clipped": true,
+    "tail_opaque": true
+   },
+   "format": "PNG",
+   "mode": "RGBA",
+   "size": [
+    128,
+    128
+   ],
+   "stats": {
+    "transparent_px": 9756,
+    "opaque_px": 6277,
+    "partial_px": 351,
+    "alpha_coverage_pct": 40.45,
+    "bbox": [
+     17,
+     10,
+     111,
+     123
+    ],
+    "corner_alphas": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tail_alpha": 255
+   },
+   "pass": true
+  },
+  {
+   "file": "icon_marker_market.png",
+   "checks": {
+    "png": true,
+    "size_128": true,
+    "rgba": true,
+    "corners_transparent": true,
+    "has_transparent_px": true,
+    "has_opaque_px": true,
+    "not_clipped": true,
+    "tail_opaque": true
+   },
+   "format": "PNG",
+   "mode": "RGBA",
+   "size": [
+    128,
+    128
+   ],
+   "stats": {
+    "transparent_px": 9944,
+    "opaque_px": 6107,
+    "partial_px": 333,
+    "alpha_coverage_pct": 39.31,
+    "bbox": [
+     24,
+     10,
+     104,
+     123
+    ],
+    "corner_alphas": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tail_alpha": 255
+   },
+   "pass": true
+  },
+  {
+   "file": "icon_marker_viewpoint.png",
+   "checks": {
+    "png": true,
+    "size_128": true,
+    "rgba": true,
+    "corners_transparent": true,
+    "has_transparent_px": true,
+    "has_opaque_px": true,
+    "not_clipped": true,
+    "tail_opaque": true
+   },
+   "format": "PNG",
+   "mode": "RGBA",
+   "size": [
+    128,
+    128
+   ],
+   "stats": {
+    "transparent_px": 9944,
+    "opaque_px": 6107,
+    "partial_px": 333,
+    "alpha_coverage_pct": 39.31,
+    "bbox": [
+     24,
+     10,
+     104,
+     123
+    ],
+    "corner_alphas": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tail_alpha": 255
+   },
+   "pass": true
+  },
+  {
+   "file": "icon_marker_park.png",
+   "checks": {
+    "png": true,
+    "size_128": true,
+    "rgba": true,
+    "corners_transparent": true,
+    "has_transparent_px": true,
+    "has_opaque_px": true,
+    "not_clipped": true,
+    "tail_opaque": true
+   },
+   "format": "PNG",
+   "mode": "RGBA",
+   "size": [
+    128,
+    128
+   ],
+   "stats": {
+    "transparent_px": 9944,
+    "opaque_px": 6107,
+    "partial_px": 333,
+    "alpha_coverage_pct": 39.31,
+    "bbox": [
+     24,
+     10,
+     104,
+     123
+    ],
+    "corner_alphas": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tail_alpha": 255
+   },
+   "pass": true
+  },
+  {
+   "file": "icon_marker_station.png",
+   "checks": {
+    "png": true,
+    "size_128": true,
+    "rgba": true,
+    "corners_transparent": true,
+    "has_transparent_px": true,
+    "has_opaque_px": true,
+    "not_clipped": true,
+    "tail_opaque": true
+   },
+   "format": "PNG",
+   "mode": "RGBA",
+   "size": [
+    128,
+    128
+   ],
+   "stats": {
+    "transparent_px": 9944,
+    "opaque_px": 6107,
+    "partial_px": 333,
+    "alpha_coverage_pct": 39.31,
+    "bbox": [
+     24,
+     10,
+     104,
+     123
+    ],
+    "corner_alphas": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tail_alpha": 255
+   },
+   "pass": true
+  },
+  {
+   "file": "icon_marker_heritage.png",
+   "checks": {
+    "png": true,
+    "size_128": true,
+    "rgba": true,
+    "corners_transparent": true,
+    "has_transparent_px": true,
+    "has_opaque_px": true,
+    "not_clipped": true,
+    "tail_opaque": true
+   },
+   "format": "PNG",
+   "mode": "RGBA",
+   "size": [
+    128,
+    128
+   ],
+   "stats": {
+    "transparent_px": 9944,
+    "opaque_px": 6107,
+    "partial_px": 333,
+    "alpha_coverage_pct": 39.31,
+    "bbox": [
+     24,
+     10,
+     104,
+     123
+    ],
+    "corner_alphas": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tail_alpha": 255
+   },
+   "pass": true
+  },
+  {
+   "file": "icon_marker_attraction.png",
+   "checks": {
+    "png": true,
+    "size_128": true,
+    "rgba": true,
+    "corners_transparent": true,
+    "has_transparent_px": true,
+    "has_opaque_px": true,
+    "not_clipped": true,
+    "tail_opaque": true
+   },
+   "format": "PNG",
+   "mode": "RGBA",
+   "size": [
+    128,
+    128
+   ],
+   "stats": {
+    "transparent_px": 9944,
+    "opaque_px": 6107,
+    "partial_px": 333,
+    "alpha_coverage_pct": 39.31,
+    "bbox": [
+     24,
+     10,
+     104,
+     123
+    ],
+    "corner_alphas": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "tail_alpha": 255
+   },
+   "pass": true
+  }
+ ],
+ "required": [
+  "palace",
+  "temple",
+  "museum",
+  "library",
+  "campus",
+  "stadium",
+  "themepark",
+  "spa",
+  "beach",
+  "bridge",
+  "market",
+  "viewpoint",
+  "park",
+  "station",
+  "heritage"
+ ],
+ "optional": [
+  "attraction"
+ ],
+ "required_total": 15,
+ "required_pass": 15,
+ "all_required_pass": true
+}

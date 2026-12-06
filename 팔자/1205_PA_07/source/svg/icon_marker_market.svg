@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<defs>
+<linearGradient id="g_market" x1="0.34" y1="0.02" x2="0.66" y2="0.98">
+<stop offset="0" stop-color="#D39753"/>
+<stop offset="0.46" stop-color="#C67A22"/>
+<stop offset="1" stop-color="#9E621B"/>
+</linearGradient>
+<linearGradient id="g_market_rim" x1="0" y1="0" x2="0.3" y2="1">
+<stop offset="0" stop-color="#FFFFFF" stop-opacity="0.55"/>
+<stop offset="0.55" stop-color="#FFFFFF" stop-opacity="0.12"/>
+<stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+</linearGradient>
+</defs>
+<path d="M64 123 C64 123 24 86 24 50 A40 40 0 1 1 104 50 C104 86 64 123 64 123 Z" fill="url(#g_market)"/>
+<path d="M64 11 C83 11 99 25 103 44 A40 40 0 0 0 26 47 C29 26 44 11 64 11 Z" fill="url(#g_market_rim)"/>
+<g fill="#FFFFFF"><path d="M50 50 C50 31 78 31 78 50" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path fill-rule="evenodd" d="M30 50 H98 L89 78 H39 Z M39 58 H89 V62 H39 Z M42 66 H86 V70 H42 Z"/></g>
+</svg>
