@@ -1,0 +1,127 @@
+diff --git a/b/11110/index.html b/b/11110/index.html
+index 2f01d77b..60b1c091 100644
+--- a/b/11110/index.html
++++ b/b/11110/index.html
+@@ -2210,15 +2210,17 @@ const WX = {cond:'clear', pts:null, vel:null};
+ function applyWeather(cond){
+   WX.cond = cond;
+   if(WX.pts){ scene.remove(WX.pts); WX.pts.geometry.dispose(); WX.pts.material.dispose(); WX.pts = null; }
+-  const tint = {clear:0, cloudy:0.35, rain:0.5, snow:0.4}[cond] || 0;
++  const tint = {clear:0, partly_cloudy:0.2, cloudy:0.35, overcast:0.45, mist:0.5, rain:0.5, snow:0.4}[cond] || 0;
+   if(window.SKY)SKY.setVisible(tint<=0);/* 흐림·비·눈에는 기존 배경·안개 색을 그대로 보인다 */
+   if(tint>0){
+     const f = scene.fog; const g = new THREE.Color(0x6b7785);
+     if(scene.background && scene.background.isColor){ scene.background.lerp(g, tint); f.color.copy(scene.background); } else { f.color.lerp(g, tint); }
+     f.near = f.near*0.7; f.far = f.far*(1-0.35*tint);
+   }
++  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+   if(cond==='rain' || cond==='snow'){
+-    const N = 2500, pos = new Float32Array(N*3);
++    const low = (navigator.deviceMemory && navigator.deviceMemory<=2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency<=2);
++    const N = low ? 1200 : 2500, pos = new Float32Array(N*3);
+     for(let i=0;i<N;i++){ pos[i*3]=(Math.random()-0.5)*6000; pos[i*3+1]=Math.random()*2500; pos[i*3+2]=(Math.random()-0.5)*6000; }
+     const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos,3));
+     const mat = new THREE.PointsMaterial({color: cond==='rain'?0xaed6f1:0xffffff, size: cond==='rain'?5:9, transparent:true, opacity:0.75, depthWrite:false});
+@@ -2226,7 +2228,7 @@ function applyWeather(cond){
+   }
+ }
+ function updateWeather(){
+-  if(!WX.pts) return;
++  if(!WX.pts || document.hidden) return;
+   const a = WX.pts.geometry.attributes.position;
+   for(let i=0;i<a.count;i++){
+     let y = a.getY(i) - WX.vel; if(y<0) y += 2500; a.setY(i, y);
+diff --git a/b/11170/index.html b/b/11170/index.html
+index 8904c04e..7004ac89 100644
+--- a/b/11170/index.html
++++ b/b/11170/index.html
+@@ -1010,8 +1010,42 @@ function dismissOnboarding(){
+   }
+ }
+ 
++/* 1206_PO_17 기상 표본 효과 — weather.json(condition) → 비·눈·흐림 tint + rain/snow Points */
++const WX = {cond:'clear', pts:null, vel:0, loaded:false};
++function applyWeather(cond){
++  WX.cond = cond;
++  if(WX.pts){ scene.remove(WX.pts); WX.pts.geometry.dispose(); WX.pts.material.dispose(); WX.pts = null; }
++  const tint = {clear:0, partly_cloudy:0.2, cloudy:0.35, overcast:0.45, mist:0.5, rain:0.5, snow:0.4}[cond] || 0;
++  if(tint>0 && scene.fog){
++    const g = new THREE.Color(0x6b7785);
++    if(scene.background && scene.background.isColor){ scene.background.lerp(g, tint); scene.fog.color.copy(scene.background); }
++    else { scene.fog.color.lerp(g, tint); }
++    scene.fog.near = scene.fog.near*0.7; scene.fog.far = scene.fog.far*(1-0.35*tint);
++  }
++  if((cond==='rain' || cond==='snow' || cond==='drizzle') && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)){
++    const low = (navigator.deviceMemory && navigator.deviceMemory<=2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency<=2);
++    const N = low ? 1200 : 2500, pos = new Float32Array(N*3);
++    for(let i=0;i<N;i++){ pos[i*3]=(Math.random()-0.5)*5000; pos[i*3+1]=Math.random()*2000; pos[i*3+2]=(Math.random()-0.5)*5000; }
++    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos,3));
++    const mat = new THREE.PointsMaterial({color: (cond==='rain'||cond==='drizzle')?0xaed6f1:0xffffff, size: (cond==='rain'||cond==='drizzle')?5:9, transparent:true, opacity:0.75, depthWrite:false});
++    WX.pts = new THREE.Points(geo, mat); WX.vel = (cond==='rain'||cond==='drizzle') ? 22 : 6; scene.add(WX.pts);
++  }
++}
++function loadWeatherFx(){
++  let cond = new URLSearchParams(location.search).get('weather');
++  if(cond){ applyWeather(cond); return; }
++  fetch('weather.json', {cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(j){ applyWeather(j.condition || 'clear'); }).catch(function(){ applyWeather('clear'); });
++}
++function updateWX(){
++  if(!WX.loaded){ WX.loaded = true; loadWeatherFx(); }
++  if(!WX.pts || document.hidden) return;
++  const a = WX.pts.geometry.attributes.position;
++  for(let i=0;i<a.count;i++){ let y = a.getY(i) - WX.vel; if(y<0) y += 2000; a.setY(i, y); }
++  a.needsUpdate = true;
++}
+ function animate(){
+   requestAnimationFrame(animate);
++  updateWX();
+ 
+   if(targetCam && targetLook){
+     camera.position.lerp(targetCam, 0.08);
+diff --git a/b/11215/index.html b/b/11215/index.html
+index ba8510c7..1593149f 100644
+--- a/b/11215/index.html
++++ b/b/11215/index.html
+@@ -774,8 +774,42 @@ function dismissOnboarding(){
+   }
+ }
+ 
++/* 1206_PO_17 기상 표본 효과 — weather.json(condition) → 비·눈·흐림 tint + rain/snow Points */
++const WX = {cond:'clear', pts:null, vel:0, loaded:false};
++function applyWeather(cond){
++  WX.cond = cond;
++  if(WX.pts){ scene.remove(WX.pts); WX.pts.geometry.dispose(); WX.pts.material.dispose(); WX.pts = null; }
++  const tint = {clear:0, partly_cloudy:0.2, cloudy:0.35, overcast:0.45, mist:0.5, rain:0.5, snow:0.4}[cond] || 0;
++  if(tint>0 && scene.fog){
++    const g = new THREE.Color(0x6b7785);
++    if(scene.background && scene.background.isColor){ scene.background.lerp(g, tint); scene.fog.color.copy(scene.background); }
++    else { scene.fog.color.lerp(g, tint); }
++    scene.fog.near = scene.fog.near*0.7; scene.fog.far = scene.fog.far*(1-0.35*tint);
++  }
++  if((cond==='rain' || cond==='snow' || cond==='drizzle') && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)){
++    const low = (navigator.deviceMemory && navigator.deviceMemory<=2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency<=2);
++    const N = low ? 1200 : 2500, pos = new Float32Array(N*3);
++    for(let i=0;i<N;i++){ pos[i*3]=(Math.random()-0.5)*5000; pos[i*3+1]=Math.random()*2000; pos[i*3+2]=(Math.random()-0.5)*5000; }
++    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos,3));
++    const mat = new THREE.PointsMaterial({color: (cond==='rain'||cond==='drizzle')?0xaed6f1:0xffffff, size: (cond==='rain'||cond==='drizzle')?5:9, transparent:true, opacity:0.75, depthWrite:false});
++    WX.pts = new THREE.Points(geo, mat); WX.vel = (cond==='rain'||cond==='drizzle') ? 22 : 6; scene.add(WX.pts);
++  }
++}
++function loadWeatherFx(){
++  let cond = new URLSearchParams(location.search).get('weather');
++  if(cond){ applyWeather(cond); return; }
++  fetch('weather.json', {cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(j){ applyWeather(j.condition || 'clear'); }).catch(function(){ applyWeather('clear'); });
++}
++function updateWX(){
++  if(!WX.loaded){ WX.loaded = true; loadWeatherFx(); }
++  if(!WX.pts || document.hidden) return;
++  const a = WX.pts.geometry.attributes.position;
++  for(let i=0;i<a.count;i++){ let y = a.getY(i) - WX.vel; if(y<0) y += 2000; a.setY(i, y); }
++  a.needsUpdate = true;
++}
+ function animate(){
+   requestAnimationFrame(animate);
++  updateWX();
+ 
+   if(targetCam && targetLook){
+     camera.position.lerp(targetCam, 0.08);
