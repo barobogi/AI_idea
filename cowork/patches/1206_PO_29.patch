@@ -1,0 +1,255 @@
+diff --git a/b/26170/block.json b/b/26170/block.json
+index bda36abdb..ce1cae671 100644
+--- a/b/26170/block.json
++++ b/b/26170/block.json
+@@ -5,7 +5,7 @@
+     129.0401,
+     35.1169
+   ],
+-  "count": 25,
++  "count": 26,
+   "source": "Pimang PM-M6 PR #13374 (OpenStreetMap ODbL 1.0 curated)",
+   "blocks": [
+     {
+@@ -307,6 +307,18 @@
+         35.135253
+       ],
+       "osm_ref": "https://www.openstreetmap.org/way/1471719690"
++    },
++    {
++      "no": 26,
++      "id": "26170_B26",
++      "name": "북항친수공원",
++      "category": "공원/체육공원",
++      "address": "부산광역시 동구 이순신대로 164",
++      "coords": [
++        129.0458678,
++        35.1100862
++      ],
++      "osm_ref": "https://www.openstreetmap.org/https://www.openstreetmap.org/way/1562454530"
+     }
+   ]
+ }
+\ No newline at end of file
+diff --git a/b/30140/block.json b/b/30140/block.json
+index c29a4ec2d..dba892756 100644
+--- a/b/30140/block.json
++++ b/b/30140/block.json
+@@ -5,7 +5,7 @@
+     127.3902,
+     36.3068
+   ],
+-  "count": 30,
++  "count": 31,
+   "source": "OpenStreetMap contributors (ODbL 1.0) — south-korea-latest.osm.pbf",
+   "blocks": [
+     {
+@@ -367,6 +367,18 @@
+         36.31917
+       ],
+       "osm_ref": "way/30659509"
++    },
++    {
++      "no": 31,
++      "id": "30140_B31",
++      "name": "성심당",
++      "category": "명소/관광",
++      "address": "대전광역시 중구 대종로480번길 15",
++      "coords": [
++        127.4272865,
++        36.3277303
++      ],
++      "osm_ref": "node/6443238585"
+     }
+   ]
+ }
+\ No newline at end of file
+diff --git a/b/31170/block.json b/b/31170/block.json
+index 14b05d359..c04af4628 100644
+--- a/b/31170/block.json
++++ b/b/31170/block.json
+@@ -5,7 +5,7 @@
+     129.4178,
+     35.4898
+   ],
+-  "count": 30,
++  "count": 31,
+   "source": "OpenStreetMap contributors (ODbL 1.0) — south-korea-latest.osm.pbf",
+   "blocks": [
+     {
+@@ -367,6 +367,18 @@
+         35.486216
+       ],
+       "osm_ref": "way/477697081"
++    },
++    {
++      "no": 31,
++      "id": "31170_B31",
++      "name": "대왕암공원",
++      "category": "명소/관광",
++      "address": "울산광역시 동구",
++      "coords": [
++        129.4401777,
++        35.4923597
++      ],
++      "osm_ref": "way/476518093"
+     }
+   ]
+ }
+\ No newline at end of file
+diff --git a/b/31710/block.json b/b/31710/block.json
+index 9350e930d..b641cbd85 100644
+--- a/b/31710/block.json
++++ b/b/31710/block.json
+@@ -5,7 +5,7 @@
+     129.2855,
+     35.4089
+   ],
+-  "count": 30,
++  "count": 32,
+   "source": "OpenStreetMap contributors (ODbL 1.0) — south-korea-latest.osm.pbf",
+   "blocks": [
+     {
+@@ -367,6 +367,30 @@
+         35.545498
+       ],
+       "osm_ref": "way/604152594"
++    },
++    {
++      "no": 31,
++      "id": "31710_B31",
++      "name": "간절곶",
++      "category": "명소/관광",
++      "address": "울산광역시 울주군 서생면",
++      "coords": [
++        129.3617851,
++        35.3592125
++      ],
++      "osm_ref": "node/8763966768"
++    },
++    {
++      "no": 32,
++      "id": "31710_B32",
++      "name": "간월재",
++      "category": "명소/관광",
++      "address": "울산광역시 울주군 상북면",
++      "coords": [
++        129.0451136,
++        35.5479179
++      ],
++      "osm_ref": "node/1475992187"
+     }
+   ]
+ }
+\ No newline at end of file
+diff --git a/b/47130/block.json b/b/47130/block.json
+index 071a3e001..f732f5611 100644
+--- a/b/47130/block.json
++++ b/b/47130/block.json
+@@ -5,7 +5,7 @@
+     129.2099,
+     35.8351
+   ],
+-  "count": 30,
++  "count": 31,
+   "source": "OpenStreetMap contributors (ODbL 1.0) — south-korea-latest.osm.pbf",
+   "blocks": [
+     {
+@@ -367,6 +367,18 @@
+         35.796231
+       ],
+       "osm_ref": "way/793392344"
++    },
++    {
++      "no": 31,
++      "id": "47130_B31",
++      "name": "첨성대",
++      "category": "역사/문화",
++      "address": "경상북도 경주시 첨성로 일원",
++      "coords": [
++        129.2189849,
++        35.8347040
++      ],
++      "osm_ref": "way/382132601"
+     }
+   ]
+ }
+\ No newline at end of file
+diff --git a/b/47170/block.json b/b/47170/block.json
+index 0206f904d..8e3c50f8c 100644
+--- a/b/47170/block.json
++++ b/b/47170/block.json
+@@ -5,7 +5,7 @@
+     128.7397,
+     36.565
+   ],
+-  "count": 30,
++  "count": 31,
+   "source": "OpenStreetMap contributors (ODbL 1.0) — south-korea-latest.osm.pbf",
+   "blocks": [
+     {
+@@ -367,6 +367,18 @@
+         36.701969
+       ],
+       "osm_ref": "node/368734735"
++    },
++    {
++      "no": 31,
++      "id": "47170_B31",
++      "name": "하회마을",
++      "category": "역사/문화",
++      "address": "경상북도 안동시 풍천면 전서로 일원",
++      "coords": [
++        128.5208221,
++        36.5402395
++      ],
++      "osm_ref": "node/908177232"
+     }
+   ]
+ }
+\ No newline at end of file
+diff --git a/b/48123/block.json b/b/48123/block.json
+index f4c7662fa..bf64413cf 100644
+--- a/b/48123/block.json
++++ b/b/48123/block.json
+@@ -5,7 +5,7 @@
+     128.685,
+     35.2225
+   ],
+-  "count": 30,
++  "count": 32,
+   "source": "OpenStreetMap contributors (ODbL 1.0) — south-korea-latest.osm.pbf",
+   "blocks": [
+     {
+@@ -367,6 +367,30 @@
+         35.206633
+       ],
+       "osm_ref": "way/468926616"
++    },
++    {
++      "no": 31,
++      "id": "48123_B31",
++      "name": "창원NC파크",
++      "category": "명소/관광",
++      "address": "경상남도 창원시 성산구 두대로 일원",
++      "coords": [
++        128.6581223,
++        35.2269865
++      ],
++      "osm_ref": "way/1319868755"
++    },
++    {
++      "no": 32,
++      "id": "48123_B32",
++      "name": "창원시청",
++      "category": "문화/공공",
++      "address": "경상남도 창원시 성산구 원이대로 일원",
++      "coords": [
++        128.6818148,
++        35.2278577
++      ],
++      "osm_ref": "node/1904506976"
+     }
+   ]
+ }
+\ No newline at end of file
