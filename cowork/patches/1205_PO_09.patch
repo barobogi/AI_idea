@@ -1,0 +1,39 @@
+diff --git a/b/11110/index.html b/b/11110/index.html
+index d11012180..956822fcf 100644
+--- a/b/11110/index.html
++++ b/b/11110/index.html
+@@ -121,7 +121,7 @@
+   .modal-category { font-size:11px; padding:2px 8px; border-radius:8px; background:#1e293b; color:#38bdf8; width:fit-content; }
+   .modal-body { font-size:12.5px; color:#cbd5e1; line-height:1.6; max-height:180px; overflow-y:auto; }
+   .modal-quote { background:rgba(30,41,59,0.8); border-left:3px solid #eab308; padding:8px 12px; font-size:11.5px; color:#fef08a; border-radius:4px; font-style:italic; }
+-  .modal-source { font-size:11px; color:#64748b; display:flex; justify-content:space-between; align-items:center; }
++  .modal-source { font-size:11px; color:#94a3b8; display:flex; justify-content:space-between; align-items:center; }
+   .modal-source a { color:#38bdf8; text-decoration:none; }
+ 
+   
+diff --git a/mobile/app.html b/mobile/app.html
+index 90403329c..ab98e31bc 100644
+--- a/mobile/app.html
++++ b/mobile/app.html
+@@ -11,7 +11,7 @@
+ <script>if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./service-worker.js', { scope: './' }); }</script>
+ <title>대한민국 3D 지도 · 모바일</title>
+ <style>
+-:root{--bg:#eaf3fb;--panel:rgba(255,255,255,.94);--ink:#1f2a37;--sub:#64748b;--line:rgba(15,23,42,.1);--accent:#0ea5e9;--accent2:#0369a1}
++:root{--bg:#eaf3fb;--panel:rgba(255,255,255,.94);--ink:#1f2a37;--sub:#475569;--line:rgba(15,23,42,.1);--accent:#0ea5e9;--accent2:#0369a1}
+ *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans KR","Malgun Gothic",sans-serif}
+ #gl{position:fixed;inset:0;touch-action:none}
+diff --git a/vendor/k3d_style.js b/vendor/k3d_style.js
+index eb0645ba5..6f85e52b3 100644
+--- a/vendor/k3d_style.js
++++ b/vendor/k3d_style.js
+@@ -197,7 +197,7 @@ window.addEventListener('DOMContentLoaded',function(){
+         var hit=d[0].items.filter(function(x){return x[0]!==here&&(x[2]+' '+(R[x[0]]||'')+' '+x[3]).toLowerCase().indexOf(q)>=0;});
+         box.innerHTML='';var h=document.createElement('div');h.style.cssText='padding:10px 12px 4px;font-weight:800;font-size:12px;color:#334155';h.textContent='다른 지역 '+hit.length+'곳'+(hit.length>30?' (30곳 표시)':'');box.appendChild(h);
+         hit.slice(0,30).forEach(function(x){var a=document.createElement('a');a.href=(x[0]==='11110'?'../../mobile/app.html?r=11110&p=':'../'+x[0]+'/?p=')+encodeURIComponent(x[1]);a.style.cssText='display:block;margin:6px 10px;padding:10px 12px;border:1px solid rgba(15,23,42,.1);border-radius:10px;background:#f8fafc;text-decoration:none;color:#0f172a;font-size:12.5px;font-weight:700';
+-          a.textContent=x[2];var m=document.createElement('div');m.style.cssText='font-weight:400;color:#64748b;font-size:11px;margin-top:2px';m.textContent=(R[x[0]]||x[0])+(x[3]?' · '+x[3]:'');a.appendChild(m);box.appendChild(a);});});});}
++          a.textContent=x[2];var m=document.createElement('div');m.style.cssText='font-weight:400;color:#475569;font-size:11px;margin-top:2px';m.textContent=(R[x[0]]||x[0])+(x[3]?' · '+x[3]:'');a.appendChild(m);box.appendChild(a);});});});}
+ });
+ /* 1205_PM_13 저사양 모드: 공용 모듈(vendor/lowpower.js) 로드 + 렌더 루프 프레임 측정 연결 */
+ (function(){
