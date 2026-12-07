@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<defs>
+<linearGradient id="g_museum" x1="0.34" y1="0.02" x2="0.66" y2="0.98">
+<stop offset="0" stop-color="#BC945D"/>
+<stop offset="0.46" stop-color="#A9762F"/>
+<stop offset="1" stop-color="#875E26"/>
+</linearGradient>
+<linearGradient id="g_museum_rim" x1="0" y1="0" x2="0.3" y2="1">
+<stop offset="0" stop-color="#FFFFFF" stop-opacity="0.55"/>
+<stop offset="0.55" stop-color="#FFFFFF" stop-opacity="0.12"/>
+<stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+</linearGradient>
+</defs>
+<path d="M64 123 C64 123 24 86 24 50 A40 40 0 1 1 104 50 C104 86 64 123 64 123 Z" fill="url(#g_museum)"/>
+<path d="M64 11 C83 11 99 25 103 44 A40 40 0 0 0 26 47 C29 26 44 11 64 11 Z" fill="url(#g_museum_rim)"/>
+<g fill="#FFFFFF"><polygon points="64,25 99,44 29,44"/><rect x="31" y="47" width="66" height="5" rx="2"/><rect x="36" y="55" width="7" height="17" rx="1.5"/><rect x="50" y="55" width="7" height="17" rx="1.5"/><rect x="64" y="55" width="7" height="17" rx="1.5"/><rect x="78" y="55" width="7" height="17" rx="1.5"/><rect x="29" y="74" width="70" height="6" rx="3"/></g>
+</svg>

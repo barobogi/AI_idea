@@ -1,0 +1,12 @@
+diff --git a/mobile/app.html b/mobile/app.html
+--- a/mobile/app.html
++++ b/mobile/app.html
+@@ -238,7 +238,7 @@
+   ['market',/시장|전통시장|야시장|먹거리|상가|아케이드/],
+   ['viewpoint',/전망대|타워|스카이|야경|정상|봉우리|루프탑/],
+   ['park',/공원|수변|생태|숲|산책|정원|호수/],
+-  ['station',/역|교통|환승|지하철|터미널|공항|항구/],
++  ['station',/역$|교통|환승|지하철|터미널|공항|항구/],
+   ['heritage',/역사|문화재|유적|전통|한옥|성곽|고택|능|묘/]
+ ];
+ function setQuality(drag){/* 드래그 중 픽셀비 1.0(+큰 지역 외곽선 숨김), 정지 시 복원 */
