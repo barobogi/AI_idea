@@ -170,9 +170,10 @@ H는 그림자 맵이 없다(건물 면 음영만). 그래서 H의 깊이는 **�
 | M 전/PA_06/통합 3단 비교 | `captures/compare_m_map.png` |
 | H 전 — 종로구 1440×900 | `captures_h/before_h1_map.png` → `captures/compare_h_map.png` 상단 |
 | H 후 시안 — 같은 화면 | `captures_h/after_h1_map.png` → `captures/compare_h_map.png` 하단 |
+| H 전/후 중앙부 확대(색 비교) | `captures/compare_h_map_zoom.png` |
 | 팔레트 보드(전/후 칩) | `captures/palette_board.png` |
 
-캡처 조건: M 412×915 뷰포트, `?r=11110&sh=1`(그림자 강제), 8코어·8GB로 저사양 자동 전환을 끔, CDP `Page.captureScreenshot`(fromSurface=false). H 1440×900, `b/11110/`.
+캡처 조건: M 412×915 뷰포트, `?r=11110&sh=1`(그림자 강제), 8코어·8GB로 저사양 자동 전환을 끔, CDP `Page.captureScreenshot`(fromSurface=false). H 1440×900, `b/11110/`, 로드 12초 뒤 캡처(전/후 같은 시점·같은 카메라).
 
 ## 7. 적용·검증
 ```bash
