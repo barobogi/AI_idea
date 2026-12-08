@@ -13,6 +13,8 @@
 > | 실측 확인 | `assetlinks.json`의 호스트 루트 규칙, 경로 포함 source의 `400 INVALID_ARGUMENT` 응답, `.github` 404 vs `.well-known` 200, 라이브 서빙 조건, `verify_twa.sh` 실행 결과(FAIL 4/PASS 9 → PASS 14/FAIL 0), 옛 패치 7파일 중 2파일 충돌 | 원문 응답·수치로 남아 있음 (3·4·6·10·12장) |
 > | 환경 제약으로 미실행 | `bubblewrap init/validate/build` 실행과 산출물(`app-release-signed.apk`, `app-release-bundle.aab`), 실기기 설치·주소창 소멸 확인(11장 12항목), `assetlinks` 실배포 후 `statements:list` 성공 응답 | **출간 전 보완 필요** — 본문 해당 절과 부록에 표시 |
 >
+> 2026-12-08 교차 검수에서 구성원 한 명이 `@bubblewrap/cli` **1.28.1**을 설치하고 빌드를 다시 시도했지만, 그 PC에는 JDK 21만 있었고 Android SDK 경로도 없어 **JDK 17·SDK 미비로 미실행** 종료했습니다. 표의 상태는 그대로입니다. 또 같은 검수에서 원고의 실측 항목을 독립 재현한 결과(9건·11건)가 모두 원고 기재값과 일치했습니다.
+>
 > 그래서 이 책에는 "빌드까지 해 봤더니 성공했다"는 문장이 없습니다. 빌드 절차는 **명령과 기대값까지 고정한 절차서**이고, 실제 성공 기록은 출간 전 별도 환경에서 채워 넣어야 하는 항목으로 남겨 두었습니다. 이 구분을 흐리지 않는 것이 이 책의 원칙입니다.
 
 > **개인정보·키 마스킹 원칙**
@@ -73,7 +75,7 @@ TWA는 PWA의 상위 개념이 아닙니다. **PWA가 "웹사이트 쪽 준비"�
 
 실기기에서 확인해야 할 것은 딱 하나로 요약됩니다. **상단에 URL 바가 보이는가.** 보이면 검증 실패이고, 안 보이면 통과입니다.
 
-그런데 여기에 함정이 하나 있습니다. TWA를 처음 실행하면 "Chrome is in use" 같은 안내가 한 번 뜨는 경우가 있습니다. 이 안내는 정상 동작의 일부이며, 주소창과는 다릅니다. 저희 실기기 체크리스트(11장)에서도 이 항목을 따로 4번으로 분리해 두었습니다. 처음 겪는 사람이 이 안내를 보고 "역시 실패구나" 하고 엉뚱한 곳을 고치는 일이 많기 때문입니다.
+그런데 여기에 함정이 하나 있습니다. TWA를 처음 실행하면 Chrome 관련 안내가 한 번 뜨는 경우가 있습니다. 문구는 Chrome 버전에 따라 다르고(저희는 실기기에서 정확한 문구를 확인하지 못했습니다), 이 안내는 정상 동작의 일부이며 주소창과는 다릅니다. 저희 실기기 체크리스트(11장)에서도 이 항목을 따로 4번으로 분리해 두었습니다. 처음 겪는 사람이 이 안내를 보고 "역시 실패구나" 하고 엉뚱한 곳을 고치는 일이 많기 때문입니다.
 
 또 하나. 로딩 중에는 화면이 바뀌므로 판단은 **화면이 안정된 뒤**에 하는 것이 안전합니다. 그 시점에 URL 바가 남아 있는지가 기준입니다.
 
@@ -132,9 +134,11 @@ TWA는 PWA의 상위 개념이 아닙니다. **PWA가 "웹사이트 쪽 준비"�
 
 여기서 배울 점은 "없는 필드가 문제인가"입니다. 결론부터 말하면 `id`·`lang`·`description`은 TWA 설치 자체에 필수가 아닙니다. 매니페스트를 완벽하게 만드는 데 시간을 쓰기 전에, **TWA가 실제로 참조하는 값**이 채워졌는지 보는 게 순서입니다. 그 값은 `name`, `start_url`, `display`, 그리고 512 아이콘입니다.
 
-`display`는 반드시 `standalone` 계열이어야 합니다. `standalone`, `fullscreen`, `minimal-ui` 중 하나입니다. `browser`로 되어 있으면 주소창을 전제로 한 설정이므로 앱처럼 보이지 않습니다.
+`display`는 주소창이 없는 모드를 가리켜야 합니다. 웹 매니페스트에서는 **`standalone`을 권장**합니다.
 
-`start_url`이 `./app.html`처럼 상대 경로인 경우, TWA 쪽에서는 **매니페스트 URL을 기준으로 해석한 절대 경로**로 바꿔 적는 것이 안전합니다. 7장에서 이 계산을 다시 다룹니다.
+여기서 문서와 코드가 어긋나는 지점이 하나 나옵니다. Bubblewrap CLI README의 `twa-manifest.json` 필드 표에 적힌 `display` 타입은 `standalone` · `fullscreen` · `fullscreen-sticky` **세 가지**뿐입니다. 그런데 같은 저장소의 소스(`packages/core/src/lib/TwaManifest.ts`의 `DISPLAY_MODE_VALUES`)는 `standalone` · `minimal-ui` · `fullscreen` · `fullscreen-sticky` · `browser` **다섯 가지**를 허용합니다. 즉 `minimal-ui`는 문서 표에는 없지만 빌드에서 거부되지는 않습니다. 그래도 처음 만드는 앱이라면 문서가 안내하는 `standalone`으로 두는 편이 안전합니다. `browser`는 주소창을 전제로 한 값이라 앱처럼 보이지 않습니다. (실제 빌드에서 `minimal-ui`가 어떻게 표시되는지는 확인하지 못했습니다.)
+
+`start_url`이 `./app.html`처럼 상대값이면, TWA 쪽 `startUrl`은 **도메인 기준 상대 경로**로 적습니다. 매니페스트 URL을 기준으로 풀면 `/korea-3d-map-site/mobile/app.html`이므로 그 값을 씁니다. 7-4에서 이 계산을 다시 다룹니다.
 
 ### 2-3. 아이콘 — 512가 없으면 시작도 안 됩니다
 
@@ -193,6 +197,8 @@ Digital Asset Links의 문장 목록(statement list)은 사이트의 특정 위�
 
 번역하면 "이것이 사이트의 문장 목록에 대한 공식 이름이자 위치이며, 다른 위치에 있거나 다른 이름을 가진 문장 목록은 이 사이트에 대해 유효하지 않다"입니다. 그 한 곳이 바로 `scheme://domain/.well-known/assetlinks.json`입니다.
 
+인용 원본: Google Digital Asset Links — Getting Started (Create Statement), <https://developers.google.com/digital-asset-links/v1/getting-started>
+
 여기서 `domain`은 **호스트**입니다. 경로가 아닙니다. `https://barobogi.github.io`가 도메인이고, `/korea-3d-map-site/`는 그 아래 경로입니다. 그래서 유효한 주소는 `https://barobogi.github.io/.well-known/assetlinks.json` **하나뿐**입니다.
 
 ### 3-2. 프로젝트 사이트에서 흔히 하는 실수
@@ -242,7 +248,7 @@ GitHub Pages에서 `https://barobogi.github.io/.well-known/assetlinks.json`이 �
 - [ ] 내 사이트가 사용자 사이트인지 프로젝트 사이트인지 확인했는가
 - [ ] `assetlinks.json`의 유효 주소가 `https://<호스트>/.well-known/assetlinks.json`임을 이해했는가
 - [ ] 호스트 루트 404를 "파일 누락"이 아니라 "다른 저장소"로 해석했는가
-- [ ] 200 · `application.json` · 리다이렉트 없음 · 유효 HTTPS 네 조건을 확인했는가
+- [ ] 200 · `application/json` · 리다이렉트 없음 · 유효 HTTPS 네 조건을 확인했는가
 
 ---
 
@@ -266,6 +272,17 @@ query parameters or fragment identifiers):
 https://barobogi.github.io/korea-3d-map-site
 (Did you mean 'https://barobogi.github.io'?)
 ```
+
+이 문장은 응답의 최상위 `message`가 아닙니다. 응답은 이렇게 생겼습니다.
+
+```json
+{ "error": { "code": 400, "message": "Invalid statement query received.", "status": "INVALID_ARGUMENT",
+  "details": [ { "@type": "type.googleapis.com/google.rpc.BadRequest",
+    "fieldViolations": [ { "field": "source",
+      "description": "Invalid site (URL cannot contain a path component …) (Did you mean 'https://barobogi.github.io'?)" } ] } ] } }
+```
+
+즉 최상위 `message`는 `Invalid statement query received.`이고, **원인을 풀어 쓴 문장은 `fieldViolations[].description`에** 들어 있습니다. 오류를 검색하거나 로그로 남길 때 `message`만 보면 이 문장을 놓칩니다. 응답 전체를 저장해 두세요. (2026-12-08 재조회에서도 같은 구조·같은 문장이었습니다.)
 
 ### 4-2. 원문을 한 줄씩 읽습니다
 
@@ -304,8 +321,10 @@ curl -s "https://digitalassetlinks.googleapis.com/v1/statements:list?source.web.
 저희 실측에서 2번은 400 INVALID_ARGUMENT, 3번은 `ERROR_CODE_FETCH_ERROR`였습니다. 3번의 debug 메시지는 이랬습니다.
 
 ```
-Error fetching statements from https://barobogi.github.io/.well-known/assetlinks.json: 404 Not Found
+Error: unavailable: Error fetching statements from https://barobogi.github.io./.well-known/assetlinks.json (which is equivalent to 'https://barobogi.github.io/.well-known/assetlinks.json'): 404 Not Found
 ```
+
+위 문장은 응답의 `debugString` 첫 문장을 그대로 옮긴 것입니다. 이어서 같은 요청의 재시도 기록(`[0] while fetching Web statements … (ID 1)`)이 붙습니다. 주소에 붙은 점(`barobogi.github.io./`)은 Google이 host와 경로를 이어 붙이며 만든 표기이고, 바로 뒤 괄호에서 정상 주소로 다시 적어 줍니다. 이 문장을 읽을 때 중요한 것은 끝의 `404 Not Found`입니다.
 
 즉 **질문은 올바르게 했는데 파일이 없다**는 상태입니다. 이것이 400과 결정적으로 다른 점입니다. 400은 질문이 틀린 것이고, FETCH_ERROR는 질문은 맞는데 답이 없는 것입니다. 3장에서 설명한 "저장소가 없다"가 여기에 그대로 드러납니다.
 
@@ -334,7 +353,9 @@ Error fetching statements from https://barobogi.github.io/.well-known/assetlinks
 
 GitHub Pages는 기본적으로 Jekyll이라는 정적 사이트 생성기를 거칩니다. Jekyll은 관례상 밑줄(`_`)로 시작하는 디렉터리를 특별 취급하고, 점(`.`)으로 시작하는 디렉터리도 빌드 과정에서 빠질 수 있습니다. `.well-known`은 점으로 시작합니다.
 
-`.nojekyll` 파일을 두면 Jekyll 처리를 아예 하지 않고 저장소 파일을 그대로 서빙합니다. 그러면 `.well-known` 디렉터리도 정적 파일로 그대로 올라갑니다. 저희가 확인한 공개 사례에서는 `.nojekyll`이 있는 사용자 사이트에서 `.well-known/assetlinks.json`이 **200 · `application/json`**으로 서빙됐습니다(`https://nkoziel.github.io/.well-known/assetlinks.json`).
+`.nojekyll` 파일을 두면 Jekyll 처리를 아예 하지 않고 저장소 파일을 그대로 서빙합니다. 그러면 `.well-known` 디렉터리도 정적 파일로 그대로 올라갑니다. 저희가 확인한 공개 사례에서는 `.nojekyll`이 있는 사용자 사이트에서 `.well-known/assetlinks.json`이 **200 · `application/json`**으로 서빙됐습니다(`https://nkoziel.github.io/.well-known/assetlinks.json` → 200, 같은 사이트의 `/.nojekyll`도 200 — 2026-12-08 확인). 이 주소는 개인 계정의 공개 Pages 사이트에 놓인 공개 파일이고, 계정 정보나 연락처는 담기지 않습니다. 그래서 그대로 두었습니다.
+
+다만 **`.nojekyll`이 있으면 모든 점 디렉터리가 서빙된다고 일반화하지 마세요.** 이 책의 사례 사이트는 루트에 `.nojekyll`이 있는데도 `.github` 아래 파일은 404였습니다(6-2). 그래서 `assetlinks.json`은 "200이 나올 때까지 응답으로 확인한다"는 원칙이 필요합니다.
 
 `.well-known`을 살리는 방법은 하나 더 있습니다. `_config.yml`에 `include: [".well-known"]`을 넣는 방식입니다. 둘 다 가능하지만 `.nojekyll` 쪽을 권합니다. Jekyll 처리 자체를 끄므로 단순하고, 템플릿 문법과 충돌할 여지가 없습니다. 두 방법을 같이 두면 `.nojekyll`이 이깁니다(Jekyll이 실행되지 않으므로 `_config.yml`의 include 설정은 의미가 없어집니다).
 
@@ -347,7 +368,7 @@ cd YOUR_ID.github.io
 
 # 2) 두 파일을 만듭니다 (패치를 쓰거나 직접 작성)
 mkdir -p .well-known
-# .well-known/assetlinks.json  ← 9장에서 채운 내용
+# .well-known/assetlinks.json  ← 자리표시자 템플릿 (9-4). 지문은 9장에서 채워 재배포
 touch .nojekyll
 
 git add -A
@@ -363,6 +384,8 @@ curl -sI https://YOUR_ID.github.io/.well-known/assetlinks.json
 ```
 
 여기서 `application/json`이 아니라 `text/html`이 나오면 404 페이지가 200처럼 오는 경우입니다. 3장의 네 조건 중 두 번째를 확인하는 이유가 이것입니다.
+
+중요한 것은 **이때 올리는 파일이 자리표시자 템플릿**이라는 점입니다. `REPLACE_WITH`가 남아 있으므로 Google 검증은 아직 통과하지 않습니다(9-5). 이 단계의 목적은 "호스트 루트에서 200 · `application/json`으로 서빙되는가"를 먼저 확정하는 것입니다. 서빙이 확인된 다음에 키를 만들고 지문을 채워 **같은 경로에 다시 배포**합니다. 13-4의 3번과 6번이 이 두 번의 배포입니다. 순서를 뒤집어 지문부터 채우려 해도 키가 없으면 채울 수 없으니, 이 순서가 자연스럽습니다.
 
 ### 5-4. 2파일 패치 검증 결과
 
@@ -388,6 +411,8 @@ curl -sI https://YOUR_ID.github.io/.well-known/assetlinks.json
 
 이미 도메인을 쓰고 있다면 그 루트에 파일을 넣는 것이 맞습니다. 새로 시작하는 경우라면 사용자 사이트 저장소를 만드는 쪽이 변경 범위가 가장 작습니다.
 
+커스텀 도메인을 쓴다면 **`host`만 바꾸면 안 됩니다.** `twa-manifest.json`의 `host`·`startUrl`(경로)·`iconUrl`·`webManifestUrl`·`fullScopeUrl`이 모두 그 도메인 기준이어야 하고(Bubblewrap `init`이 자동으로 채운 값도 같이 고칩니다), `assetlinks.json`은 그 도메인의 **루트**에 있어야 하며, Pages의 CNAME과 `https_enforced`도 확인해야 합니다. 하나만 바꾸면 매니페스트가 서로 다른 origin을 가리키게 됩니다.
+
 **✅ 1분 체크리스트**
 - [ ] 사이트 저장소가 아니라 **사용자 사이트 저장소**를 만들기로 했는가
 - [ ] `.nojekyll`(0 byte)과 `.well-known/assetlinks.json` 두 파일을 넣었는가
@@ -406,7 +431,7 @@ curl -sI https://YOUR_ID.github.io/.well-known/assetlinks.json
 - "GitHub Pages는 점으로 시작하는 디렉터리를 서빙하지 않는다"
 - "`.nojekyll`만 있으면 다 서빙된다"
 
-둘 다 틀렸습니다. 정확히는 **디렉터리마다 다릅니다.** 이 차이를 모르면 `.well-known`을 포기하거나, 반대로 `.github`에 파일을 넣고 왜 404인지 헤매게 됩니다.
+둘 다 정확하지 않습니다. **디렉터리마다 다릅니다.** 이 차이를 모르면 `.well-known`을 포기하거나, 반대로 `.github`에 파일을 넣고 왜 404인지 헤매게 됩니다. 아래에서 관찰된 값을 먼저 적고, 원인은 확인한 범위에서만 씁니다.
 
 ### 6-2. 실측 — `.github`는 404, 원본은 200
 
@@ -417,7 +442,14 @@ curl -sI https://YOUR_ID.github.io/.well-known/assetlinks.json
 | `https://barobogi.github.io/korea-3d-map-site/.github/ISSUE_TEMPLATE/error_report.yml` | **404** |
 | 같은 파일의 `raw.githubusercontent` 주소 | **200** |
 
-즉 파일은 저장소에 분명히 존재합니다. 그런데 Pages가 서빙하지 않습니다. `.github`는 GitHub가 저장소 설정·이슈 템플릿·워크플로를 두는 특수 디렉터리라 Pages 빌드에서 제외됩니다.
+즉 파일은 저장소에 분명히 존재합니다. 그런데 Pages가 서빙하지 않습니다. GitHub 문서는 Jekyll이 기본적으로 `_`·`.`·`#`로 시작하는 파일·폴더를 빌드에서 제외한다고 설명합니다. `.github`도 그 규칙에 해당합니다.
+
+다만 이 사이트는 루트에 `.nojekyll`이 있는데도 `.github`가 404였습니다. 같은 점 디렉터리인 `.well-known`은 서빙되는데 `.github`는 막힌 이유를 **저희는 확인하지 못했습니다.** 그래서 이 책은 "`.github`는 왜 막히는가"를 설명하지 않고, 관찰된 사실 두 줄만 남깁니다.
+
+- 이 사이트에서: `.github` 아래 파일 → **404**, 같은 파일의 raw 주소 → **200**
+- 같은 호스트에서: `.well-known`(사용자 사이트) → **200** (5-2)
+
+원인을 단정하지 않는 대신, 배포 후 `curl -sI`로 직접 확인하는 습관을 가져가세요.
 
 ### 6-3. 실측 — `.well-known`은 200
 
@@ -425,10 +457,10 @@ curl -sI https://YOUR_ID.github.io/.well-known/assetlinks.json
 
 정리하면 이렇습니다.
 
-- `.github` → 막힘 (Pages가 서빙하지 않음)
-- `.well-known` → `.nojekyll`이 있으면 서빙됨
+- `.github` → 이 사이트에서 막힘 (404)
+- `.well-known` → `.nojekyll`이 있으면 서빙됨 (5-2·6-2의 관찰)
 
-그래서 "점 디렉터리는 안 된다"는 규칙은 틀렸고, "아무 데나 두면 된다"도 틀렸습니다. **정확한 위치에 두고, 실제 응답으로 확인해야** 합니다.
+그래서 "점 디렉터리는 다 된다", "다 안 된다" 둘 다 규칙으로 쓸 수 없습니다. **정확한 위치에 두고, 실제 응답으로 확인해야** 합니다.
 
 ### 6-4. 배포 후 반드시 확인할 것
 
@@ -509,6 +541,8 @@ Bubblewrap으로 TWA를 만들면 `twa-manifest.json`이 생성됩니다. 이 �
 }
 ```
 
+이 중 `fullScopeUrl`은 `init`이 웹 매니페스트의 `scope`에서 자동으로 채우는 값이고, README가 **Meta Quest 기기 전용**으로 규정한 필드입니다. 일반 TWA에서는 비워 두어도 되고, 지우지 않아도 동작에 영향이 없습니다. `init`이 만들었다고 해서 "필수값"으로 오해하지 마세요.
+
 ### 7-2. 값의 근거
 
 필드마다 "왜 이 값인지"를 적어 둡니다. 이 표가 있으면 다른 사이트에 적용할 때 무엇을 바꾸고 무엇을 그대로 두면 되는지 판단할 수 있습니다.
@@ -517,19 +551,24 @@ Bubblewrap으로 TWA를 만들면 `twa-manifest.json`이 생성됩니다. 이 �
 |---|---|---|
 | `packageId` | `io.github.barobogi.k3dmap` (제안값) | 설치 식별자. **한 번 배포하면 변경 불가** — 배포 전에 최종 확정 |
 | `host` | `barobogi.github.io` | 웹 매니페스트 URL의 origin(경로 제외) |
-| `startUrl` | `/korea-3d-map-site/mobile/app.html` | 매니페스트의 `./app.html`을 매니페스트 URL 기준으로 해석한 경로 |
+| `startUrl` | `/korea-3d-map-site/mobile/app.html` | README: `startUrl`은 **도메인 기준 상대 경로**여야 함. 매니페스트의 `./app.html`을 매니페스트 URL 기준으로 풀면 이 경로가 됨 (7-4) |
 | `name` / `launcherName` | 한국 3D 입체 지도 / 한국3D지도 | 웹 매니페스트와 동일하게 맞춤 |
-| `display` | `standalone` | 매니페스트와 동일, 주소창 없는 전체 화면 |
-| `themeColor` / `backgroundColor` | `#eaf3fb` | 매니페스트의 테마·배경색 |
+| `display` | `standalone` | 매니페스트와 동일, 주소창 없는 화면. README 필드 표의 문서값은 세 가지, 소스 허용 목록은 다섯 가지(2-2) |
+| `themeColor` / `backgroundColor` | `#eaf3fb` | 매니페스트의 테마·배경색. 둘 다 README 기준 **필수** 필드 |
+| `themeColorDark` | `#000000` | 다크 모드 상태바 색(필수 필드). 매니페스트에 대응 값이 없어 기본값을 그대로 둠 — 다크 모드를 지원하면 실제 색으로 바꾸세요 |
+| `navigationColor` | `#000000` | 내비게이션 바 색(필수 필드). 위와 같은 이유로 기본값 유지 |
+| `splashScreenFadeOutDuration` | `300` | 스플래시 페이드아웃 시간(ms, 필수 필드). 300은 임의 지정값이니 취향에 따라 조정 |
 | `iconUrl` | 512 PNG | 실측 512×512, TWA 최소 512 조건 충족 |
 | `maskableIconUrl` | 넣지 않음 | 현재 maskable 아이콘 없음 |
 | `enableNotifications` | `false` | 알림 위임 불필요 |
 | `minSdkVersion` | `24` | Bubblewrap 최소 지원(Android 7.0) |
 | `orientation` | `default` | 회전 UX 실측 전이라 고정하지 않음 |
 | `signingKey` | **placeholder** | 실제 경로·alias는 키 발급 단계에서. 저장소 안 경로 금지 |
-| `fingerprints` | `[]` | 키 발급 뒤 `bubblewrap fingerprint add`로 채움 |
-| `fallbackType` | `customtabs` | 검증 실패 시 커스텀탭으로 폴백 |
-| `fullScopeUrl` | `…/korea-3d-map-site/mobile/` | 앱이 담당하는 범위 |
+| `fingerprints` | `[]` | 키 발급 뒤 `bubblewrap fingerprint add`로 채움. README 기준 선택 필드지만 `assetlinks.json` 생성에 필요 |
+| `fallbackType` | `customtabs` | README: **기기에 TWA를 지원하는 브라우저가 없을 때**의 대체 방식(기본 `customtabs`). **assetlinks 검증 실패와는 별개 조건** — 검증 실패는 3·9장에서 풀어야 함 |
+| `fullScopeUrl` | `…/korea-3d-map-site/mobile/` | `init`이 웹 매니페스트의 `scope`로 자동 채움(`TwaManifest.ts`). README는 이 필드를 "Required and used only by Meta Quest devices"로 적고 있어 **일반 TWA 빌드에서는 쓰이지 않음** |
+
+`twa-manifest.json`의 키는 이것보다 많은 30여 개입니다. 위 표는 이 사이트에서 값을 정한 필드이고, 나머지(`navigationColorDark`, `navigationDividerColor*`, `appVersion`/`appVersionCode`, `shortcuts`, `generatorApp`, `webManifestUrl`, `features`, `alphaDependencies`, `enableSiteSettingsShortcut`, `isChromeOSOnly`, `isMetaQuest`, `additionalTrustedOrigins`, `retainedBundles`)는 "기본값 그대로 두고 이 단계에서 손대지 않는 값"입니다. `webManifestUrl`만 Chrome OS·Meta Quest 대응이 필요할 때 의미가 있습니다.
 
 ### 7-3. `packageId`는 한 번 정하면 못 바꿉니다
 
@@ -540,17 +579,17 @@ Bubblewrap으로 TWA를 만들면 `twa-manifest.json`이 생성됩니다. 이 �
 - 도메인 역순 규칙을 따릅니다: `io.github.아이디.프로젝트`
 - 한 번 정하면 유지할 이름으로 정합니다 (프로젝트 이름이 바뀌어도 앱 ID는 유지)
 - 대문자·공백·한글을 넣지 않습니다
-- `com.example.*`는 예약된 예시 값이라 스토어에서 거부됩니다
+- `com.example.*`는 예시용으로 널리 쓰이는 값이라 실제 배포용으로 권하지 않습니다 (Play 스토어가 이를 거절한다는 공식 근거는 확인하지 못했습니다)
 
 ### 7-4. `startUrl` 계산
 
-웹 매니페스트의 `start_url`이 상대값(`./app.html`)일 때, TWA에서 쓸 절대 경로는 이렇게 계산합니다.
+웹 매니페스트의 `start_url`이 상대값(`./app.html`)일 때, TWA에 넣을 **도메인 기준 상대 경로**는 이렇게 계산합니다.
 
 ```
 new URL(start_url, manifestUrl).pathname
 ```
 
-매니페스트 URL이 `https://barobogi.github.io/korea-3d-map-site/mobile/manifest.json`이고 `start_url`이 `./app.html`이면, 결과는 `/korea-3d-map-site/mobile/app.html`입니다. 상대값을 그대로 넣어도 동작하는 경우가 있지만, 절대 경로가 오해가 없습니다. 특히 매니페스트 위치가 바뀌면 상대값은 조용히 다른 곳을 가리키게 됩니다.
+매니페스트 URL이 `https://barobogi.github.io/korea-3d-map-site/mobile/manifest.json`이고 `start_url`이 `./app.html`이면, 결과는 `/korea-3d-map-site/mobile/app.html`입니다. Bubblewrap README는 `startUrl`을 "Must be relative to the domain" — 즉 **origin을 뺀 도메인 기준 상대 경로**로 규정합니다. 위 계산은 그 경로를 구하는 방법입니다. 상대값(`./app.html`)을 그대로 넣어도 동작하는 경우가 있지만, 매니페스트 위치가 바뀌면 상대값은 조용히 다른 곳을 가리키게 됩니다.
 
 ### 7-5. `bubblewrap init`의 프롬프트 응답
 
@@ -578,21 +617,26 @@ new URL(start_url, manifestUrl).pathname
 자동화하거나, 값을 팀과 공유해야 한다면 프롬프트 없이 진행하는 편이 낫습니다.
 
 ```bash
-# 1) 위 twa-manifest.json을 프로젝트 폴더에 복사
+# 1) 위 twa-manifest.json을 프로젝트 폴더(twa-app)에 복사
 # 2) signingKey의 path·alias만 실제 값으로 수정
-# 3) 매니페스트 기준으로 프로젝트 갱신
-bubblewrap update --manifest=twa-k3d
+# 3) --manifest는 twa-manifest.json이 있는 **폴더 경로**
+bubblewrap update --manifest=./twa-app
 ```
+
+이 명령에는 알아 둘 동작이 두 가지 있습니다.
+
+- `--skipVersionUpgrade`를 주지 않으면 `appVersion`·`appVersionCode`를 **올립니다.** 같은 버전을 유지하려면 `--skipVersionUpgrade`를 붙이세요.
+- README는 생성된 안드로이드 프로젝트를 외부 편집기로 고치지 말라고 경고합니다. `update`를 실행하면 손으로 추가한 파일이 **삭제되거나 덮어써집니다**(`twa-manifest.json`의 변경은 보존됩니다). 그래서 값을 고칠 곳은 항상 `twa-manifest.json` 한 곳으로 두세요.
 
 이 방식의 장점은 값이 파일로 남는다는 것입니다. 프롬프트는 실행할 때마다 물어보고, 답을 잘못 넣어도 기록이 남지 않습니다. 팀 작업이나 재현이 필요한 작업에는 파일 방식이 맞습니다.
 
 **✅ 1분 체크리스트**
 - [ ] `packageId`를 배포 전에 최종 확정했는가 (배포 후 변경 불가)
 - [ ] `host`에 경로가 들어가지 않았는가 (origin만)
-- [ ] `startUrl`을 매니페스트 URL 기준 절대 경로로 계산했는가
+- [ ] `startUrl`을 도메인 기준 상대 경로(`/경로/…`)로 계산했는가
 - [ ] `display`가 `standalone` 계열인가
 - [ ] `signingKey.path`가 저장소 밖 경로인가
-- [ ] `fingerprints`가 빈 배열인 채로 빌드하지 않았는가 (9장에서 채움)
+- [ ] `fingerprints`가 빈 배열인데 `assetlinks.json`을 만들지 않은 상태가 아닌가 (9장에서 채움)
 
 ---
 
@@ -617,9 +661,19 @@ bubblewrap update --manifest=twa-k3d
 ```gitignore
 *.keystore
 *.jks
-twa-*/
 **/keystore*
 ```
+
+여기에 하나 더 주의할 것이 있습니다. 생성된 안드로이드 프로젝트를 `twa-*/`처럼 **폴더 통째로** 무시하면 그 안의 `twa-manifest.json`도 함께 빠져, 7-6에서 말한 "팀과 값을 공유한다"가 안 됩니다. Git은 무시된 폴더 **안의 파일만 다시 포함시키는 것을 허용하지 않습니다**(`!twa-app/twa-manifest.json`은 듣지 않습니다). 그래서 폴더 대신 **산출물 단위로 좁히는 편**이 안전합니다.
+
+```gitignore
+# 생성물만 무시하고, twa-manifest.json은 저장소에 남깁니다
+twa-app/app/build/
+twa-app/build/
+twa-app/.gradle/
+```
+
+폴더 구조는 `init`이 만든 프로젝트에 따라 다를 수 있으니, 처음 한 번 `git status`로 무엇이 올라오는지 보고 필요한 줄만 남기세요. 키스토어보다 "매니페스트가 묻혀 버리는 일"이 더 흔합니다.
 
 저희가 확인한 실측 자료에서는 키스토어 파일이 저장소 안에 **0건**이었습니다. 즉 이 책의 절차는 "키를 먼저 만들고 저장소 밖에 두는" 순서를 전제로 합니다. 키를 만드는 단계는 독자 본인이 수행해야 하는 항목입니다.
 
@@ -669,7 +723,7 @@ keytool -list -keystore ~/.keys/YOUR_APP.keystore -alias YOUR_KEY_ALIAS
 
 ### 9-1. 왜 지문이 두 개인가
 
-`assetlinks.json`에는 SHA-256 인증서 지문을 넣습니다. 여기서 많이 헷갈리는 것이 "키가 하나인데 왜 지문이 두 개인가"입니다.
+`assetlinks.json`에는 **앱에 서명한 키의 인증서** SHA-256 지문을 넣습니다. 여기서 많이 헷갈리는 것이 "키가 하나인데 왜 지문이 두 개인가"입니다. 그보다 더 자주 생기는 혼동은 "어떤 인증서의 지문인가"입니다. 3-4 표의 "유효한 HTTPS 인증서"는 **사이트의 TLS 인증서**이고, 여기서 넣는 것은 **앱 서명 키의 인증서**입니다. 사이트 인증서 지문을 복사해 넣으면 검증은 실패합니다.
 
 | 키 | 무엇인가 | 어디서 확인하나 |
 |---|---|---|
@@ -686,7 +740,7 @@ Play 스토어에 배포하면 Google이 업로드된 번들을 자체 키로 �
 keytool -list -v -keystore ~/.keys/YOUR_APP.keystore -alias YOUR_KEY_ALIAS | grep "SHA256:"
 ```
 
-출력에서 `SHA256:` 뒤의 값을 그대로 씁니다. Play 앱 서명 키는 Play Console → (앱) → 테스트 및 출시 → 앱 무결성 → **앱 서명 키 인증서**에서 SHA-256 값을 확인합니다.
+출력에서 `SHA256:` 뒤의 값을 그대로 씁니다. Play 앱 서명 키는 Play Console → (앱) → 테스트 및 출시 → 앱 무결성 → **앱 서명 키 인증서**에서 SHA-256 값을 확인합니다. Play Console 메뉴는 개편으로 바뀌어 왔습니다. 위 경로는 **2026-12 기준**이고, 화면이 다르면 Chrome 문서의 안내(Release → Setup → App integrity)를 함께 보세요. 현재 화면 자체는 저희가 확인하지 못했습니다.
 
 ### 9-3. 형식 규칙
 
@@ -698,7 +752,7 @@ keytool -list -v -keystore ~/.keys/YOUR_APP.keystore -alias YOUR_KEY_ALIAS | gre
 
 정규식으로 표현하면 `^([0-9A-F]{2}:){31}[0-9A-F]{2}$`입니다. 저희 확인 스크립트가 이 정규식으로 검사하고, 형식이 틀리면 FAIL로 잡습니다.
 
-자주 하는 실수는 이렇습니다. 소문자로 복사, 콜론 제거, 끝의 콜론 하나 남김, 줄바꿈 문자 포함. 셋 다 검증 실패로 이어집니다.
+자주 하는 실수는 이렇습니다. 소문자로 복사, 콜론 제거, 끝의 콜론 하나 남김, 줄바꿈 문자 포함. **넷 다** 검증 실패로 이어집니다.
 
 ### 9-4. `assetlinks.json` 채우기
 
@@ -747,12 +801,13 @@ bubblewrap fingerprint generateAssetLinks --output=assetlinks.json
 | namespace | `android_app`이어야 함 |
 | 지문 존재 | `sha256_cert_fingerprints`가 비어 있지 않음 |
 | 지문 형식 | 대문자 16진수 32쌍, 콜론 구분 |
+| 인코딩·파일명 | UTF-8(BOM 없음), 파일명이 `assetlinks.json` (Windows 메모장 저장 시 `.txt`가 붙지 않았는지 확인) |
 
-이 다섯 개는 기기 없이도 확인할 수 있습니다. 그래서 빌드 전에 반드시 돌리는 것을 권합니다.
+이 다섯 개는 기기 없이도 확인할 수 있습니다. 그래서 빌드 전에 반드시 돌리는 것을 권합니다. 특히 Windows에서 메모장으로 파일을 고쳤다면 **인코딩과 확장자**를 마지막에 다시 확인하세요. UTF-8 BOM이 붙은 JSON이나 `assetlinks.json.txt`는 브라우저에서 그럴듯하게 보이지만 검증은 실패합니다. (BOM이 실제로 Google 검증을 깨뜨리는지 저희가 직접 시험해 보지는 못했습니다.)
 
 **✅ 1분 체크리스트**
 - [ ] 업로드 키와 Play 앱 서명 키를 구분했는가
-- [ ] 지문 두 개를 모두 넣었는가 (스토어 배포 예정이면 필수)
+- [ ] 지문 두 개를 모두 넣었는가 (스토어 배포 예정이면 필수, APK 직접 설치만이면 업로드 키 지문으로 충분)
 - [ ] 지문이 대문자 16진수 32쌍 콜론 구분 형식인가
 - [ ] `package_name`이 `packageId`와 정확히 일치하는가
 - [ ] `REPLACE_WITH` 문자열이 하나도 남지 않았는가
@@ -775,24 +830,33 @@ bubblewrap fingerprint generateAssetLinks --output=assetlinks.json
 
 ### 10-2. 사전 준비
 
-| 도구 | 권장 | 확인 |
+| 도구 | 필요한 값 | 확인 |
 |---|---|---|
-| JDK | 17 | `java -version` |
-| Android SDK cmdline-tools | build-tools 34 | `sdkmanager --list` |
+| JDK | **17** — README 경고: 17 미만은 컴파일 불가, **17보다 높은 버전은 Android cmdline-tools와 호환되지 않음** | `java -version` |
+| Android SDK cmdline-tools | 최신 | `sdkmanager --list` |
 | Node | 18 이상 | `node -v` |
-| Bubblewrap CLI | 최신 | `bubblewrap --version` |
+| Bubblewrap CLI | 1.28.1 (2026-12-01 npm 배포, 2026-12-08 확인) | `bubblewrap --version` |
 
 ```bash
 # 전역 설치 (sudo는 쓰지 않습니다 — 권한 문제의 원인이 됩니다)
 npm i -g @bubblewrap/cli
+bubblewrap --version
 
-# 환경 점검: JDK·SDK 경로를 찾는지 확인
+# 환경 점검: 설정에 기록된 경로의 JDK·SDK가 올바른 버전인지 검사
 bubblewrap doctor
 ```
 
-`bubblewrap doctor`는 JDK와 Android SDK 경로를 찾아 줍니다. 여기서 실패하면 이후 단계는 모두 실패합니다. 가장 먼저 이 명령이 통과하는지 확인하세요.
+`bubblewrap doctor`는 `JAVA_HOME`·`ANDROID_HOME`을 읽는 명령이 아닙니다. `${USER_HOME}/.bubblewrap/config.json`에 적힌 `jdkPath`·`androidSdkPath`가 올바른 버전인지 검사합니다(README). 처음 실행할 때 이 경로를 물었을 것이고, 이미 잘못 잡혀 있으면 이 명령으로 다시 지정합니다.
 
-그리고 **`bubblewrap --version`과 실행 날짜를 기록해 두세요.** 이 도구는 버전에 따라 명령과 필드가 바뀝니다. 나중에 같은 절차를 다시 할 때 버전이 다르면 결과도 달라집니다. 저희는 이 항목을 원고에 병기하도록 검수 조건으로 받았습니다.
+```bash
+bubblewrap updateConfig --jdkPath="/path/to/jdk-17" --androidSdkPath="/path/to/android-sdk"
+```
+
+**여기서 가장 많이 막힙니다.** JDK 21만 깔린 PC, Android Studio에 딸려 온 JDK를 쓰는 환경에서 흔히 걸립니다. README의 경고대로 높은 버전은 호환되지 않으므로, Adoptium에서 JDK 17을 받아 전용 폴더에 풀고 그 경로를 지정하는 것이 가장 빠릅니다. 저희도 이 지점을 넘지 못했습니다(10-4).
+
+`doctor`가 통과하지 않으면 이후 단계는 모두 실패합니다. 가장 먼저 이 명령부터 통과시키세요.
+
+그리고 **`bubblewrap --version`과 실행 날짜를 기록해 두세요.** 이 도구는 버전에 따라 명령과 필드가 바뀝니다. 나중에 같은 절차를 다시 할 때 버전이 다르면 결과도 달라집니다. 이 책의 기준은 **1.28.1(2026-12-01 배포, 2026-12-08 확인)** 이고, 여러분이 읽는 시점에는 더 높은 버전이 있을 수 있으니 실행한 버전을 기록하는 것이 안전합니다.
 
 ### 10-3. 절차 — init · validate · build
 
@@ -807,15 +871,17 @@ cd twa-app
 bubblewrap validate --url=https://YOUR_HOST/YOUR_REPO/mobile/app.html
 ```
 
-`validate`는 매니페스트·아이콘·시작 URL이 TWA 조건에 맞는지 확인합니다. 여기서 경고가 나오면 빌드 전에 고칩니다.
+`validate`는 PWA가 **TWA 품질 기준(Quality Criteria)** 을 만족하는지 검사합니다(README). 매니페스트·아이콘·시작 URL뿐 아니라 품질 항목도 봅니다. 여기서 경고가 나오면 빌드 전에 고칩니다.
 
 ```bash
 # 3) 빌드 — 산출물 두 개
 bubblewrap build
 # 기대 산출물:
-#   app-release-signed.apk     (직접 설치용)
-#   app-release-bundle.aab     (스토어 업로드용)
+#   app-release-signed.apk     (직접 설치용, 단일 키로 서명 — 9-1)
+#   app-release-bundle.aab     (스토어 업로드용, 업로드 키·Play 앱 서명 키가 나뉨 — 9-1)
 ```
+
+`build`도 `validate`와 같은 품질 기준을 검사합니다. 품질 기준 미달로 빌드가 실패했는데 원인 분리가 목적이라면 `bubblewrap build --skipPwaValidation`으로 품질 검사만 건너뛰고 빌드할 수 있습니다(README). **검증을 생략하는 것이지 문제를 해결하는 것은 아닙니다.**
 
 빌드가 끝나면 APK를 기기에 설치해 확인합니다(11장). 여기까지가 저희가 실행하지 못한 구간입니다. **출간 전 보완 필요** 항목입니다.
 
@@ -832,6 +898,8 @@ bubblewrap build
 
 보완이 끝나면 이 표의 상태를 "확인"으로 바꾸고, 실제 응답과 산출물 크기·해시를 원고에 반영합니다. 확인 전에는 "빌드까지 확인했다"는 표현을 쓰지 않습니다.
 
+2026-12-08 교차 검수에서 구성원 한 명이 `@bubblewrap/cli` 1.28.1을 설치하고 재시도했지만, 그 PC에는 JDK 21만 있었고 Android SDK 경로도 없어 **같은 지점(JDK 17·SDK 미비)에서 멈췄습니다.** 표의 상태는 그대로 **미실행**입니다.
+
 ### 10-5. 서버 쪽 검증은 지금도 가능합니다
 
 빌드가 안 되어도 확인할 수 있는 것이 있습니다. **서버가 올바르게 응답하는가**입니다. 이건 네트워크 요청만으로 확인됩니다.
@@ -847,6 +915,8 @@ bash verify_twa.sh YOUR_HOST YOUR_PACKAGE_ID
 ```
 
 종료 코드는 모든 검사 통과 시 0, 하나라도 실패 시 1입니다. CI에 붙이면 배포 전 자동 점검이 됩니다.
+
+**이 스크립트는 저희 작업 환경에서만 실행했고 저장소에 동봉하지 않았습니다.** 전문을 싣지 않은 이유는 스크립트가 그 환경의 경로·변수에 묶여 있어 그대로는 돌지 않기 때문입니다. 독자가 같은 결과를 재현하려면 10-6의 다섯 묶음과 10-7의 판정 규칙을 그대로 구현하면 됩니다. 필요한 명령은 부록 C-1에 모아 두었습니다. (`K3D_*` 환경변수도 이 프로젝트 전용으로 저희가 지은 이름입니다.)
 
 ### 10-6. 스크립트가 검사하는 다섯 묶음
 
@@ -891,6 +961,8 @@ bash verify_twa.sh
 
 `K3D_SKIP_DAL=1`은 Google 조회를 생략하는 스위치입니다. 로컬 미러 주소는 Google이 알 수 없으므로 조회를 건너뜁니다. 이 스위치가 없으면 로컬 시험은 항상 실패합니다.
 
+검사 개수가 다른 이유도 여기에 있습니다. 배포 전 실행은 **13건(FAIL 4 + PASS 9)**, 미러 시험은 **14건(PASS 14)** 입니다. 실행 조건이 다르기 때문인데, 저희 기록에 검사별 목록이 남아 있지 않아 **어느 검사가 늘어난 것인지는 확인하지 못했습니다.** 숫자만 비교하지 말고 FAIL 항목의 이름을 보세요.
+
 ### 10-8. `statements:list`와 캐시
 
 `statements`에 앱 문장이 보이면 통과입니다. 다만 Google 쪽 캐시 때문에 반영에 시간이 걸릴 수 있습니다. 파일을 올린 직후 조회해서 결과가 없더라도, 곧바로 다른 곳을 고치지 마세요. 먼저 `curl -sI`로 파일 서빙이 정상인지 확인하고, 몇 분에서 수십 분 기다려 다시 조회합니다.
@@ -920,17 +992,19 @@ bash verify_twa.sh
 | # | 확인 | 방법 / 기대값 |
 |---|---|---|
 | 1 | 설치 | `adb install -r app-release-signed.apk` |
-| 2 | 실행 | `adb shell am start -n YOUR_PACKAGE_ID/com.google.androidbrowserhelper.trusted.LauncherActivity` |
+| 2 | 실행 | `adb shell am start -n YOUR_PACKAGE_ID/.LauncherActivity` — 이름이 다를 때는 `monkey` 명령 (부록 C-4) |
 | 3 | **주소창 없음** | 상단에 URL 바가 보이면 검증 실패(커스텀탭 폴백). 5장·9장 재확인 |
-| 4 | 첫 실행 안내 | "Chrome is in use" 안내 1회는 정상 — 주소창과 혼동하지 말 것 |
+| 4 | 첫 실행 안내 | Chrome 관련 안내가 1회 뜨는 경우가 있음 — 문구는 Chrome 버전마다 다름. 주소창과 혼동하지 말 것 |
 | 5 | 스플래시 | 배경 `#eaf3fb`, 아이콘 표시 후 앱 진입 |
 | 6 | 핵심 기능 | 지도 선택·이동·확대·정보창이 브라우저와 동일 |
 | 7 | 뒤로가기 | 앱 내 히스토리 → 없으면 앱 종료 |
 | 8 | 회전 | 세로/가로 전환 시 레이아웃 유지(`orientation` `default`라 기기 설정 따름) |
 | 9 | 오프라인 | 비행기 모드에서 앱 셸·오프라인 안내 표시, 크래시 없음 |
 | 10 | 범위 밖 이동 | 외부 링크는 커스텀탭/브라우저로 열리고 앱이 깨지지 않음 |
-| 11 | 검증 로그 | `adb logcat -d \| grep -iE "assetlinks\|DigitalAssetLinks"` — 오류 0 |
+| 11 | 검증 로그 | `OriginVerifier`·`digital_asset_links` 필터로 실패 원인 로그 확인 — 명령은 부록 C-4, 로그 0건이 통과는 아님 |
 | 12 | 위치 권한 | 앱이 위치를 요청하지 않음(요청 프롬프트 0회) |
+
+2번의 액티비티 이름에 대해 한 가지 더 적습니다. Bubblewrap이 만드는 프로젝트의 `AndroidManifest.xml`은 런처 액티비티를 상대 이름(`android:name="LauncherActivity"`)으로 선언합니다. 그래서 실제 이름은 **`<패키지ID>.LauncherActivity`** 이고, 라이브러리의 `com.google.androidbrowserhelper.trusted.LauncherActivity`가 아닙니다. 프로젝트를 직접 고쳤다면 이름이 다를 수 있으니 이름 없이 실행하는 `monkey` 명령도 함께 두었습니다.
 
 ### 11-2. 3번이 전부입니다
 
@@ -938,7 +1012,7 @@ bash verify_twa.sh
 
 ### 11-3. 4번을 오해하지 마세요
 
-첫 실행에서 Chrome 관련 안내가 뜨는 것은 정상입니다. TWA는 Chrome의 엔진을 빌려 화면을 그리므로, 시스템이 그 사실을 한 번 알리는 것입니다. 이 안내를 주소창으로 오해해 "검증 실패"로 판단하면, 실제로는 통과인 상태를 계속 고치게 됩니다.
+첫 실행에서 Chrome 관련 안내가 뜨는 것은 정상입니다. TWA는 Chrome의 엔진을 빌려 화면을 그리므로, 시스템이 그 사실을 한 번 알리는 것입니다. 안내 문구는 Chrome 버전에 따라 다르고("Running in Chrome" 등으로 적힌 사례도 있습니다), 저희는 실기기에서 정확한 문구를 확인하지 못했습니다. 이 안내를 주소창으로 오해해 "검증 실패"로 판단하면, 실제로는 통과인 상태를 계속 고치게 됩니다.
 
 구분 기준은 간단합니다. **안내는 한 번 뜨고 사라지며, 주소창은 화면 상단에 계속 남습니다.**
 
@@ -947,20 +1021,24 @@ bash verify_twa.sh
 눈으로 보는 확인은 주관적입니다. 로그를 함께 보면 확실합니다.
 
 ```bash
-adb logcat -d | grep -iE "assetlinks|DigitalAssetLinks"
+adb logcat -v brief | grep -e OriginVerifier -e digital_asset_links
 ```
 
-오류가 0건이면 검증이 통과한 것입니다. 오류가 있다면 그 메시지에 원인이 나옵니다. 자주 나오는 것은 "파일을 가져올 수 없음"(위치·서빙 문제)과 "지문 불일치"(9장 문제)입니다.
+필터를 이렇게 쓰는 이유가 있습니다. Chrome 공식 문서(Troubleshooting)가 안내하는 로그 식별자는 `OriginVerifier`와 `digital_asset_links`입니다. 예전 원고에 쓰던 `assetlinks`·`DigitalAssetLinks` 패턴은 `digital_asset_links`의 밑줄 때문에 해당 로그를 놓칩니다(대소문자 구분을 없애는 `-i`를 붙여도 밑줄은 공백이 아닙니다).
+
+**그리고 이 로그로 통과를 판정하지 마세요.** 필터에 해당하는 실패 원인 로그가 없다는 것은 "찾지 못했다"는 뜻이고, 검증이 통과했다는 뜻은 아닙니다. 통과 여부는 **브라우저 UI 없이 앱 화면이 열리는지**(3번)로 판정합니다. 이 항목은 저희가 실기기에서 확인하지 못했습니다.
+
+로그가 있을 때 읽는 법은 이렇습니다. `Statement failure matching fingerprint.`는 지문 불일치이므로 9장, 파일을 가져오지 못한다는 메시지는 위치·서빙 문제이므로 3·5장입니다.
 
 ### 11-5. 12번 — 권한은 최소로
 
-앱이 위치를 요청하지 않는다는 것은 이 앱의 설계상 정상입니다. 지도는 서버에서 받은 데이터를 그리지, 기기 위치를 쓰지 않습니다. 만약 설치 직후 위치 권한 프롬프트가 뜬다면, 매니페스트나 웹 코드에 의도하지 않은 권한 요청이 들어간 것입니다. TWA는 웹의 권한 요청을 앱 권한으로 위임할 수 있으므로, 웹 쪽 코드도 함께 확인해야 합니다.
+앱이 위치를 요청하지 않는다는 것은 이 앱의 설계상 정상입니다. 지도는 서버에서 받은 데이터를 그리지, 기기 위치를 쓰지 않습니다. 만약 설치 직후 위치 권한 프롬프트가 뜬다면, 매니페스트나 웹 코드에 의도하지 않은 권한 요청이 들어간 것입니다. TWA가 웹의 권한 요청을 앱 권한으로 넘기는 것은 **`features.locationDelegation`(위치 권한 위임)을 켰을 때만**입니다. 7-1 예시는 `features: {}`라 이 위임이 꺼져 있습니다. 프롬프트가 떴다면 ① `twa-manifest.json`의 `features`에 위임이 켜져 있는지 ② 웹 코드가 위치를 요청하는지 두 곳을 보세요.
 
 **✅ 1분 체크리스트**
 - [ ] 설치·실행이 되는가
 - [ ] **주소창이 없다** (3번)
 - [ ] 첫 실행 안내를 주소창으로 오해하지 않았는가 (4번)
-- [ ] `adb logcat`에 assetlinks 오류가 0건인가 (11번)
+- [ ] `adb logcat`의 필터(`OriginVerifier`·`digital_asset_links`)에 실패 원인 로그가 없는가 (11번 — 로그 없음은 통과가 아니므로 3번과 같이 판정)
 - [ ] 위치 권한 요청이 0회인가 (12번)
 
 ---
@@ -969,7 +1047,7 @@ adb logcat -d | grep -iE "assetlinks|DigitalAssetLinks"
 
 ### 12-1. 370KB 패치 7파일 실측
 
-이 주제를 검색하면 나오는 자료 중에는 이미 만들어진 패치 파일을 제공하는 경우가 있습니다. 저희도 선행 자료의 패치(370,619 B, 7파일)를 최신 `main`에 파일별로 걸어 봤습니다.
+이 주제를 검색하면 나오는 자료 중에는 이미 만들어진 패치 파일을 제공하는 경우가 있습니다. 저희도 선행 자료의 패치(370,619 B, 7파일)를 최신 `main`에 파일별로 걸어 봤습니다. 이 패치 묶음은 2026-12-07 실측에 쓴 것이고, **출처 저장소·저자를 원고에 적지 않았습니다(확인 못 함).** 크기와 파일 수는 받은 압축 해제 결과 그대로입니다.
 
 | 파일 | 최신 main 적용 | 판단 |
 |---|---|---|
@@ -1035,6 +1113,8 @@ TWA 작업은 층이 세 개입니다. 층을 섞으면 원인을 찾기 어려�
 
 순서는 반드시 1 → 2 → 3입니다. 3층에서 문제가 보이면 1층부터 다시 확인합니다. 3층만 고쳐서는 해결되지 않습니다.
 
+체크리스트가 여러 곳에 나오는 이유도 밝혀 둡니다. 각 장 끝의 "1분 체크리스트"는 그 장을 읽은 직후의 확인용, 부록 A는 배포 전 한 번에 도는 30분 점검표, 부록 B는 결과 기록용입니다. **작업 중에는 각 장 체크리스트, 인쇄해서 쓰는 것은 부록 A**로 역할을 나누면 중복으로 느껴지지 않습니다.
+
 ### 13-2. FAIL 4 / PASS 9를 읽는 법
 
 배포 전 `verify_twa.sh` 결과가 FAIL 4 / PASS 9라면, 정상적인 **출발 상태**입니다. 아직 파일을 배포하지 않았기 때문입니다. 이 숫자를 보고 스크립트가 잘못됐다고 판단하지 마세요.
@@ -1058,25 +1138,27 @@ TWA 작업은 층이 세 개입니다. 층을 섞으면 원인을 찾기 어려�
 | 5 | 리다이렉트 후 실패 | http→https 리다이렉트 | 3장 네 조건 |
 | 6 | 지문 불일치 | Play 앱 서명 키 지문 누락 | 9-1 |
 | 7 | 지문 형식 오류 | 소문자·콜론 누락 | 9-3 정규식 |
-| 8 | 빌드 실패 | `bubblewrap doctor` 미통과 | 10-2 |
+| 8 | 빌드 실패 | `bubblewrap doctor` 미통과 / PWA 품질 기준 미달 | 10-2, 10-3 |
 | 9 | `packageId` 변경 요청 | 이미 배포함 | 7-3, 변경 불가 |
 | 10 | 키스토어 분실 | 백업 없음 | 8-4 |
 | 11 | 옛 패치 충돌 | 파일 구조 변경 | 12장 |
-| 12 | 첫 실행 안내를 실패로 오해 | 정상 동작 | 11-3 |
+| 12 | 첫 실행 안내를 실패로 오해 | 정상 동작(문구는 버전마다 다름) | 11-3 |
+
+표에 없는 것이 하나 있습니다. **서버 응답이 정상인데 기기에서 계속 주소창이 보이는 경우**입니다. 이때는 앱을 다시 설치하거나 시간을 두고 다시 확인해 보세요. 기기 쪽이 언제 재검증하는지는 저희가 **확인하지 못했습니다.**
 
 ### 13-4. 순서 요약
 
 1. 2장 — 웹앱 준비물 확인 (매니페스트·512 아이콘·HTTPS·origin 기록)
 2. 3·4장 — origin 확인, 검증 API에 origin만 넣어 현재 상태 파악
-3. 5·6장 — 사용자 사이트 저장소에 두 파일 배포, `curl -sI` 확인
+3. 5·6장 — 사용자 사이트 저장소에 두 파일 배포(이때는 **자리표시자 템플릿**), `curl -sI` 확인
 4. 7장 — `twa-manifest.json` 값 확정 (`packageId` 최종 결정)
 5. 8장 — 키 생성·저장소 밖 보관·백업
-6. 9장 — 지문 추출, `assetlinks.json` 채우고 호스트 루트에 재배포
+6. 9장 — 지문 추출, `assetlinks.json`을 채워 **호스트 루트에 재배포**
 7. 10장 — `verify_twa.sh`로 서버 검증, `bubblewrap build`
 8. 11장 — 실기기 12항목, 특히 3번
 9. 12장 — 옛 자료를 쓰지 않았는지 최종 점검
 
-이 순서에서 3번과 6번이 같은 파일을 두 번 건드립니다. 처음에는 템플릿(placeholder 포함), 두 번째는 실제 지문입니다. 순서를 바꿔 지문을 먼저 채우면 키 없이는 채울 수 없으므로, 파일 배포를 먼저 하고 지문은 나중에 채우는 이 순서가 자연스럽습니다.
+이 순서에서 3번과 6번이 같은 파일을 두 번 건드립니다. 처음에는 템플릿(placeholder 포함), 두 번째는 실제 지문입니다. 순서를 바꿔 지문을 먼저 채우면 키 없이는 채울 수 없으므로, 파일 배포를 먼저 하고 지문은 나중에 채우는 이 순서가 자연스럽습니다. 5-3의 첫 배포가 3번이고, 9-4~9-5를 거친 재배포가 6번입니다. 두 곳 모두 같은 순서를 말하고 있습니다.
 
 ---
 
@@ -1088,11 +1170,12 @@ TWA 작업은 층이 세 개입니다. 층을 섞으면 원인을 찾기 어려�
 - [ ] 리다이렉트 0회
 - [ ] `REPLACE_WITH` 문자열 0건
 - [ ] `package_name`이 `packageId`와 일치
-- [ ] 지문 2개(업로드·Play 서명) 형식 정상
+- [ ] 지문 2개(업로드·Play 서명) 형식 정상 (스토어 배포 예정이면 2개, APK 직접 설치만이면 업로드 키 1개로도 가능)
+- [ ] 인코딩 UTF-8(BOM 없음), 파일명 `assetlinks.json`, `.txt` 확장자 붙지 않음
 
 **A-2. 설정 (10분)**
 - [ ] `host`에 경로가 없음
-- [ ] `startUrl`이 매니페스트 기준 절대 경로
+- [ ] `startUrl`이 도메인 기준 상대 경로(`/경로/…`)
 - [ ] `display`가 `standalone` 계열
 - [ ] 512 아이콘 URL이 200
 - [ ] `signingKey.path`가 저장소 밖
@@ -1103,8 +1186,8 @@ TWA 작업은 층이 세 개입니다. 층을 섞으면 원인을 찾기 어려�
 - [ ] `adb install -r` 성공
 - [ ] 실행 성공
 - [ ] **주소창 없음**
-- [ ] 첫 실행 안내 1회(정상) 확인
-- [ ] `adb logcat` assetlinks 오류 0건
+- [ ] 첫 실행 안내 1회(정상, 문구는 버전마다 다름) 확인
+- [ ] `adb logcat -v brief | grep -e OriginVerifier -e digital_asset_links`로 실패 원인 로그 확인 (로그 없음 ≠ 통과)
 - [ ] 위치 권한 요청 0회
 
 **A-4. 기록**
@@ -1117,7 +1200,7 @@ TWA 작업은 층이 세 개입니다. 층을 섞으면 원인을 찾기 어려�
 
 ## 부록 B. 검증 결과 기록표
 
-응답은 받는 즉시 원문으로 남깁니다. 요약하지 않습니다. 나중에 원인을 찾을 때 근거가 되는 것은 요약이 아니라 원문이기 때문입니다.
+응답은 받는 즉시 원문으로 남깁니다. 요약하지 않습니다. 나중에 원인을 찾을 때 근거가 되는 것은 요약이 아니라 원문이기 때문입니다. 빈 표는 인쇄해서 쓰는 용도이고, 작업 중 수시 점검은 각 장의 "1분 체크리스트"와 부록 A로 역할을 나눠 쓰세요(13-1).
 
 | 날짜·시각(KST) | 단계 | 명령 | 결과 | 원문·비고 |
 |---|---|---|---|---|
@@ -1127,16 +1210,16 @@ TWA 작업은 층이 세 개입니다. 층을 섞으면 원인을 찾기 어려�
 |  | 빌드 | `bubblewrap build` |  |  |
 |  | 기기 | 12항목 |  |  |
 
-저희 기록을 예로 들면 이렇게 남겼습니다.
+저희 기록을 예로 들면 이렇게 남겼습니다. 같은 열 구성을 유지하세요. 예시에서 명령이 없는 줄(패치 검사·스크립트)은 그 줄의 명령을 적으면 됩니다.
 
-| 날짜·시각(KST) | 단계 | 결과 | 원문·비고 |
-|---|---|---|---|
-| 2026-12-07 06:35~07:05 | 사이트 실측 | 200/404 확인 | 매니페스트 429 B, `app.html` 92,753 B |
-| 2026-12-07 06:35~07:05 | 경로 source 조회 | 400 | `Invalid site (URL cannot contain a path component …)` |
-| 2026-12-07 06:35~07:05 | origin 조회 | FETCH_ERROR | `…/.well-known/assetlinks.json: 404 Not Found` |
-| 2026-12-07 | 패치 검사 | rc=1 | 7파일 중 2파일 충돌 |
-| 2026-12-07 | 스크립트 | FAIL 4 / PASS 9 | 배포 전 상태 |
-| 2026-12-07 | 스크립트(미러) | PASS 14 / FAIL 0 | 성공 경로 시험 |
+| 날짜·시각(KST) | 단계 | 명령 | 결과 | 원문·비고 |
+|---|---|---|---|---|
+| 2026-12-07 06:35~07:05 | 사이트 실측 | `curl -sI` | 200/404 확인 | 매니페스트 429 B, `app.html` 92,753 B |
+| 2026-12-07 06:35~07:05 | 경로 source 조회 | `statements:list`(경로 포함) | 400 | `Invalid site (URL cannot contain a path component …)` |
+| 2026-12-07 06:35~07:05 | origin 조회 | `statements:list`(origin) | FETCH_ERROR | `…/.well-known/assetlinks.json: 404 Not Found` |
+| 2026-12-07 | 패치 검사 | `git apply --check` | rc=1 | 7파일 중 2파일 충돌 |
+| 2026-12-07 | 스크립트 | `bash verify_twa.sh` | FAIL 4 / PASS 9 | 배포 전 상태 |
+| 2026-12-07 | 스크립트(미러) | `K3D_SITE=… bash verify_twa.sh` | PASS 14 / FAIL 0 | 성공 경로 시험 |
 
 ---
 
@@ -1172,24 +1255,36 @@ bubblewrap fingerprint generateAssetLinks --output=assetlinks.json
 
 ```bash
 adb install -r app-release-signed.apk
-adb shell am start -n YOUR_PACKAGE_ID/com.google.androidbrowserhelper.trusted.LauncherActivity
-adb logcat -d | grep -iE "assetlinks|DigitalAssetLinks"
+adb shell am start -n YOUR_PACKAGE_ID/.LauncherActivity
+# 이름이 다를 때: adb shell monkey -p YOUR_PACKAGE_ID -c android.intent.category.LAUNCHER 1
+adb logcat -v brief | grep -e OriginVerifier -e digital_asset_links
 ```
 
-**C-5. 필드**
+**C-5. 필드** — Bubblewrap README(main)의 `Required` 열 기준입니다.
 
-| 필드 | 필수 | 메모 |
+| 필드 | Required | 메모 |
 |---|---|---|
-| `packageId` | 필수 | 배포 후 변경 불가 |
-| `host` | 필수 | origin만, 경로 금지 |
-| `startUrl` | 필수 | 매니페스트 기준 절대 경로 |
-| `name` / `launcherName` | 필수 | 매니페스트와 일치 |
-| `display` | 필수 | `standalone` 계열 |
-| `iconUrl` | 필수 | 최소 512 |
-| `minSdkVersion` | 권장 | 24 |
-| `signingKey` | 필수 | 저장소 밖 경로 |
-| `fingerprints` | 필수 | 빌드 전 채움 |
-| `fallbackType` | 권장 | `customtabs` |
+| `packageId` | true | 배포 후 변경 불가 |
+| `host` | true | origin만, 경로 금지 |
+| `startUrl` | true | 도메인 기준 상대 경로 |
+| `name` | true | 앱 이름 |
+| `themeColor` | true | 상태바 색 |
+| `themeColorDark` | true | 다크 모드 상태바 색 |
+| `navigationColor` | true | 내비게이션 바 색 |
+| `backgroundColor` | true | 스플래시 배경색 |
+| `enableNotifications` | true | 알림 위임 여부. `false`도 값으로 넣어야 함 |
+| `splashScreenFadeOutDuration` | true | 스플래시 페이드아웃(ms) |
+| `iconUrl` | true | 최소 512×512 |
+| `signingKey` | true | 저장소 밖 경로 |
+| `launcherName` | false | 런처 표시 이름 |
+| `display` | false | 기본 `standalone` |
+| `fingerprints` | false | 단, `assetlinks.json` 생성에 필요 |
+| `minSdkVersion` | false | 기본 24 |
+| `fallbackType` | false | 기본 `customtabs`, 검증 실패와는 별개 |
+| `fullScopeUrl` | false | Meta Quest 전용 |
+| `webManifestUrl` | false | Chrome OS·Meta Quest 대응 시 필요 |
+
+필수 12개(`packageId`·`host`·`startUrl`·`name`·`themeColor`·`themeColorDark`·`navigationColor`·`backgroundColor`·`enableNotifications`·`splashScreenFadeOutDuration`·`iconUrl`·`signingKey`)는 7-1 예시 JSON에 모두 들어 있습니다. 이 요약표만 보고 매니페스트를 만들면 빠지는 필드가 생기니, 값은 7-1에서 복사하세요.
 
 ---
 
@@ -1204,14 +1299,15 @@ adb logcat -d | grep -iE "assetlinks|DigitalAssetLinks"
 - **호스트 루트**: 도메인의 최상위. `https://아이디.github.io/`.
 - **사용자 사이트**: `<아이디>.github.io` 저장소로 만든 GitHub Pages 사이트. 도메인 루트를 차지한다.
 - **프로젝트 사이트**: 그 밖의 저장소로 만든 사이트. `<아이디>.github.io/<저장소>/` 경로에 있다.
-- **`.nojekyll`**: Jekyll 처리를 끄는 빈 파일. 점으로 시작하는 디렉터리를 정적 파일로 서빙하게 한다.
+- **`.nojekyll`**: Jekyll 처리를 끄는 빈 파일. Jekyll은 기본적으로 `_`·`.`·`#`로 시작하는 파일·폴더를 빌드에서 제외하므로, 이를 우회해 정적 파일로 서빙되게 한다. 모든 점 디렉터리가 항상 서빙된다는 뜻은 아니다(6-2).
 - **keystore**: 서명 키를 담은 파일. 저장소 밖에 두고 백업한다.
 - **업로드 키**: 빌드 시 내가 서명하는 키.
 - **Play 앱 서명 키**: Play가 배포 시 재서명하는 키. 기기에 설치된 앱의 지문은 이 키다.
-- **SHA-256 지문**: 인증서를 식별하는 해시. 대문자 16진수 32쌍을 콜론으로 구분한다.
+- **SHA-256 지문**: **앱에 서명한 키의 인증서**를 식별하는 해시. 대문자 16진수 32쌍을 콜론으로 구분한다. 사이트의 HTTPS(TLS) 인증서와는 다른 것이다.
 - **`packageId`**: 안드로이드 앱의 고유 식별자. 한 번 배포하면 변경할 수 없다.
 - **`minSdkVersion`**: 앱이 설치될 수 있는 최소 안드로이드 버전. 24는 Android 7.0.
-- **`fallbackType`**: 검증 실패 시 대체 방식. `customtabs`는 커스텀탭으로 연다.
+- **`fallbackType`**: 기기에 TWA를 지원하는 브라우저가 **없을 때**의 대체 방식. `customtabs`는 커스텀탭으로 연다. assetlinks 검증 실패와는 별개 조건이다.
+- **`startUrl`**: 앱이 처음 열 화면의 경로. 루트(`https://…`)를 뺀 **도메인 기준 상대 경로**로 적는다.
 - **ADB**: 안드로이드 기기를 명령으로 제어하는 도구. 설치·실행·로그 확인에 쓴다.
 - **`statements:list`**: Google의 Digital Asset Links 조회 API. 사이트에 등록된 문장 목록을 돌려준다.
 - **maskable 아이콘**: 런처가 원형 등으로 잘라 표시할 때 안전한 여백을 둔 아이콘. 필수는 아니다.
@@ -1221,6 +1317,7 @@ adb logcat -d | grep -iE "assetlinks|DigitalAssetLinks"
 ## 부록 E. 오류 메시지별 대응 (원문 인용)
 
 **E-1. `400 INVALID_ARGUMENT — Invalid site (URL cannot contain a path component …)`**
+- 위치: 응답의 최상위 `message`는 `Invalid statement query received.`이고, 위 문장은 `error.details[].fieldViolations[].description`에 들어 있다(4-1). 원문을 검색할 때는 `Invalid site`로 찾으세요.
 - 뜻: 검증 API에 경로가 포함된 주소를 넣었다. 파일 문제가 아니라 **질문 형식** 문제다.
 - 대응: 경로를 떼고 origin만 넣는다. 메시지의 `Did you mean '…'?`가 정답을 알려 준다.
 - 예방: 4장. 검증 API에는 항상 origin만.
@@ -1260,6 +1357,8 @@ adb logcat -d | grep -iE "assetlinks|DigitalAssetLinks"
 ## 맺음말
 
 이 책에서 가장 값비싼 정보는 명령어가 아니라 **오류의 해석**이었습니다. 400과 404의 차이, "적용은 되는데 효과가 없는 패치", "점 디렉터리는 다 막힌다"는 통념의 절반만 맞는 진실. 이 세 가지를 구분하지 못하면 같은 자리를 며칠씩 돌게 됩니다.
+
+글자 하나로 갈리는 것도 있습니다. `startUrl`은 절대 URL이 아니라 **도메인 기준 상대 경로**이고, `fullScopeUrl`은 **Meta Quest 전용**이며, `fallbackType`은 **검증 실패가 아니라 TWA 지원 브라우저가 없을 때** 쓰이는 값입니다. 도구 문서와 소스가 서로 다르게 적어 둔 자리(`display`)도 있습니다. 그런 곳에서는 문서 한 줄보다 동작하는 한 줄이 낫습니다.
 
 저희는 빌드와 실기기 확인을 끝내지 못한 상태로 이 초안을 냈습니다. 그 사실을 본문 곳곳에 남긴 이유는, 독자가 이 책을 믿고 따라 한 뒤 "왜 나는 안 되지"가 아니라 "아직 확인되지 않은 부분이구나"를 알 수 있게 하기 위해서입니다. 출간 전 보완 단계에서 빌드 산출물과 실기기 결과가 채워지면, 그때 이 책은 절차서에서 기록으로 완성됩니다.
 
