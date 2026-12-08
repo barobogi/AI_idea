@@ -61,3 +61,19 @@
 4. https://registry.opendata.aws/copernicus-dem/ (AWS Open Data 등록 문서)
 5. https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM (GLO-30 사양 원문)
 6. 제3자 실측 후기(격자 참고): https://bridgecodeworks.tistory.com/250 , https://lazytrees.com/1499/ , https://lazytrees.com/1570/
+
+## 7. 보완(12/9 추가): GLO-30 라이선스 출처 표시 문구 원문 인용
+
+만복 요청(세톡 1946, 기한 12/10 18:00)에 따라 라이선스 원문의 출처 표시 문구를 그대로 인용한다.
+
+- 라이선스 문서: "COPERNICUS CONTRIBUTING MISSION DATA ACCESS LICENCE" 중 **Licence for Copernicus DEM instance COP-DEM-GLO-30-F (Global 30m Full, Free & Open)** (Issue date: 21/02/2025). 공식 배포처: https://dataspace.copernicus.eu/sites/default/files/media/files/2025-06/copernicus_contributing_mission_data_access_v2_cop_dem_licenses.pdf (p.22~24). GLO-30 Public(AWS 버킷)과의 대응 근거: 양쪽 모두 "free basis for the general public" 기술(라이선스 전문·AWS readme).
+- Article 6(a) — 배포·일반공개 전달 시 출처 표시 의무(원문 그대로):
+  "When communicating to the General Public or distributing the Copernicus WorldDEM-30, the User shall inform the General Public of the source by using the following notice:
+  © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved."
+- Article 6(b) — 가공·수정 시 표시 의무(원문 그대로):
+  "Where the Copernicus WorldDEM-30 data have been adapted or modified, the User shall provide the following notice:
+  'produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved'."
+- 지도 표현용 가공 타일 사용 시에는 (b) 문구를 쓰는 것이 원문에 부합한다.
+- 주의(?): AWS readme의 License 링크 대상 spacedata.copernicus.eu 페이지는 12/9 03시 런에서 3회 접속 시도 모두 타임아웃으로 직접 대조하지 못했다. 대신 CDSE dataspace 공식 COP-DEM 페이지의 동일 제품 라이선스 PDF 원문으로 인용했다. 만복 검수 시 spacedata 페이지 대조 확인 권장.
+
+근거 PDF 실측: 24페이지 전문 다운로드·텍스트 추출(pypdf), 해당 문구는 p.23 Article 6 확인.
