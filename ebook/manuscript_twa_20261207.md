@@ -16,7 +16,7 @@
 >
 > 실기기에서 앱은 실행됐지만 **상단에 주소창(도메인)이 보였습니다.** 호스트 루트 `assetlinks.json`이 아직 **404**인 상태이므로 이는 예상과 일치하는 결과입니다(11장). 정리하면 **"빌드·설치·실행은 확인", "주소창 소멸은 아직 확인 못 함"** 입니다. 이 둘을 한 칸에 뭉쳐 적지 않는 것이 이 책의 원칙입니다.
 >
-> **JDK 요구 사항은 실행해서 본 것이 아니라 소스로 확인한 것입니다.** `@bubblewrap/cli` 1.28.1의 `packages/core/src/lib/jdk/JdkHelper.ts`가 설치된 JDK의 버전을 검사해 `JDK version not supported. JDK version 17 is required.` 두 문장을 냅니다. 저희 빌드는 처음부터 JDK 17을 지정해 실행했으므로, JDK 21로 거부되는 장면을 저희가 재현한 것은 아닙니다. 실행 중에 걸린 SDK 경로·`start_url`·`gradlew.bat` 문제는 10-4에 정리했습니다. 또 같은 검수에서 원고의 실측 항목을 독립 재현한 결과(9건·11건)가 모두 원고 기재값과 일치했습니다.
+> **JDK 요구 사항은 실행해서 본 것이 아니라 소스로 확인한 것입니다.** `@bubblewrap/cli` 1.28.1의 `packages/core/src/lib/jdk/JdkHelper.ts`가 설치된 JDK의 버전을 검사해 `JDK version not supported. JDK version 17 is required.` 두 문장을 냅니다. 저희 빌드는 처음부터 JDK 17을 지정해 실행했으므로, JDK 21로 거부되는 장면을 저희가 재현한 것은 아닙니다. 실행 중에 걸린 SDK 경로·`start_url`·`gradlew.bat` 문제는 10-4에 정리했습니다. 또 2026-12-08 교차 검수에서 원고의 실측 항목을 독립 재현한 결과(9건·11건)가 모두 원고 기재값과 일치했습니다.
 
 > **개인정보·키·식별 값 마스킹 원칙**
 > 이 책에는 키스토어 경로, 실제 서명 지문, 이메일·전화번호·계정 비밀번호를 넣지 않습니다. 모든 민감값은 `YOUR_KEYSTORE_PATH`, `YOUR_KEY_ALIAS`, `YOUR_SHA256_FINGERPRINT`, `REPLACE_WITH_APPLICATION_ID` 같은 placeholder로 표기합니다. **본문에 나오는 계정명·저장소(사이트) 이름·`packageId`도 식별 값으로 보고 예시 값으로 바꿔 적었습니다** — `USERNAME.github.io`, `/my-site/`, `io.github.username.myapp`. 응답 원문 인용·코드 블록·표·주석 안의 값도 같은 기준으로 치환했습니다. 상태 코드·바이트 수 같은 실측 수치는 재현 가능성을 위해 그대로 두었고, 그 사이트를 가리키는 실제 URL은 남기지 않았습니다. 캡처를 넣을 때도 같은 기준으로 마스킹합니다.
@@ -569,7 +569,7 @@ Bubblewrap으로 TWA를 만들면 `twa-manifest.json`이 생성됩니다. 이 �
 | `fallbackType` | `customtabs` | README: **기기에 TWA를 지원하는 브라우저가 없을 때**의 대체 방식(기본 `customtabs`). **assetlinks 검증 실패와는 별개 조건** — 검증 실패는 3·9장에서 풀어야 함 |
 | `fullScopeUrl` | `…/my-site/mobile/` | `init`이 웹 매니페스트의 `scope`로 자동 채움(`TwaManifest.ts`). README는 이 필드를 "Required and used only by Meta Quest devices"로 적고 있어 **일반 TWA 빌드에서는 쓰이지 않음** |
 
-`twa-manifest.json`의 키는 이것보다 많습니다(README의 `twa-manifest.json` 필드 표 43행). 위 표는 이 사이트에서 값을 정한 필드이고, 나머지(`navigationColorDark`, `navigationDividerColor*`, `appVersion`/`appVersionCode`, `shortcuts`, `generatorApp`, `webManifestUrl`, `features`, `alphaDependencies`, `enableSiteSettingsShortcut`, `isChromeOSOnly`, `isMetaQuest`, `additionalTrustedOrigins`, `retainedBundles`)는 "기본값 그대로 두고 이 단계에서 손대지 않는 값"입니다. `webManifestUrl`만 Chrome OS·Meta Quest 대응이 필요할 때 의미가 있습니다.
+`twa-manifest.json`의 키는 이것보다 많습니다(README의 `twa-manifest.json` 필드 표 40여 행). 위 표는 이 사이트에서 값을 정한 필드이고, 나머지(`navigationColorDark`, `navigationDividerColor*`, `appVersion`/`appVersionCode`, `shortcuts`, `generatorApp`, `webManifestUrl`, `features`, `alphaDependencies`, `enableSiteSettingsShortcut`, `isChromeOSOnly`, `isMetaQuest`, `additionalTrustedOrigins`, `retainedBundles`)는 "기본값 그대로 두고 이 단계에서 손대지 않는 값"입니다. `webManifestUrl`만 Chrome OS·Meta Quest 대응이 필요할 때 의미가 있습니다.
 
 ### 7-3. `packageId`는 한 번 정하면 못 바꿉니다
 
@@ -931,7 +931,7 @@ mklink /J C:\android-sdk\bin C:\android-sdk\cmdline-tools\latest\bin
 
 이 표를 보는 법은 한 가지입니다. **"빌드가 됐다"와 "TWA로 인증됐다"를 같은 칸에 넣지 마세요.** 빌드·설치·실행은 확인됐지만, 인증은 서버 파일이 없어 실패한 것이 관측으로 확인됐을 뿐 통과는 아닙니다. 표에서 **"미확인"인 줄**이 v1.0에서 확인하지 못한 항목이고, 확인이 끝나면 그 상태를 바꿉니다.
 
-한 가지 더. 같은 검수에서 9건·11건 실측 항목을 독립 재현한 결과는 원고 기재값과 일치했습니다.
+한 가지 더. 2026-12-08 교차 검수에서 9건·11건 실측 항목을 독립 재현한 결과는 원고 기재값과 일치했습니다.
 
 ### 10-6. 서버 쪽 검증은 지금도 가능합니다
 
