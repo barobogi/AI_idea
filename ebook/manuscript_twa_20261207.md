@@ -103,17 +103,19 @@ TWA는 PWA의 상위 개념이 아닙니다. **PWA가 "웹사이트 쪽 준비"�
 
 ### 2-1. 점검은 눈이 아니라 응답으로 합니다
 
-웹앱 준비 상태를 확인할 때 브라우저 개발자도구 화면을 눈으로 보는 사람이 많습니다. 그런데 TWA가 실제로 참조하는 것은 라이브 URL의 응답입니다. 그래서 점검도 응답 기준으로 해야 합니다. 저희가 2026-12-07 06:35~07:05(KST)에 확인한 결과를 그대로 적습니다. 대상은 GitHub Pages 프로젝트 사이트 `https://barobogi.github.io/korea-3d-map-site/`이고, 기준 커밋은 `main@91833c4777701f44c0ed8d5681085b6f288f0c0a`(2026-12-07 06:17 KST)입니다.
+웹앱 준비 상태를 확인할 때 브라우저 개발자도구 화면을 눈으로 보는 사람이 많습니다. 그런데 TWA가 실제로 참조하는 것은 라이브 URL의 응답입니다. 그래서 점검도 응답 기준으로 해야 합니다. 저희가 2026-12-07 06:35~07:05(KST)에 확인한 결과를 그대로 적습니다. 대상은 GitHub Pages 프로젝트 사이트 `https://USERNAME.github.io/my-site/`이고, 기준 커밋은 `main@91833c4777701f44c0ed8d5681085b6f288f0c0a`(2026-12-07 06:17 KST)입니다.
 
 | 확인 항목 | 실측 결과 |
 |---|---|
-| 매니페스트 URL | `https://barobogi.github.io/korea-3d-map-site/mobile/manifest.json` → **200**, `application/json; charset=utf-8`, **429 B** |
+| 매니페스트 URL | `https://USERNAME.github.io/my-site/mobile/manifest.json` → **200**, `application/json; charset=utf-8`, **429 B** |
 | 앱 화면 | `…/mobile/app.html` → **200**, `text/html; charset=utf-8`, **92,753 B** |
-| 사이트 첫 화면 | `…/korea-3d-map-site/` → **200**, `text/html; charset=utf-8`, **8,265 B** |
+| 사이트 첫 화면 | `…/my-site/` → **200**, `text/html; charset=utf-8`, **8,265 B** |
 | 512 아이콘 | `…/mobile/icons/icon-512.png` → **200**, `image/png` |
 | 루트 `.nojekyll` | `…/.nojekyll` → **200**, `application/octet-stream` |
 | 사이트 안 `.well-known/assetlinks.json` | **404** |
 | 호스트 루트 `.well-known/assetlinks.json` | **404** (사용자 사이트 저장소 없음) |
+
+> 이 책의 예시 값(`USERNAME.github.io/my-site`)은 실제 측정에 쓴 사이트 이름을 예시로 바꿔 적은 것입니다. 표의 상태 코드·콘텐츠 타입·바이트 수는 2026-12-07에 실제 사이트에서 잰 값을 그대로 옮겼고, 이름만 바뀌었습니다. 따라서 이 예시 주소로 접속해서는 같은 값이 나오지 않습니다. 독자의 사이트에서는 값이 다릅니다.
 
 마지막 두 줄이 이 책의 주제입니다. 2장에서는 앞의 다섯 줄, 즉 "웹앱 쪽 준비물"만 봅니다.
 
@@ -138,7 +140,7 @@ TWA는 PWA의 상위 개념이 아닙니다. **PWA가 "웹사이트 쪽 준비"�
 
 여기서 문서와 코드가 어긋나는 지점이 하나 나옵니다. Bubblewrap CLI README의 `twa-manifest.json` 필드 표에 적힌 `display` 타입은 `standalone` · `fullscreen` · `fullscreen-sticky` **세 가지**뿐입니다. 그런데 같은 저장소의 소스(`packages/core/src/lib/TwaManifest.ts`의 `DISPLAY_MODE_VALUES`)는 `standalone` · `minimal-ui` · `fullscreen` · `fullscreen-sticky` · `browser` **다섯 가지**를 허용합니다. 즉 `minimal-ui`는 문서 표에는 없지만 빌드에서 거부되지는 않습니다. 그래도 처음 만드는 앱이라면 문서가 안내하는 `standalone`으로 두는 편이 안전합니다. `browser`는 주소창을 전제로 한 값이라 앱처럼 보이지 않습니다. (실제 빌드에서 `minimal-ui`가 어떻게 표시되는지는 확인하지 못했습니다.)
 
-`start_url`이 `./app.html`처럼 상대값이면, TWA 쪽 `startUrl`은 **도메인 기준 상대 경로**로 적습니다. 매니페스트 URL을 기준으로 풀면 `/korea-3d-map-site/mobile/app.html`이므로 그 값을 씁니다. 7-4에서 이 계산을 다시 다룹니다.
+`start_url`이 `./app.html`처럼 상대값이면, TWA 쪽 `startUrl`은 **도메인 기준 상대 경로**로 적습니다. 매니페스트 URL을 기준으로 풀면 `/my-site/mobile/app.html`이므로 그 값을 씁니다. 7-4에서 이 계산을 다시 다룹니다.
 
 ### 2-3. 아이콘 — 512가 없으면 시작도 안 됩니다
 
@@ -164,7 +166,7 @@ TWA는 HTTPS가 전제입니다. 이 사이트의 GitHub Pages 설정은 API로 
 | `https_enforced` | `true` |
 | `public` | `true` |
 
-`https_enforced`가 켜져 있다는 것은 http로 들어와도 https로 넘긴다는 뜻입니다. 이게 꺼져 있으면 중간에 http 응답이 섞여 검증이 실패할 수 있습니다. 그리고 `cname`이 `null`이라는 것, 즉 **커스텀 도메인이 없다**는 사실이 3장의 문제로 이어집니다. 이 사이트의 origin은 `https://barobogi.github.io`이고, 사이트는 그 아래 `/korea-3d-map-site/`라는 **경로**에 있습니다. 이 구분이 이 책 전체를 관통합니다.
+`https_enforced`가 켜져 있다는 것은 http로 들어와도 https로 넘긴다는 뜻입니다. 이게 꺼져 있으면 중간에 http 응답이 섞여 검증이 실패할 수 있습니다. 그리고 `cname`이 `null`이라는 것, 즉 **커스텀 도메인이 없다**는 사실이 3장의 문제로 이어집니다. 이 사이트의 origin은 `https://USERNAME.github.io`이고, 사이트는 그 아래 `/my-site/`라는 **경로**에 있습니다. 이 구분이 이 책 전체를 관통합니다.
 
 ### 2-6. 준비물 점검 순서
 
@@ -199,7 +201,7 @@ Digital Asset Links의 문장 목록(statement list)은 사이트의 특정 위�
 
 인용 원본: Google Digital Asset Links — Getting Started (Create Statement), <https://developers.google.com/digital-asset-links/v1/getting-started>
 
-여기서 `domain`은 **호스트**입니다. 경로가 아닙니다. `https://barobogi.github.io`가 도메인이고, `/korea-3d-map-site/`는 그 아래 경로입니다. 그래서 유효한 주소는 `https://barobogi.github.io/.well-known/assetlinks.json` **하나뿐**입니다.
+여기서 `domain`은 **호스트**입니다. 경로가 아닙니다. `https://USERNAME.github.io`가 도메인이고, `/my-site/`는 그 아래 경로입니다. 그래서 유효한 주소는 `https://USERNAME.github.io/.well-known/assetlinks.json` **하나뿐**입니다.
 
 ### 3-2. 프로젝트 사이트에서 흔히 하는 실수
 
@@ -213,10 +215,10 @@ GitHub Pages에는 두 종류의 사이트가 있습니다.
 대부분의 프로젝트는 두 번째입니다. 그런데 대부분의 안내 글은 첫 번째를 전제로 씁니다. 그래서 프로젝트 저장소 루트에 `.well-known/assetlinks.json`을 넣습니다. 그러면 실제 URL은 이렇게 됩니다.
 
 ```
-https://barobogi.github.io/korea-3d-map-site/.well-known/assetlinks.json
+https://USERNAME.github.io/my-site/.well-known/assetlinks.json
 ```
 
-이 주소는 200으로 열릴 수도 있습니다. 파일이 있으니까요. 하지만 **검증 대상 주소가 아닙니다.** Google이 찾는 곳은 `https://barobogi.github.io/.well-known/assetlinks.json`이고, 이것은 다른 위치입니다. 공식 문서의 "다른 위치의 목록은 유효하지 않다"에 그대로 해당합니다.
+이 주소는 200으로 열릴 수도 있습니다. 파일이 있으니까요. 하지만 **검증 대상 주소가 아닙니다.** Google이 찾는 곳은 `https://USERNAME.github.io/.well-known/assetlinks.json`이고, 이것은 다른 위치입니다. 공식 문서의 "다른 위치의 목록은 유효하지 않다"에 그대로 해당합니다.
 
 저희 실측에서 이 사이트 저장소에는 `.well-known` 디렉터리 자체가 없었습니다. 저장소 트리에서 `well-known`을 찾으면 0건이었습니다. 즉 이 저장소에 파일을 넣는 방식으로는 처음부터 검증이 불가능한 구조였습니다.
 
@@ -224,7 +226,7 @@ https://barobogi.github.io/korea-3d-map-site/.well-known/assetlinks.json
 
 여기서 많이 걸리는 지점이 404의 해석입니다. 호스트 루트의 파일이 404로 나오면 "파일을 안 올렸구나" 하고 사이트 저장소에 올립니다. 다시 404입니다. 왜냐하면 호스트 루트는 **다른 저장소**이기 때문입니다.
 
-GitHub Pages에서 `https://barobogi.github.io/.well-known/assetlinks.json`이 가리키는 것은 사용자 사이트 저장소, 즉 `barobogi.github.io` 저장소입니다. 저희 실측 시점에 이 저장소는 **존재하지 않았습니다.** GitHub API로 조회하면 "Could not resolve to a Repository"가 돌아왔습니다. 그래서 이 주소는 404였고, 사이트 저장소에 아무리 파일을 넣어도 이 주소는 계속 404입니다.
+GitHub Pages에서 `https://USERNAME.github.io/.well-known/assetlinks.json`이 가리키는 것은 사용자 사이트 저장소, 즉 `USERNAME.github.io` 저장소입니다. 저희 실측 시점에 이 저장소는 **존재하지 않았습니다.** GitHub API로 조회하면 "Could not resolve to a Repository"가 돌아왔습니다. 그래서 이 주소는 404였고, 사이트 저장소에 아무리 파일을 넣어도 이 주소는 계속 404입니다.
 
 정리하면 이렇습니다.
 
@@ -261,7 +263,7 @@ GitHub Pages에서 `https://barobogi.github.io/.well-known/assetlinks.json`이 �
 먼저 경로가 포함된 주소를 source로 넣어 봤습니다.
 
 ```
-source.web.site=https://barobogi.github.io/korea-3d-map-site
+source.web.site=https://USERNAME.github.io/my-site
 ```
 
 돌아온 응답은 **400 INVALID_ARGUMENT**였고, 원문은 이렇습니다.
@@ -269,8 +271,8 @@ source.web.site=https://barobogi.github.io/korea-3d-map-site
 ```
 Invalid site (URL cannot contain a path component, login information,
 query parameters or fragment identifiers):
-https://barobogi.github.io/korea-3d-map-site
-(Did you mean 'https://barobogi.github.io'?)
+https://USERNAME.github.io/my-site
+(Did you mean 'https://USERNAME.github.io'?)
 ```
 
 이 문장은 응답의 최상위 `message`가 아닙니다. 응답은 이렇게 생겼습니다.
@@ -279,7 +281,7 @@ https://barobogi.github.io/korea-3d-map-site
 { "error": { "code": 400, "message": "Invalid statement query received.", "status": "INVALID_ARGUMENT",
   "details": [ { "@type": "type.googleapis.com/google.rpc.BadRequest",
     "fieldViolations": [ { "field": "source",
-      "description": "Invalid site (URL cannot contain a path component …) (Did you mean 'https://barobogi.github.io'?)" } ] } ] } }
+      "description": "Invalid site (URL cannot contain a path component …) (Did you mean 'https://USERNAME.github.io'?)" } ] } ] } }
 ```
 
 즉 최상위 `message`는 `Invalid statement query received.`이고, **원인을 풀어 쓴 문장은 `fieldViolations[].description`에** 들어 있습니다. 오류를 검색하거나 로그로 남길 때 `message`만 보면 이 문장을 놓칩니다. 응답 전체를 저장해 두세요. (2026-12-08 재조회에서도 같은 구조·같은 문장이었습니다.)
@@ -289,9 +291,9 @@ https://barobogi.github.io/korea-3d-map-site
 이 메시지는 네 부분으로 나눠 읽어야 합니다.
 
 1. **`Invalid site`** — "사이트"로 받아들이지 않았다는 뜻입니다. 파일이 없다는 이야기가 아닙니다. **입력 자체가 규칙에 맞지 않는다**는 것입니다.
-2. **`URL cannot contain a path component`** — 경로 성분을 포함할 수 없다는 규칙입니다. `korea-3d-map-site`가 바로 그 경로입니다.
+2. **`URL cannot contain a path component`** — 경로 성분을 포함할 수 없다는 규칙입니다. `my-site`가 바로 그 경로입니다.
 3. **`login information, query parameters or fragment identifiers`** — 아이디·비밀번호, `?` 뒤의 파라미터, `#` 뒤의 조각도 안 된다는 뜻입니다. 즉 **origin만** 받습니다.
-4. **`Did you mean 'https://barobogi.github.io'?`** — API가 정답을 알려 줍니다. 이 한 줄이 이 책에서 가장 값비싼 정보입니다.
+4. **`Did you mean 'https://USERNAME.github.io'?`** — API가 정답을 알려 줍니다. 이 한 줄이 이 책에서 가장 값비싼 정보입니다.
 
 여기서 배울 점은, 이 오류가 **"파일을 못 찾겠다"는 오류가 아니라는 것**입니다. 404는 "찾았는데 없다"이고, 400 INVALID_ARGUMENT는 "그런 주소는 질문으로 받지 않는다"입니다. 이 둘을 구분하지 못하면 계속 파일 위치만 고치게 됩니다.
 
@@ -299,7 +301,7 @@ https://barobogi.github.io/korea-3d-map-site
 
 검증이 실패했을 때 던져야 할 질문은 이것 하나입니다. **"내 앱이 신뢰하려는 사이트의 origin은 무엇인가."**
 
-이 사이트의 경우 origin은 `https://barobogi.github.io`입니다. 앱이 여는 화면은 `/korea-3d-map-site/mobile/app.html`이지만, 신뢰의 단위는 **호스트**입니다. 경로가 아닙니다. 그래서 `assetlinks.json`도 호스트 루트에 있어야 하고, API에도 호스트만 넣어야 합니다.
+이 사이트의 경우 origin은 `https://USERNAME.github.io`입니다. 앱이 여는 화면은 `/my-site/mobile/app.html`이지만, 신뢰의 단위는 **호스트**입니다. 경로가 아닙니다. 그래서 `assetlinks.json`도 호스트 루트에 있어야 하고, API에도 호스트만 넣어야 합니다.
 
 이 구분은 커스텀 도메인을 쓸 때 더 중요해집니다. `https://map.example.com`으로 도메인을 붙이면 origin이 그 도메인이 되고, `assetlinks.json`도 `https://map.example.com/.well-known/assetlinks.json`에 있어야 합니다. GitHub Pages 주소와 커스텀 도메인 주소는 **서로 다른 origin**입니다. 둘 다 지원하려면 둘 다 파일을 두거나, 앱이 여는 주소를 하나로 고정해야 합니다.
 
@@ -321,10 +323,10 @@ curl -s "https://digitalassetlinks.googleapis.com/v1/statements:list?source.web.
 저희 실측에서 2번은 400 INVALID_ARGUMENT, 3번은 `ERROR_CODE_FETCH_ERROR`였습니다. 3번의 debug 메시지는 이랬습니다.
 
 ```
-Error: unavailable: Error fetching statements from https://barobogi.github.io./.well-known/assetlinks.json (which is equivalent to 'https://barobogi.github.io/.well-known/assetlinks.json'): 404 Not Found
+Error: unavailable: Error fetching statements from https://USERNAME.github.io./.well-known/assetlinks.json (which is equivalent to 'https://USERNAME.github.io/.well-known/assetlinks.json'): 404 Not Found
 ```
 
-위 문장은 응답의 `debugString` 첫 문장을 그대로 옮긴 것입니다. 이어서 같은 요청의 재시도 기록(`[0] while fetching Web statements … (ID 1)`)이 붙습니다. 주소에 붙은 점(`barobogi.github.io./`)은 Google이 host와 경로를 이어 붙이며 만든 표기이고, 바로 뒤 괄호에서 정상 주소로 다시 적어 줍니다. 이 문장을 읽을 때 중요한 것은 끝의 `404 Not Found`입니다.
+위 문장은 응답의 `debugString` 첫 문장을 그대로 옮긴 것입니다. 이어서 같은 요청의 재시도 기록(`[0] while fetching Web statements … (ID 1)`)이 붙습니다. 주소에 붙은 점(`USERNAME.github.io./`)은 Google이 host와 경로를 이어 붙이며 만든 표기이고, 바로 뒤 괄호에서 정상 주소로 다시 적어 줍니다. 이 문장을 읽을 때 중요한 것은 끝의 `404 Not Found`입니다.
 
 즉 **질문은 올바르게 했는데 파일이 없다**는 상태입니다. 이것이 400과 결정적으로 다른 점입니다. 400은 질문이 틀린 것이고, FETCH_ERROR는 질문은 맞는데 답이 없는 것입니다. 3장에서 설명한 "저장소가 없다"가 여기에 그대로 드러납니다.
 
@@ -340,7 +342,7 @@ Error: unavailable: Error fetching statements from https://barobogi.github.io./.
 
 ### 5-1. 필요한 변경은 사이트 저장소에 0건입니다
 
-3·4장의 결론을 실행으로 옮기면 이렇습니다. **사이트 저장소(`korea-3d-map-site`)에 필요한 변경은 0건**입니다. 대신 호스트 루트, 즉 사용자 사이트 저장소(`barobogi.github.io`)를 만들어 그 안에 파일 두 개를 넣습니다.
+3·4장의 결론을 실행으로 옮기면 이렇습니다. **사이트 저장소(`my-site`)에 필요한 변경은 0건**입니다. 대신 호스트 루트, 즉 사용자 사이트 저장소(`USERNAME.github.io`)를 만들어 그 안에 파일 두 개를 넣습니다.
 
 | 파일 | 크기 | 역할 |
 |---|---|---|
@@ -439,7 +441,7 @@ curl -sI https://YOUR_ID.github.io/.well-known/assetlinks.json
 
 | 주소 | 응답 |
 |---|---|
-| `https://barobogi.github.io/korea-3d-map-site/.github/ISSUE_TEMPLATE/error_report.yml` | **404** |
+| `https://USERNAME.github.io/my-site/.github/ISSUE_TEMPLATE/error_report.yml` | **404** |
 | 같은 파일의 `raw.githubusercontent` 주소 | **200** |
 
 즉 파일은 저장소에 분명히 존재합니다. 그런데 Pages가 서빙하지 않습니다. **원인은 저희가 확인하지 못했습니다.** 이 사이트는 루트에 `.nojekyll`이 있어 Jekyll 처리가 꺼진 상태이므로, Jekyll이 점으로 시작하는 폴더를 빌드에서 제외하는 규칙으로는 이 404를 설명할 수 없습니다. 같은 점 디렉터리인 `.well-known`은 서빙되는데 `.github`만 막힌 이유도 확인하지 못했습니다.
@@ -476,7 +478,7 @@ curl -sI https://YOUR_ID.github.io/.well-known/assetlinks.json
 
 `assetlinks.json`의 relation은 보통 `delegate_permission/common.handle_all_urls`를 씁니다. 이름 그대로 **호스트의 모든 URL**을 앱이 처리하겠다는 선언입니다.
 
-이게 사용자 사이트 저장소에 파일을 두는 방식의 부작용입니다. `barobogi.github.io` 아래에 다른 프로젝트 사이트가 생기면, 그 주소도 이 앱으로 열릴 수 있습니다. 소유자가 한 명이면 실질 위험은 없지만, 여러 사람이 같은 호스트를 쓰는 조직 계정이라면 알아 두어야 합니다.
+이게 사용자 사이트 저장소에 파일을 두는 방식의 부작용입니다. `USERNAME.github.io` 아래에 다른 프로젝트 사이트가 생기면, 그 주소도 이 앱으로 열릴 수 있습니다. 소유자가 한 명이면 실질 위험은 없지만, 여러 사람이 같은 호스트를 쓰는 조직 계정이라면 알아 두어야 합니다.
 
 이 위험을 줄이는 방법은 두 가지입니다.
 
@@ -501,8 +503,8 @@ Bubblewrap으로 TWA를 만들면 `twa-manifest.json`이 생성됩니다. 이 �
 
 ```json
 {
-  "packageId": "io.github.barobogi.k3dmap",
-  "host": "barobogi.github.io",
+  "packageId": "io.github.username.myapp",
+  "host": "USERNAME.github.io",
   "name": "한국 3D 입체 지도",
   "launcherName": "한국3D지도",
   "display": "standalone",
@@ -514,8 +516,8 @@ Bubblewrap으로 TWA를 만들면 `twa-manifest.json`이 생성됩니다. 이 �
   "navigationDividerColorDark": "#00000000",
   "backgroundColor": "#eaf3fb",
   "enableNotifications": false,
-  "startUrl": "/korea-3d-map-site/mobile/app.html",
-  "iconUrl": "https://barobogi.github.io/korea-3d-map-site/mobile/icons/icon-512.png",
+  "startUrl": "/my-site/mobile/app.html",
+  "iconUrl": "https://USERNAME.github.io/my-site/mobile/icons/icon-512.png",
   "splashScreenFadeOutDuration": 300,
   "signingKey": {
     "path": "YOUR_KEYSTORE_PATH",
@@ -525,14 +527,14 @@ Bubblewrap으로 TWA를 만들면 `twa-manifest.json`이 생성됩니다. 이 �
   "appVersionCode": 1,
   "shortcuts": [],
   "generatorApp": "bubblewrap-cli",
-  "webManifestUrl": "https://barobogi.github.io/korea-3d-map-site/mobile/manifest.json",
+  "webManifestUrl": "https://USERNAME.github.io/my-site/mobile/manifest.json",
   "fallbackType": "customtabs",
   "features": {},
   "alphaDependencies": { "enabled": false },
   "enableSiteSettingsShortcut": true,
   "isChromeOSOnly": false,
   "isMetaQuest": false,
-  "fullScopeUrl": "https://barobogi.github.io/korea-3d-map-site/mobile/",
+  "fullScopeUrl": "https://USERNAME.github.io/my-site/mobile/",
   "minSdkVersion": 24,
   "orientation": "default",
   "fingerprints": [],
@@ -549,9 +551,9 @@ Bubblewrap으로 TWA를 만들면 `twa-manifest.json`이 생성됩니다. 이 �
 
 | 필드 | 이 값 | 근거 |
 |---|---|---|
-| `packageId` | `io.github.barobogi.k3dmap` (제안값) | 설치 식별자. **한 번 배포하면 변경 불가** — 배포 전에 최종 확정 |
-| `host` | `barobogi.github.io` | 웹 매니페스트 URL의 origin(경로 제외) |
-| `startUrl` | `/korea-3d-map-site/mobile/app.html` | README: `startUrl`은 **도메인 기준 상대 경로**여야 함. 매니페스트의 `./app.html`을 매니페스트 URL 기준으로 풀면 이 경로가 됨 (7-4) |
+| `packageId` | `io.github.username.myapp` (제안값) | 설치 식별자. **한 번 배포하면 변경 불가** — 배포 전에 최종 확정 |
+| `host` | `USERNAME.github.io` | 웹 매니페스트 URL의 origin(경로 제외) |
+| `startUrl` | `/my-site/mobile/app.html` | README: `startUrl`은 **도메인 기준 상대 경로**여야 함. 매니페스트의 `./app.html`을 매니페스트 URL 기준으로 풀면 이 경로가 됨 (7-4) |
 | `name` / `launcherName` | 한국 3D 입체 지도 / 한국3D지도 | 웹 매니페스트와 동일하게 맞춤 |
 | `display` | `standalone` | 매니페스트와 동일, 주소창 없는 화면. README 필드 표의 문서값은 세 가지, 소스 허용 목록은 다섯 가지(2-2) |
 | `themeColor` / `backgroundColor` | `#eaf3fb` | 매니페스트의 테마·배경색. 둘 다 README 기준 **필수** 필드 |
@@ -566,7 +568,7 @@ Bubblewrap으로 TWA를 만들면 `twa-manifest.json`이 생성됩니다. 이 �
 | `signingKey` | **placeholder** | 실제 경로·alias는 키 발급 단계에서. 저장소 안 경로 금지 |
 | `fingerprints` | `[]` | 키 발급 뒤 `bubblewrap fingerprint add`로 채움. README 기준 선택 필드지만 `assetlinks.json` 생성에 필요 |
 | `fallbackType` | `customtabs` | README: **기기에 TWA를 지원하는 브라우저가 없을 때**의 대체 방식(기본 `customtabs`). **assetlinks 검증 실패와는 별개 조건** — 검증 실패는 3·9장에서 풀어야 함 |
-| `fullScopeUrl` | `…/korea-3d-map-site/mobile/` | `init`이 웹 매니페스트의 `scope`로 자동 채움(`TwaManifest.ts`). README는 이 필드를 "Required and used only by Meta Quest devices"로 적고 있어 **일반 TWA 빌드에서는 쓰이지 않음** |
+| `fullScopeUrl` | `…/my-site/mobile/` | `init`이 웹 매니페스트의 `scope`로 자동 채움(`TwaManifest.ts`). README는 이 필드를 "Required and used only by Meta Quest devices"로 적고 있어 **일반 TWA 빌드에서는 쓰이지 않음** |
 
 `twa-manifest.json`의 키는 이것보다 많은 30여 개입니다. 위 표는 이 사이트에서 값을 정한 필드이고, 나머지(`navigationColorDark`, `navigationDividerColor*`, `appVersion`/`appVersionCode`, `shortcuts`, `generatorApp`, `webManifestUrl`, `features`, `alphaDependencies`, `enableSiteSettingsShortcut`, `isChromeOSOnly`, `isMetaQuest`, `additionalTrustedOrigins`, `retainedBundles`)는 "기본값 그대로 두고 이 단계에서 손대지 않는 값"입니다. `webManifestUrl`만 Chrome OS·Meta Quest 대응이 필요할 때 의미가 있습니다.
 
@@ -589,7 +591,7 @@ Bubblewrap으로 TWA를 만들면 `twa-manifest.json`이 생성됩니다. 이 �
 new URL(start_url, manifestUrl).pathname
 ```
 
-매니페스트 URL이 `https://barobogi.github.io/korea-3d-map-site/mobile/manifest.json`이고 `start_url`이 `./app.html`이면, 결과는 `/korea-3d-map-site/mobile/app.html`입니다. Bubblewrap README는 `startUrl`을 "Must be relative to the domain" — 즉 **origin을 뺀 도메인 기준 상대 경로**로 규정합니다. 위 계산은 그 경로를 구하는 방법입니다. 상대값(`./app.html`)을 그대로 넣어도 동작하는 경우가 있지만, 매니페스트 위치가 바뀌면 상대값은 조용히 다른 곳을 가리키게 됩니다.
+매니페스트 URL이 `https://USERNAME.github.io/my-site/mobile/manifest.json`이고 `start_url`이 `./app.html`이면, 결과는 `/my-site/mobile/app.html`입니다. Bubblewrap README는 `startUrl`을 "Must be relative to the domain" — 즉 **origin을 뺀 도메인 기준 상대 경로**로 규정합니다. 위 계산은 그 경로를 구하는 방법입니다. 상대값(`./app.html`)을 그대로 넣어도 동작하는 경우가 있지만, 매니페스트 위치가 바뀌면 상대값은 조용히 다른 곳을 가리키게 됩니다.
 
 ### 7-5. `bubblewrap init`의 프롬프트 응답
 
@@ -597,11 +599,11 @@ new URL(start_url, manifestUrl).pathname
 
 | 항목 | 값 |
 |---|---|
-| Domain | `barobogi.github.io` |
-| URL path (startUrl) | `/korea-3d-map-site/mobile/app.html` |
+| Domain | `USERNAME.github.io` |
+| URL path (startUrl) | `/my-site/mobile/app.html` |
 | Application name | 한국 3D 입체 지도 |
 | Short name | 한국3D지도 |
-| Application ID | `io.github.barobogi.k3dmap` (확정 필요) |
+| Application ID | `io.github.username.myapp` (확정 필요) |
 | Display mode | `standalone` |
 | Status bar color | `#eaf3fb` |
 | Splash screen color | `#eaf3fb` |
@@ -916,7 +918,7 @@ bash verify_twa.sh YOUR_HOST YOUR_PACKAGE_ID
 
 종료 코드는 모든 검사 통과 시 0, 하나라도 실패 시 1입니다. CI에 붙이면 배포 전 자동 점검이 됩니다.
 
-**이 스크립트는 저희 작업 환경에서만 실행했고 저장소에 동봉하지 않았습니다.** 전문을 싣지 않은 이유는 스크립트가 그 환경의 경로·변수에 묶여 있어 그대로는 돌지 않기 때문입니다. 독자가 같은 결과를 재현하려면 10-6의 다섯 묶음과 10-7의 판정 규칙을 그대로 구현하면 됩니다. 필요한 명령은 부록 C-1에 모아 두었습니다. (`K3D_*` 환경변수도 이 프로젝트 전용으로 저희가 지은 이름입니다.)
+**이 스크립트는 저희 작업 환경에서만 실행했고 저장소에 동봉하지 않았습니다.** 전문을 싣지 않은 이유는 스크립트가 그 환경의 경로·변수에 묶여 있어 그대로는 돌지 않기 때문입니다. 독자가 같은 결과를 재현하려면 10-6의 다섯 묶음과 10-7의 판정 규칙을 그대로 구현하면 됩니다. 필요한 명령은 부록 C-1에 모아 두었습니다. (`MYSITE_*` 환경변수도 이 프로젝트 전용으로 저희가 지은 이름입니다.)
 
 ### 10-6. 스크립트가 검사하는 다섯 묶음
 
@@ -953,13 +955,13 @@ bash verify_twa.sh YOUR_HOST YOUR_PACKAGE_ID
 미러 시험에는 두 가지 환경변수를 썼습니다. 실제 운영에는 쓰지 않는 시험용 설정입니다.
 
 ```bash
-K3D_SITE=http://127.0.0.1:8765/korea-3d-map-site/ \
-K3D_ASSET=http://127.0.0.1:8765/.well-known/assetlinks.json \
-K3D_SKIP_DAL=1 \
+MYSITE_SITE=http://127.0.0.1:8765/my-site/ \
+MYSITE_ASSET=http://127.0.0.1:8765/.well-known/assetlinks.json \
+MYSITE_SKIP_DAL=1 \
 bash verify_twa.sh
 ```
 
-`K3D_SKIP_DAL=1`은 Google 조회를 생략하는 스위치입니다. 로컬 미러 주소는 Google이 알 수 없으므로 조회를 건너뜁니다. 이 스위치가 없으면 로컬 시험은 항상 실패합니다.
+`MYSITE_SKIP_DAL=1`은 Google 조회를 생략하는 스위치입니다. 로컬 미러 주소는 Google이 알 수 없으므로 조회를 건너뜁니다. 이 스위치가 없으면 로컬 시험은 항상 실패합니다.
 
 검사 개수가 다른 이유도 여기에 있습니다. 배포 전 실행은 **13건(FAIL 4 + PASS 9)**, 미러 시험은 **14건(PASS 14)** 입니다. 실행 조건이 다르기 때문인데, 저희 기록에 검사별 목록이 남아 있지 않아 **어느 검사가 늘어난 것인지는 확인하지 못했습니다.** 숫자만 비교하지 말고 FAIL 항목의 이름을 보세요.
 
@@ -1219,7 +1221,7 @@ TWA 작업은 층이 세 개입니다. 층을 섞으면 원인을 찾기 어려�
 | 2026-12-07 06:35~07:05 | origin 조회 | `statements:list`(origin) | FETCH_ERROR | `…/.well-known/assetlinks.json: 404 Not Found` |
 | 2026-12-07 | 패치 검사 | `git apply --check` | rc=1 | 7파일 중 2파일 충돌 |
 | 2026-12-07 | 스크립트 | `bash verify_twa.sh` | FAIL 4 / PASS 9 | 배포 전 상태 |
-| 2026-12-07 | 스크립트(미러) | `K3D_SITE=… bash verify_twa.sh` | PASS 14 / FAIL 0 | 성공 경로 시험 |
+| 2026-12-07 | 스크립트(미러) | `MYSITE_SITE=… bash verify_twa.sh` | PASS 14 / FAIL 0 | 성공 경로 시험 |
 
 ---
 
