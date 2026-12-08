@@ -1,0 +1,362 @@
+[
+ {
+  "file": "ih_bear_watermelon",
+  "size": [
+   734,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 500
+ },
+ {
+  "file": "ih_boy_fireflies",
+  "size": [
+   702,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 395
+ },
+ {
+  "file": "ih_boy_silkworm",
+  "size": [
+   1052,
+   806
+  ],
+  "margin_px": 6,
+  "kb": 518
+ },
+ {
+  "file": "ih_cat_fireflies",
+  "size": [
+   1052,
+   907
+  ],
+  "margin_px": 6,
+  "kb": 653
+ },
+ {
+  "file": "ih_cat_pyeongsang",
+  "size": [
+   1052,
+   1014
+  ],
+  "margin_px": 6,
+  "kb": 710
+ },
+ {
+  "file": "ih_couple_stars",
+  "size": [
+   1052,
+   1048
+  ],
+  "margin_px": 6,
+  "kb": 824
+ },
+ {
+  "file": "ih_dog_sunglasses",
+  "size": [
+   823,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 504
+ },
+ {
+  "file": "ih_farmer_cucumber",
+  "size": [
+   1052,
+   986
+  ],
+  "margin_px": 6,
+  "kb": 1032
+ },
+ {
+  "file": "ih_girl_acacia",
+  "size": [
+   921,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 740
+ },
+ {
+  "file": "ih_girl_first_watermelon",
+  "size": [
+   829,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 686
+ },
+ {
+  "file": "ih_girl_mulberry",
+  "size": [
+   861,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 606
+ },
+ {
+  "file": "ih_girl_plum_syrup",
+  "size": [
+   916,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 718
+ },
+ {
+  "file": "ih_grandma_peas",
+  "size": [
+   741,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 516
+ },
+ {
+  "file": "ih_grandma_plum",
+  "size": [
+   868,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 764
+ },
+ {
+  "file": "ih_kids_valley",
+  "size": [
+   1052,
+   793
+  ],
+  "margin_px": 6,
+  "kb": 983
+ },
+ {
+  "file": "ih_kids_watergun",
+  "size": [
+   1052,
+   821
+  ],
+  "margin_px": 6,
+  "kb": 674
+ },
+ {
+  "file": "ih_penguin_seed_spit",
+  "size": [
+   985,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 465
+ },
+ {
+  "file": "ih_puppy_field",
+  "size": [
+   1052,
+   817
+  ],
+  "margin_px": 6,
+  "kb": 526
+ },
+ {
+  "file": "ih_rabbit_naengmyeon",
+  "size": [
+   609,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 341
+ },
+ {
+  "file": "ih_squirrel_patbingsu",
+  "size": [
+   876,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 575
+ },
+ {
+  "file": "p_acacia_flower",
+  "size": [
+   707,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 421
+ },
+ {
+  "file": "p_barley_tea_kettle",
+  "size": [
+   958,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 455
+ },
+ {
+  "file": "p_beach_rose",
+  "size": [
+   1052,
+   859
+  ],
+  "margin_px": 6,
+  "kb": 600
+ },
+ {
+  "file": "p_cucumber",
+  "size": [
+   540,
+   1240
+  ],
+  "margin_px": 6,
+  "kb": 363
+ },
+ {
+  "file": "p_cucumber_cold_soup",
+  "size": [
+   1052,
+   939
+  ],
+  "margin_px": 6,
+  "kb": 543
+ },
+ {
+  "file": "p_fava_beans",
+  "size": [
+   1052,
+   817
+  ],
+  "margin_px": 6,
+  "kb": 439
+ },
+ {
+  "file": "p_honeysuckle",
+  "size": [
+   990,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 599
+ },
+ {
+  "file": "p_ipha_calendar",
+  "size": [
+   1052,
+   962
+  ],
+  "margin_px": 6,
+  "kb": 531
+ },
+ {
+  "file": "p_korean_melon",
+  "size": [
+   772,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 344
+ },
+ {
+  "file": "p_misutgaru_cup",
+  "size": [
+   649,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 374
+ },
+ {
+  "file": "p_mulberry_leaf",
+  "size": [
+   835,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 436
+ },
+ {
+  "file": "p_mulberry_plate",
+  "size": [
+   1052,
+   905
+  ],
+  "margin_px": 6,
+  "kb": 737
+ },
+ {
+  "file": "p_naengmyeon",
+  "size": [
+   1052,
+   934
+  ],
+  "margin_px": 6,
+  "kb": 661
+ },
+ {
+  "file": "p_patbingsu",
+  "size": [
+   985,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 664
+ },
+ {
+  "file": "p_pea_handful",
+  "size": [
+   1052,
+   833
+  ],
+  "margin_px": 6,
+  "kb": 478
+ },
+ {
+  "file": "p_plum_basket",
+  "size": [
+   1052,
+   1001
+  ],
+  "margin_px": 6,
+  "kb": 712
+ },
+ {
+  "file": "p_plum_syrup_jar",
+  "size": [
+   798,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 542
+ },
+ {
+  "file": "p_water_gun",
+  "size": [
+   1052,
+   798
+  ],
+  "margin_px": 6,
+  "kb": 292
+ },
+ {
+  "file": "p_watermelon_hwachae",
+  "size": [
+   1052,
+   960
+  ],
+  "margin_px": 6,
+  "kb": 770
+ },
+ {
+  "file": "p_watermelon_slice",
+  "size": [
+   1052,
+   1024
+  ],
+  "margin_px": 6,
+  "kb": 461
+ }
+]
