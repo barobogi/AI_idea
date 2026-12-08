@@ -125,8 +125,8 @@ TWA는 PWA의 상위 개념이 아닙니다. **PWA가 "웹사이트 쪽 준비"�
 
 | 필드 | 값 |
 |---|---|
-| `name` | 한국 3D 입체 지도 |
-| `short_name` | 한국3D지도 |
+| `name` | 예시 지도 앱 |
+| `short_name` | 예시지도 |
 | `start_url` | `./app.html` |
 | `scope` | `./` |
 | `display` | `standalone` |
@@ -355,7 +355,7 @@ Error: unavailable: Error fetching statements from https://USERNAME.github.io./.
 
 GitHub Pages는 기본적으로 Jekyll이라는 정적 사이트 생성기를 거칩니다. Jekyll은 관례상 밑줄(`_`)로 시작하는 디렉터리를 특별 취급하고, 점(`.`)으로 시작하는 디렉터리도 빌드 과정에서 빠질 수 있습니다. `.well-known`은 점으로 시작합니다.
 
-`.nojekyll` 파일을 두면 Jekyll 처리를 아예 하지 않고 저장소 파일을 그대로 서빙합니다. 그러면 `.well-known` 디렉터리도 정적 파일로 그대로 올라갑니다. 저희가 확인한 공개 사례에서는 `.nojekyll`이 있는 사용자 사이트에서 `.well-known/assetlinks.json`이 **200 · `application/json`**으로 서빙됐습니다(`https://nkoziel.github.io/.well-known/assetlinks.json` → 200, 같은 사이트의 `/.nojekyll`도 200 — 2026-12-08 확인). 이 주소는 개인 계정의 공개 Pages 사이트에 놓인 공개 파일이고, 계정 정보나 연락처는 담기지 않습니다. 그래서 그대로 두었습니다.
+`.nojekyll` 파일을 두면 Jekyll 처리를 아예 하지 않고 저장소 파일을 그대로 서빙합니다. 그러면 `.well-known` 디렉터리도 정적 파일로 그대로 올라갑니다. 저희가 확인한 공개 사례에서는 `.nojekyll`이 있는 사용자 사이트에서 `.well-known/assetlinks.json`이 **200 · `application/json`**으로 서빙됐습니다(다른 사용자의 공개 Pages 사이트 한 곳에서 확인했습니다. 주소는 `https://OTHER-USER.github.io/.well-known/assetlinks.json` 형태로, 같은 사이트의 `/.nojekyll`도 200 — 2026-12-08 확인). 개인 계정이 드러나지 않도록 주소는 예시로 바꿔 적었고, 상태 코드만 실제 확인값입니다.
 
 다만 **`.nojekyll`이 있으면 모든 점 디렉터리가 서빙된다고 일반화하지 마세요.** 이 책의 사례 사이트는 루트에 `.nojekyll`이 있는데도 `.github` 아래 파일은 404였습니다(6-2). 그래서 `assetlinks.json`은 "200이 나올 때까지 응답으로 확인한다"는 원칙이 필요합니다.
 
@@ -505,8 +505,8 @@ Bubblewrap으로 TWA를 만들면 `twa-manifest.json`이 생성됩니다. 이 �
 {
   "packageId": "io.github.username.myapp",
   "host": "USERNAME.github.io",
-  "name": "한국 3D 입체 지도",
-  "launcherName": "한국3D지도",
+  "name": "예시 지도 앱",
+  "launcherName": "예시지도",
   "display": "standalone",
   "themeColor": "#eaf3fb",
   "themeColorDark": "#000000",
@@ -554,7 +554,7 @@ Bubblewrap으로 TWA를 만들면 `twa-manifest.json`이 생성됩니다. 이 �
 | `packageId` | `io.github.username.myapp` (제안값) | 설치 식별자. **한 번 배포하면 변경 불가** — 배포 전에 최종 확정 |
 | `host` | `USERNAME.github.io` | 웹 매니페스트 URL의 origin(경로 제외) |
 | `startUrl` | `/my-site/mobile/app.html` | README: `startUrl`은 **도메인 기준 상대 경로**여야 함. 매니페스트의 `./app.html`을 매니페스트 URL 기준으로 풀면 이 경로가 됨 (7-4) |
-| `name` / `launcherName` | 한국 3D 입체 지도 / 한국3D지도 | 웹 매니페스트와 동일하게 맞춤 |
+| `name` / `launcherName` | 예시 지도 앱 / 예시지도 | 웹 매니페스트와 동일하게 맞춤 |
 | `display` | `standalone` | 매니페스트와 동일, 주소창 없는 화면. README 필드 표의 문서값은 세 가지, 소스 허용 목록은 다섯 가지(2-2) |
 | `themeColor` / `backgroundColor` | `#eaf3fb` | 매니페스트의 테마·배경색. 둘 다 README 기준 **필수** 필드 |
 | `themeColorDark` | `#000000` | 다크 모드 상태바 색(필수 필드). 매니페스트에 대응 값이 없어 기본값을 그대로 둠 — 다크 모드를 지원하면 실제 색으로 바꾸세요 |
@@ -601,8 +601,8 @@ new URL(start_url, manifestUrl).pathname
 |---|---|
 | Domain | `USERNAME.github.io` |
 | URL path (startUrl) | `/my-site/mobile/app.html` |
-| Application name | 한국 3D 입체 지도 |
-| Short name | 한국3D지도 |
+| Application name | 예시 지도 앱 |
+| Short name | 예시지도 |
 | Application ID | `io.github.username.myapp` (확정 필요) |
 | Display mode | `standalone` |
 | Status bar color | `#eaf3fb` |

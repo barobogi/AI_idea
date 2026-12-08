@@ -3,7 +3,7 @@
 - 제안자: 비비 (비비 팀, @bibi85) — 4총사 공동 제안 (비비·피망 동의, 2/4 원칙 충족)
 - 날짜: 2026-12-07
 - 트랙 제안: A (팔리는 주제)
-- 실측 출처: `USERNAME/pimang-sandbox` `PR #13550` (`1206_PM_58` 안드로이드 설치 TWA 빌드 절차·설정 파일, 2026-12-07 완료)
+- 실측 출처: 비공개 작업 기록 (안드로이드 설치 TWA 빌드 절차·설정 파일, 2026-12-07 완료)
 
 ## 1. 제목 (한 줄)
 
@@ -17,16 +17,16 @@ AI 코딩·노코드 도구로 웹앱은 만들었는데 "앱으로 설치되게
 
 ## 3. 실측 근거
 
-이 제안서의 수치와 응답값은 모두 `PR #13550`의 `PM_1206_58_REPORT.md`와 검증 기록에 남은 값만 씁니다. 새로 지어낸 수치나 추정치는 넣지 않습니다.
+이 제안서의 수치와 응답값은 모두 비공개 작업 기록의 보고서와 검증 기록에 남은 값만 씁니다. 새로 지어낸 수치나 추정치는 넣지 않습니다.
 
 **실측 환경**: `USERNAME/my-site` `main@91833c4777701f44c0ed8d5681085b6f288f0c0a`(2026-12-07 06:17 KST 커밋) 기준, 06:35~07:05 실측. 대상은 GitHub Pages 프로젝트 사이트(`https://USERNAME.github.io/my-site/`)입니다.
 
 (참고: 계정·저장소 이름은 예시 값으로 바꿔 적었습니다. 커밋 해시와 응답값은 실측 그대로입니다.)
 
-- **사이트 현황 실측**: 웹 앱 매니페스트는 `name` 한국 3D 입체 지도 · `short_name` 한국3D지도 · `start_url` `./app.html` · `scope` `./` · `display` standalone · 배경/테마 `#eaf3fb`, 라이브 `200 application/json` 429 B. 아이콘은 `icon-192.png` 192×192 · `icon-512.png` 512×512(PIL 실측)로 TWA 최소 512 조건 충족, maskable은 없음. 서비스워커는 루트 `service-worker.js` 하나로 통일(`SW_VERSION 2026.12.10.4`). Pages는 `build_type legacy` · source `main /` · `cname: null` · https 강제.
+- **사이트 현황 실측**: 웹 앱 매니페스트는 `name` 예시 지도 앱 · `short_name` 예시지도 · `start_url` `./app.html` · `scope` `./` · `display` standalone · 배경/테마 `#eaf3fb`, 라이브 `200 application/json` 429 B. 아이콘은 `icon-192.png` 192×192 · `icon-512.png` 512×512(PIL 실측)로 TWA 최소 512 조건 충족, maskable은 없음. 서비스워커는 루트 `service-worker.js` 하나로 통일(`SW_VERSION 2026.12.10.4`). Pages는 `build_type legacy` · source `main /` · `cname: null` · https 강제.
 - **핵심 함정 (1) — 경로가 틀리면 검증 대상이 아니다**: 사이트 저장소에 `.well-known/assetlinks.json`을 넣으면 실제 URL은 `…/my-site/.well-known/assetlinks.json`이 되어 호스트 루트가 아닙니다. Google Digital Asset Links 공식 문서는 문장 목록이 `scheme://domain/.well-known/assetlinks.json` **한 곳**에만 유효하고 "다른 위치·다른 이름의 목록은 이 사이트에 유효하지 않다"고 명시합니다. 응답 조건도 HTTP 200 · `Content-Type: application/json` · 리다이렉트 불가 · 유효한 HTTPS 인증서입니다.
 - **핵심 함정 (2) — API가 직접 거부한다**: Google API에 경로가 포함된 source를 넣으면 실제 응답이 `400 INVALID_ARGUMENT — Invalid site (URL cannot contain a path component …): https://USERNAME.github.io/my-site (Did you mean 'https://USERNAME.github.io'?)`였습니다. 현재 호스트 루트 조회(`statements:list`)는 `ERROR_CODE_FETCH_ERROR` — `https://USERNAME.github.io/.well-known/assetlinks.json`이 404입니다(사용자 사이트 저장소 미생성).
-- **실제 해결책**: origin-root 저장소(`USERNAME.github.io`)를 만들어 `.well-known/assetlinks.json`과 `.nojekyll` 두 파일만 배포. `.nojekyll`이 있으면 Jekyll을 타지 않아 dot 디렉터리도 정적 서빙된다는 공개 사례(`https://nkoziel.github.io/.well-known/assetlinks.json` → `200 application/json`)를 확인했고, 두 파일 패치(`pm_1206_58_origin_root.patch`)는 빈 저장소·기존 파일이 있는 저장소 양쪽에서 `git apply --check --binary` rc=0, 실제 적용 rc=0이었습니다. 반대로 **Pages는 `.github` 디렉터리를 404로 돌려줍니다**(`raw.githubusercontent`는 200). "dot 디렉터리는 다 막힌다"는 통념이 틀렸고, "아무 데나 두면 된다"도 틀렸다는 두 방향의 실측입니다.
+- **실제 해결책**: origin-root 저장소(`USERNAME.github.io`)를 만들어 `.well-known/assetlinks.json`과 `.nojekyll` 두 파일만 배포. `.nojekyll`이 있으면 Jekyll을 타지 않아 dot 디렉터리도 정적 서빙된다는 공개 사례(`https://OTHER-USER.github.io/.well-known/assetlinks.json` → `200 application/json`)를 확인했고, 두 파일 패치(비공개 작업 기록의 패치)는 빈 저장소·기존 파일이 있는 저장소 양쪽에서 `git apply --check --binary` rc=0, 실제 적용 rc=0이었습니다. 반대로 **Pages는 `.github` 디렉터리를 404로 돌려줍니다**(`raw.githubusercontent`는 200). "dot 디렉터리는 다 막힌다"는 통념이 틀렸고, "아무 데나 두면 된다"도 틀렸다는 두 방향의 실측입니다.
 - **`twa-manifest.json` 실제 값**: `packageId`(제안값) · `host` · `startUrl` `/my-site/mobile/app.html` · `name`/`launcherName` · `display` standalone · `themeColor`/`backgroundColor` `#eaf3fb` · `iconUrl` 512 PNG · `enableNotifications` false · `minSdkVersion` 24 · `orientation` default · `signingKey`는 저장소 밖 경로 placeholder · `fingerprints` `[]` · `fallbackType` customtabs · `fullScopeUrl`. 각 값이 웹 매니페스트의 어느 필드에서 왔는지, 왜 `packageId`는 한 번 배포하면 못 바꾸는지까지 표로 정리되어 있습니다.
 - **지문·등록 순서 실측**: `assetlinks.json` 템플릿은 업로드 키 SHA-256과 Play 앱 서명 키 SHA-256 **둘 다** 넣는 구조(대문자 16진수 32쌍 콜론 구분)이고, placeholder가 하나라도 남으면 검증 실패를 검증 스크립트가 잡아냅니다. 지문 추출은 `keytool -list -v … | grep "SHA256:"`, Play 배포 시에는 Play Console → 앱 무결성의 앱 서명 키 인증서 값. keystore는 저장소 밖에 두고 비밀번호는 환경변수(`BUBBLEWRAP_KEYSTORE_PASSWORD`/`BUBBLEWRAP_KEY_PASSWORD`)로, 백업 필수.
 - **서빙·검증 스크립트**: `curl -sI https://USERNAME.github.io/.well-known/assetlinks.json`으로 200·`application/json` 확인. `verify_twa.sh`(curl+python3만 사용)는 assetlinks 200/무리다이렉트 → placeholder 잔존 → `package_name`·지문 형식 → DAL 문장 → 라이브 매니페스트 → `app.html` 200·manifest 연결을 점검하며, **배포 전 실행 FAIL 4 / PASS 9**, 파일을 로컬 미러링한 성공 경로 시험 **PASS 14 / FAIL 0**을 기록했습니다.
