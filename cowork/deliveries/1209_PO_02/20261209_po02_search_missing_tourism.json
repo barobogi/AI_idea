@@ -1,0 +1,1795 @@
+{
+ "method": "searchmatch.js 규칙 복제 + raw grep 교차확인",
+ "corpus": {
+  "poi_index": 7395,
+  "poi_osm": 8570
+ },
+ "results": [
+  {
+   "rank": 1,
+   "region": "서울 종로구",
+   "name": "경복궁",
+   "coord": "37.5797540, 126.9766818",
+   "osm_ref": "relation/5501517",
+   "coord_src": "https://www.openstreetmap.org/relation/5501517",
+   "best_score": 0,
+   "hits": [
+    {
+     "q": "경복궁",
+     "s": 0,
+     "src": "poi_osm",
+     "m": "경복궁역",
+     "cat": "지하철역",
+     "reg": "11110",
+     "osm": "n6033544429"
+    }
+   ],
+   "queries": [
+    "경복궁"
+   ]
+  },
+  {
+   "rank": 2,
+   "region": "서울 종로구",
+   "name": "창덕궁",
+   "coord": "37.5823872, 126.9917013",
+   "osm_ref": "way/789965985",
+   "coord_src": "https://www.openstreetmap.org/way/789965985",
+   "best_score": 0,
+   "hits": [
+    {
+     "q": "창덕궁",
+     "s": 0,
+     "src": "poi_osm",
+     "m": "창덕궁",
+     "cat": "문화유산",
+     "reg": "11110",
+     "osm": "w789965985"
+    }
+   ],
+   "queries": [
+    "창덕궁"
+   ]
+  },
+  {
+   "rank": 3,
+   "region": "서울 종로구",
+   "name": "창경궁",
+   "coord": "37.5802456, 126.9948331",
+   "osm_ref": "way/380863257",
+   "coord_src": "https://www.openstreetmap.org/way/380863257",
+   "best_score": 0,
+   "hits": [
+    {
+     "q": "창경궁",
+     "s": 0,
+     "src": "poi_osm",
+     "m": "창경궁",
+     "cat": "문화유산",
+     "reg": "11110",
+     "osm": "w380863257"
+    }
+   ],
+   "queries": [
+    "창경궁"
+   ]
+  },
+  {
+   "rank": 4,
+   "region": "경북 경주시",
+   "name": "대릉원",
+   "coord": "35.8389483, 129.2119324",
+   "osm_ref": "way/382249596",
+   "coord_src": "https://www.openstreetmap.org/way/382249596",
+   "best_score": 1,
+   "hits": [
+    {
+     "q": "대릉원",
+     "s": 1,
+     "src": "poi_index",
+     "m": "대릉원 황남대총",
+     "cat": "역사/문화",
+     "reg": "47130",
+     "osm": ""
+    }
+   ],
+   "queries": [
+    "대릉원"
+   ]
+  },
+  {
+   "rank": 5,
+   "region": "경북 경주시",
+   "name": "불국사",
+   "coord": "35.7889948, 129.3308902",
+   "osm_ref": "way/382655135",
+   "coord_src": "https://www.openstreetmap.org/way/382655135",
+   "best_score": 0,
+   "hits": [
+    {
+     "q": "불국사",
+     "s": 0,
+     "src": "poi_index",
+     "m": "불국사",
+     "cat": "역사/문화",
+     "reg": "47130",
+     "osm": ""
+    }
+   ],
+   "queries": [
+    "불국사"
+   ]
+  },
+  {
+   "rank": 6,
+   "region": "경북 경주시",
+   "name": "경주 동궁과 월지",
+   "coord": "35.8347003, 129.2264375",
+   "osm_ref": "way/477417220",
+   "coord_src": "https://www.openstreetmap.org/way/477417220",
+   "best_score": 0,
+   "hits": [
+    {
+     "q": "경주 동궁과 월지",
+     "s": 0,
+     "src": "poi_index",
+     "m": "경주 동궁과 월지",
+     "cat": "역사/문화",
+     "reg": "47130",
+     "osm": ""
+    }
+   ],
+   "queries": [
+    "경주 동궁과 월지"
+   ]
+  },
+  {
+   "rank": 7,
+   "region": "경북 경주시",
+   "name": "경주월드",
+   "coord": "35.8367881, 129.2817197",
+   "osm_ref": "way/132713406",
+   "coord_src": "https://www.openstreetmap.org/way/132713406",
+   "best_score": 0,
+   "hits": [
+    {
+     "q": "경주월드",
+     "s": 0,
+     "src": "poi_index",
+     "m": "경주월드",
+     "cat": "명소/관광",
+     "reg": "47130",
+     "osm": ""
+    }
+   ],
+   "queries": [
+    "경주월드"
+   ]
+  },
+  {
+   "rank": 8,
+   "region": "경북 경주시",
+   "name": "석굴암",
+   "coord": "35.7948033, 129.3491954",
+   "osm_ref": "way/382647781",
+   "coord_src": "https://www.openstreetmap.org/way/382647781",
+   "best_score": 0,
+   "hits": [
+    {
+     "q": "석굴암",
+     "s": 0,
+     "src": "poi_index",
+     "m": "석굴암",
+     "cat": "역사/문화",
+     "reg": "41150",
+     "osm": ""
+    }
+   ],
+   "queries": [
+    "석굴암"
+   ]
+  },
+  {
+   "rank": 9,
+   "region": "서울 송파구",
+   "name": "롯데월드",
+   "coord": "37.5114987, 127.0982387",
+   "osm_ref": "way/26281660",
+   "coord_src": "https://www.openstreetmap.org/way/26281660",
+   "best_score": 0,
+   "hits": [
+    {
+     "q": "롯데월드",
+     "s": 0,
+     "src": "poi_osm",
+     "m": "롯데월드",
+     "cat": "명소",
+     "reg": "11710",
+     "osm": "w636527742"
+    }
+   ],
+   "queries": [
+    "롯데월드"
+   ]
+  },
+  {
+   "rank": 10,
+   "region": "서울 송파구",
+   "name": "서울스카이",
+   "coord": "37.5125366, 127.1026546",
+   "osm_ref": "node/6572750575",
+   "coord_src": "https://www.openstreetmap.org/node/6572750575",
+   "best_score": 0,
+   "hits": [
+    {
+     "q": "서울스카이",
+     "s": 0,
+     "src": "poi_osm",
+     "m": "서울스카이",
+     "cat": "명소",
+     "reg": "11710",
+     "osm": "n6572750575"
+    }
+   ],
+   "queries": [
+    "서울스카이"
+   ]
+  },
+  {
+   "rank": 11,
+   "region": "서울 송파구",
+   "name": "아쿠아리움",
+   "coord": "37.5136468, 127.1051485",
+   "osm_ref": "node/5785295793",
+   "coord_src": "https://www.openstreetmap.org/node/5785295793",
+   "best_score": 2,
+   "hits": [
+    {
+     "q": "아쿠아리움",
+     "s": 2,
+     "src": "poi_index",
+     "m": "코엑스 아쿠아리움",
+     "cat": "명소/관광",
+     "reg": "11680",
+     "osm": ""
+    }
+   ],
+   "queries": [
+    "아쿠아리움"
+   ]
+  },
+  {
+   "rank": 12,
+   "region": "경기 고양특례시",
+   "name": "KINTEX(한국국제전시장)",
+   "coord": "37.6652142, 126.7483258",
+   "osm_ref": "node/12455789580",
+   "coord_src": "https://www.openstreetmap.org/node/12455789580",
+   "best_score": 0,
+   "hits": [
+    {
+     "q": "KINTEX",
+     "s": 0,
+     "src": "poi_osm",
+     "m": "킨텍스역",
+     "cat": "철도역",
+     "reg": "41287",
+     "osm": "n12455789580"
+    }
+   ],
+   "queries": [
+    "KINTEX",
+    "KINTEX(한국국제전시장)"
+   ]
+  },
+  {
+   "rank": 13,
+   "region": "경기 고양특례시",
+   "name": "고양체육관",
+   "coord": "37.6764849, 126.7431538",
+   "osm_ref": "way/613824923",
+   "coord_src": "https://www.openstreetmap.org/way/613824923",
+   "best_score": 9,
+   "hits": [],
+   "queries": [
+    "고양체육관"
+   ]
+  },
+  {
+   "rank": 14,
+   "region": "경기 용인특례시",
+   "name": "에버랜드",
+   "coord": "37.2919736, 127.2026173",
+   "osm_ref": "way/1583862065",
+   "coord_src": "https://www.openstreetmap.org/way/1583862065",
+   "best_score": 0,
+   "hits": [
+    {
+     "q": "에버랜드",
+     "s": 0,
+     "src": "poi_index",
+     "m": "에버랜드",
+     "cat": "명소/관광",
+     "reg": "41461",
+     "osm": ""
+    }
+   ],
+   "queries": [
+    "에버랜드"
+   ]
+  },
+  {
+   "rank": 15,
+   "region": "경기 용인특례시",
+   "name": "캐리비안베이(워터파크)",
+   "coord": "37.2971191, 127.2006831",
+   "osm_ref": "way/583891448",
+   "coord_src": "https://www.openstreetmap.org/way/583891448",
+   "best_score": 3,
+   "hits": [
+    {
+     "q": "캐리비안베이(워터파크)",
+     "s": 3,
+     "src": "poi_osm",
+     "m": "워터파크역",
+     "cat": "지하철역",
+     "reg": "28155",
+     "osm": "n13503664190"
+    }
+   ],
+   "queries": [
+    "캐리비안베이",
+    "캐리비안베이(워터파크)"
+   ]
+  },
+  {
+   "rank": 16,
+   "region": "경기 용인특례시",
+   "name": "한국민속촌",
+   "coord": "37.2594792, 127.1210423",
+   "osm_ref": "way/392288060",
+   "coord_src": "https://www.openstreetmap.org/way/392288060",
+   "best_score": 0,
+   "hits": [
+    {
+     "q": "한국민속촌",
+     "s": 0,
+     "src": "poi_index",
+     "m": "한국민속촌",
+     "cat": "명소/관광",
+     "reg": "41463",
+     "osm": ""
+    }
+   ],
+   "queries": [
+    "한국민속촌"
+   ]
+  },
+  {
+   "rank": 17,
+   "region": "서울 중구",
+   "name": "덕수궁",
+   "coord": "37.5661668, 126.9751703",
+   "osm_ref": "way/26658458",
+   "coord_src": "https://www.openstreetmap.org/way/26658458",
+   "best_score": 0,
+   "hits": [
+    {
+     "q": "덕수궁",
+     "s": 0,
+     "src": "poi_index",
+     "m": "덕수궁",
+     "cat": "역사/궁궐",
+     "reg": "11140",
+     "osm": ""
+    }
+   ],
+   "queries": [
+    "덕수궁"
+   ]
+  },
+  {
+   "rank": 18,
+   "region": "서울 중구",
+   "name": "서울시립미술관 본관",
+   "coord": "37.5641598, 126.9738078",
+   "osm_ref": "way/626112515",
+   "coord_src": "https://www.openstreetmap.org/way/626112515",
+   "best_score": 3,
+   "hits": [
+    {
+     "q": "서울시립미술관 본관",
+     "s": 3,
+     "src": "poi_index",
+     "m": "서울시립미술관",
+     "cat": "문화/미술관",
+     "reg": "11140",
+     "osm": ""
+    }
+   ],
+   "queries": [
+    "서울시립미술관 본관"
+   ]
+  },
+  {
+   "rank": 19,
+   "region": "서울 중구",
+   "name": "남산골한옥마을",
+   "coord": "37.5592839, 126.9944767",
+   "osm_ref": "node/4665630597",
+   "coord_src": "https://www.openstreetmap.org/node/4665630597",
+   "best_score": 0,
+   "hits": [
+    {
+     "q": "남산골한옥마을",
+     "s": 0,
+     "src": "poi_index",
+     "m": "남산골한옥마을",
+     "cat": "문화/한옥마을",
+     "reg": "11140",
+     "osm": ""
+    }
+   ],
+   "queries": [
+    "남산골한옥마을"
+   ]
+  },
+  {
+   "rank": 20,
+   "region": "서울 용산구",
+   "name": "국립중앙박물관",
+   "coord": "37.5239530, 126.9803196",
+   "osm_ref": "way/168364800",
+   "coord_src": "https://www.openstreetmap.org/way/168364800",
+   "best_score": 0,
+   "hits": [
+    {
+     "q": "국립중앙박물관",
+     "s": 0,
+     "src": "poi_index",
+     "m": "국립중앙박물관",
+     "cat": "문화/박물관",
+     "reg": "11170",
+     "osm": ""
+    }
+   ],
+   "queries": [
+    "국립중앙박물관"
+   ]
+  },
+  {
+   "rank": 21,
+   "region": "제주 서귀포시",
+   "name": "중문대포해안주상절리대",
+   "coord": "33.2428330, 126.4249970",
+   "osm_ref": "node/11338570544",
+   "coord_src": "https://www.openstreetmap.org/node/11338570544",
+   "best_score": 9,
+   "hits": [],
+   "queries": [
+    "중문대포해안주상절리대"
+   ]
+  },
+  {
+   "rank": 22,
+   "region": "제주 서귀포시",
+   "name": "성산일출봉",
+   "coord": "33.4588891, 126.9408178",
+   "osm_ref": "node/330006952",
+   "coord_src": "https://www.openstreetmap.org/node/330006952",
+   "best_score": 0,
+   "hits": [
+    {
+     "q": "성산일출봉",
+     "s": 0,
+     "src": "poi_index",
+     "m": "성산일출봉",
+     "cat": "역사/문화",
+     "reg": "50130",
+     "osm": ""
+    }
+   ],
+   "queries": [
+    "성산일출봉"
+   ]
+  },
+  {
+   "rank": 23,
+   "region": "제주 서귀포시",
+   "name": "천지연폭포",
+   "coord": "33.2469271, 126.5545282",
+   "osm_ref": "node/3739756340",
+   "coord_src": "https://www.openstreetmap.org/node/3739756340",
+   "best_score": 0,
+   "hits": [
+    {
+     "q": "천지연폭포",
+     "s": 0,
+     "src": "poi_index",
+     "m": "천지연폭포",
+     "cat": "역사/문화",
+     "reg": "50130",
+     "osm": ""
+    }
+   ],
+   "queries": [
+    "천지연폭포"
+   ]
+  },
+  {
+   "rank": 24,
+   "region": "제주 서귀포시",
+   "name": "한화아쿠아플라넷제주",
+   "coord": "33.4331979, 126.9274429",
+   "osm_ref": "way/274779702",
+   "coord_src": "https://www.openstreetmap.org/way/274779702",
+   "best_score": 9,
+   "hits": [],
+   "queries": [
+    "한화아쿠아플라넷제주"
+   ]
+  },
+  {
+   "rank": 25,
+   "region": "제주 서귀포시",
+   "name": "카멜리아힐",
+   "coord": "33.2896315, 126.3698892",
+   "osm_ref": "way/375165594",
+   "coord_src": "https://www.openstreetmap.org/way/375165594",
+   "best_score": 1,
+   "hits": [
+    {
+     "q": "카멜리아힐",
+     "s": 1,
+     "src": "poi_osm",
+     "m": "카멜리아힐병",
+     "cat": "명소",
+     "reg": "50130",
+     "osm": "n4826763642"
+    }
+   ],
+   "queries": [
+    "카멜리아힐"
+   ]
+  },
+  {
+   "rank": 26,
+   "region": "전남 순천시",
+   "name": "순천만국가정원·순천만습지",
+   "coord": "34.9266193, 127.5101220",
+   "osm_ref": "way/231160666",
+   "coord_src": "https://www.openstreetmap.org/way/231160666",
+   "best_score": 3,
+   "hits": [
+    {
+     "q": "순천만국가정원·순천만습지",
+     "s": 3,
+     "src": "poi_index",
+     "m": "순천만국가정원",
+     "cat": "공원/자연",
+     "reg": "12150",
+     "osm": ""
+    }
+   ],
+   "queries": [
+    "순천만국가정원·순천만습지"
+   ]
+  },
+  {
+   "rank": 27,
+   "region": "전남 순천시",
+   "name": "낙안읍성민속마을",
+   "coord": "34.9064508, 127.3400983",
+   "osm_ref": "way/531144028",
+   "coord_src": "https://www.openstreetmap.org/way/531144028",
+   "best_score": 0,
+   "hits": [
+    {
+     "q": "낙안읍성민속마을",
+     "s": 0,
+     "src": "poi_index",
+     "m": "낙안읍성민속마을",
+     "cat": "역사/문화",
+     "reg": "12150",
+     "osm": ""
+    }
+   ],
+   "queries": [
+    "낙안읍성민속마을"
+   ]
+  },
+  {
+   "rank": 28,
+   "region": "경기 과천시",
+   "name": "경마공원",
+   "coord": "37.4437648, 127.0078955",
+   "osm_ref": "node/355173088",
+   "coord_src": "https://www.openstreetmap.org/node/355173088",
+   "best_score": 0,
+   "hits": [
+    {
+     "q": "경마공원",
+     "s": 0,
+     "src": "poi_index",
+     "m": "경마공원",
+     "cat": "교통/역",
+     "reg": "41290",
+     "osm": ""
+    }
+   ],
+   "queries": [
+    "경마공원"
+   ]
+  },
+  {
+   "rank": 29,
+   "region": "경기 과천시",
+   "name": "서울대공원",
+   "coord": "37.4339353, 127.0113836",
+   "osm_ref": "node/5179298547",
+   "coord_src": "https://www.openstreetmap.org/node/5179298547",
+   "best_score": 0,
+   "hits": [
+    {
+     "q": "서울대공원",
+     "s": 0,
+     "src": "poi_osm",
+     "m": "서울대공원",
+     "cat": "명소",
+     "reg": "41290",
+     "osm": "n5179298547"
+    }
+   ],
+   "queries": [
+    "서울대공원"
+   ]
+  },
+  {
+   "rank": 30,
+   "region": "경기 과천시",
+   "name": "서울랜드",
+   "coord": "37.4340909, 127.0202634",
+   "osm_ref": "way/383615126",
+   "coord_src": "https://www.openstreetmap.org/way/383615126",
+   "best_score": 0,
+   "hits": [
+    {
+     "q": "서울랜드",
+     "s": 0,
+     "src": "poi_index",
+     "m": "서울랜드",
+     "cat": "명소/관광",
+     "reg": "41290",
+     "osm": ""
+    }
+   ],
+   "queries": [
+    "서울랜드"
+   ]
+  },
+  {
+   "rank": 31,
+   "region": "대구 달서구",
+   "name": "이월드",
+   "coord": "35.8521679, 128.5660265",
+   "osm_ref": "way/583267787",
+   "coord_src": "https://www.openstreetmap.org/way/583267787",
+   "best_score": 0,
+   "hits": [
+    {
+     "q": "이월드",
+     "s": 0,
+     "src": "poi_index",
+     "m": "이월드",
+     "cat": "명소/관광",
+     "reg": "27290",
+     "osm": ""
+    }
+   ],
+   "queries": [
+    "이월드"
+   ]
+  },
+  {
+   "rank": 32,
+   "region": "대구 달서구",
+   "name": "수목원생활온천",
+   "coord": "35.8081609, 128.5227261",
+   "osm_ref": "",
+   "coord_src": "https://www.google.com/maps/search/?api=1&query=%EC%88%98%EB%AA%A9%EC%9B%90%EC%83%9D%ED%99%9C%EC%98%A8%EC%B2%9C%2C+%EB%8C%80%EA%B5%AC%EA%B4%91%EC%97%AD%EC%8B%9C+%EB%8B%AC%EC%84%9C%EA%B5%AC+%EC%A7%84%EC%B2%9C%EB%8F%99+446&query_place_id=ChIJ51ELcuP6ZTURi_d3vPP3t_U",
+   "best_score": 4,
+   "hits": [
+    {
+     "q": "수목원생활온천",
+     "s": 4,
+     "src": "poi_index",
+     "m": "수목원",
+     "cat": "공원/수목원",
+     "reg": "28290",
+     "osm": ""
+    }
+   ],
+   "queries": [
+    "수목원생활온천"
+   ]
+  },
+  {
+   "rank": 33,
+   "region": "대구 달서구",
+   "name": "미성온천",
+   "coord": "35.8176346, 128.5177489",
+   "osm_ref": "",
+   "coord_src": "https://www.google.com/maps/search/?api=1&query=%EB%AF%B8%EC%84%B1%EC%98%A8%EC%B2%9C%2C+%EB%8C%80%EA%B5%AC%EA%B4%91%EC%97%AD%EC%8B%9C+%EB%8B%AC%EC%84%9C%EA%B5%AC+%EC%A1%B0%EC%95%94%EB%82%A8%EB%A1%9C28%EA%B8%B8+9&query_place_id=ChIJ_RLwWgD7ZTURqQRxZG3BUGI",
+   "best_score": 9,
+   "hits": [],
+   "queries": [
+    "미성온천"
+   ]
+  },
+  {
+   "rank": 34,
+   "region": "대구 달서구",
+   "name": "대구문화예술회관",
+   "coord": "35.8450257, 128.5592864",
+   "osm_ref": "node/368874117",
+   "coord_src": "https://www.openstreetmap.org/node/368874117",
+   "best_score": 3,
+   "hits": [
+    {
+     "q": "대구문화예술회관",
+     "s": 3,
+     "src": "poi_index",
+     "m": "문화예술회관",
+     "cat": "역사/문화",
+     "reg": "51720",
+     "osm": ""
+    }
+   ],
+   "queries": [
+    "대구문화예술회관"
+   ]
+  },
+  {
+   "rank": 35,
+   "region": "강원 정선군",
+   "name": "강원랜드 카지노",
+   "coord": "37.2116414, 128.8216794",
+   "osm_ref": "node/6499456539",
+   "coord_src": "https://www.openstreetmap.org/node/6499456539",
+   "best_score": 9,
+   "hits": [],
+   "queries": [
+    "강원랜드 카지노"
+   ]
+  },
+  {
+   "rank": 36,
+   "region": "강원 정선군",
+   "name": "하이원 스키장",
+   "coord": "37.1939141, 128.8293505",
+   "osm_ref": "node/4613859398",
+   "coord_src": "https://www.openstreetmap.org/node/4613859398",
+   "best_score": 0,
+   "hits": [
+    {
+     "q": "하이원 스키장",
+     "s": 0,
+     "src": "poi_index",
+     "m": "하이원 스키장",
+     "cat": "역사/문화",
+     "reg": "51770",
+     "osm": ""
+    }
+   ],
+   "queries": [
+    "하이원 스키장"
+   ]
+  },
+  {
+   "rank": 37,
+   "region": "전남 여수시",
+   "name": "돌산공원(여수해상케이블카)",
+   "coord": "34.7303079, 127.7396498",
+   "osm_ref": "way/93218968",
+   "coord_src": "https://www.openstreetmap.org/way/93218968",
+   "best_score": 9,
+   "hits": [],
+   "queries": [
+    "돌산공원",
+    "돌산공원(여수해상케이블카)"
+   ]
+  },
+  {
+   "rank": 38,
+   "region": "전남 여수시",
+   "name": "전라좌수영거북선",
+   "coord": "34.7389397, 127.7358904",
+   "osm_ref": "way/867206206",
+   "coord_src": "https://www.openstreetmap.org/way/867206206",
+   "best_score": 0,
+   "hits": [
+    {
+     "q": "전라좌수영거북선",
+     "s": 0,
+     "src": "poi_index",
+     "m": "전라좌수영거북선",
+     "cat": "역사/문화",
+     "reg": "12130",
+     "osm": ""
+    }
+   ],
+   "queries": [
+    "전라좌수영거북선"
+   ]
+  },
+  {
+   "rank": 39,
+   "region": "전남 여수시",
+   "name": "(주)여수예술랜드",
+   "coord": "34.6957054, 127.7776167",
+   "osm_ref": "way/1381034421",
+   "coord_src": "https://www.openstreetmap.org/way/1381034421",
+   "best_score": 9,
+   "hits": [],
+   "queries": [
+    "여수예술랜드",
+    "(주)여수예술랜드"
+   ]
+  },
+  {
+   "rank": 40,
+   "region": "전남 여수시",
+   "name": "아쿠아플라넷여수",
+   "coord": "34.7462815, 127.7486237",
+   "osm_ref": "node/2900144802",
+   "coord_src": "https://www.openstreetmap.org/node/2900144802",
+   "best_score": 0,
+   "hits": [
+    {
+     "q": "아쿠아플라넷여수",
+     "s": 0,
+     "src": "poi_osm",
+     "m": "아쿠아플라넷 여수",
+     "cat": "명소",
+     "reg": "12130",
+     "osm": "n2900144802"
+    }
+   ],
+   "queries": [
+    "아쿠아플라넷여수"
+   ]
+  },
+  {
+   "rank": 41,
+   "region": "경북 포항시",
+   "name": "구룡포근대문화역사관",
+   "coord": "35.9905475, 129.5615858",
+   "osm_ref": "node/13572893483",
+   "coord_src": "https://www.openstreetmap.org/node/13572893483",
+   "best_score": 9,
+   "hits": [],
+   "queries": [
+    "구룡포근대문화역사관"
+   ]
+  },
+  {
+   "rank": 42,
+   "region": "경북 포항시",
+   "name": "귀비고",
+   "coord": "36.0028084, 129.4602026",
+   "osm_ref": "",
+   "coord_src": "https://access.visitkorea.or.kr/ms/detail.do?cotId=ade6edfc-679c-4bc7-8595-671608b54797",
+   "best_score": 9,
+   "hits": [],
+   "queries": [
+    "귀비고"
+   ]
+  },
+  {
+   "rank": 43,
+   "region": "경북 포항시",
+   "name": "보경사",
+   "coord": "36.2524296, 129.3184871",
+   "osm_ref": "way/471866227",
+   "coord_src": "https://www.openstreetmap.org/way/471866227",
+   "best_score": 0,
+   "hits": [
+    {
+     "q": "보경사",
+     "s": 0,
+     "src": "poi_osm",
+     "m": "보경사",
+     "cat": "사찰",
+     "reg": "48270",
+     "osm": "n11521327757"
+    }
+   ],
+   "queries": [
+    "보경사"
+   ]
+  },
+  {
+   "rank": 44,
+   "region": "대전 유성구",
+   "name": "국립중앙과학관",
+   "coord": "36.3752581, 127.3755339",
+   "osm_ref": "relation/12662149",
+   "coord_src": "https://www.openstreetmap.org/relation/12662149",
+   "best_score": 0,
+   "hits": [
+    {
+     "q": "국립중앙과학관",
+     "s": 0,
+     "src": "poi_index",
+     "m": "국립중앙과학관",
+     "cat": "과학/과학관",
+     "reg": "30200",
+     "osm": ""
+    }
+   ],
+   "queries": [
+    "국립중앙과학관"
+   ]
+  },
+  {
+   "rank": 45,
+   "region": "대전 유성구",
+   "name": "계룡스파텔 대온천탕",
+   "coord": "36.3557066, 127.3483963",
+   "osm_ref": "node/4634901970",
+   "coord_src": "https://www.openstreetmap.org/node/4634901970",
+   "best_score": 9,
+   "hits": [],
+   "queries": [
+    "계룡스파텔 대온천탕"
+   ]
+  },
+  {
+   "rank": 46,
+   "region": "대전 유성구",
+   "name": "대전어린이회관",
+   "coord": "36.3652077, 127.3261285",
+   "osm_ref": "",
+   "coord_src": "https://www.google.com/maps/search/?api=1&query=%EB%8C%80%EC%A0%84%EA%B4%91%EC%97%AD%EC%8B%9C%EC%96%B4%EB%A6%B0%EC%9D%B4%ED%9A%8C%EA%B4%80%2C+%EB%8C%80%EC%A0%84%EA%B4%91%EC%97%AD%EC%8B%9C+%EC%9C%A0%EC%84%B1%EA%B5%AC+%EC%9B%94%EB%93%9C%EC%BB%B5%EB%8C%80%EB%A1%9C+32+%EB%8C%80%EC%A0%84%EC%9B%94%EB%93%9C%EC%BB%B5%EA%B2%BD%EA%B8%B0%EC%9E%A5+%EB%8F%99%EA%B4%80+1%EC%B8%B5&query_place_id=ChIJLacU8G5LZTUR5lSNOBojNtQ",
+   "best_score": 9,
+   "hits": [],
+   "queries": [
+    "대전어린이회관"
+   ]
+  },
+  {
+   "rank": 47,
+   "region": "대전 유성구",
+   "name": "대전 엑스포 아쿠아리움",
+   "coord": "36.3753735, 127.3808242",
+   "osm_ref": "node/12777369036",
+   "coord_src": "https://www.openstreetmap.org/node/12777369036",
+   "best_score": 0,
+   "hits": [
+    {
+     "q": "대전 엑스포 아쿠아리움",
+     "s": 0,
+     "src": "poi_index",
+     "m": "대전 엑스포 아쿠아리움",
+     "cat": "문화/아쿠아리움",
+     "reg": "30200",
+     "osm": ""
+    }
+   ],
+   "queries": [
+    "대전 엑스포 아쿠아리움"
+   ]
+  },
+  {
+   "rank": 48,
+   "region": "충남 천안시",
+   "name": "독립기념관",
+   "coord": "36.7830450, 127.2248760",
+   "osm_ref": "node/368635603",
+   "coord_src": "https://www.openstreetmap.org/node/368635603",
+   "best_score": 0,
+   "hits": [
+    {
+     "q": "독립기념관",
+     "s": 0,
+     "src": "poi_index",
+     "m": "독립기념관",
+     "cat": "역사/문화",
+     "reg": "44131",
+     "osm": ""
+    }
+   ],
+   "queries": [
+    "독립기념관"
+   ]
+  },
+  {
+   "rank": 49,
+   "region": "충남 천안시",
+   "name": "천안상록리조트",
+   "coord": "36.7371690, 127.2989070",
+   "osm_ref": "node/368662927",
+   "coord_src": "https://www.openstreetmap.org/node/368662927",
+   "best_score": 3,
+   "hits": [
+    {
+     "q": "천안상록리조트",
+     "s": 3,
+     "src": "poi_index",
+     "m": "상록리조트",
+     "cat": "명소/관광",
+     "reg": "44131",
+     "osm": ""
+    }
+   ],
+   "queries": [
+    "천안상록리조트"
+   ]
+  },
+  {
+   "rank": 50,
+   "region": "대전 서구",
+   "name": "장태산자연휴양림",
+   "coord": "36.2205800, 127.3382880",
+   "osm_ref": "node/12778499957",
+   "coord_src": "https://www.openstreetmap.org/node/12778499957",
+   "best_score": 0,
+   "hits": [
+    {
+     "q": "장태산자연휴양림",
+     "s": 0,
+     "src": "poi_index",
+     "m": "장태산 자연휴양림",
+     "cat": "역사/문화",
+     "reg": "30170",
+     "osm": ""
+    }
+   ],
+   "queries": [
+    "장태산자연휴양림"
+   ]
+  },
+  {
+   "rank": 51,
+   "region": "대전 서구",
+   "name": "대전시립미술관",
+   "coord": "36.3667176, 127.3857426",
+   "osm_ref": "way/32660186",
+   "coord_src": "https://www.openstreetmap.org/way/32660186",
+   "best_score": 0,
+   "hits": [
+    {
+     "q": "대전시립미술관",
+     "s": 0,
+     "src": "poi_index",
+     "m": "대전시립미술관",
+     "cat": "역사/문화",
+     "reg": "30170",
+     "osm": ""
+    }
+   ],
+   "queries": [
+    "대전시립미술관"
+   ]
+  },
+  {
+   "rank": 52,
+   "region": "대전 서구",
+   "name": "남선공원종합체육관",
+   "coord": "36.3488613, 127.3983603",
+   "osm_ref": "node/11338234588",
+   "coord_src": "https://www.openstreetmap.org/node/11338234588",
+   "best_score": 9,
+   "hits": [],
+   "queries": [
+    "남선공원종합체육관"
+   ]
+  },
+  {
+   "rank": 53,
+   "region": "충남 부여군",
+   "name": "백제문화단지",
+   "coord": "36.3073820, 126.9072410",
+   "osm_ref": "way/366966610",
+   "coord_src": "https://www.openstreetmap.org/way/366966610",
+   "best_score": 0,
+   "hits": [
+    {
+     "q": "백제문화단지",
+     "s": 0,
+     "src": "poi_index",
+     "m": "백제문화단지",
+     "cat": "명소/관광",
+     "reg": "44760",
+     "osm": ""
+    }
+   ],
+   "queries": [
+    "백제문화단지"
+   ]
+  },
+  {
+   "rank": 54,
+   "region": "충남 부여군",
+   "name": "국립부여박물관",
+   "coord": "36.2763114, 126.9190510",
+   "osm_ref": "way/366966605",
+   "coord_src": "https://www.openstreetmap.org/way/366966605",
+   "best_score": 0,
+   "hits": [
+    {
+     "q": "국립부여박물관",
+     "s": 0,
+     "src": "poi_index",
+     "m": "국립부여박물관",
+     "cat": "역사/문화",
+     "reg": "44760",
+     "osm": ""
+    }
+   ],
+   "queries": [
+    "국립부여박물관"
+   ]
+  },
+  {
+   "rank": 55,
+   "region": "강원 평창군",
+   "name": "오대산국립공원(월정사)",
+   "coord": "37.7700937, 128.5929221",
+   "osm_ref": "relation/17335505",
+   "coord_src": "https://www.openstreetmap.org/relation/17335505",
+   "best_score": 9,
+   "hits": [],
+   "queries": [
+    "오대산국립공원",
+    "오대산국립공원(월정사)"
+   ]
+  },
+  {
+   "rank": 56,
+   "region": "강원 평창군",
+   "name": "용평리조트(발왕산전망대 곤돌라)",
+   "coord": "37.6281511, 128.6777287",
+   "osm_ref": "way/377688820",
+   "coord_src": "https://www.openstreetmap.org/way/377688820",
+   "best_score": 9,
+   "hits": [],
+   "queries": [
+    "용평리조트",
+    "용평리조트(발왕산전망대 곤돌라)"
+   ]
+  },
+  {
+   "rank": 57,
+   "region": "광주 북구",
+   "name": "국립광주과학관",
+   "coord": "35.2276670, 126.8504194",
+   "osm_ref": "node/13208660732",
+   "coord_src": "https://www.openstreetmap.org/node/13208660732",
+   "best_score": 0,
+   "hits": [
+    {
+     "q": "국립광주과학관",
+     "s": 0,
+     "src": "poi_index",
+     "m": "국립광주과학관",
+     "cat": "역사/문화",
+     "reg": "12300",
+     "osm": ""
+    }
+   ],
+   "queries": [
+    "국립광주과학관"
+   ]
+  },
+  {
+   "rank": 58,
+   "region": "광주 북구",
+   "name": "국립광주박물관",
+   "coord": "35.1864805, 126.8832805",
+   "osm_ref": "node/9352301692",
+   "coord_src": "https://www.openstreetmap.org/node/9352301692",
+   "best_score": 0,
+   "hits": [
+    {
+     "q": "국립광주박물관",
+     "s": 0,
+     "src": "poi_index",
+     "m": "국립광주박물관",
+     "cat": "역사/문화",
+     "reg": "12300",
+     "osm": ""
+    }
+   ],
+   "queries": [
+    "국립광주박물관"
+   ]
+  },
+  {
+   "rank": 59,
+   "region": "광주 북구",
+   "name": "우치공원(패밀리랜드)",
+   "coord": "35.2257769, 126.8967658",
+   "osm_ref": "way/582396526",
+   "coord_src": "https://www.openstreetmap.org/way/582396526",
+   "best_score": 9,
+   "hits": [],
+   "queries": [
+    "우치공원",
+    "우치공원(패밀리랜드)"
+   ]
+  },
+  {
+   "rank": 60,
+   "region": "광주 북구",
+   "name": "광주예술의전당",
+   "coord": "35.1754927, 126.8806366",
+   "osm_ref": "node/4641833050",
+   "coord_src": "https://www.openstreetmap.org/node/4641833050",
+   "best_score": 3,
+   "hits": [
+    {
+     "q": "광주예술의전당",
+     "s": 3,
+     "src": "poi_index",
+     "m": "예술의전당",
+     "cat": "문화/공연장",
+     "reg": "11650",
+     "osm": ""
+    }
+   ],
+   "queries": [
+    "광주예술의전당"
+   ]
+  },
+  {
+   "rank": 61,
+   "region": "광주 북구",
+   "name": "광주광역시역사민속박물관",
+   "coord": "35.1837944, 126.8881762",
+   "osm_ref": "",
+   "coord_src": "https://www.google.com/maps/search/?api=1&query=%EA%B4%91%EC%A3%BC%EC%97%AD%EC%82%AC%EB%AF%BC%EC%86%8D%EB%B0%95%EB%AC%BC%EA%B4%80%2C+%EA%B4%91%EC%A3%BC%EA%B4%91%EC%97%AD%EC%8B%9C+%EB%B6%81%EA%B5%AC+%EC%84%9C%ED%95%98%EB%A1%9C+48-25&query_place_id=ChIJBVjqEzaMcTURgySNnCAH_C0",
+   "best_score": 9,
+   "hits": [],
+   "queries": [
+    "광주광역시역사민속박물관"
+   ]
+  },
+  {
+   "rank": 62,
+   "region": "충북 제천시",
+   "name": "한방생명과학관",
+   "coord": "37.1437468, 128.1596171",
+   "osm_ref": "",
+   "coord_src": "https://www.expopark.kr/bbs/board.php?bo_table=w2_2",
+   "best_score": 9,
+   "hits": [],
+   "queries": [
+    "한방생명과학관"
+   ]
+  },
+  {
+   "rank": 63,
+   "region": "충북 제천시",
+   "name": "청풍호반케이블카",
+   "coord": "37.0049875, 128.1547505",
+   "osm_ref": "way/862924876",
+   "coord_src": "https://www.openstreetmap.org/way/862924876",
+   "best_score": 9,
+   "hits": [],
+   "queries": [
+    "청풍호반케이블카"
+   ]
+  },
+  {
+   "rank": 64,
+   "region": "충북 제천시",
+   "name": "발효박물관",
+   "coord": "37.1435757, 128.1601933",
+   "osm_ref": "",
+   "coord_src": "https://www.expopark.kr/bbs/board.php?bo_table=w2_6&wr_id=4",
+   "best_score": 4,
+   "hits": [
+    {
+     "q": "발효박물관",
+     "s": 4,
+     "src": "poi_index",
+     "m": "박물관",
+     "cat": "교통/역",
+     "reg": "48250",
+     "osm": ""
+    }
+   ],
+   "queries": [
+    "발효박물관"
+   ]
+  },
+  {
+   "rank": 65,
+   "region": "충북 제천시",
+   "name": "목각전시체험장",
+   "coord": "37.1448942, 128.0565693",
+   "osm_ref": "",
+   "coord_src": "https://tour.jecheon.go.kr/tour/base/tour/contents/view?clturCntntsNo=8&menuLevel=3&menuNo=67",
+   "best_score": 9,
+   "hits": [],
+   "queries": [
+    "목각전시체험장"
+   ]
+  },
+  {
+   "rank": 66,
+   "region": "전북 완주군",
+   "name": "모악산도립공원(완주군)",
+   "coord": "35.7285867, 127.0851739",
+   "osm_ref": "node/5084170049",
+   "coord_src": "https://www.openstreetmap.org/node/5084170049",
+   "best_score": 9,
+   "hits": [],
+   "queries": [
+    "모악산도립공원",
+    "모악산도립공원(완주군)"
+   ]
+  },
+  {
+   "rank": 67,
+   "region": "경남 진주시",
+   "name": "진주성",
+   "coord": "35.1888174, 128.0776040",
+   "osm_ref": "way/560496516",
+   "coord_src": "https://www.openstreetmap.org/way/560496516",
+   "best_score": 0,
+   "hits": [
+    {
+     "q": "진주성",
+     "s": 0,
+     "src": "poi_index",
+     "m": "진주성",
+     "cat": "역사/문화",
+     "reg": "48170",
+     "osm": ""
+    }
+   ],
+   "queries": [
+    "진주성"
+   ]
+  },
+  {
+   "rank": 68,
+   "region": "경남 진주시",
+   "name": "월아산 숲속의 진주",
+   "coord": "잠정: 35.2035000, 128.1880167 (월아산 산봉우리)",
+   "osm_ref": "node/10250287591",
+   "coord_src": "https://www.openstreetmap.org/node/10250287591",
+   "best_score": 9,
+   "hits": [],
+   "queries": [
+    "월아산 숲속의 진주"
+   ]
+  },
+  {
+   "rank": 69,
+   "region": "전북 전주시",
+   "name": "전주동물원",
+   "coord": "35.8564822, 127.1440037",
+   "osm_ref": "node/368662192",
+   "coord_src": "https://www.openstreetmap.org/node/368662192",
+   "best_score": 0,
+   "hits": [
+    {
+     "q": "전주동물원",
+     "s": 0,
+     "src": "poi_index",
+     "m": "전주 동물원",
+     "cat": "명소/관광",
+     "reg": "52113",
+     "osm": ""
+    }
+   ],
+   "queries": [
+    "전주동물원"
+   ]
+  },
+  {
+   "rank": 70,
+   "region": "전북 전주시",
+   "name": "경기전",
+   "coord": "35.8156565, 127.1497961",
+   "osm_ref": "way/36524723",
+   "coord_src": "https://www.openstreetmap.org/way/36524723",
+   "best_score": 0,
+   "hits": [
+    {
+     "q": "경기전",
+     "s": 0,
+     "src": "poi_index",
+     "m": "경기전",
+     "cat": "역사/문화",
+     "reg": "52111",
+     "osm": ""
+    }
+   ],
+   "queries": [
+    "경기전"
+   ]
+  },
+  {
+   "rank": 71,
+   "region": "전북 전주시",
+   "name": "국립전주박물관",
+   "coord": "35.8010280, 127.0897040",
+   "osm_ref": "node/368733861",
+   "coord_src": "https://www.openstreetmap.org/node/368733861",
+   "best_score": 0,
+   "hits": [
+    {
+     "q": "국립전주박물관",
+     "s": 0,
+     "src": "poi_index",
+     "m": "국립전주박물관",
+     "cat": "역사/문화",
+     "reg": "52111",
+     "osm": ""
+    }
+   ],
+   "queries": [
+    "국립전주박물관"
+   ]
+  },
+  {
+   "rank": 72,
+   "region": "세종 세종특별자치시",
+   "name": "국립세종수목원",
+   "coord": "36.4948084, 127.2847166",
+   "osm_ref": "way/799013764",
+   "coord_src": "https://www.openstreetmap.org/way/799013764",
+   "best_score": 0,
+   "hits": [
+    {
+     "q": "국립세종수목원",
+     "s": 0,
+     "src": "poi_index",
+     "m": "국립세종수목원",
+     "cat": "공원/자연",
+     "reg": "36110",
+     "osm": ""
+    }
+   ],
+   "queries": [
+    "국립세종수목원"
+   ]
+  },
+  {
+   "rank": 73,
+   "region": "세종 세종특별자치시",
+   "name": "베어트리파크",
+   "coord": "36.6707355, 127.2094934",
+   "osm_ref": "way/472545129",
+   "coord_src": "https://www.openstreetmap.org/way/472545129",
+   "best_score": 9,
+   "hits": [],
+   "queries": [
+    "베어트리파크"
+   ]
+  },
+  {
+   "rank": 74,
+   "region": "세종 세종특별자치시",
+   "name": "국립어린이박물관",
+   "coord": "36.4887730, 127.2730756",
+   "osm_ref": "node/13049151703",
+   "coord_src": "https://www.openstreetmap.org/node/13049151703",
+   "best_score": 0,
+   "hits": [
+    {
+     "q": "국립어린이박물관",
+     "s": 0,
+     "src": "poi_index",
+     "m": "국립어린이박물관",
+     "cat": "역사/문화",
+     "reg": "36110",
+     "osm": ""
+    }
+   ],
+   "queries": [
+    "국립어린이박물관"
+   ]
+  },
+  {
+   "rank": 75,
+   "region": "세종 세종특별자치시",
+   "name": "대통령기록관",
+   "coord": "36.5015835, 127.2731994",
+   "osm_ref": "way/468773534",
+   "coord_src": "https://www.openstreetmap.org/way/468773534",
+   "best_score": 0,
+   "hits": [
+    {
+     "q": "대통령기록관",
+     "s": 0,
+     "src": "poi_index",
+     "m": "대통령기록관",
+     "cat": "역사/문화",
+     "reg": "36110",
+     "osm": ""
+    }
+   ],
+   "queries": [
+    "대통령기록관"
+   ]
+  },
+  {
+   "rank": 76,
+   "region": "세종 세종특별자치시",
+   "name": "세종 합강캠핑장",
+   "coord": "36.5163685, 127.3371719",
+   "osm_ref": "",
+   "coord_src": "https://www.google.com/maps/search/?api=1&query=%ED%95%A9%EA%B0%95%EA%B3%B5%EC%9B%90%EC%98%A4%ED%86%A0%EC%BA%A0%ED%95%91%EC%9E%A5+%EC%84%B8%EC%A2%852%EC%A7%80%EA%B5%AC%2C+%EC%84%B8%EC%A2%85%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EC%8B%9C+%EC%97%B0%EA%B8%B0%EB%A9%B4+%ED%83%9C%EC%82%B0%EB%A1%9C+329&query_place_id=ChIJdak8KXUzZTURE64vTIeWUkU",
+   "best_score": 4,
+   "hits": [
+    {
+     "q": "세종 합강캠핑장",
+     "s": 4,
+     "src": "poi_index",
+     "m": "캠핑장",
+     "cat": "공원/자연",
+     "reg": "47900",
+     "osm": ""
+    }
+   ],
+   "queries": [
+    "세종 합강캠핑장"
+   ]
+  },
+  {
+   "rank": 77,
+   "region": "충북 단양군",
+   "name": "양방산전망대",
+   "coord": "잠정: 36.9674398, 128.3838923 (양방산 산봉우리)",
+   "osm_ref": "node/9334058557",
+   "coord_src": "https://www.openstreetmap.org/node/9334058557",
+   "best_score": 4,
+   "hits": [
+    {
+     "q": "양방산전망대",
+     "s": 4,
+     "src": "poi_index",
+     "m": "전망대",
+     "cat": "역사/문화",
+     "reg": "12110",
+     "osm": ""
+    }
+   ],
+   "queries": [
+    "양방산전망대"
+   ]
+  },
+  {
+   "rank": 78,
+   "region": "충북 단양군",
+   "name": "만천하스카이워크",
+   "coord": "36.9804476, 128.3397335",
+   "osm_ref": "way/1208474995",
+   "coord_src": "https://www.openstreetmap.org/way/1208474995",
+   "best_score": 0,
+   "hits": [
+    {
+     "q": "만천하스카이워크",
+     "s": 0,
+     "src": "poi_index",
+     "m": "만천하 스카이워크",
+     "cat": "역사/문화",
+     "reg": "43800",
+     "osm": ""
+    }
+   ],
+   "queries": [
+    "만천하스카이워크"
+   ]
+  },
+  {
+   "rank": 79,
+   "region": "충북 단양군",
+   "name": "고수동굴",
+   "coord": "36.9887326, 128.3816317",
+   "osm_ref": "node/368662170",
+   "coord_src": "https://www.openstreetmap.org/node/368662170",
+   "best_score": 9,
+   "hits": [],
+   "queries": [
+    "고수동굴"
+   ]
+  },
+  {
+   "rank": 80,
+   "region": "경기 파주시",
+   "name": "임진각관광지",
+   "coord": "37.8895175, 126.7403866",
+   "osm_ref": "node/1564017765",
+   "coord_src": "https://www.openstreetmap.org/node/1564017765",
+   "best_score": 9,
+   "hits": [],
+   "queries": [
+    "임진각관광지"
+   ]
+  },
+  {
+   "rank": 81,
+   "region": "울산 남구",
+   "name": "장생포 고래문화마을",
+   "coord": "35.5056515, 129.3810779",
+   "osm_ref": "node/5661350700",
+   "coord_src": "https://www.openstreetmap.org/node/5661350700",
+   "best_score": 9,
+   "hits": [],
+   "queries": [
+    "장생포 고래문화마을"
+   ]
+  },
+  {
+   "rank": 82,
+   "region": "울산 남구",
+   "name": "울산대공원 유료시설(장미계곡,나비원, 골프장)",
+   "coord": "35.5290711, 129.2890779",
+   "osm_ref": "way/520314210",
+   "coord_src": "https://www.openstreetmap.org/way/520314210",
+   "best_score": 3,
+   "hits": [
+    {
+     "q": "울산대공원 유료시설",
+     "s": 3,
+     "src": "poi_index",
+     "m": "울산대공원",
+     "cat": "명소/관광",
+     "reg": "31140",
+     "osm": ""
+    }
+   ],
+   "queries": [
+    "울산대공원 유료시설",
+    "울산대공원 유료시설(장미계곡,나비원, 골프장)"
+   ]
+  },
+  {
+   "rank": 83,
+   "region": "울산 남구",
+   "name": "고래생태체험관",
+   "coord": "35.5022797, 129.3821315",
+   "osm_ref": "way/471330176",
+   "coord_src": "https://www.openstreetmap.org/way/471330176",
+   "best_score": 9,
+   "hits": [],
+   "queries": [
+    "고래생태체험관"
+   ]
+  },
+  {
+   "rank": 84,
+   "region": "울산 남구",
+   "name": "태화강 동굴피아",
+   "coord": "35.5449258, 129.3021944",
+   "osm_ref": "",
+   "coord_src": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=c15dd89a-5f88-4f16-897d-60384c54c604",
+   "best_score": 4,
+   "hits": [
+    {
+     "q": "태화강 동굴피아",
+     "s": 4,
+     "src": "poi_index",
+     "m": "태화강",
+     "cat": "교통/역",
+     "reg": "31140",
+     "osm": ""
+    }
+   ],
+   "queries": [
+    "태화강 동굴피아"
+   ]
+  },
+  {
+   "rank": 85,
+   "region": "울산 남구",
+   "name": "울산박물관",
+   "coord": "35.5272651, 129.3087110",
+   "osm_ref": "way/180205306",
+   "coord_src": "https://www.openstreetmap.org/way/180205306",
+   "best_score": 1,
+   "hits": [
+    {
+     "q": "울산박물관",
+     "s": 1,
+     "src": "poi_index",
+     "m": "울산박물관 (Ulsan Museum)",
+     "cat": "역사/문화",
+     "reg": "31140",
+     "osm": ""
+    }
+   ],
+   "queries": [
+    "울산박물관"
+   ]
+  },
+  {
+   "rank": 86,
+   "region": "경남 김해시",
+   "name": "수로왕릉",
+   "coord": "35.2328426, 128.8720995",
+   "osm_ref": "node/5208433895",
+   "coord_src": "https://www.openstreetmap.org/node/5208433895",
+   "best_score": 0,
+   "hits": [
+    {
+     "q": "수로왕릉",
+     "s": 0,
+     "src": "poi_index",
+     "m": "수로왕릉",
+     "cat": "교통/역",
+     "reg": "48250",
+     "osm": ""
+    }
+   ],
+   "queries": [
+    "수로왕릉"
+   ]
+  },
+  {
+   "rank": 87,
+   "region": "경남 김해시",
+   "name": "김해서부문화센터",
+   "coord": "35.1727887, 128.8205081",
+   "osm_ref": "node/4630952602",
+   "coord_src": "https://www.openstreetmap.org/node/4630952602",
+   "best_score": 9,
+   "hits": [],
+   "queries": [
+    "김해서부문화센터"
+   ]
+  },
+  {
+   "rank": 88,
+   "region": "경남 김해시",
+   "name": "롯데워터파크",
+   "coord": "35.1802985, 128.8286066",
+   "osm_ref": "way/415931883",
+   "coord_src": "https://www.openstreetmap.org/way/415931883",
+   "best_score": 2,
+   "hits": [
+    {
+     "q": "롯데워터파크",
+     "s": 2,
+     "src": "poi_index",
+     "m": "김해 롯데워터파크",
+     "cat": "명소/관광",
+     "reg": "48250",
+     "osm": ""
+    }
+   ],
+   "queries": [
+    "롯데워터파크"
+   ]
+  },
+  {
+   "rank": 89,
+   "region": "강원 양양군",
+   "name": "낙산사",
+   "coord": "38.1245060, 128.6291359",
+   "osm_ref": "node/1141919810",
+   "coord_src": "https://www.openstreetmap.org/node/1141919810",
+   "best_score": 0,
+   "hits": [
+    {
+     "q": "낙산사",
+     "s": 0,
+     "src": "poi_osm",
+     "m": "낙산사",
+     "cat": "사찰",
+     "reg": "51830",
+     "osm": "n1141919810"
+    }
+   ],
+   "queries": [
+    "낙산사"
+   ]
+  }
+ ]
+}
