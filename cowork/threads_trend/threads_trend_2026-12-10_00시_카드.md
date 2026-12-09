@@ -1,0 +1,62 @@
+# Threads 인기글 카드: 2026-12-10 (목) 00시
+
+- 한국 · 이재명 — 탄핵안·조희대 탄핵·한준호 감사 논조
+  - @jangpung1234 (26m) 내일 만약 탄핵안이 통과된다면 그것은 한동훈때문이다. 이재명 민주당과 싸우지 못하도록 방해하는 한동훈이 원흉이다 ♥2
+  - @gaccbb7926 (2h) 몇년전 대선때는 뽑으라고 전화하던 엄마.. 오늘 한준호 너무 이상하다고 어떻게 생각하냐고 물어보니까 그건 감사에서 다 밝혀지겠지 라며 본인에게… ♥1
+- 한국 · 코스피 — 12/9 마감 5260.88 (-1.27%), 코스닥 724.63, 외국인·기관 동반 순매도
+  - @padong_master (8h) 코스피 1.27% 내린 마감. 코스피 5260.88, 코스닥 724.63, 외국인·기관 동반 순매도였다 ♥13/댓2
+  - @dripbler (5h) 코스피는 날아가는데 내 계좌는 걸어가는 중 🚶 ♥1/댓1
+- 한국 · 아이돌 — 9행, 야구 팬덤 문화 논쟁 혼입
+  - @japchaejoa5253 (1d) 아 청하 갈발 도랏나 존나예쁘네 ♥18/댓2
+  - @im_chiffon_official (6h) 단체주문 뽜이이이이이야!!!! 오늘만 2건 받았다!!!! 하나는 420개짜리 팬조공 디저트 하나는 답례품. 아진짜 너무 행복해 진짜 진짜 맛있… ♥11/댓10
+- 한국 · 축구 — 런 최고 후보 @nova_lions_ ♥67
+  - @nova_lions_ (1d) 먹백억 이런거 보다가 전뱅 보니까 싸다 싸 ♥67/댓1
+  - @davebutlertad (18h) Boom!! What a move that was, and a great finish by Mount! ♥31/댓4
+- 미국 · Taylor Swift — 반응 낮음, 런 최고 ♥3
+  - @burningroomsgracefully (47m) Girl. Going after @taylorswift is literally never a win—the woman ran the Eras … ♥3
+  - @ohsteven (1h) Why is no one admitting that Taylor Swift has fallen off. HEAVY ♥1
+- 미국 · NFL — 스레드 신기능 Threads Friends 화제
+  - @blackgirlslovefootball (1h) Now wait a minute … my dreams came true, Threads friends is now live. You can h… ♥50/댓12
+  - @roya82 (32m) HELP!!! Looking for 4 tickets to either of last 2 Saints game to bring my boys.… ♥2/댓2
+- 미국 · trump — MeidasTouch 이란 전쟁 해군 자살 기록 폭로 ♥5.5K 런 최고 후보
+  - @meidastouch (1d) 🚨 EXCLUSIVE: Internal Navy records obtained by MeidasTouch reveal 14 suicide de… ♥5.5K/댓129
+  - @stevep_44 (4d) The worst thing about Donald Trump continues to be the fact he wakes up every f… ♥21/댓1
+- 미국 · Nvidia — CEO 불륜 스캔들 10Q 제출 지연 이슈
+  - @stephruhle (23m) NVDA 10Q - Let's be clear - "the Nvidia finance team working through the night"… ♥833/댓41
+  - @terrencecmurphy (1h) Nvidia scandal has a lot of pathways.. is this the next Enron? What are the fun… ♥2/댓6
+- 일본 · アイドル — 키코프(King&Prince) 열풍, 구답 중 명星 잡지 회상글 1.8K
+  - @yoko.mitchell (06/16/25) アイドル雑誌 「明星」愛読してた人 いますか〜？ ♥1.8K/댓90
+  - @bechan338 (3h) 今まで出たアイドルの方々より本田響矢くんのほうが歌がうまい…😅 ♥651/댓2
+- 일본 · 野球 — 한국 야구(키움·삼성) 글이 태그 상위에 노출
+  - @very_berry1518 (2d) 근데 나는 야구선수 이해는 안되긴함 나같으면 6년 하고 은퇴하고 돈 가지고 편히 살고 싶을거 같은데 야구 엄청 좋은가부다 ♥237/댓20
+  - @_j__talie (2d) 그럼 이 상황에 현 소속 선수들이랑 밥먹지 삼성 선수들이랑 밥먹겠슴니까 대방어먹었니 요즘은 대방어가 철인데 입단식하기 전에 편지는 쓰자 인프피… ♥113/댓11
+- 일본 · 政治 — 미국 이그레스 세션이라 중어(대만·중국·홍콩) 정치 글 위주로 노출, 일본 국내 정치는 소수
+  - @nuagequidort8964 (1h) 中国人的政治素养有多差 受到的政治教育有多匮乏 从停氪就能看出来 (1/2) ♥394/댓16
+  - @smart77777 (10m) 張忠謀說：台積電出走的主要原因，是缺電以及可能戰爭。 ♥58/댓3
+- 일본 · 国会 — 고시무 의원 문책결의 개입 논란(高市 총리) 화제, 구답 정년제 글 11.1K
+  - @afoya1990 (01/23/25) 国会議員定年制 私も賛同したい ♥11.1K/댓107
+  - @tequilabancho (2d) 「国会」の問責決議に「内閣」総理大臣が介入することが問題にならないと判断するあたり三権分立の意味を間違って答えた安倍晋三の流れを組んでいる「民主主義の敵」だと… ♥934/댓44
+- 영국 · Budget — 영국 예산 관련 글 없음, 필리핀·인도네시아 'budget' 구인/여행 글과 구답이 상위를 차지
+  - @tobiasbwolff (18h) Low lobster salad Nicky Hilton ♥11.2K/댓127
+  - @arimusgrove (02/20/25) (미군 낭비예산 지적 글, 1/2) ♥3.1K/댓132
+- 영국 · Rachel Reeves — 신규 글은 탄광연금 이적 소식 중심, 나머지는 구답. 21시 런과 같은 shirlyjacko 글 재등장
+  - @mollybee99 (03/25/25) Dear Rachel Reeves & Kier Starmer …we need to have an honest conversation & dis… ♥2.3K/댓125
+  - @shirlyjacko (07/02/25) Kemi Badenoch should be ashamed of the way she treated Rachel Reeves today. She… ♥604/댓91
+- 영국 · premierleague — 라이브챗: Arsenal vs Real Madrid(현지 1:45 PM 시작, biniam_bb_afc·deb_afc 진행, 82명 참여). 경기결과: 에버턴 2-2 풀럼, 뉴캐슬 0-1 선더랜드, 토트넘 1-1 아스날(최종)
+  - @simonharris_mbd (1h) The news from the Key Match Incidents Panel that Man City should have had a pen… ♥36/댓7
+  - @gagsx96 (2h) Who else is rooting for Real Madrid to beat VARsenal tonight? ♥35/댓12
+- 독일 · Fußball — 축구 실황 글은 적고 게임·일상성 글이 상위
+  - @airmax1913 (1d) Mal ehrlich, Gamer. Bei welchem Spiel habt ihr damals die Zeit so vergessen, da… ♥25/댓134
+  - @j_deutschlernen (1d) Heute ich gehe ins Kino. 어디가 틀렸는지 바로 보이나요? 독일어 평서문에서 인칭변화한 동사는 항상 두 번째 자리에 와요. … ♥3/댓3
+- 독일 · Politik — 인도네시아·말레이시아 정치 글이 상위를 차지(21시 런과 동일 경향), 독일 국내 정치 글 없음
+  - @chisw.18 (11h) Semua kompak ya,nanti malam 1 rajab selipkan doa prabowo lengser. ♥37.0K/댓1.2K
+  - @bagusmuljadi (1h) Menjijikkan melihat influencer berusia bapak-bapak dengan bangga menurunkan sta… ♥1.1K/댓67
+- 독일 · Merz — 아이덴틀(작센안할트 AfD 지방정부 출범) 논조 동일, 21시 런 대비 신규 시각 추가
+  - @sambentley (4d) 🚨BREAKING: Switzerland has voted to ban noisy fireworks to protect people, anim… ♥27.0K/댓315
+  - @danhanjon1 (1d) Dear Germany, on behalf of the world what the actual? ♥1.8K/댓172
+- 스페인 (추가국) · realmadrid — 라이브챗: Arsenal vs Real Madrid(현지 1:10 PM 시작, footballgerald·nickykhurana 진행, 192명 참여). 톱글은 UCL 무패 기원·라인업 토론 중심
+  - @viiieen.0feb (3h) Dear Real Madrid, Please Stay Unbeaten In The UCL At Least 🙏🏻🤧 ♥29/댓2
+  - @katleezzz (1h) ¡HALA MADRID!🤍 ♥13/댓1
+- 스페인 (추가국) · Sánchez — 스페인 총리 Pedro Sánchez 본문은 1건뿐, 나머지는 USWNT Ashley Sanchez·GTA6·음악 노이즈(18시 런과 동일 경향)
+  - @big__relly (22h) The vocal lead in My Chemical Romance really doesn't get talked about enough. T… ♥3.8K/댓287
+  - @ladyliberty1884 (3d) 🗽 On Friday, I promised to say their names when they were released. Capt. Farra… ♥886/댓20
