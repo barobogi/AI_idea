@@ -1,0 +1,272 @@
+{
+  "task": "1211_PO_02",
+  "delivered_by": "Fo (PO)",
+  "delivered_at_kst": "2026-12-11 08:20",
+  "live_url": "https://barobogi.github.io/korea-3d-map-site/mobile/app.html",
+  "viewport": "390x844",
+  "summary": {
+    "total": 40,
+    "정상": 37,
+    "0건": 3,
+    "엉뚱한 곳": 0,
+    "bonus": [
+      [
+        "서울시청",
+        "정상"
+      ]
+    ],
+    "alias_retests": {
+      "동성로": "지역·전국 모두 0곳. 보강어 '대구 동성로'로도 0곳",
+      "오동도": "지역·전국 모두 0곳. 보강어 '통영 오동도'로도 0곳",
+      "성심당": "지역·전국 모두 0곳. 보강어 '대전 성심당'로도 0곳 — PO_01에서 본점 좌표 OSM 출처로 이미 확보"
+    }
+  },
+  "results": [
+    {
+      "no": 1,
+      "query": "경복궁",
+      "verdict": "정상",
+      "observation": null
+    },
+    {
+      "no": 2,
+      "query": "남산타워",
+      "verdict": "정상",
+      "observation": null
+    },
+    {
+      "no": 3,
+      "query": "명동",
+      "verdict": "정상",
+      "observation": null
+    },
+    {
+      "no": 4,
+      "query": "롯데월드타워",
+      "verdict": "정상",
+      "observation": null
+    },
+    {
+      "no": 5,
+      "query": "동대문디자인플라자",
+      "verdict": "정상",
+      "observation": null
+    },
+    {
+      "no": 6,
+      "query": "서울숲",
+      "verdict": "정상",
+      "observation": null
+    },
+    {
+      "no": 7,
+      "query": "하늘공원",
+      "verdict": "정상",
+      "observation": null
+    },
+    {
+      "no": 8,
+      "query": "광화문",
+      "verdict": "정상",
+      "observation": null
+    },
+    {
+      "no": 9,
+      "query": "해운대",
+      "verdict": "정상",
+      "observation": null
+    },
+    {
+      "no": 10,
+      "query": "광안리",
+      "verdict": "정상",
+      "observation": null
+    },
+    {
+      "no": 11,
+      "query": "감천문화마을",
+      "verdict": "정상",
+      "observation": null
+    },
+    {
+      "no": 12,
+      "query": "자갈치시장",
+      "verdict": "정상",
+      "observation": "전국 데이터 1곳 (부산 중구 시장)"
+    },
+    {
+      "no": 13,
+      "query": "동성로",
+      "verdict": "0건",
+      "observation": "지역·전국 모두 0곳. 보강어 '대구 동성로'로도 0곳"
+    },
+    {
+      "no": 14,
+      "query": "수성못",
+      "verdict": "정상",
+      "observation": "전국 데이터 1곳. 단 분류가 '교통/역'으로 표기됨(공원/자연 아님) — 분류 참고"
+    },
+    {
+      "no": 15,
+      "query": "인천공항",
+      "verdict": "정상",
+      "observation": "전국 2곳 + OSM 2곳"
+    },
+    {
+      "no": 16,
+      "query": "송도센트럴파크",
+      "verdict": "정상",
+      "observation": "전국 1곳 (연수구 수상공원/미래건축)"
+    },
+    {
+      "no": 17,
+      "query": "수원화성",
+      "verdict": "정상",
+      "observation": "OSM 3곳 (수원화성 문화유산, 하남지터, 수원화성박물관)"
+    },
+    {
+      "no": 18,
+      "query": "에버랜드",
+      "verdict": "정상",
+      "observation": "전국 1곳 (용인 처인구 명소/관광) + 전대·에버랜드역"
+    },
+    {
+      "no": 19,
+      "query": "남이섬",
+      "verdict": "정상",
+      "observation": "전국 1곳 (춘천시 역사/문화)"
+    },
+    {
+      "no": 20,
+      "query": "설악산",
+      "verdict": "정상",
+      "observation": "전국 2곳 (권금성, 국립공원)"
+    },
+    {
+      "no": 21,
+      "query": "전주한옥마을",
+      "verdict": "정상",
+      "observation": "OSM 1곳 (전주 완산구 명소)"
+    },
+    {
+      "no": 22,
+      "query": "불국사",
+      "verdict": "정상",
+      "observation": "전국 2곳 + OSM 6곳"
+    },
+    {
+      "no": 23,
+      "query": "첨성대",
+      "verdict": "정상",
+      "observation": "OSM 3곳 (경주 문화유산)"
+    },
+    {
+      "no": 24,
+      "query": "하회마을",
+      "verdict": "정상",
+      "observation": "OSM 1곳 — 수록명 '하회리'(안동시 문화유산). 별칭 검색은 됨"
+    },
+    {
+      "no": 25,
+      "query": "오동도",
+      "verdict": "0건",
+      "observation": "지역·전국 모두 0곳. 보강어 '통영 오동도'로도 0곳"
+    },
+    {
+      "no": 26,
+      "query": "진주성",
+      "verdict": "정상",
+      "observation": "1곳"
+    },
+    {
+      "no": 27,
+      "query": "성심당",
+      "verdict": "0건",
+      "observation": "지역·전국 모두 0곳. 보강어 '대전 성심당'로도 0곳 — PO_01에서 본점 좌표 OSM 출처로 이미 확보"
+    },
+    {
+      "no": 28,
+      "query": "대왕암공원",
+      "verdict": "정상",
+      "observation": "OSM 1곳 (인천 동구 명소)"
+    },
+    {
+      "no": 29,
+      "query": "성산일출봉",
+      "verdict": "정상",
+      "observation": "1곳"
+    },
+    {
+      "no": 30,
+      "query": "한라산",
+      "verdict": "정상",
+      "observation": "2곳"
+    },
+    {
+      "no": 31,
+      "query": "서울역",
+      "verdict": "정상",
+      "observation": "4곳"
+    },
+    {
+      "no": 32,
+      "query": "강남역",
+      "verdict": "정상",
+      "observation": null
+    },
+    {
+      "no": 33,
+      "query": "시청역",
+      "verdict": "정상",
+      "observation": null
+    },
+    {
+      "no": 34,
+      "query": "종로3가",
+      "verdict": "정상",
+      "observation": "3곳"
+    },
+    {
+      "no": 35,
+      "query": "부산역",
+      "verdict": "정상",
+      "observation": null
+    },
+    {
+      "no": 36,
+      "query": "동대구역",
+      "verdict": "정상",
+      "observation": "전국 1곳 + OSM 2곳"
+    },
+    {
+      "no": 37,
+      "query": "대전역",
+      "verdict": "정상",
+      "observation": null
+    },
+    {
+      "no": 38,
+      "query": "광주송정역",
+      "verdict": "정상",
+      "observation": "4곳"
+    },
+    {
+      "no": 39,
+      "query": "목포역",
+      "verdict": "정상",
+      "observation": null
+    },
+    {
+      "no": 40,
+      "query": "창원중앙역",
+      "verdict": "정상",
+      "observation": "6곳"
+    },
+    {
+      "no": 41,
+      "query": "(보너스) 서울시청",
+      "verdict": "정상",
+      "observation": null
+    }
+  ]
+}
