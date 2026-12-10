@@ -289,7 +289,7 @@ API 문서 본문은 "무료입니다, 키가 없습니다"만 말하고, 진짜
 
 - 6종 실측 노트: PokeAPI·CelesTrak·Where the ISS at?·Art Institute·YGOPRODeck·adsbdb (실측 2026-12-10)
 - 실측 시각: 2026-12-10 16:07~16:09 KST, 도구 curl, UA SiteCheck/1.0, 무키
-- 실측 기록 위치: 호출별 상태 코드·크기·헤더 원본은 조판본 PR(instint-sandbox 비공개 저장소 PR #558)의 `RU/EBOOK3_TYPESET/src/측정로그_20261210.txt`에 있다. 아래 공식 원문은 정책·조항의 출처이고 실측값의 출처가 아니다.
+- 실측 기록 위치: 호출별 상태 코드·크기·헤더의 원본 측정 기록은 필자가 보관한다. 아래 공식 원문은 정책·조항의 출처이고 실측값의 출처가 아니다.
 - 주장별 공식 원문(2026-12-10에 다시 열람):
   - PokeAPI GraphQL IP당 시간당 100회: https://pokeapi.co/graphql/
   - PokeAPI Nintendo 상표 고지(사이트 하단): https://pokeapi.co/about/
