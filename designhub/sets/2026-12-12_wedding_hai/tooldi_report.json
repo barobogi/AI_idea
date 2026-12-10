@@ -1,0 +1,362 @@
+[
+ {
+  "file": "p_wedding_boutonniere",
+  "size": [
+   796,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 421
+ },
+ {
+  "file": "p_wedding_bridal_bouquet",
+  "size": [
+   946,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 744
+ },
+ {
+  "file": "p_wedding_bridal_shoes",
+  "size": [
+   1052,
+   991
+  ],
+  "margin_px": 6,
+  "kb": 452
+ },
+ {
+  "file": "p_wedding_cake_3tier",
+  "size": [
+   843,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 563
+ },
+ {
+  "file": "p_wedding_candle_holder",
+  "size": [
+   964,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 436
+ },
+ {
+  "file": "p_wedding_champagne_bottle",
+  "size": [
+   554,
+   1139
+  ],
+  "margin_px": 6,
+  "kb": 385
+ },
+ {
+  "file": "p_wedding_champagne_glasses",
+  "size": [
+   952,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 371
+ },
+ {
+  "file": "p_wedding_decorated_car",
+  "size": [
+   1052,
+   774
+  ],
+  "margin_px": 6,
+  "kb": 533
+ },
+ {
+  "file": "p_wedding_diamond_ring",
+  "size": [
+   788,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 470
+ },
+ {
+  "file": "p_wedding_doves",
+  "size": [
+   1052,
+   675
+  ],
+  "margin_px": 6,
+  "kb": 296
+ },
+ {
+  "file": "p_wedding_flower_arch",
+  "size": [
+   963,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 675
+ },
+ {
+  "file": "p_wedding_gift_box",
+  "size": [
+   954,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 540
+ },
+ {
+  "file": "p_wedding_invitation_card",
+  "size": [
+   757,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 425
+ },
+ {
+  "file": "p_wedding_invitation_envelope",
+  "size": [
+   991,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 341
+ },
+ {
+  "file": "p_wedding_petal_basket",
+  "size": [
+   1052,
+   1041
+  ],
+  "margin_px": 6,
+  "kb": 600
+ },
+ {
+  "file": "p_wedding_rings_case",
+  "size": [
+   813,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 485
+ },
+ {
+  "file": "p_wedding_seating_card",
+  "size": [
+   1021,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 374
+ },
+ {
+  "file": "p_wedding_veil_tiara",
+  "size": [
+   994,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 374
+ },
+ {
+  "file": "p_wedding_vow_card",
+  "size": [
+   867,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 412
+ },
+ {
+  "file": "p_wedding_welcome_board",
+  "size": [
+   923,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 495
+ },
+ {
+  "file": "wed_arch_couple",
+  "size": [
+   973,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 905
+ },
+ {
+  "file": "wed_bouquet_toss",
+  "size": [
+   831,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 422
+ },
+ {
+  "file": "wed_bride",
+  "size": [
+   886,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 467
+ },
+ {
+  "file": "wed_bride_bouquet",
+  "size": [
+   669,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 500
+ },
+ {
+  "file": "wed_bridesmaid",
+  "size": [
+   566,
+   1062
+  ],
+  "margin_px": 6,
+  "kb": 394
+ },
+ {
+  "file": "wed_cake_cutting",
+  "size": [
+   735,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 558
+ },
+ {
+  "file": "wed_car_couple",
+  "size": [
+   1052,
+   955
+  ],
+  "margin_px": 6,
+  "kb": 754
+ },
+ {
+  "file": "wed_champagne_groom",
+  "size": [
+   915,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 515
+ },
+ {
+  "file": "wed_father_walk",
+  "size": [
+   875,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 687
+ },
+ {
+  "file": "wed_first_dance",
+  "size": [
+   1038,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 707
+ },
+ {
+  "file": "wed_flower_girl",
+  "size": [
+   828,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 603
+ },
+ {
+  "file": "wed_groom",
+  "size": [
+   564,
+   1080
+  ],
+  "margin_px": 6,
+  "kb": 361
+ },
+ {
+  "file": "wed_groomsman",
+  "size": [
+   562,
+   1096
+  ],
+  "margin_px": 6,
+  "kb": 368
+ },
+ {
+  "file": "wed_hanbok_bride",
+  "size": [
+   673,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 643
+ },
+ {
+  "file": "wed_hanbok_groom",
+  "size": [
+   573,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 357
+ },
+ {
+  "file": "wed_invitation_couple",
+  "size": [
+   1052,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 691
+ },
+ {
+  "file": "wed_photographer",
+  "size": [
+   761,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 482
+ },
+ {
+  "file": "wed_ring_bearer_bear",
+  "size": [
+   716,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 374
+ },
+ {
+  "file": "wed_ring_exchange",
+  "size": [
+   938,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 719
+ },
+ {
+  "file": "wed_singer",
+  "size": [
+   696,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 332
+ }
+]
