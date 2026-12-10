@@ -1,0 +1,552 @@
+{
+ "meta": {
+  "task": "1210_PO_02",
+  "generated_at": "2026-12-10 21:30 KST",
+  "basis": "PR #560 (fo/1209-po02-search-missing) 표1 27곳, 원천 PR #477 PO_39 표2",
+  "code_system": "시군구 코드는 대상 사이트 자체 지역 코드(data/sgg.json, updated 2026-11-08). 행정안전부 표준 법정동코드와의 대조는 이번 런에서 code.go.kr 원문 접근 실패로 미실측(?) — 표준 코드 기준이 필요하면 만복 확인 요청",
+  "alias_note": "별칭: PO_39 원문·사이트 검색 데이터(poi_osm.json/별칭 93개) 어디에도 없음 — 27곳 모두 별칭 없음. 신규 별칭 제안은 아님",
+  "coord_note": "모든 좌표 WGS84. 68 월아산은 산봉우리 대표점(잠정, node/10250287591), PO_39 원문 표기 유지"
+ },
+ "rows": [
+  {
+   "rank": 13,
+   "region39": "경기 고양특례시",
+   "name": "고양체육관",
+   "alias": null,
+   "coord": {
+    "lat": 37.6764849,
+    "lon": 126.7431538,
+    "provisional": false
+   },
+   "sigungu": {
+    "name": "고양시 일산서구",
+    "province": "경기도",
+    "site_code": "41287",
+    "code_source": "korea-3d-map-site data/sgg.json 2026-11-08"
+   },
+   "osm_id": "way/613824923",
+   "address": "고양종합운동장, 중앙로, 대화동, 일산서구, 고양시, 경기도, 10223, 대한민국",
+   "source_url": "https://www.openstreetmap.org/way/613824923"
+  },
+  {
+   "rank": 21,
+   "region39": "제주 서귀포시",
+   "name": "중문대포해안주상절리대",
+   "alias": null,
+   "coord": {
+    "lat": 33.242833,
+    "lon": 126.424997,
+    "provisional": false
+   },
+   "sigungu": {
+    "name": "서귀포시",
+    "province": "제주특별자치도",
+    "site_code": "50130",
+    "code_source": "korea-3d-map-site data/sgg.json 2026-11-08"
+   },
+   "osm_id": "node/11338570544",
+   "address": "제주국제컨벤션센터 중문대포해안주상절리대, 중문관광로, 중문동, 서귀포시, 제주특별자치도, 63547, 대한민국",
+   "source_url": "https://www.openstreetmap.org/node/11338570544"
+  },
+  {
+   "rank": 24,
+   "region39": "제주 서귀포시",
+   "name": "한화아쿠아플라넷제주",
+   "alias": null,
+   "coord": {
+    "lat": 33.4331979,
+    "lon": 126.9274429,
+    "provisional": false
+   },
+   "sigungu": {
+    "name": "서귀포시",
+    "province": "제주특별자치도",
+    "site_code": "50130",
+    "code_source": "korea-3d-map-site data/sgg.json 2026-11-08"
+   },
+   "osm_id": "way/274779702",
+   "address": "아쿠아플라넷 제주, 성산등용로, 성산리, 성산읍, 서귀포시, 제주특별자치도, 63643, 대한민국",
+   "source_url": "https://www.openstreetmap.org/way/274779702"
+  },
+  {
+   "rank": 33,
+   "region39": "대구 달서구",
+   "name": "미성온천",
+   "alias": null,
+   "coord": {
+    "lat": 35.8176346,
+    "lon": 128.5177489,
+    "provisional": false
+   },
+   "sigungu": {
+    "name": "달서구",
+    "province": "대구광역시",
+    "site_code": "27290",
+    "code_source": "korea-3d-map-site data/sgg.json 2026-11-08"
+   },
+   "osm_id": null,
+   "address": "대구광역시 달서구 조암남로28길 9",
+   "source_url": "https://www.google.com/maps/search/?api=1&query=%EB%AF%B8%EC%84%B1%EC%98%A8%EC%B2%9C%2C+%EB%8C%80%EA%B5%AC%EA%B4%91%EC%97%AD%EC%8B%9C+%EB%8B%AC%EC%84%9C%EA%B5%AC+%EC%A1%B0%EC%95%94%EB%82%A8%EB%A1%9C28%EA%B8%B8+9&query_place_id=ChIJ_RLwWgD7ZTURqQRxZG3BUGI"
+  },
+  {
+   "rank": 35,
+   "region39": "강원 정선군",
+   "name": "강원랜드 카지노",
+   "alias": null,
+   "coord": {
+    "lat": 37.2116414,
+    "lon": 128.8216794,
+    "provisional": false
+   },
+   "sigungu": {
+    "name": "정선군",
+    "province": "강원특별자치도",
+    "site_code": "51770",
+    "code_source": "korea-3d-map-site data/sgg.json 2026-11-08"
+   },
+   "osm_id": "node/6499456539",
+   "address": "강원랜드 카지노, 265, 하이원길, 사북리, 사북읍, 정선군, 강원특별자치도, 26154, 대한민국",
+   "source_url": "https://www.openstreetmap.org/node/6499456539"
+  },
+  {
+   "rank": 37,
+   "region39": "전남 여수시",
+   "name": "돌산공원(여수해상케이블카)",
+   "alias": null,
+   "coord": {
+    "lat": 34.7303079,
+    "lon": 127.7396498,
+    "provisional": false
+   },
+   "sigungu": {
+    "name": "여수시",
+    "province": "전라남도/광주",
+    "site_code": "12130",
+    "code_source": "korea-3d-map-site data/sgg.json 2026-11-08"
+   },
+   "osm_id": "way/93218968",
+   "address": "돌산공원, 종화동, 우두리, 여수시, 전남광주통합특별시, 대한민국",
+   "source_url": "https://www.openstreetmap.org/way/93218968"
+  },
+  {
+   "rank": 39,
+   "region39": "전남 여수시",
+   "name": "(주)여수예술랜드",
+   "alias": null,
+   "coord": {
+    "lat": 34.6957054,
+    "lon": 127.7776167,
+    "provisional": false
+   },
+   "sigungu": {
+    "name": "여수시",
+    "province": "전라남도/광주",
+    "site_code": "12130",
+    "code_source": "korea-3d-map-site data/sgg.json 2026-11-08"
+   },
+   "osm_id": "way/1381034421",
+   "address": "여수예술랜드, 안굴전길, 평사리, 여수시, 전남광주통합특별시, 59771, 대한민국",
+   "source_url": "https://www.openstreetmap.org/way/1381034421"
+  },
+  {
+   "rank": 41,
+   "region39": "경북 포항시",
+   "name": "구룡포근대문화역사관",
+   "alias": null,
+   "coord": {
+    "lat": 35.9905475,
+    "lon": 129.5615858,
+    "provisional": false
+   },
+   "sigungu": {
+    "name": "포항시 남구",
+    "province": "경상북도",
+    "site_code": "47111",
+    "code_source": "korea-3d-map-site data/sgg.json 2026-11-08"
+   },
+   "osm_id": "node/13572893483",
+   "address": "구룡포근대역사관, 구룡포길153번길, 병막, 구룡포읍, 남구, 포항시, 경상북도, 37931, 대한민국",
+   "source_url": "https://www.openstreetmap.org/node/13572893483"
+  },
+  {
+   "rank": 42,
+   "region39": "경북 포항시",
+   "name": "귀비고",
+   "alias": null,
+   "coord": {
+    "lat": 36.0028084,
+    "lon": 129.4602026,
+    "provisional": false
+   },
+   "sigungu": {
+    "name": "포항시 남구",
+    "province": "경상북도",
+    "site_code": "47111",
+    "code_source": "korea-3d-map-site data/sgg.json 2026-11-08"
+   },
+   "osm_id": null,
+   "address": "경상북도 포항시 남구 동해면 호미로 3012 (연오랑세오녀테마공원 내 전시관)",
+   "source_url": "https://access.visitkorea.or.kr/ms/detail.do?cotId=ade6edfc-679c-4bc7-8595-671608b54797"
+  },
+  {
+   "rank": 45,
+   "region39": "대전 유성구",
+   "name": "계룡스파텔 대온천탕",
+   "alias": null,
+   "coord": {
+    "lat": 36.3557066,
+    "lon": 127.3483963,
+    "provisional": false
+   },
+   "sigungu": {
+    "name": "유성구",
+    "province": "대전광역시",
+    "site_code": "30200",
+    "code_source": "korea-3d-map-site data/sgg.json 2026-11-08"
+   },
+   "osm_id": "node/4634901970",
+   "address": "계룡스파텔, 온천북로, 봉명동, 온천1동, 유성구, 대전광역시, 34185, 대한민국",
+   "source_url": "https://www.openstreetmap.org/node/4634901970"
+  },
+  {
+   "rank": 46,
+   "region39": "대전 유성구",
+   "name": "대전어린이회관",
+   "alias": null,
+   "coord": {
+    "lat": 36.3652077,
+    "lon": 127.3261285,
+    "provisional": false
+   },
+   "sigungu": {
+    "name": "유성구",
+    "province": "대전광역시",
+    "site_code": "30200",
+    "code_source": "korea-3d-map-site data/sgg.json 2026-11-08"
+   },
+   "osm_id": null,
+   "address": "대전광역시 유성구 월드컵대로 32 (대전월드컵경기장 동관 1층)",
+   "source_url": "https://www.google.com/maps/search/?api=1&query=%EB%8C%80%EC%A0%84%EA%B4%91%EC%97%AD%EC%8B%9C%EC%96%B4%EB%A6%B0%EC%9D%B4%ED%9A%8C%EA%B4%80%2C+%EB%8C%80%EC%A0%84%EA%B4%91%EC%97%AD%EC%8B%9C+%EC%9C%A0%EC%84%B1%EA%B5%AC+%EC%9B%94%EB%93%9C%EC%BB%B5%EB%8C%80%EB%A1%9C+32+%EB%8C%80%EC%A0%84%EC%9B%94%EB%93%9C%EC%BB%B5%EA%B2%BD%EA%B8%B0%EC%9E%A5+%EB%8F%99%EA%B4%80+1%EC%B8%B5&query_place_id=ChIJLacU8G5LZTUR5lSNOBojNtQ"
+  },
+  {
+   "rank": 52,
+   "region39": "대전 서구",
+   "name": "남선공원종합체육관",
+   "alias": null,
+   "coord": {
+    "lat": 36.3488613,
+    "lon": 127.3983603,
+    "provisional": false
+   },
+   "sigungu": {
+    "name": "서구",
+    "province": "대전광역시",
+    "site_code": "30170",
+    "code_source": "korea-3d-map-site data/sgg.json 2026-11-08"
+   },
+   "osm_id": "node/11338234588",
+   "address": "남선공원종합체육관, 둔산남로, 탄방동, 서구, 대전광역시, 35255, 대한민국",
+   "source_url": "https://www.openstreetmap.org/node/11338234588"
+  },
+  {
+   "rank": 55,
+   "region39": "강원 평창군",
+   "name": "오대산국립공원(월정사)",
+   "alias": null,
+   "coord": {
+    "lat": 37.7700937,
+    "lon": 128.5929221,
+    "provisional": false
+   },
+   "sigungu": {
+    "name": "평창군",
+    "province": "강원특별자치도",
+    "site_code": "51760",
+    "code_source": "korea-3d-map-site data/sgg.json 2026-11-08"
+   },
+   "osm_id": "relation/17335505",
+   "address": "오대산국립공원, 평창군, 강원특별자치도, 대한민국",
+   "source_url": "https://www.openstreetmap.org/relation/17335505"
+  },
+  {
+   "rank": 56,
+   "region39": "강원 평창군",
+   "name": "용평리조트(발왕산전망대 곤돌라)",
+   "alias": null,
+   "coord": {
+    "lat": 37.6281511,
+    "lon": 128.6777287,
+    "provisional": false
+   },
+   "sigungu": {
+    "name": "평창군",
+    "province": "강원특별자치도",
+    "site_code": "51760",
+    "code_source": "korea-3d-map-site data/sgg.json 2026-11-08"
+   },
+   "osm_id": "way/377688820",
+   "address": "용평리조트, 용산리, 대관령면, 평창군, 강원특별자치도, 25352, 대한민국",
+   "source_url": "https://www.openstreetmap.org/way/377688820"
+  },
+  {
+   "rank": 59,
+   "region39": "광주 북구",
+   "name": "우치공원(패밀리랜드)",
+   "alias": null,
+   "coord": {
+    "lat": 35.2257769,
+    "lon": 126.8967658,
+    "provisional": false
+   },
+   "sigungu": {
+    "name": "북구",
+    "province": "광주광역시",
+    "site_code": "12300",
+    "code_source": "korea-3d-map-site data/sgg.json 2026-11-08"
+   },
+   "osm_id": "way/582396526",
+   "address": "우치공원, 생용동, 북구, 광주, 전남광주통합특별시, 대한민국",
+   "source_url": "https://www.openstreetmap.org/way/582396526"
+  },
+  {
+   "rank": 61,
+   "region39": "광주 북구",
+   "name": "광주광역시역사민속박물관",
+   "alias": null,
+   "coord": {
+    "lat": 35.1837944,
+    "lon": 126.8881762,
+    "provisional": false
+   },
+   "sigungu": {
+    "name": "북구",
+    "province": "광주광역시",
+    "site_code": "12300",
+    "code_source": "korea-3d-map-site data/sgg.json 2026-11-08"
+   },
+   "osm_id": null,
+   "address": "광주광역시 북구 서하로 48-25",
+   "source_url": "https://www.google.com/maps/search/?api=1&query=%EA%B4%91%EC%A3%BC%EC%97%AD%EC%82%AC%EB%AF%BC%EC%86%8D%EB%B0%95%EB%AC%BC%EA%B4%80%2C+%EA%B4%91%EC%A3%BC%EA%B4%91%EC%97%AD%EC%8B%9C+%EB%B6%81%EA%B5%AC+%EC%84%9C%ED%95%98%EB%A1%9C+48-25&query_place_id=ChIJBVjqEzaMcTURgySNnCAH_C0"
+  },
+  {
+   "rank": 62,
+   "region39": "충북 제천시",
+   "name": "한방생명과학관",
+   "alias": null,
+   "coord": {
+    "lat": 37.1437468,
+    "lon": 128.1596171,
+    "provisional": false
+   },
+   "sigungu": {
+    "name": "제천시",
+    "province": "충청북도",
+    "site_code": "43150",
+    "code_source": "korea-3d-map-site data/sgg.json 2026-11-08"
+   },
+   "osm_id": null,
+   "address": "충북 제천시 한방엑스포공원 내 (한방엑스포로 19 일대)",
+   "source_url": "https://www.expopark.kr/bbs/board.php?bo_table=w2_2"
+  },
+  {
+   "rank": 63,
+   "region39": "충북 제천시",
+   "name": "청풍호반케이블카",
+   "alias": null,
+   "coord": {
+    "lat": 37.0049875,
+    "lon": 128.1547505,
+    "provisional": false
+   },
+   "sigungu": {
+    "name": "제천시",
+    "province": "충청북도",
+    "site_code": "43150",
+    "code_source": "korea-3d-map-site data/sgg.json 2026-11-08"
+   },
+   "osm_id": "way/862924876",
+   "address": "청풍호반 케이블카, 청풍명월로, 연곡, 청풍면, 제천시, 충청북도, 27214, 대한민국",
+   "source_url": "https://www.openstreetmap.org/way/862924876 (2차 재검색으로 확보)"
+  },
+  {
+   "rank": 65,
+   "region39": "충북 제천시",
+   "name": "목각전시체험장",
+   "alias": null,
+   "coord": {
+    "lat": 37.1448942,
+    "lon": 128.0565693,
+    "provisional": false
+   },
+   "sigungu": {
+    "name": "제천시",
+    "province": "충청북도",
+    "site_code": "43150",
+    "code_source": "korea-3d-map-site data/sgg.json 2026-11-08"
+   },
+   "osm_id": null,
+   "address": "충북 제천시 백운면 박달로 231 (박달재목각공원 내)",
+   "source_url": "https://tour.jecheon.go.kr/tour/base/tour/contents/view?clturCntntsNo=8&menuLevel=3&menuNo=67"
+  },
+  {
+   "rank": 66,
+   "region39": "전북 완주군",
+   "name": "모악산도립공원(완주군)",
+   "alias": null,
+   "coord": {
+    "lat": 35.7285867,
+    "lon": 127.0851739,
+    "provisional": false
+   },
+   "sigungu": {
+    "name": "완주군",
+    "province": "전북특별자치도",
+    "site_code": "52710",
+    "code_source": "korea-3d-map-site data/sgg.json 2026-11-08"
+   },
+   "osm_id": "node/5084170049",
+   "address": "모악산, 구이면, 완주군, 전북특별자치도, 55362, 대한민국",
+   "source_url": "https://www.openstreetmap.org/node/5084170049"
+  },
+  {
+   "rank": 68,
+   "region39": "경남 진주시",
+   "name": "월아산 숲속의 진주",
+   "alias": null,
+   "coord": {
+    "lat": 35.2035,
+    "lon": 128.1880167,
+    "provisional": true
+   },
+   "sigungu": {
+    "name": "진주시",
+    "province": "경상남도",
+    "site_code": "48170",
+    "code_source": "korea-3d-map-site data/sgg.json 2026-11-08"
+   },
+   "osm_id": "node/10250287591",
+   "address": "월아산, 진주시, 경상남도, 52621, 대한민국",
+   "source_url": "https://www.openstreetmap.org/node/10250287591 (2차 재검색 — 시설 자체는 OSM 미등재로 산봉우리 대표점 사용, 잠정(?))"
+  },
+  {
+   "rank": 73,
+   "region39": "세종 세종특별자치시",
+   "name": "베어트리파크",
+   "alias": null,
+   "coord": {
+    "lat": 36.6707355,
+    "lon": 127.2094934,
+    "provisional": false
+   },
+   "sigungu": {
+    "name": "세종시",
+    "province": "세종특별자치시",
+    "site_code": "36110",
+    "code_source": "korea-3d-map-site data/sgg.json 2026-11-08"
+   },
+   "osm_id": "way/472545129",
+   "address": "베어트리파크, 217, 전동면, 세종특별자치시, 30009, 대한민국",
+   "source_url": "https://www.openstreetmap.org/way/472545129"
+  },
+  {
+   "rank": 79,
+   "region39": "충북 단양군",
+   "name": "고수동굴",
+   "alias": null,
+   "coord": {
+    "lat": 36.9887326,
+    "lon": 128.3816317,
+    "provisional": false
+   },
+   "sigungu": {
+    "name": "단양군",
+    "province": "충청북도",
+    "site_code": "43800",
+    "code_source": "korea-3d-map-site data/sgg.json 2026-11-08"
+   },
+   "osm_id": "node/368662170",
+   "address": "고수동굴, 다리안로, 고수리, 단양군, 충청북도, 27024, 대한민국",
+   "source_url": "https://www.openstreetmap.org/node/368662170"
+  },
+  {
+   "rank": 80,
+   "region39": "경기 파주시",
+   "name": "임진각관광지",
+   "alias": null,
+   "coord": {
+    "lat": 37.8895175,
+    "lon": 126.7403866,
+    "provisional": false
+   },
+   "sigungu": {
+    "name": "파주시",
+    "province": "경기도",
+    "site_code": "41480",
+    "code_source": "korea-3d-map-site data/sgg.json 2026-11-08"
+   },
+   "osm_id": "node/1564017765",
+   "address": "임진각관광지, 자유의 다리, 문산읍, 파주시, 경기도, 10818, 대한민국",
+   "source_url": "https://www.openstreetmap.org/node/1564017765"
+  },
+  {
+   "rank": 81,
+   "region39": "울산 남구",
+   "name": "장생포 고래문화마을",
+   "alias": null,
+   "coord": {
+    "lat": 35.5056515,
+    "lon": 129.3810779,
+    "provisional": false
+   },
+   "sigungu": {
+    "name": "남구",
+    "province": "울산광역시",
+    "site_code": "31140",
+    "code_source": "korea-3d-map-site data/sgg.json 2026-11-08"
+   },
+   "osm_id": "node/5661350700",
+   "address": "고래문화마을, 장생포고래로, 장생포동, 야음장생포동, 남구, 울산광역시, 44780, 대한민국",
+   "source_url": "https://www.openstreetmap.org/node/5661350700"
+  },
+  {
+   "rank": 83,
+   "region39": "울산 남구",
+   "name": "고래생태체험관",
+   "alias": null,
+   "coord": {
+    "lat": 35.5022797,
+    "lon": 129.3821315,
+    "provisional": false
+   },
+   "sigungu": {
+    "name": "남구",
+    "province": "울산광역시",
+    "site_code": "31140",
+    "code_source": "korea-3d-map-site data/sgg.json 2026-11-08"
+   },
+   "osm_id": "way/471330176",
+   "address": "고래생태체험관, 장생포고래로, 장생포동, 야음장생포동, 남구, 울산광역시, 44780, 대한민국",
+   "source_url": "https://www.openstreetmap.org/way/471330176"
+  },
+  {
+   "rank": 87,
+   "region39": "경남 김해시",
+   "name": "김해서부문화센터",
+   "alias": null,
+   "coord": {
+    "lat": 35.1727887,
+    "lon": 128.8205081,
+    "provisional": false
+   },
+   "sigungu": {
+    "name": "김해시",
+    "province": "경상남도",
+    "site_code": "48250",
+    "code_source": "korea-3d-map-site data/sgg.json 2026-11-08"
+   },
+   "osm_id": "node/4630952602",
+   "address": "김해서부문화센터, 율하2로, 율하동, 장유, 김해시, 경상남도, 51022, 대한민국",
+   "source_url": "https://www.openstreetmap.org/node/4630952602"
+  }
+ ]
+}
