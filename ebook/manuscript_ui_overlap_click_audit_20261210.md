@@ -245,6 +245,7 @@
 **실기기 터치 정확도** — 손가락이 실제로 닿는 좌표의 오차, 브라우저의 탭 지연, iOS 계열 엔진의 세부 동작은 **[미측정]**이다. 이 책의 수치는 데스크톱 Chromium 계열의 자동 스윕에서 나온 값이고, 실기기 확인은 별도 절차다.
 
 이 한계를 먼저 적는 이유는, 한계를 모르면 **오탐**이 쌓여 도구를 믿지 않게 되기 때문이다. 겹침 0px²는 "이 화면이 완벽하다"가 아니라 "이 조건에서 DOM 요소끼리 서로를 가리지 않는다"는 뜻이다. 그 문장의 폭을 정확히 아는 사람만 이 도구를 오래 쓴다.
+
 ---
 
 ## 2장. 겹침을 px²로 바꾸는 법
@@ -299,7 +300,7 @@ function overlapArea(a, b) {
 
 쌍별 면적을 다 더하면 "총 겹침"이 나온다. 그런데 그냥 더하면 숫자가 부풀거나 반대로 사라진다. 저희가 실제로 부딪힌 함정은 네 개다.
 
-**(1) 부모·자식 중첩** — 자식이 부모 안에 있으면 두 쌍(부모-자식, 자식-다른 것)이 같은 넓이를 두 번 센다. 예를 들어 목록 컨테이너가 400×300이고 그 안의 버튼이 120×44라면, 컨테이너-버튼 쌍의 면적(5,280px²)과 버튼-아래쪽 바 쌍의 면적이 한 합계에 들어간다. 그래서 리포트에는 **"중첩 포함 합계"**라고 이름을 붙여 따로 표시한다. 사례 A의 19,559.9px²처럼 큰 숫자는 이 합계 방식의 값이다. 쌍별 값과 함께 남겨야 해석이 가능하다.
+**(1) 부모·자식 중첩** — 자식이 부모 안에 있으면 부모-자식 쌍의 면적(부모가 자식을 감싼 넓이)이 합계에 한 번 들어가고, 같은 자식이 다른 요소와 겹친 면적이 또 한 번 들어간다. 그래서 **중첩 쌍이 합계에 함께 들어가 합계가 실제로 덮인 넓이보다 커진다.** 예를 들어 목록 컨테이너가 400×300이고 그 안의 버튼이 120×44라면, 컨테이너-버튼 쌍 5,280px²가 합계에 더해지고, 그 버튼이 아래쪽 바와 겹친 면적도 따로 더해진다. 그래서 리포트에는 **"중첩 포함 합계"**라고 이름을 붙여 따로 표시한다. 사례 A의 19,559.9px²처럼 큰 숫자는 이 합계 방식의 값이다. 쌍별 값과 함께 남겨야 해석이 가능하다.
 
 **(2) 스크롤** — rect는 뷰포트 기준이다. 화면 밖으로 밀린 요소는 음수 좌표를 갖는다. 교집합이 0으로 나오지만 그것은 "안 겹친다"가 아니라 **"지금 안 보인다"**다. 상태를 선언하지 않으면 이 둘을 구분할 수 없다. 스크롤 위치를 리포트에 남기거나, 스크롤을 맨 위로 고정한 뒤 재는 규칙을 둔다.
 
@@ -360,9 +361,9 @@ const SELECTOR =
 - `visibility:hidden` — 박스가 있다. **겹침에는 잡힌다.** 대상에서 빼되, 겹침 계산에서도 빼려면 `display:none`으로 바꿔야 한다(5-3).
 - `opacity:0` — 박스도 있고 **클릭도 잡는다.** 대상에서는 빼지만, 가림 범인으로는 잡힌다(유리벽).
 
-그래서 "대상 목록"과 "범인 목록"은 다른 필터를 쓴다. 이 구분이 스크립트의 `visible()` 함수와 `elementsFromPoint` 스택을 따로 쓰는 이유다.
+그래서 "대상 목록"과 "범인 목록"은 다른 필터를 쓴다. 이 구분이 부록 A-2의 `visible()`(콘솔 스니펫에서는 같은 역할의 `vis()`)와 `elementsFromPoint` 스택을 따로 쓰는 이유다.
 
-### 2-6. 첫 스크립트 — 겹침만 세는 30줄
+### 2-6. 첫 스크립트 — 겹침만 세는 24줄
 
 도구를 설치하기 전에, 지금 화면에서 겹침만 세는 코드를 붙여 넣어 본다. 개발자도구 콘솔을 열고 아래를 실행한다.
 
@@ -373,7 +374,7 @@ const SELECTOR =
     return r.width > 0 && r.height > 0 && cs.display !== 'none'
         && cs.visibility !== 'hidden' && Number(cs.opacity) !== 0; };
   const rect = (el) => { const r = el.getBoundingClientRect();
-    return { l: r.left, t: r.top, r: r.right, b: r.bottom }; };
+    return { l: r.left, t: r.top, r: r.right, b: r.bottom, w: r.width, h: r.height }; };
   const inter = (a, b) => { const w = Math.min(a.r, b.r) - Math.max(a.l, b.l);
     const h = Math.min(a.b, b.b) - Math.max(a.t, b.t); return w > 0 && h > 0 ? w * h : 0; };
   const name = (el) => el.tagName.toLowerCase() + (el.id ? '#' + el.id : '');
@@ -393,21 +394,21 @@ const SELECTOR =
 })();
 ```
 
-이 스크립트는 15줄 남짓이고, 하는 일은 세 가지다. 대상 요소를 모으고, 모든 쌍의 교집합을 계산하고, 큰 순서로 15쌍을 표로 보여 준다. 여기까지가 이 책의 절반이다. 나머지 절반(클릭이 어디로 가는가)은 3장에서 붙인다.
+이 스크립트는 24줄이고, 하는 일은 세 가지다. 대상 요소를 모으고, 모든 쌍의 교집합을 계산하고, 큰 순서로 15쌍을 표로 보여 준다. 여기까지가 이 책의 절반이다. 나머지 절반(클릭이 어디로 가는가)은 3장에서 붙인다.
 
 **출력의 형태(측정값이 아닌 형식 예시)**
 
 ```
-요소 37개 · 겹침 합계 12,480.5px² · 쌍 6개
-┌─────────┬──────────────────────┬───────┐
-│ (index) │ a                    │ px2   │
-├─────────┼──────────────────────┼───────┤
-│ 0       │ 'button#mode-toggle' │ 2511  │
-│ 1       │ 'div.floating-bar'   │ 1800  │
-└─────────┴──────────────────────┴───────┘
+요소 37개 · 겹침 합계 4,311px² · 쌍 2개
+┌─────────┬──────────────────────┬────────────────────┬──────┬────────┐
+│ (index) │ a                    │ b                  │ px2  │ nested │
+├─────────┼──────────────────────┼────────────────────┼──────┼────────┤
+│ 0       │ 'button#mode-toggle' │ 'div.floating-bar' │ 2511 │ false  │
+│ 1       │ 'div.floating-bar'   │ 'button#share'     │ 1800 │ false  │
+└─────────┴──────────────────────┴────────────────────┴──────┴────────┘
 ```
 
-이 예시의 숫자는 **형식 설명용**이며 앞의 실측값과 맞추려고 만든 값이 아니다. 실제 실행에서 나오는 값은 화면마다 다르다. 중요한 것은 표의 첫 줄에 있는 요소 이름이다. 이름을 얻는 순간 "무엇을 고쳐야 하는가"가 정해진다.
+`(index)` 열은 `console.table`이 배열 순서대로 붙이는 열이고, 나머지 열은 `rows` 객체의 키(`a`·`b`·`px2`·`nested`)를 그대로 쓴다. 행 수는 `쌍 N개`와 같다(여기서는 15쌍까지만 자른다). 이 예시의 숫자는 **형식 설명용**이며 앞의 실측값과 맞추려고 만든 값이 아니다. 실제 실행에서 나오는 값은 화면마다 다르다. 중요한 것은 표의 첫 줄에 있는 요소 이름이다. 이름을 얻는 순간 "무엇을 고쳐야 하는가"가 정해진다.
 
 ### 2-7. 결과 읽기 — 숫자 다음에 할 세 가지
 
@@ -433,6 +434,7 @@ const SELECTOR =
 - [ ] 측정 시각과 기준 커밋(또는 배포 버전)을 적었다
 
 여덟 개 중 가장 자주 빠지는 것이 **마지막 항목**이다. 커밋을 적지 않으면, 일주일 뒤 같은 숫자가 나왔을 때 "그때 그 코드가 맞나"를 확인할 수 없다. 표의 각주에 커밋 짧은 해시 한 줄을 남기는 습관이면 충분하다.
+
 ---
 
 ## 3장. 중심 클릭이 어디로 가는가
@@ -596,28 +598,33 @@ async function clickProbe(page, el) {
 
 ### 3-7. 콘솔 스크립트 — 겹침 + 도달
 
-2-6의 스크립트에 도달 판정을 붙인 완성본이다. 콘솔에 붙여 넣으면 겹침 상위 쌍, 도달 실패 목록, JSON 사본을 한 번에 얻는다. 전문은 부록 A에 있고, 여기서는 핵심 부분만 본다.
+2-6의 스크립트에 도달 판정을 붙이는 조각이다. **2-6 IIFE 안, 마지막 `console.table(...)` 줄 뒤에** 그대로 붙이면 겹침 상위 쌍, 도달 실패 목록, JSON 사본을 한 번에 얻는다. 2-6의 `rect()`가 `w`·`h`를 함께 돌려주므로 두 블록을 순서대로 붙여도 그대로 돈다. 전문은 부록 A에 있다.
 
 ```js
-const P = [[0.5, 0.5], [0.25, 0.25], [0.75, 0.25], [0.25, 0.75], [0.75, 0.75]];
+// ↓ 2-6 스크립트의 IIFE 안, 마지막 console.table 줄 뒤에 붙인다
+const P = [[0.5, 0.5], [0.25, 0.25], [0.75, 0.25], [0.25, 0.75], [0.75, 0.75]];  // 중심 + 네 모서리 안쪽
 const fails = [];
 els.forEach((el, i) => {
   const r = rs[i];
   const miss = P.flatMap(([rx, ry]) => {
     const x = r.l + r.w * rx, y = r.t + r.h * ry;
-    if (x < 0 || y < 0 || x > innerWidth || y > innerHeight) return [];  // 화면 밖 표본 제외
+    if (x < 0 || y < 0 || x > innerWidth || y > innerHeight) return [];  // 화면 밖 표본 제외(3-8 ①)
     const stack = document.elementsFromPoint(x, y);
     const hit = stack[0];
     if (hit && (hit === el || el.contains(hit))) return [];              // 통과
-    return [{ x: Math.round(x), y: Math.round(y), hit: nameOf(hit),
+    return [{ x: Math.round(x), y: Math.round(y), hit: name(hit),
       verdict: hit && hit.contains(el) ? 'ancestor' : 'blocked',
-      over: stack.slice(0, 3).map(nameOf).join(' < ') }];
+      over: stack.filter((o) => o !== el && !el.contains(o) && !o.contains(el))
+        .slice(0, 3).map(name).join(' < ') }];
   });
-  if (miss.length) fails.push({ el: nameOf(el), missed: miss.length, of: P.length, points: miss });
+  if (miss.length) fails.push({ el: name(el), missed: miss.length, of: P.length, points: miss });
 });
+console.log(`도달 실패 표본점 ${fails.reduce((n, f) => n + f.missed, 0)}개 · 요소 ${fails.length}개`);
+console.table(fails.map(({ points, ...f }) => f));
+window.__audit = { at: new Date().toISOString(), url: location.href, total, pairs: rows, fails };
 ```
 
-출력은 두 표다. 첫째는 겹침 상위 15쌍, 둘째는 도달 실패 목록이다. 둘째 표의 `verdict`가 `blocked`면 다른 요소가 가로챈 것이고, `ancestor`면 위임 확인이 필요하다.
+출력은 두 표다. 첫째는 2-6이 그리는 겹침 상위 15쌍, 둘째는 이 조각이 그리는 도달 실패 목록이다. 둘째 표의 `verdict`가 `blocked`면 다른 요소가 가로챈 것이고, `ancestor`면 위임 확인이 필요하다.
 
 ### 3-8. 흔한 오판 다섯 가지
 
@@ -734,11 +741,13 @@ await page.evaluate(() => Promise.all(
 | `results[]` | 아래 | 뷰포트×상태 하나가 한 항목 |
 | `results[].elements` | `37` | 대상 요소 수 |
 | `results[].total` | `19559.9` | 겹침 합계(중첩 포함), 소수 1자리 |
+| `results[].nestedTotal` | `3721.4` | 그중 부모-자식 중첩 쌍의 합계 |
+| `results[].intendedTotal` | `5280` | 그중 의도된 레이어 안 쌍의 합계 |
 | `results[].pairs[]` | `{a,b,px2,nested,intended}` | 쌍별 값 |
 | `results[].hits[]` | `{el,missed,sampled,points[]}` | 도달 실패 |
 | `results[].errors[]` | `{kind,url,text}` | 오류(7장) |
 
-숫자는 **소수 1자리로 반올림해 저장**하고, 원값이 필요하면 `raw` 필드에 따로 넣는다. 1-6에서 본 21.6px² 같은 차이는 원값 없이는 재현되지 않는다.
+숫자는 **소수 1자리로 반올림해 저장**한다. 쌍별 값을 먼저 반올림해 더하므로 `total`은 원값을 더한 값과 소수 1자리에서 어긋날 수 있다. 1-6에서 본 21.6px² 같은 차이를 대조하려면 원값이 필요하므로, 그런 대조를 할 때는 부록 A-2의 `pairs[].px2`에서 `toFixed(1)`을 잠시 떼고 원값으로 남긴다.
 
 리포트를 커밋해 두면 다음 회귀에서 비교 기준이 된다. 기준선 비교는 8-8과 10-4에서 다룬다.
 
@@ -750,7 +759,7 @@ await page.evaluate(() => Promise.all(
 TARGET_URL=http://localhost:3000 node sweep.mjs --out audit/report.json
 ```
 
-출력은 표 세 개다. 첫째 표는 뷰포트×상태별 요약(요소 수, 겹침 합계, 겹침 쌍 수, 도달 실패 수, 오류 수), 둘째 표는 가림 상위 10쌍, 셋째 표는 도달 실패 목록이다. 마지막 줄에 최대 겹침과 도달 실패 합계, 오류 건수가 나온다.
+출력은 요약 표 하나와, 조건이 맞을 때만 나오는 표 두 개다. 첫째 표는 항상 나오고 뷰포트×상태별 요약(요소 수, 겹침 합계, 겹침 쌍 수, 도달 실패 표본점 수, 오류 수)을 담는다. 둘째 표(가림 상위 10쌍)는 의도 제외 겹침 쌍이 있을 때, 셋째 표(도달 실패)는 실패한 요소가 있을 때만 나온다. 그래서 겹침·도달 실패가 모두 0인 화면에서는 표가 하나뿐이다. 마지막 줄에 최대 겹침, 도달 실패 표본점 수, 오류 건수가 나온다.
 
 표를 읽는 순서는 이렇다.
 
@@ -775,13 +784,14 @@ TARGET_URL=http://localhost:3000 node sweep.mjs --out audit/report.json
 
 ### 4-8. 스켈레톤에서 실전으로
 
-부록 A의 스크립트는 다음 다섯 곳만 고치면 자기 프로젝트에서 돈다.
+부록 A의 스크립트는 다음 여섯 곳만 고치면 자기 프로젝트에서 돈다.
 
 1. `CONFIG.url` — 대상 주소
-2. `HOOKS.enter` / `HOOKS.exit` — 모드 진입·종료 동작
-3. `CONFIG.selector` — 자기 앱의 커스텀 컨트롤 속성
-4. `CONFIG.intendedLayer` — 의도된 레이어 표시
-5. `CONFIG.gate` — 실패 기준(기본값: 겹침 0px², 도달 실패 0건)
+2. `HOOKS.enter` — 모드 진입 동작
+3. `HOOKS.exit` — 모드 종료 동작
+4. `CONFIG.selector` — 자기 앱의 커스텀 컨트롤 속성
+5. `CONFIG.intendedLayer` — 의도된 레이어 표시
+6. `CONFIG.gate` — 실패 기준(기본값: 겹침 0px², 도달 실패 0건)
 
 나머지는 그대로 쓴다. 처음 돌리면 겹침이 수십 개 나올 것이다. 그것이 정상이다. **첫 실행의 목적은 0을 만드는 것이 아니라, 지금 상태를 숫자로 남기는 것**이다. 그 숫자가 없으면 8장의 전→후 표를 만들 수 없다.
 
@@ -798,6 +808,7 @@ TARGET_URL=http://localhost:3000 node sweep.mjs --out audit/report.json
 | 수동 점검 | 화면 수정 직후 콘솔 스크립트 | 즉시 |
 
 권장은 **축소 스윕 + 전체 스윕**의 조합이다. 커밋마다 8회로 빠르게 신호를 얻고, 병합 전에 20회로 확인한다. 수동 점검은 개발자가 화면을 고칠 때마다 한 번. 이 조합이면 "겹침은 오류를 안 남긴다"는 성질을 팀 운영으로 메운다.
+
 ---
 
 ## 5장. `!important` 경쟁과 숨김의 3단
@@ -1023,7 +1034,7 @@ function showAnimated(el) {
 | `exit` | 종료 완료 후 | 잔여 레이어 (남아 있는 박스) |
 | `reenter` | 두 번째 진입 완료 후 | 상태 누수, 중복 생성 |
 
-`enter-immediate`를 넣으면 실행 시간이 20회에서 25회로 늘어난다. 5초 남짓이다. 사례 A를 겪은 뒤로 저희는 이 상태를 기본으로 넣었다.
+`enter-immediate`를 넣으면 실행 시간이 20회에서 25회로 늘어난다. 4-9의 회당 약 2초 기준으로 5회가 더 붙는 셈이라 **약 10초**다. 사례 A를 겪은 뒤로 저희는 이 상태를 기본으로 넣었다.
 
 ### 6-2. 재진입에서 새는 것들
 
@@ -1133,6 +1144,7 @@ width: min(100%, calc(100% - 320px));
 | 리사이즈 | 뷰포트 1px 흔들기 | — | 2프레임 | 공통 |
 
 "담당" 열은 이 상태를 아는 사람을 적는 자리다. 상태 정의는 코드보다 빨리 낡는다. 누가 최신인지 알아야 표가 살아 있다.
+
 ---
 
 ## 7장. 오류 카운트 — 무엇을 세고 무엇을 못 세나
@@ -1216,7 +1228,7 @@ const counted = errors.filter((e) => !noisy(e));
 규칙 세 줄.
 
 1. `pageerror`가 1건 이상인 실행은 리포트에 `unstable: true`를 붙인다.
-2. 불안정한 실행의 수치는 기준선(8-9)으로 쓰지 않는다.
+2. 불안정한 실행의 수치는 기준선(8-8)으로 쓰지 않는다.
 3. 같은 조건에서 두 번 돌려 수치가 같을 때만 "재현됨"으로 본다. 두 번의 차이가 0.1px² 이상이면 조건을 다시 본다.
 
 3번은 사례 A에서 실제로 도움이 됐다. 첫 실행과 두 번째 실행의 합계가 달라서, 원인을 찾아보니 첫 실행에서 폰트 로딩이 늦어 버튼 폭이 달라져 있었다. 폰트 대기를 넣은 뒤 두 실행이 같아졌다.
@@ -1371,11 +1383,13 @@ padding-top: calc(var(--header-h) + 16px);
 
 모든 겹침을 없앨 수는 없다. 모달은 배경을 덮고, 드로어는 콘텐츠를 덮고, 플로팅 버튼은 목록을 덮는다. 이 겹침을 "의도"로 분류하려면 근거가 필요하다. 근거 없는 의도는 그냥 방치다.
 
-| 쌍 | 면적 | 의도 근거 | 확인일 | 승인 |
+| 쌍 | 면적(예시) | 의도 근거 | 확인일 | 승인 |
 |---|---|---|---|---|
-| `[role="dialog"]` ↔ 배경 콘텐츠 | 47,936px² | 모달은 배경을 덮는 것이 정상. 닫으면 0 | 2026-12-10 | 기획 |
-| 플로팅 버튼 ↔ 목록 마지막 항목 | 5,280px² | 목록에 바 높이만큼 여백을 줘 실제로는 겹치지 않음 | 2026-12-10 | 개발 |
-| 헤더 ↔ 스크롤 콘텐츠 상단 | 3,240px² (계산 예) | 고정 헤더. 콘텐츠에 `padding-top` 적용 | 2026-12-10 | 개발 |
+| `[role="dialog"]` ↔ 배경 콘텐츠 | `48,000px²` | 모달은 배경을 덮는 것이 정상. 닫으면 0 | 2026-12-10 | 기획 |
+| 플로팅 버튼 ↔ 목록 마지막 항목 | `5,200px²` | 목록에 바 높이만큼 여백을 줘 실제로는 겹치지 않음 | 2026-12-10 | 개발 |
+| 헤더 ↔ 스크롤 콘텐츠 상단 | `3,000px²` | 고정 헤더. 콘텐츠에 `padding-top` 적용 | 2026-12-10 | 개발 |
+
+표의 면적은 서식 설명용 **예시 값**이며, 1장·8장의 실측값과는 별개의 숫자다.
 
 세 번째 줄이 함정이다. "고정 헤더니까 겹치는 게 정상"이라고 적으면, 실제로는 여백이 없어 콘텐츠 첫 줄이 가려진 상태를 승인해 버린다. 의도 근거에는 **"그래서 실제로는 겹치지 않게 하는 장치"**가 함께 적혀야 한다. 장치가 없으면 그것은 의도가 아니라 결함이다.
 
@@ -1401,7 +1415,7 @@ TARGET_URL=http://localhost:3000 node sweep.mjs --out audit/report.json --baseli
 | 이전 2,400 → 지금 0 | 개선 — 기준선을 갱신한다 |
 | 이전 0 → 지금 0, 도달 실패 3건 | **회귀**(합계만 보면 놓친다) |
 
-마지막 줄이 중요하다. **합계만 비교하면 도달 실패를 놓친다.** 기준선에는 합계뿐 아니라 도달 실패 건수와 쌍 목록의 해시도 함께 저장한다.
+마지막 줄이 중요하다. **합계만 비교하면 도달 실패를 놓친다.** 그래서 기준선 파일은 요약 숫자만이 아니라 **리포트 JSON 전체**를 저장한다. `results[]`의 쌍 목록(`pairs`)과 도달 실패(`hits`)가 그대로 남으므로 나중에 "그때 어느 쌍이었나"를 되짚을 수 있고, 도달 실패도 같은 파일에서 비교된다. 비교에 쓰는 값은 **의도 제외 합계(`total - intendedTotal`)**이고, 기준선을 만들 때도 같은 단위로 남긴다(10-4).
 
 ### 8-9. 숫자가 줄지 않아도 되는 경우
 
@@ -1421,18 +1435,27 @@ TARGET_URL=http://localhost:3000 node sweep.mjs --out audit/report.json --baseli
 
 ### 8-10. 보고용 요약 서식
 
-팀에 보고할 때는 표 하나와 문장 세 개면 충분하다.
+팀에 보고할 때는 **표 하나와 문장 세 개**면 충분하다. 표는 수치, 문장은 해석이다.
 
-```
-[점검 요약] 2026-12-10 · 뷰포트 5종 · 상태 4종
-- 겹침: 최대 19,559.9px² → 0px² (수정 후)
-- 도달: 중심 실패 1건 → 0건
-- 오류: 0건 → 0건 (변화 없음, 이 버그는 오류를 남기지 않음)
-- 조건: 1280×720 / 884×1104 / 진입·전환·재진입
-- 의도 겹침: 3쌍(모달·플로팅·헤더) 승인 완료
-```
+**표 8-2. 보고용 요약(형식 예시 — 숫자는 자리 표시자)**
 
-이 다섯 줄이 있으면 리뷰어는 코드를 보지 않고도 "무엇이 어떻게 바뀌었는지"를 안다. 없는 것은 **원인 한 줄**이다. 원인은 표 아래에 문장으로 붙인다. "숨김이 `!important` 경쟁에서 져서 조작부가 남아 있었다." 이 문장이 다음 사람의 검색어가 된다.
+| 항목 | 수정 전 | 수정 후 | 어디서 나온 값인가 |
+|---|---|---|---|
+| 겹침 최대(의도 제외) | `n px²` | `0px²` | `summary.areaMax` |
+| 도달 실패 | 표본점 `n`개(요소 `m`개) | `0`개(요소 `0`개) | `summary.missTotal`·`hits` 행 수 |
+| 새 오류 종류 | `0`건 | `0`건 | 7-7의 종류 집합 비교 |
+| 조건 | 뷰포트 5종 × 상태 4종 | 같은 조건 | `viewportMatrix`·`states` |
+
+문장 세 개는 이렇게 쓴다.
+
+1. **무엇을 고쳤나** — "숨김이 `!important` 경쟁에서 져서 조작부가 남아 있었다. 그 레이어를 `display` 전환으로 바꿨다."
+2. **무엇이 바뀌었나** — 위 표의 숫자를 그대로 읽는다. "겹침 최대가 0px², 도달 실패가 0개가 됐다."
+3. **무엇이 아직인가** — 재지 못한 것을 숨기지 않는다. "실기기 터치와 캔버스 내부는 [미측정]이다."
+
+사례 A로 채우면 2번 문장의 겹침은 `19,559.9px² → 0px²`(실측)이고, 같은 표의 도달 칸은 **[미측정]**이다. **실측값과 미측정값을 한 칸에 섞어 적지 않는다.** 섞으면 읽는 사람은 모든 칸이 실측이라고 믿는다.
+
+이 세 문장이 있으면 리뷰어는 코드를 보지 않고도 "무엇이 어떻게 바뀌었는지"를 안다. 빠지기 쉬운 것은 **원인 한 줄**이다. 원인은 표 아래에 문장으로 붙인다. "숨김이 `!important` 경쟁에서 져서 조작부가 남아 있었다." 이 문장이 다음 사람의 검색어가 된다.
+
 ---
 
 ## 9장. 의도된 오버레이·iframe·shadow DOM
@@ -1625,7 +1648,9 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm run build
-      - run: npx serve dist -l 3000 & npx wait-on http://localhost:3000
+      - run: |
+          nohup npx serve dist -l 3000 > serve.log 2>&1 &
+          npx wait-on http://localhost:3000
       - run: node sweep.mjs --out audit/report.json --baseline audit/baseline.json
       - uses: actions/upload-artifact@v4
         if: always()
@@ -1634,7 +1659,7 @@ jobs:
           path: audit/
 ```
 
-세 번째 줄의 `&`와 `wait-on` 조합이 초보자가 가장 자주 틀리는 자리다. 서버가 뜨기 전에 스윕이 시작되면 모든 측정이 0px²로 나온다. **0px²가 나오면 먼저 "페이지가 열렸는가"를 의심한다.** 요소 수가 0인지 확인하면 바로 알 수 있다.
+서버를 백그라운드로 띄우는 줄이 초보자가 가장 자주 틀리는 자리다. 출력을 `serve.log`로 돌리지 않으면 러너가 그 스텝의 출력 파이프가 닫히기를 기다리다 멈추고, 서버를 띄운 스텝과 스윕 스텝을 나누지 않고 한 줄에 몰아넣으면 서버가 사라진 채 스윕이 돈다. 위처럼 **기동과 대기를 한 `run`에 묶고 출력을 파일로 돌린 뒤**, 스윕은 다음 스텝에서 돌린다. 서버가 뜨기 전에 스윕이 시작되면 모든 측정이 0px²로 나온다. **0px²가 나오면 먼저 "페이지가 열렸는가"를 의심한다.** 요소 수가 0인지 확인하면 바로 알 수 있다.
 
 ### 10-3. 실패 기준을 정한다
 
@@ -1659,14 +1684,16 @@ jobs:
 ### 10-4. 기준선 비교를 게이트로 쓴다
 
 ```js
-// 기준선과 비교해 증가분만 실패로 본다
+// 기준선과 비교해 증가분만 실패로 본다 (양쪽 모두 '의도 제외 합계' 단위)
 for (const r of results) {
   const key = r.viewport + '|' + r.state;
-  const before = base[key] === undefined ? 0 : base[key];
+  const before = base[key] === undefined ? 0 : base[key];  // 저장할 때도 total - intendedTotal
   const after = +(r.total - r.intendedTotal).toFixed(1);
   if (after > before + GATE.areaOver) regression.push({ key, before, after });
 }
 ```
+
+여기서 가장 흔한 실수는 **두 값의 단위를 맞추지 않는 것**이다. 기준선에 `total`(의도 겹침 포함)을 저장해 두고 비교할 때 `total - intendedTotal`을 쓰면, 의도 겹침이 있는 화면(모달·드로어가 상시 떠 있는 앱)에서는 기준선이 늘 커 보여 새 회귀가 잡히지 않는다. 그래서 부록 A-2의 `flat()`도 `total - intendedTotal`을 저장한다.
 
 이 방식의 장점은 **"이번 변경이 나쁜가"만 묻는다**는 것이다. 기존에 있던 2,400px²는 이번 변경의 책임이 아니고, 새로 생긴 320px²는 책임이다. 리뷰에서 "이 변경이 만든 겹침"을 정확히 지목할 수 있다.
 
@@ -1732,6 +1759,7 @@ await page.evaluate((pts) => {
 | 성능 예산 | 로딩·번들 | 레이어 폭발로 인한 페인트 비용은 못 잡는다 |
 
 네 줄을 합치면 "화면이 보기 좋고, 읽을 수 있고, 동작하고, 눌린다"의 네 축이 된다. 이 책은 마지막 축 하나를 담당한다. 그 하나가 빠져 있으면 나머지 셋이 아무리 좋아도 사용자는 앱을 지운다. 그것이 이 책을 쓴 이유다.
+
 ---
 
 ## 부록 A. 스윕 스크립트 전문
@@ -1758,7 +1786,7 @@ npx playwright install chromium
 
 ### A-2. 하네스 전문 (`sweep.mjs`)
 
-아래 코드에서 **앱에 맞게 고칠 곳은 `CONFIG`의 네 항목(`url`·`selector`·`intendedLayer`·`gate`)과 `HOOKS`의 두 함수(`enter`·`exit`)**다(4-8). 나머지는 그대로 쓴다.
+아래 코드에서 **앱에 맞게 고칠 곳은 `CONFIG`의 네 항목(`url`·`selector`·`intendedLayer`·`gate`)과 `HOOKS`의 두 함수(`enter`·`exit`), 모두 여섯 곳**이다(4-8). 나머지는 그대로 쓴다.
 
 ```js
 #!/usr/bin/env node
@@ -1963,9 +1991,12 @@ function collectErrors(page, bucket) {
 const noisy = (e) => CONFIG.ignoreError.some((re) => re.test(e.url || e.text || ''));
 
 function flat(report) {
-  // --baseline 비교용: "뷰포트x상태" → total
+  // --baseline 비교용: "뷰포트x상태" → 의도 제외 겹침 합계.
+  // 비교 쪽(after)과 같은 단위로 저장해야 의도 겹침이 있는 화면에서도 회귀가 잡힌다(10-4).
   const map = {};
-  for (const r of report.results) map[r.viewport + '|' + r.state] = r.total;
+  for (const r of report.results) {
+    map[r.viewport + '|' + r.state] = +(r.total - r.intendedTotal).toFixed(1);
+  }
   return map;
 }
 
@@ -2030,6 +2061,7 @@ async function main() {
     .sort((a, b) => b.px2 - a.px2);
   const missTotal = results.reduce(
     (s, r) => s + r.hits.filter((h) => !h.intended).reduce((n, h) => n + h.missed, 0), 0);
+  const missEls = results.reduce((s, r) => s + r.hits.filter((h) => !h.intended).length, 0);
   const areaMax = worst.length ? worst[0].px2 : 0;
   report.summary = {
     areaMax,
@@ -2076,7 +2108,7 @@ async function main() {
       console.table(blocked.slice(0, 20));
     }
   }
-  console.log(`\n리포트: ${outPath} · 겹침 최대 ${areaMax}px² · 도달 실패 ${missTotal}건 · 오류 ${report.summary.errorTotal}건`);
+  console.log(`\n리포트: ${outPath} · 겹침 최대 ${areaMax}px² · 도달 실패 표본점 ${missTotal}개(요소 ${missEls}개) · 오류 ${report.summary.errorTotal}건`);
 
   // ── 게이트
   const failed =
@@ -2102,7 +2134,13 @@ main().catch((e) => { console.error(e); process.exit(2); });
 // 겹침 상위 쌍과 도달 실패 목록을 표로 출력하고, JSON은 window.__audit 에 남긴다.
 (() => {
   const SEL = 'button, a[href], [role="button"], [data-action], input[type="submit"]';
-  const name = (el) => el ? el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') : null;
+  const name = (el) => {
+    if (!el) return null;
+    const id = el.id ? '#' + el.id : '';
+    const cls = el.classList && el.classList.length
+      ? '.' + [...el.classList].slice(0, 2).join('.') : '';
+    return el.tagName.toLowerCase() + id + cls;
+  };
   const vis = (el) => {
     const r = el.getBoundingClientRect(), cs = getComputedStyle(el);
     return r.width > 0 && r.height > 0 && cs.display !== 'none'
@@ -2136,14 +2174,15 @@ main().catch((e) => { console.error(e); process.exit(2); });
       if (hit && (hit === el || el.contains(hit))) return [];
       return [{ x: Math.round(x), y: Math.round(y), hit: name(hit),
         verdict: hit && hit.contains(el) ? 'ancestor' : 'blocked',
-        over: stack.slice(0, 3).map(name).join(' < ') }];
+        over: stack.filter((o) => o !== el && !el.contains(o) && !o.contains(el))
+          .slice(0, 3).map(name).join(' < ') }];
     });
     if (miss.length) fails.push({ el: name(el), missed: miss.length, of: P.length,
       first: miss[0].hit, verdict: miss[0].verdict, over: miss[0].over });
   });
 
   const total = +pairs.reduce((s, p) => s + p.px2, 0).toFixed(1);
-  console.log(`요소 ${els.length}개 · 겹침 합계(중첩 포함) ${total}px² · 쌍 ${pairs.length}개 · 도달 실패 ${fails.reduce((n, f) => n + f.missed, 0)}건`);
+  console.log(`요소 ${els.length}개 · 겹침 합계(중첩 포함) ${total}px² · 쌍 ${pairs.length}개 · 도달 실패 표본점 ${fails.reduce((n, f) => n + f.missed, 0)}개(요소 ${fails.length}개)`);
   console.table(pairs.sort((a, b) => b.px2 - a.px2).slice(0, 15));
   console.table(fails);
   window.__audit = { at: new Date().toISOString(), url: location.href, total, pairs, fails };
@@ -2154,33 +2193,39 @@ main().catch((e) => { console.error(e); process.exit(2); });
 
 ### A-4. 출력 읽기
 
-실행하면 표 세 개와 요약 한 줄이 나온다. 형태는 이렇다(숫자는 형식 설명용).
+실행하면 **요약 표 하나**가 항상 나오고, 조건이 맞을 때만 **가림 상위 10쌍** 표와 **도달 실패** 표가 더해진다. 마지막에 요약 한 줄이 붙는다. 형태는 이렇다(숫자는 형식 설명용).
 
 ```
 [겹침] 뷰포트 × 상태 (intended 제외, px²)
-┌───────────┬────────┬──────────┬──────────┬───────┬──────┬────────┐
-│ viewport  │ state  │ elements │ total    │ pairs │ miss │ errors │
-├───────────┼────────┼──────────┼──────────┼───────┼──────┼────────┤
-│ 390x844   │ enter  │ 37       │ 0        │ 0     │ 0    │ 0      │
-│ 768x1024  │ enter  │ 41       │ 320.5    │ 1     │ 0    │ 0      │
-│ 1280x720  │ enter  │ 44       │ 0        │ 0     │ 0    │ 0      │
-└───────────┴────────┴──────────┴──────────┴───────┴──────┴────────┘
+┌─────────┬────────────┬─────────┬──────────┬───────┬───────┬──────┬────────┐
+│ (index) │ viewport   │ state   │ elements │ total │ pairs │ miss │ errors │
+├─────────┼────────────┼─────────┼──────────┼───────┼───────┼──────┼────────┤
+│ 0       │ '390x844'  │ 'enter' │ 37       │ 0     │ 0     │ 0    │ 0      │
+│ 1       │ '768x1024' │ 'enter' │ 41       │ 320.5 │ 1     │ 1    │ 0      │
+│ 2       │ '1280x720' │ 'enter' │ 44       │ 0     │ 0     │ 0    │ 0      │
+└─────────┴────────────┴─────────┴──────────┴───────┴───────┴──────┴────────┘
 [가림 상위 10쌍]
-┌───────────┬───────┬────────────────────────┬─────────────────────┬───────┬────────┬─────────┐
-│ viewport  │ state │ a                      │ b                   │ px2   │ nested │ intended│
-├───────────┼───────┼────────────────────────┼─────────────────────┼───────┼────────┼─────────┤
-│ 768x1024  │ enter │ 'nav.tabs'             │ 'button#mode-enter' │ 320.5 │ false  │ false   │
-└───────────┴───────┴────────────────────────┴─────────────────────┴───────┴────────┴─────────┘
+┌─────────┬────────────┬─────────┬────────────┬─────────────────────┬───────┬────────┬──────────┐
+│ (index) │ viewport   │ state   │ a          │ b                   │ px2   │ nested │ intended │
+├─────────┼────────────┼─────────┼────────────┼─────────────────────┼───────┼────────┼──────────┤
+│ 0       │ '768x1024' │ 'enter' │ 'nav.tabs' │ 'button#mode-enter' │ 320.5 │ false  │ false    │
+└─────────┴────────────┴─────────┴────────────┴─────────────────────┴───────┴────────┴──────────┘
 [도달 실패]
-┌───────────┬───────┬───────────────┬───────┬──────────────┬──────────┐
-│ viewport  │ state │ el            │ miss  │ hit          │ verdict  │
-├───────────┼───────┼───────────────┼───────┼──────────────┼──────────┤
-│ 768x1024  │ enter │ 'button#mode' │ 1     │ 'nav.tabs'   │ blocked  │
-└───────────┴───────┴───────────────┴───────┴──────────────┴──────────┘
+┌─────────┬────────────┬─────────┬─────────────────────┬────────┬────────────┬───────────┐
+│ (index) │ viewport   │ state   │ el                  │ missed │ hit        │ verdict   │
+├─────────┼────────────┼─────────┼─────────────────────┼────────┼────────────┼───────────┤
+│ 0       │ '768x1024' │ 'enter' │ 'button#mode-enter' │ 1      │ 'nav.tabs' │ 'blocked' │
+└─────────┴────────────┴─────────┴─────────────────────┴────────┴────────────┴───────────┘
 
-리포트: audit-report.json · 겹침 최대 320.5px² · 도달 실패 1건 · 오류 0건
+리포트: audit-report.json · 겹침 최대 320.5px² · 도달 실패 표본점 1개(요소 1개) · 오류 0건
 게이트 실패: 기준(겹침 0px²·도달 실패 0건)을 넘었습니다.
 ```
+
+읽을 때 주의할 점이 세 가지다.
+
+- **`(index)` 열** — `console.table`이 배열 순서대로 붙이는 열이다. 원고의 표를 손으로 옮겨 적을 때 이 열을 빼먹으면 실제 출력과 달라진다.
+- **`miss`와 `missed`** — 요약 표의 `miss`는 그 뷰포트×상태에서 실패한 **표본점 수**의 합이고, `[도달 실패]` 표의 `missed`는 그 요소 하나의 표본점 수다. **요소 수는 `[도달 실패]` 표의 행 수**다(위 예에서 요소 1개).
+- **표의 수** — 겹침 쌍이 없으면 `[가림 상위 10쌍]`이, 도달 실패가 없으면 `[도달 실패]`가 빠진다. 표가 하나뿐인 출력은 고장이 아니라 0건 화면이다.
 
 읽는 순서는 4-6과 같다. 큰 칸 → 상위 쌍의 이름 → 같은 요소가 도달 실패에 있는지 → 오류 수.
 
@@ -2191,7 +2236,7 @@ main().catch((e) => { console.error(e); process.exit(2); });
 | `elements: 0` | 페이지가 안 열렸거나 선택자가 안 맞음 | 브라우저에서 URL을 직접 열어 본다 |
 | 모든 칸이 0px² | 서버가 뜨기 전에 측정, 오류 페이지 | `page.goto` 응답 코드, 요소 수 |
 | `waitUntil: 'networkidle'`에서 멈춤 | 폴링·웹소켓이 계속 도는 앱 | `'domcontentloaded'` + 명시적 대기로 바꾼다 |
-| `HOOKS` 클릭이 실패 | 선택자가 없거나 다른 요소가 덮음 | `.catch()`를 잠시 지우고 오류를 본다 |
+| `HOOKS` 클릭이 30초씩 지연된 뒤 조용히 실패 | 선택자가 없거나 훅 버튼이 다른 레이어에 가려 재시도 | 클릭 타임아웃을 짧게(예: 2초) 두고, 실패를 리포트 `stateApplied: false`로 남긴다 |
 | 도달 실패가 전부 `ancestor` | 위임 구조 | 3-3의 규칙으로 사람이 판정 |
 | 실행마다 숫자가 다름 | 폰트·이미지 로딩, 애니메이션 | 6-3의 조건 대기로 바꾼다 |
 | `browserType.launch: Executable doesn't exist` | 브라우저 미설치 | `npx playwright install chromium` |
