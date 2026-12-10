@@ -1,0 +1,34 @@
+# 1205_PA_06/07/08 patch 적용 검증 — 기준: barobogi/korea-3d-map-site main 6ac3c606b900b63ed7be00e8959c2d41ceefe765
+# 실행: 2026-12-08 (팔자/비비 팀, 로컬 클린 트리)
+
+## 1) 순서대로: pa06 -> pa08 -> pa07
+$ git apply --check patch/pa06_design_tokens.patch
+  -> OK
+$ git apply patch/pa06_design_tokens.patch
+  -> 적용 완료
+$ git apply --check patch/pa08_panel_onboarding.patch
+  -> OK
+$ git apply patch/pa08_panel_onboarding.patch
+  -> 적용 완료
+$ git apply --check patch/pa07_marker_icons.patch
+  -> OK
+$ git apply patch/pa07_marker_icons.patch
+  -> 적용 완료
+
+## 2) 클린 트리에서 단독 검사
+$ git apply --check patch/pa06_design_tokens.patch
+  -> OK
+$ git apply --check patch/pa08_panel_onboarding.patch
+  -> OK
+$ git apply --check patch/pa07_marker_icons.patch
+  -> OK
+$ git apply --check patch/pa060708_combined.patch
+  -> OK
+
+## 3) 선택 patch(적용하지 않음) — 통합 적용 상태 위에서
+$ git apply --check patch/optional_station_regex.patch
+  -> OK
+
+## 4) 적용 결과 파일 수
+16
+1

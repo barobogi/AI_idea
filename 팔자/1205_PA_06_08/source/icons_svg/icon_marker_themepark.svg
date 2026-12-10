@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<defs>
+<linearGradient id="g_themepark" x1="0.34" y1="0.02" x2="0.66" y2="0.98">
+<stop offset="0" stop-color="#CF75AB"/>
+<stop offset="0.46" stop-color="#C14E93"/>
+<stop offset="1" stop-color="#9A3E76"/>
+</linearGradient>
+<linearGradient id="g_themepark_rim" x1="0" y1="0" x2="0.3" y2="1">
+<stop offset="0" stop-color="#FFFFFF" stop-opacity="0.55"/>
+<stop offset="0.55" stop-color="#FFFFFF" stop-opacity="0.12"/>
+<stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+</linearGradient>
+</defs>
+<path d="M64 123 C64 123 24 86 24 50 A40 40 0 1 1 104 50 C104 86 64 123 64 123 Z" fill="url(#g_themepark)"/>
+<path d="M64 11 C83 11 99 25 103 44 A40 40 0 0 0 26 47 C29 26 44 11 64 11 Z" fill="url(#g_themepark_rim)"/>
+<g fill="#FFFFFF"><circle cx="64" cy="44" r="23" fill="none" stroke="#FFFFFF" stroke-width="7.5"/><path d="M64 44 L83.92 55.5" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/><path d="M64 44 L64 67" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/><path d="M64 44 L44.08 55.5" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/><path d="M64 44 L44.08 32.5" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/><path d="M64 44 L64 21" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/><path d="M64 44 L83.92 32.5" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/><circle cx="87" cy="44" r="5"/><circle cx="75.5" cy="63.92" r="5"/><circle cx="52.5" cy="63.92" r="5"/><circle cx="41" cy="44" r="5"/><circle cx="52.5" cy="24.08" r="5"/><circle cx="75.5" cy="24.08" r="5"/><circle cx="64" cy="44" r="6"/><path d="M64 50 L51 79" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round"/><path d="M64 50 L77 79" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round"/><path d="M47 80 L81 80" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/></g>
+</svg>

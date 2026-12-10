@@ -1,0 +1,41 @@
+{
+ "기준": "barobogi/korea-3d-map-site main 6ac3c606b900b63ed7be00e8959c2d41ceefe765",
+ "방법": "로컬 정적 서버 + Chromium(Playwright, SwiftShader WebGL), 412×915 뷰포트, ?r=11110&sh=1, 8코어·8GB로 저사양 자동 전환 해제, CDP Page.captureScreenshot(fromSurface=false)",
+ "before": {
+  "region": "11110",
+  "buildings": 11407,
+  "tiles_resident": 29,
+  "failed_tiles": 0,
+  "ground_layers": 4097,
+  "sun_shadow": {"mode": "day", "off": false, "built": 0, "visible": 0},
+  "label_px": {"box": 30, "min": 26, "font": 36, "effFont": 20},
+  "onboarding": {"display": "flex", "has_card": false, "background": "rgb(238, 246, 252)"},
+  "region_cards": {"count": 256, "with_img": 256, "with_monogram_tile": 0},
+  "marker_textures": {"station": "icons/icon_marker_station.png", "park": "icons/icon_marker_park.png", "attraction": "icons/icon_marker_attraction.png", "heritage": "icons/icon_marker_heritage.png", "bridge": "icons/icon_marker_bridge.png", "broken": 0},
+  "console_errors": ["Failed to load resource: 404 index.json (기준 main에도 있는 기존 요청)"]
+ },
+ "pa06_only": {
+  "captures": ["pa06_m1a_first_run.png", "pa06_m1b_first_run_map.png", "pa06_m2_map_peek.png"],
+  "note": "PA_06만 적용한 상태(색·이름표 변화만 보이게). 온보딩·목록은 아직 기준 main 그대로다. 그림자 실측값은 after(통합)에서 built 18 / visible 6으로 확인했다."
+ },
+ "after": {
+  "region": "11110",
+  "buildings": 11407,
+  "tiles_resident": 29,
+  "failed_tiles": 0,
+  "ground_layers": 4097,
+  "sun_shadow": {"mode": "day", "off": false, "built": 18, "visible": 6},
+  "label_px": {"box": 30, "min": 26, "font": 36, "effFont": 20},
+  "onboarding": {"display": "flex", "has_card": true, "background": "rgba(0, 0, 0, 0)"},
+  "region_cards": {"count": 256, "with_img": 0, "with_monogram_tile": 256},
+  "marker_textures": {"station": "marker_v2/icon_marker_station.png", "park": "marker_v2/icon_marker_park.png", "attraction": "marker_v2/icon_marker_attraction.png", "heritage": "marker_v2/icon_marker_heritage.png", "bridge": "marker_v2/icon_marker_bridge.png", "broken": 0},
+  "console_errors": ["Failed to load resource: 404 index.json (기준 main에도 있는 기존 요청)"]
+ },
+ "h": {
+  "viewport": "1440×900",
+  "page": "b/11110/",
+  "before": "captures_h/before_h1_map.png",
+  "after_preview": "captures_h/after_h1_map.png",
+  "note": "H는 시안이다. b/11110/index.html 사본에만 값을 넣어 찍고 되돌렸다(배포 patch 아님)."
+ }
+}

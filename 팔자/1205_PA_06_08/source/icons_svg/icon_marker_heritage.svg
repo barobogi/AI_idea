@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<defs>
+<linearGradient id="g_heritage" x1="0.34" y1="0.02" x2="0.66" y2="0.98">
+<stop offset="0" stop-color="#99725D"/>
+<stop offset="0.46" stop-color="#7C4A2F"/>
+<stop offset="1" stop-color="#633B26"/>
+</linearGradient>
+<linearGradient id="g_heritage_rim" x1="0" y1="0" x2="0.3" y2="1">
+<stop offset="0" stop-color="#FFFFFF" stop-opacity="0.55"/>
+<stop offset="0.55" stop-color="#FFFFFF" stop-opacity="0.12"/>
+<stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+</linearGradient>
+</defs>
+<path d="M64 123 C64 123 24 86 24 50 A40 40 0 1 1 104 50 C104 86 64 123 64 123 Z" fill="url(#g_heritage)"/>
+<path d="M64 11 C83 11 99 25 103 44 A40 40 0 0 0 26 47 C29 26 44 11 64 11 Z" fill="url(#g_heritage_rim)"/>
+<g fill="#FFFFFF"><path d="M24 49 Q30 34 46 31 Q55 29 64 29 Q73 29 82 31 Q98 34 104 49 L95 53 Q86 42 74 41 Q69 40 64 40 Q59 40 54 41 Q42 42 33 53 Z"/><path d="M46 31 L82 31" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/><path fill-rule="evenodd" d="M40 58 H88 V75 H40 Z M55 65 H73 V75 H55 Z"/><rect x="34" y="75" width="60" height="5" rx="2"/></g>
+</svg>

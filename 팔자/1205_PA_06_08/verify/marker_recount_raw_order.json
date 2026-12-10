@@ -1,0 +1,28 @@
+{
+ "basis": "block.json 원래 순서(PM73.order 미적용) — 이전 제출의 analyzer(analyze_mapping.py)와 같은 기준",
+ "open_regions": 256,
+ "regions_read": 256,
+ "markers": 7385,
+ "per_kind": {
+  "palace": 3,
+  "temple": 26,
+  "museum": 102,
+  "library": 28,
+  "campus": 62,
+  "stadium": 24,
+  "themepark": 14,
+  "spa": 2,
+  "beach": 24,
+  "bridge": 24,
+  "market": 60,
+  "viewpoint": 1,
+  "park": 1172,
+  "station": 4741,
+  "heritage": 17,
+  "attraction": 1085
+ },
+ "transitions": {
+  "station->heritage": 3817
+ },
+ "transitions_total": 3817
+}

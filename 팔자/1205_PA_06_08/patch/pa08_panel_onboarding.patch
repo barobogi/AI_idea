@@ -1,0 +1,157 @@
+diff --git a/mobile/app.html b/mobile/app.html
+index c08c843..7d5fec7 100644
+--- a/mobile/app.html
++++ b/mobile/app.html
+@@ -38,13 +38,38 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
+ .item{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:14px;margin-bottom:8px;background:#fff;min-height:48px}
+ .item:active{background:#f0f9ff}
+ .no{min-width:28px;height:28px;border-radius:14px;background:#e0f2fe;color:var(--accent2);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+-.nm{font-size:14px;font-weight:700}.mt{font-size:12px;color:var(--sub);margin-top:2px}
+-.rg{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;margin-bottom:8px;background:#fff;min-height:74px;text-decoration:none;color:inherit}
+-.rg:active{background:#f0f9ff}
+-.rg-th{width:80px;height:54px;border-radius:8px;object-fit:cover;flex:0 0 80px;background:#e2e8f0;display:block}
++/* ── 1205_PA_08 하단 패널·지역 카드 ── */
++.it-tx{flex:1;min-width:0}
++.nm{font-size:14px;font-weight:700;line-height:1.32;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
++.mt{font-size:12px;color:var(--sub);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
++#sh-body{overscroll-behavior:contain}
++/* 필터 칩은 목록을 스크롤해도 위에 붙어 있게(분류를 바꾸려고 매번 위로 올리지 않도록) */
++.rg-flt{position:sticky;top:0;z-index:2;background:var(--panel);padding:4px 0 8px}
++/* 첫 실행 안내 카드가 떠 있는 동안 자동비행 바가 카드와 겹치지 않게 숨긴다 */
++body.ob-open #autotour-bar,body.ob-open #autotour-card{display:none!important}
++/* 키보드 사용자에게 현재 위치를 보여 준다 */
++button:focus-visible,a:focus-visible,[role=button]:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
++@media(prefers-reduced-motion:reduce){#sheet,#ob-card{transition:none}}
++.rg{display:flex;align-items:center;gap:12px;padding:10px;border:1px solid var(--line);border-radius:16px;margin-bottom:8px;background:#fff;min-height:78px;text-decoration:none;color:inherit;box-shadow:0 1px 2px rgba(23,34,47,.04)}
++.rg:active{background:#f6fafc}
++/* 지역 사진처럼 보이던 지형 일러스트를 쓰지 않고, regions.json의 실제 값(지형 구분·이름)만으로 만든 타일 */
++.rg-th{position:relative;width:84px;height:60px;border-radius:12px;flex:0 0 84px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#8fb4cf,#cfe0ea)}
++.rg .rg-th b{position:relative;z-index:1;font-size:26px;font-weight:900;line-height:1;color:#fff;text-shadow:0 1px 3px rgba(23,34,47,.32);letter-spacing:-1px}
++.rg-th:after{content:"";position:absolute;inset:0;border-radius:12px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.13) 0 1px,transparent 1px 14px),repeating-linear-gradient(0deg,rgba(255,255,255,.13) 0 1px,transparent 1px 14px);pointer-events:none}
++.rg-th[data-terrain=city]{background:linear-gradient(135deg,#7fa9c9,#c3d9e8)}
++.rg-th[data-terrain=river]{background:linear-gradient(135deg,#5e9fc0,#a8cfe3)}
++.rg-th[data-terrain=mountain]{background:linear-gradient(135deg,#6e9b72,#a9c79a)}
++.rg-th[data-terrain=forest]{background:linear-gradient(135deg,#5c8f62,#9cc08a)}
++.rg-th[data-terrain=sea],.rg-th[data-terrain=coast]{background:linear-gradient(135deg,#3e8fa8,#8fc6d6)}
++.rg-th[data-terrain=island]{background:linear-gradient(135deg,#4e93a6,#9bcbd6)}
++.rg-th[data-terrain=plain],.rg-th[data-terrain=farmland]{background:linear-gradient(135deg,#8fa86a,#c6d6a2)}
++.rg-th[data-terrain=port],.rg-th[data-terrain=industrial]{background:linear-gradient(135deg,#6c7f8c,#aebec8)}
++.rg-th[data-terrain=newtown],.rg-th[data-terrain=basin]{background:linear-gradient(135deg,#8d9dbb,#c9d3e4)}
+ .rg-info{flex:1;min-width:0}
+-.rg b{font-size:15px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tag{font-size:12px;padding:4px 9px;border-radius:10px;font-weight:700;white-space:nowrap;flex-shrink:0}
+-.tag.open{background:#dcfce7;color:#166534}.tag.soon{background:#f1f5f9;color:#64748b}
++.rg .rg-info b{font-size:15px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
++.rg-meta{display:block;font-size:12px;color:var(--sub);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
++.tag{font-size:12px;padding:5px 9px;border-radius:10px;font-weight:800;white-space:nowrap;flex-shrink:0}
++.tag.open{background:#e7f6ec;color:#146c43}.tag.soon{background:#f1f5f9;color:#64748b}
+ .rg-flt{display:flex;gap:6px;margin:0 0 8px}
+ .rg-flt button{border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:16px;padding:0 14px;font-size:12px;font-weight:700;min-height:44px}
+ .rg-flt button.on{background:var(--accent2);border-color:var(--accent2);color:#fff}
+@@ -89,11 +114,23 @@ html body.sheet-full #autotour-bar,html body.sheet-full #autotour-card{display:n
+ .item-empty b{display:block;color:var(--ink);font-size:13.5px;margin-bottom:2px}
+ .emptyAct{display:flex;gap:8px;margin-top:10px}
+ .emptyAct button{flex:1;border:1px solid #7dd3fc;background:#f0f9ff;color:var(--accent2);border-radius:18px;min-height:44px;font-weight:800;font-size:13px;font-family:inherit}
+-#ob{position:fixed;inset:0;z-index:90;background:#eef6fc;display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px 24px;text-align:center}
+-#ob img{width:min(62vw,260px);height:auto;border-radius:20px}#ob h2{margin:16px 0 4px;font-size:19px}#ob p{margin:0 0 14px;font-size:14px;color:#475569;line-height:1.5}
++/* ── 1205_PA_08 첫 실행 안내: 화면을 덮지 않는 하단 코치 카드(지도는 위로 보이고 그대로 조작 가능) ── */
++#ob{position:fixed;inset:0;z-index:90;display:none;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 12px calc(72px + env(safe-area-inset-bottom,0px));background:transparent;pointer-events:none}
++#ob:before{content:"";position:fixed;inset:0;background:rgba(23,34,47,.12);pointer-events:none}
++#ob-card{position:relative;width:100%;max-width:460px;background:rgba(255,255,255,.98);border:1px solid var(--line);border-radius:20px;box-shadow:0 14px 34px rgba(23,34,47,.22);padding:14px;pointer-events:auto;display:grid;grid-template-columns:76px 1fr;gap:4px 12px;text-align:left;animation:obUp .22s ease-out}
++@keyframes obUp{from{transform:translateY(12px);opacity:.4}to{transform:none;opacity:1}}
++#ob img{width:76px;height:76px;border-radius:14px;object-fit:cover;grid-row:1/3;background:#e2e8f0}
++#ob h2{margin:0 0 2px;font-size:16px;line-height:1.3}
++#ob p{margin:0;font-size:13px;color:#475569;line-height:1.45}
+ #ob .dots{display:flex;gap:6px;margin:6px 0 16px}#ob .dots i{width:8px;height:8px;border-radius:4px;background:#cbd5e1}#ob .dots i.on{background:var(--accent2);width:22px}
+-#ob button{min-height:48px;min-width:160px;border:0;border-radius:24px;background:var(--accent2);color:#fff;font-size:16px;font-weight:800}
+-#ob .skip{background:#fff;border:1.5px solid #94a3b8;color:#334155;font-size:15px;min-height:46px;margin-top:10px}
++#ob .dots{display:flex;gap:6px;margin:7px 0 0;grid-column:2}
++#ob .dots i{width:6px;height:6px;border-radius:3px;background:#cbd5e1}#ob .dots i.on{background:var(--accent2);width:18px}
++#ob-act{grid-column:1/3;display:flex;gap:8px;margin-top:10px}
++#ob button{flex:1;min-height:46px;border:0;border-radius:23px;background:var(--accent2);color:#fff;font-size:15px;font-weight:800}
++#ob .skip{background:#fff;border:1.5px solid #94a3b8;color:#334155;flex:0 0 38%}
++#ob :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
++#ob #obn:focus-visible{outline:3px solid #ffffff !important;outline-offset:-3px !important;border-radius:23px}
++#ob-card:focus{outline:none}
+ #splash{position:fixed;inset:0;z-index:95;background:#eef6fc url('ui/splash_1080x1920.webp') center/cover no-repeat;display:none;transition:opacity .25s ease}
+ </style>
+ <link rel="stylesheet" href="../vendor/a11y.css?v=1">
+@@ -126,7 +163,7 @@ html body.sheet-full #autotour-bar,html body.sheet-full #autotour-card{display:n
+ <div id="tabs" role="tablist" aria-label="화면 전환"><button data-t="map" class="on"><img class="ic" src="icons/icon_map.png" alt="">지도</button><button data-t="list"><img class="ic" src="icons/icon_list.png" alt="">명소</button><button data-t="region"><img class="ic" src="icons/icon_attractions.png" alt="">지역</button><button data-t="info"><img class="ic" src="icons/icon_my_info.png" alt="">정보</button></div>
+ <div id="ld" role="status" aria-live="polite"><div class="ldc"><div class="ldic" id="ldic">🧭</div><h3 id="ldh">3D 지도를 준비하고 있어요</h3><p id="ldp">지역 정보를 확인하는 중</p><div class="ldbar" id="ldbar"><i id="ldbi"></i></div><div class="ldpct" id="ldpct">0%</div><div class="ldhint" id="ldhint"></div><div class="ldact" id="ldact"></div></div></div>
+ <div id="splash" aria-hidden="true"></div>
+-<div id="ob" role="dialog" aria-modal="true" aria-labelledby="obh" aria-describedby="obp"><img id="obi" src="ui/ob_1.jpg" alt=""><h2 id="obh"></h2><p id="obp"></p><div class="dots"><i></i><i></i><i></i></div><button id="obn">다음</button><button class="skip" id="obs">건너뛰기</button></div>
++<div id="ob" role="dialog" aria-modal="false" aria-labelledby="obh" aria-describedby="obp"><div id="ob-card" aria-live="polite"><img id="obi" src="ui/ob_1.jpg" alt=""><div><h2 id="obh"></h2><p id="obp"></p><div class="dots" aria-hidden="true"><i></i><i></i><i></i></div></div><div id="ob-act"><button id="obn" type="button">다음</button><button class="skip" id="obs" type="button">건너뛰기</button></div></div></div>
+ <script src="../vendor/lowpower.js?v=2"></script>
+ <script src="../vendor/nightlights.js?v=1"></script>
+ <script src="../vendor/roadfx.js?v=2"></script>
+@@ -1428,7 +1465,10 @@ function fly(l){hideBld();var p=xz(l.c[0],l.c[1]);var zk=window.lmZoom?lmZoom(l.
+   goal={t:new THREE.Vector3(p[0],TY(p[0],p[1])+20*zk*zk,p[1]),d:360*zk};pitch=zk>1.5?0.42:0.56;
+   if(tgt.distanceTo(goal.t)>1500){tgt.copy(goal.t);dist=700;}LBL_KEY='';
+   setTab('map');$('sh-title').textContent=l.name;$('sh-sub').textContent=(l.cat?l.cat+' · ':'')+l.addr;sheet('peek');}
+-function sheet(s){$('sheet').setAttribute('data-s',s);$('sh-hint').textContent=s==='peek'?'▲ 올려서 보기':'▼ 내려서 닫기';
++function sheet(s){var e=$('sheet');e.setAttribute('data-s',s);
++  var h=$('sh-head');if(h)h.setAttribute('aria-expanded',s!=='peek'?'true':'false');
++  document.body.classList.toggle('sheet-open',s!=='peek');
++  $('sh-hint').textContent=s==='peek'?'▲ 올려서 보기':'▼ 내려서 닫기';
+   /* 1207_PM_01: 시트 높이에 하단 비행 바·투어 카드 위치를 맞춘다(전체 상태에서는 숨김) */
+   document.body.classList.toggle('sheet-half',s==='half');document.body.classList.toggle('sheet-full',s==='full');
+   /* 1207_PM_02: 시트를 열고 닫으면 그 높이만큼 이름표 배치 영역이 줄어든다(uiSig 변화).
+@@ -1437,11 +1477,15 @@ function sheet(s){$('sheet').setAttribute('data-s',s);$('sh-hint').textContent=s
+   if(typeof requestAnimationFrame==='function')requestAnimationFrame(function(){declutter();});
+   setTimeout(function(){LBL_KEY='';if(typeof declutter==='function')declutter();},320);}
+ function renderList(f){var q=(f||'').trim().toLowerCase(),L=LM.filter(function(l){return !q||(l.name+l.cat+l.addr).toLowerCase().indexOf(q)>=0;});
+-  $('sh-title').textContent=(REG?REG.name:'')+' 명소';$('sh-sub').textContent=L.length+'곳';
++  $('sh-title').textContent=(REG?REG.name:'')+' 명소';
++  /* 1205_PA_08: 접힌 패널에서도 무엇이 많은 동네인지 보이게 상위 분류 2개를 요약 */
++  var _c={};L.forEach(function(l){var k=String(l.cat||'').split('/')[0];if(k)_c[k]=(_c[k]||0)+1;});
++  var _top=Object.keys(_c).sort(function(a,b){return _c[b]-_c[a];}).slice(0,2).map(function(k){return k+' '+_c[k];}).join(' · ');
++  $('sh-sub').textContent=L.length+'곳'+(_top?' · '+_top:'');
+   var qq=(f||'').trim(),total=window.__lmTotal||0;
+   var emsg=qq?('‘'+esc(qq)+'’에 맞는 명소가 없어요.'):(REG&&REG.status!=='open'?'이 지역의 명소 목록이 아직 없어요.':'이 지역의 명소 목록을 준비하고 있어요.');
+   var eact=qq?'<button type="button" data-a="clear">검색 지우기</button>':'<button type="button" data-a="region">다른 지역 선택</button>';
+-  $('sh-body').innerHTML=L.length?L.map(function(l,i){return '<div class="item" role="button" tabindex="0" data-n="'+l.no+'"><span class="no">'+esc(i+1)+'</span><div><div class="nm">'+esc(l.name)+'</div><div class="mt">'+esc(l.cat)+(l.addr?' · '+esc(l.addr):'')+'</div></div></div>';}).join(''):'<div class="item-empty"><b>'+emsg+'</b>'+(qq?'다른 말로 찾거나 검색어를 지워 보세요.':'명소는 다른 지역에서도 둘러볼 수 있어요.')+'<div class="emptyAct">'+eact+'</div></div>';
++  $('sh-body').innerHTML=L.length?L.map(function(l,i){return '<div class="item" role="button" tabindex="0" data-n="'+l.no+'"><span class="no">'+esc(i+1)+'</span><div class="it-tx"><div class="nm">'+esc(l.name)+'</div><div class="mt">'+esc(l.cat)+(l.addr?' · '+esc(l.addr):'')+'</div></div></div>';}).join(''):'<div class="item-empty"><b>'+emsg+'</b>'+(qq?'다른 말로 찾거나 검색어를 지워 보세요.':'명소는 다른 지역에서도 둘러볼 수 있어요.')+'<div class="emptyAct">'+eact+'</div></div>';
+   Array.prototype.forEach.call($('sh-body').querySelectorAll('.item'),function(e){e.onclick=function(){var l=LM.filter(function(x){return String(x.no)===e.getAttribute('data-n');})[0];if(l)fly(l);};});
+   Array.prototype.forEach.call($('sh-body').querySelectorAll('.item-empty button'),function(b){b.onclick=function(){var a=b.getAttribute('data-a');if(a==='clear'){$('q').value='';renderList('');}else{setTab('region');}};});}
+ function renderRegions(f){
+@@ -1451,15 +1495,17 @@ function renderRegions(f){
+     return !q||(r.name+r.province+r.code).toLowerCase().indexOf(q)>=0;
+   });
+   $('sh-title').textContent='지역 선택';
+-  $('sh-sub').textContent='전국 '+REGIONS.length+'곳 · 3D 지원 '+openCnt+'곳'+(q||REG_FLT!=='all'?' ('+list.length+'곳 표시)':'');
++  $('sh-sub').textContent=(openCnt===REGIONS.length?'전국 '+REGIONS.length+'곳 모두 3D':'전국 '+REGIONS.length+'곳 · 3D 지원 '+openCnt+'곳')+(q||REG_FLT!=='all'?' ('+list.length+'곳 표시)':'');
+   var flt=openCnt===REGIONS.length?'':'<div class="rg-flt"><button type="button" data-f="all" class="'+(REG_FLT==='all'?'on':'')+'">전체 ('+REGIONS.length+')</button><button type="button" data-f="open" class="'+(REG_FLT==='open'?'on':'')+'">3D 지원 ('+openCnt+')</button></div>';
+   if(REG_IO){REG_IO.disconnect();REG_IO=null;}
+   var cards=list.length?list.map(function(r){
+-    var tr=inferTerrain(r),src='ui/region/region_'+tr+'.png';
++    /* 1205_PA_08: 지역 사진처럼 보이던 지형 일러스트 대신, regions.json의 실제 값(지형·건물 수)만으로
++       만든 카드 타일을 쓴다. 실제 데이터가 없는 풍경·건물을 그리지 않는다. */
++    var tr=inferTerrain(r),mono=String(r.name||'?').slice(0,1);
+     var sub=esc(r.province||'')+(r.buildings?' · 건물 '+Number(r.buildings).toLocaleString()+'동':'');
+-    return '<a class="rg" href="?r='+esc(r.code)+'" data-code="'+esc(r.code)+'" data-terrain="'+esc(tr)+'">'
+-      +'<img class="rg-th" width="80" height="54" loading="lazy" decoding="async" data-src="'+esc(src)+'" src="'+LAZY_BLANK+'" alt="'+esc(r.name)+'">'
+-      +'<span class="rg-info"><b>'+esc(r.name)+'</b><div class="mt">'+sub+'</div></span>'
++    return '<a class="rg" href="?r='+esc(r.code)+'" data-code="'+esc(r.code)+'" data-terrain="'+esc(tr)+'" aria-label="'+esc(r.name)+' '+(r.status==='open'?'3D 지도 열기':'준비 중')+'">'
++      +'<span class="rg-th" data-terrain="'+esc(tr)+'" aria-hidden="true"><b>'+esc(mono)+'</b></span>'
++      +'<span class="rg-info"><b>'+esc(r.name)+'</b><span class="rg-meta">'+sub+'</span></span>'
+       +'<span class="tag '+(r.status==='open'?'open':'soon')+'">'+(r.status==='open'?'3D 지원':'준비 중')+'</span></a>';
+   }).join(''):'<div class="item-empty"><b>조건에 맞는 지역이 없어요.</b>전체 지역에서 다시 찾아보세요.<div class="emptyAct"><button type="button" data-a="reset">전체 지역 보기</button></div></div>';
+   $('sh-body').innerHTML=flt+cards;
+@@ -1651,10 +1697,14 @@ if(window.LowPower)LowPower.init({variant:'mobile',apply:applyLowPower});
+ function showLd(k,t){ldShow();if(t)ldSet(3,t);}
+ function hideLd(){ldHide();}
+ (function(){var K='hm_ob_v1',seen=false;try{seen=localStorage.getItem(K)==='1';}catch(e){}if(seen)return;
++  /* 1205_PA_08: 지도를 덮던 전체 화면 안내를 지도 위 하단 코치 카드로 바꾼다.
++     저장 키(hm_ob_v1)와 3단계 내용은 그대로라 이미 본 사용자에게는 다시 나오지 않는다. */
+   var S=[['ob_1.jpg','건물이 3D로 서 있어요','내 동네를 입체 지도로 둘러보세요'],['ob_2.jpg','두 손가락으로 돌려 보세요','돌리고 확대하며 구석구석 살펴봐요'],['ob_3.jpg','명소를 눌러 이동해요','목록에서 명소를 고르면 바로 날아가요']],i=0,o=$('ob');
+-  function draw(){$('obi').src='ui/'+S[i][0];$('obh').textContent=S[i][1];$('obp').textContent=S[i][2];Array.prototype.forEach.call(o.querySelectorAll('.dots i'),function(d,k){d.className=k===i?'on':'';});$('obn').textContent=i===2?'시작하기':'다음';}
+-  function done(){o.style.display='none';try{localStorage.setItem(K,'1');}catch(e){}}
+-  $('obn').onclick=function(){if(i<2){i++;draw();}else done();};$('obs').onclick=done;o.style.display='flex';draw();})();
++  function draw(){$('obi').src='ui/'+S[i][0];$('obh').textContent=S[i][1];$('obp').textContent=S[i][2];Array.prototype.forEach.call(o.querySelectorAll('.dots i'),function(d,k){d.className=k===i?'on':'';});$('obn').textContent=i===2?'지도 보기':'다음';$('obn').setAttribute('aria-label',(i===2?'안내를 닫고 지도 보기':'다음 안내'));}
++  function done(){o.style.display='none';document.body.classList.remove('ob-open');try{localStorage.setItem(K,'1');}catch(e){}}
++  $('obn').onclick=function(){if(i<2){i++;draw();}else done();};$('obs').onclick=done;
++  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&o.style.display!=='none')done();});
++  o.style.display='flex';document.body.classList.add('ob-open');draw();})();
+ (function(){var sp=$('splash'),K='hm_sp_v1',seen=false;try{seen=sessionStorage.getItem(K)==='1';}catch(e){}if(!sp||seen)return;try{sessionStorage.setItem(K,'1');}catch(e){}sp.style.display='block';var t0=performance.now();function hide(){sp.style.opacity='0';setTimeout(function(){sp.style.display='none';},260);}var maxT=setTimeout(hide,1500);window.__hideSplash=function(){clearTimeout(maxT);var el=performance.now()-t0;if(el>=600)hide();else setTimeout(hide,600-el);};})();
+ main();
+ </script>

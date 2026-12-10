@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<defs>
+<linearGradient id="g_palace" x1="0.34" y1="0.02" x2="0.66" y2="0.98">
+<stop offset="0" stop-color="#7376BB"/>
+<stop offset="0.46" stop-color="#4B4FA8"/>
+<stop offset="1" stop-color="#3C3F86"/>
+</linearGradient>
+<linearGradient id="g_palace_rim" x1="0" y1="0" x2="0.3" y2="1">
+<stop offset="0" stop-color="#FFFFFF" stop-opacity="0.55"/>
+<stop offset="0.55" stop-color="#FFFFFF" stop-opacity="0.12"/>
+<stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+</linearGradient>
+</defs>
+<path d="M64 123 C64 123 24 86 24 50 A40 40 0 1 1 104 50 C104 86 64 123 64 123 Z" fill="url(#g_palace)"/>
+<path d="M64 11 C83 11 99 25 103 44 A40 40 0 0 0 26 47 C29 26 44 11 64 11 Z" fill="url(#g_palace_rim)"/>
+<g fill="#FFFFFF"><path d="M38 33 Q50 25 64 25 Q78 25 90 33 L86 39 Q75 34 64 34 Q53 34 42 39 Z"/><path d="M24 49 C28 42 40 37 64 37 C88 37 100 42 104 49 L96 55 C88 47 77 45 64 45 C51 45 40 47 32 55 Z"/><rect x="40" y="57" width="8" height="15" rx="2"/><rect x="60" y="57" width="8" height="15" rx="2"/><rect x="80" y="57" width="8" height="15" rx="2"/><rect x="33" y="73" width="62" height="6" rx="2.5"/></g>
+</svg>
