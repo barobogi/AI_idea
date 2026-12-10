@@ -1,0 +1,4137 @@
+{
+ "task": "1210_PO_04",
+ "title": "종로구 횡단보도 OSM 목록 (좌표·방향·id)",
+ "data": "Geofabrik south-korea pbf 12/8 스냅샷 293,769,761B (PO_04·PO_05에서 사용한 동일 파일, /workspace/sk.osm.pbf)",
+ "extracted_at_kst": "2026-12-11 03:20~03:40 KST",
+ "method": "종로구 행정경계 relation (OSM relation 2419946, admin_level=6, outer 웨이 108개) 링 조립(DFS 폐곡 713노드, 면적 약 21km² — 실제 23.9km²와 근접) 후 링 내부 판정(ray casting). 수집: 노드형 highway=crossing, 웨이형 highway∈(footway,path,pedestrian,steps,cycleway,service,road,track,living_street) + footway=crossing/zebra_crossing 또는 crossing=* 태그.",
+ "direction_note": "방향: 웨이형은 첫→끝 노드 방위각(도, 정북=0)과 8방위(N/NE/...). 노드형은 방향 정의 불가('-') — 도로 위 횡단 지점 점 표기.",
+ "counts": {
+  "node_type": 231,
+  "way_type": 68,
+  "total": 299
+ },
+ "node_crossing_tags": {
+  "traffic_signals": 74,
+  "uncontrolled": 48,
+  "marked": 23,
+  "unmarked": 4,
+  "태그없음": 82
+ },
+ "way_tags": {
+  "footway=crossing": 65,
+  "기타 footway/crossing 조합": 3,
+  "crossing 태그": {
+   "marked": 25,
+   "traffic_signals": 12,
+   "uncontrolled": 9,
+   "unmarked": 5,
+   "태그없음": 17
+  }
+ },
+ "duplication_note": "웨이형과 노드형은 OSM 표기 방식이 달라 같은 횡단보도가 양쪽에 모두 있을 수 있음(중복 가능)(?) — 시범 반영 시 이중 제외 필요하면 만복 판단 요청.",
+ "limits": [
+  "행정경계 링은 DFS 폐곡 1개 기준, 내부 hole·별도 enclave 링은 미포함(?)",
+  "웨이형 방향은 기하 방위각일 뿐 통행 방향 아님",
+  "노드형 방향 미정의",
+  "중복(웨이+노드) 병합 안 함"
+ ],
+ "nodes": [
+  {
+   "id": 436837775,
+   "lat": 37.5877047,
+   "lon": 127.0039854,
+   "crossing": "marked",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": "yes"
+  },
+  {
+   "id": 436849197,
+   "lat": 37.5774989,
+   "lon": 126.9893112,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": "no",
+   "tactile": "yes"
+  },
+  {
+   "id": 436852188,
+   "lat": 37.5781478,
+   "lon": 126.9795613,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": "yes"
+  },
+  {
+   "id": 436852205,
+   "lat": 37.5866737,
+   "lon": 126.9816973,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 436875872,
+   "lat": 37.5833385,
+   "lon": 126.9795966,
+   "crossing": "marked",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 921242809,
+   "lat": 37.5779197,
+   "lon": 126.9615839,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 2597444284,
+   "lat": 37.5701337,
+   "lon": 126.9768999,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": "yes"
+  },
+  {
+   "id": 3085479931,
+   "lat": 37.5787649,
+   "lon": 126.9714339,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 3085479932,
+   "lat": 37.5789521,
+   "lon": 126.9713729,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 3085482177,
+   "lat": 37.5778855,
+   "lon": 126.9718072,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 3240687008,
+   "lat": 37.5795934,
+   "lon": 126.9712291,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 3240687018,
+   "lat": 37.5825269,
+   "lon": 126.9704057,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 3274291454,
+   "lat": 37.5716862,
+   "lon": 127.0109794,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": "yes"
+  },
+  {
+   "id": 3274291965,
+   "lat": 37.5717886,
+   "lon": 127.0109659,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 3274370948,
+   "lat": 37.5773172,
+   "lon": 126.9868294,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": "no",
+   "tactile": "yes"
+  },
+  {
+   "id": 3841809548,
+   "lat": 37.5750294,
+   "lon": 126.9763613,
+   "crossing": "marked",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": "yes"
+  },
+  {
+   "id": 4019544846,
+   "lat": 37.5859439,
+   "lon": 127.0012466,
+   "crossing": "marked",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 4019544847,
+   "lat": 37.5859154,
+   "lon": 127.0014245,
+   "crossing": "marked",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": "yes"
+  },
+  {
+   "id": 4019544849,
+   "lat": 37.5858321,
+   "lon": 127.0015849,
+   "crossing": "marked",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": "yes"
+  },
+  {
+   "id": 4435291473,
+   "lat": 37.5760871,
+   "lon": 126.9796963,
+   "crossing": "marked",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 4439016773,
+   "lat": 37.5760298,
+   "lon": 126.974242,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": "no",
+   "tactile": "yes"
+  },
+  {
+   "id": 4439079890,
+   "lat": 37.5764019,
+   "lon": 126.9794829,
+   "crossing": "marked",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": "yes"
+  },
+  {
+   "id": 4439079891,
+   "lat": 37.5764003,
+   "lon": 126.9795808,
+   "crossing": "marked",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": "yes"
+  },
+  {
+   "id": 4450148422,
+   "lat": 37.5740139,
+   "lon": 126.9654832,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 4593146077,
+   "lat": 37.5909753,
+   "lon": 126.9665563,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 4593168388,
+   "lat": 37.5896608,
+   "lon": 126.9638627,
+   "crossing": "uncontrolled",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 5049929454,
+   "lat": 37.5790633,
+   "lon": 126.9851722,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 5144289031,
+   "lat": 37.5878714,
+   "lon": 126.9981504,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 5172891753,
+   "lat": 37.5756747,
+   "lon": 127.0229062,
+   "crossing": "marked",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": "yes"
+  },
+  {
+   "id": 5172891758,
+   "lat": 37.5755708,
+   "lon": 127.0230353,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": "yes"
+  },
+  {
+   "id": 5172891759,
+   "lat": 37.5754394,
+   "lon": 127.0230458,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": "yes"
+  },
+  {
+   "id": 5172891760,
+   "lat": 37.5752118,
+   "lon": 127.0230306,
+   "crossing": "marked",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": "yes"
+  },
+  {
+   "id": 5194567141,
+   "lat": 37.5770296,
+   "lon": 126.9860838,
+   "crossing": "marked",
+   "crossing_ref": null,
+   "island": "no",
+   "tactile": "yes"
+  },
+  {
+   "id": 5323166911,
+   "lat": 37.5799528,
+   "lon": 126.9798871,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": "yes"
+  },
+  {
+   "id": 5502673613,
+   "lat": 37.5700184,
+   "lon": 127.0160898,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 5768159888,
+   "lat": 37.5890749,
+   "lon": 126.9648225,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 5772577096,
+   "lat": 37.5767356,
+   "lon": 126.9707571,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 5778529302,
+   "lat": 37.5781536,
+   "lon": 126.9794779,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": "yes"
+  },
+  {
+   "id": 5871218815,
+   "lat": 37.569246,
+   "lon": 126.9704754,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 5871218824,
+   "lat": 37.5693101,
+   "lon": 126.970408,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 5871218826,
+   "lat": 37.5692121,
+   "lon": 126.970511,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 5871218827,
+   "lat": 37.5691543,
+   "lon": 126.9705717,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 5871218828,
+   "lat": 37.5692696,
+   "lon": 126.9704505,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 5871218830,
+   "lat": 37.5691954,
+   "lon": 126.9705285,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 5973684157,
+   "lat": 37.5875808,
+   "lon": 127.0040494,
+   "crossing": "marked",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": "yes"
+  },
+  {
+   "id": 5973684168,
+   "lat": 37.5851349,
+   "lon": 127.001398,
+   "crossing": "marked",
+   "crossing_ref": null,
+   "island": "no",
+   "tactile": "yes"
+  },
+  {
+   "id": 5973684186,
+   "lat": 37.5852235,
+   "lon": 127.0008568,
+   "crossing": "marked",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 5973684189,
+   "lat": 37.5858796,
+   "lon": 127.0009143,
+   "crossing": "marked",
+   "crossing_ref": null,
+   "island": "no",
+   "tactile": "yes"
+  },
+  {
+   "id": 7049491347,
+   "lat": 37.5922166,
+   "lon": 126.9674378,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 7049491350,
+   "lat": 37.5758776,
+   "lon": 126.9724016,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": "yes"
+  },
+  {
+   "id": 7049491351,
+   "lat": 37.5760254,
+   "lon": 126.9724117,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 7062497747,
+   "lat": 37.5858728,
+   "lon": 127.0015063,
+   "crossing": "marked",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 7062515348,
+   "lat": 37.5790333,
+   "lon": 126.9965956,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": "yes",
+   "tactile": "yes"
+  },
+  {
+   "id": 7062515349,
+   "lat": 37.5790436,
+   "lon": 126.9967801,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": "yes",
+   "tactile": "yes"
+  },
+  {
+   "id": 7068765136,
+   "lat": 37.5755064,
+   "lon": 127.0230408,
+   "crossing": "marked",
+   "crossing_ref": null,
+   "island": "no",
+   "tactile": "yes"
+  },
+  {
+   "id": 7068765145,
+   "lat": 37.5754664,
+   "lon": 127.0230426,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": "no",
+   "tactile": "yes"
+  },
+  {
+   "id": 7068953107,
+   "lat": 37.5681011,
+   "lon": 126.9688317,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 7204082166,
+   "lat": 37.5735971,
+   "lon": 126.9639938,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 7206456760,
+   "lat": 37.5683607,
+   "lon": 126.9689553,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 7403897198,
+   "lat": 37.5921823,
+   "lon": 126.9673283,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 7863643216,
+   "lat": 37.5837171,
+   "lon": 126.967379,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 7863643217,
+   "lat": 37.5825101,
+   "lon": 126.9677153,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 7863643218,
+   "lat": 37.584116,
+   "lon": 126.9680904,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 7863643220,
+   "lat": 37.5840681,
+   "lon": 126.9685036,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 7863643221,
+   "lat": 37.5813556,
+   "lon": 126.9685248,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 7863643222,
+   "lat": 37.5812115,
+   "lon": 126.9685643,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 7863643223,
+   "lat": 37.5808685,
+   "lon": 126.9686263,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 7863643224,
+   "lat": 37.5807107,
+   "lon": 126.9686573,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 7863643225,
+   "lat": 37.5805124,
+   "lon": 126.9686915,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 7863643226,
+   "lat": 37.5794053,
+   "lon": 126.9688481,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 7863643227,
+   "lat": 37.5839948,
+   "lon": 126.96889,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 7863643228,
+   "lat": 37.5789948,
+   "lon": 126.968925,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 7863643229,
+   "lat": 37.5839393,
+   "lon": 126.9691833,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 7863643230,
+   "lat": 37.5784435,
+   "lon": 126.9692186,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 7863643231,
+   "lat": 37.5770527,
+   "lon": 126.9693341,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 7863643232,
+   "lat": 37.5781162,
+   "lon": 126.9694409,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 7863643233,
+   "lat": 37.5777505,
+   "lon": 126.96946,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 7863643234,
+   "lat": 37.5838882,
+   "lon": 126.9695144,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 7863643235,
+   "lat": 37.5838562,
+   "lon": 126.9697437,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 7863643236,
+   "lat": 37.5762276,
+   "lon": 126.9698798,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 7863643237,
+   "lat": 37.5831599,
+   "lon": 126.9701076,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 7863643238,
+   "lat": 37.583295,
+   "lon": 126.9701408,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 7863643239,
+   "lat": 37.5828847,
+   "lon": 126.9701464,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 7863643240,
+   "lat": 37.5762061,
+   "lon": 126.9704002,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 7863643241,
+   "lat": 37.58145,
+   "lon": 126.9707252,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 7863643242,
+   "lat": 37.5811258,
+   "lon": 126.9708186,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 7863643243,
+   "lat": 37.5808123,
+   "lon": 126.9709095,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 7863643244,
+   "lat": 37.5800578,
+   "lon": 126.9711791,
+   "crossing": "marked",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": "yes"
+  },
+  {
+   "id": 7863643245,
+   "lat": 37.5794612,
+   "lon": 126.9712447,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 7863643246,
+   "lat": 37.579157,
+   "lon": 126.9713032,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": "yes"
+  },
+  {
+   "id": 7863643247,
+   "lat": 37.5781403,
+   "lon": 126.9716193,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 7863643249,
+   "lat": 37.5762019,
+   "lon": 126.9719477,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 7863643250,
+   "lat": 37.5775209,
+   "lon": 126.9720083,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 7863643252,
+   "lat": 37.5765736,
+   "lon": 126.9723521,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": "no",
+   "tactile": "yes"
+  },
+  {
+   "id": 8482825420,
+   "lat": 37.5720879,
+   "lon": 127.0233611,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 8482825422,
+   "lat": 37.572007,
+   "lon": 127.0232128,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 8482825424,
+   "lat": 37.5721546,
+   "lon": 127.0231513,
+   "crossing": "uncontrolled",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 8482825441,
+   "lat": 37.5712636,
+   "lon": 127.0189294,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 8482825443,
+   "lat": 37.5712601,
+   "lon": 127.0188291,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 8482825445,
+   "lat": 37.5711642,
+   "lon": 127.0187457,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 8509740972,
+   "lat": 37.5728662,
+   "lon": 127.0233321,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 9680103619,
+   "lat": 37.5702796,
+   "lon": 126.9769011,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": "incorrect"
+  },
+  {
+   "id": 9937135031,
+   "lat": 37.5741597,
+   "lon": 126.9755777,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 10119166212,
+   "lat": 37.6004149,
+   "lon": 126.9757345,
+   "crossing": "marked",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 10588603629,
+   "lat": 37.575775,
+   "lon": 126.9830561,
+   "crossing": "uncontrolled",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 10651053400,
+   "lat": 37.5743465,
+   "lon": 126.9664953,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 10678236529,
+   "lat": 37.5794583,
+   "lon": 126.971515,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": "no",
+   "tactile": "yes"
+  },
+  {
+   "id": 10678236536,
+   "lat": 37.5814788,
+   "lon": 126.97101,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": "no",
+   "tactile": "yes"
+  },
+  {
+   "id": 10678236571,
+   "lat": 37.5837095,
+   "lon": 126.9716165,
+   "crossing": "uncontrolled",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 10689688054,
+   "lat": 37.5761968,
+   "lon": 126.9723698,
+   "crossing": "uncontrolled",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 10696279981,
+   "lat": 37.5799631,
+   "lon": 126.9798339,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": "yes"
+  },
+  {
+   "id": 10974501448,
+   "lat": 37.566625,
+   "lon": 126.9671753,
+   "crossing": "uncontrolled",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 10974501472,
+   "lat": 37.5660668,
+   "lon": 126.9667735,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": "yes"
+  },
+  {
+   "id": 11197972367,
+   "lat": 37.5757069,
+   "lon": 126.983157,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 11197972369,
+   "lat": 37.5756572,
+   "lon": 126.9831749,
+   "crossing": "uncontrolled",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 11202819043,
+   "lat": 37.5751409,
+   "lon": 126.9767729,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": "yes"
+  },
+  {
+   "id": 11202819044,
+   "lat": 37.5752542,
+   "lon": 126.9767812,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": "yes"
+  },
+  {
+   "id": 11202943789,
+   "lat": 37.5754772,
+   "lon": 126.9743147,
+   "crossing": "uncontrolled",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": "yes"
+  },
+  {
+   "id": 11252413273,
+   "lat": 37.5726276,
+   "lon": 126.9608124,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 11252413275,
+   "lat": 37.5726487,
+   "lon": 126.9604369,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 11252413276,
+   "lat": 37.5663795,
+   "lon": 126.9662629,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 11257338976,
+   "lat": 37.5663387,
+   "lon": 126.9661758,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 11277508943,
+   "lat": 37.5699565,
+   "lon": 126.9768234,
+   "crossing": "uncontrolled",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 12169223901,
+   "lat": 37.5865609,
+   "lon": 126.9639177,
+   "crossing": "uncontrolled",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 12169223903,
+   "lat": 37.5867392,
+   "lon": 126.9638852,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 12194128581,
+   "lat": 37.5851684,
+   "lon": 127.0009677,
+   "crossing": "marked",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 12234253864,
+   "lat": 37.5702145,
+   "lon": 126.9769144,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 12234274222,
+   "lat": 37.5755235,
+   "lon": 127.0230386,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": "no",
+   "tactile": "yes"
+  },
+  {
+   "id": 12234274233,
+   "lat": 37.5720133,
+   "lon": 127.012237,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": "yes"
+  },
+  {
+   "id": 13199890300,
+   "lat": 37.5732574,
+   "lon": 127.0156306,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": "no",
+   "tactile": "yes"
+  },
+  {
+   "id": 13199967202,
+   "lat": 37.5731465,
+   "lon": 127.0158051,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": "yes"
+  },
+  {
+   "id": 13199967203,
+   "lat": 37.5730103,
+   "lon": 127.0158681,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": "yes"
+  },
+  {
+   "id": 13199967206,
+   "lat": 37.5728449,
+   "lon": 127.0156429,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": "no",
+   "tactile": "yes"
+  },
+  {
+   "id": 13199967208,
+   "lat": 37.5729033,
+   "lon": 127.0154782,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": "yes"
+  },
+  {
+   "id": 13199967209,
+   "lat": 37.5730356,
+   "lon": 127.0154127,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": "yes"
+  },
+  {
+   "id": 13199967212,
+   "lat": 37.5734026,
+   "lon": 127.016532,
+   "crossing": "uncontrolled",
+   "crossing_ref": null,
+   "island": "no",
+   "tactile": "yes"
+  },
+  {
+   "id": 13199967214,
+   "lat": 37.5735346,
+   "lon": 127.0170808,
+   "crossing": "uncontrolled",
+   "crossing_ref": null,
+   "island": "no",
+   "tactile": "yes"
+  },
+  {
+   "id": 13199967218,
+   "lat": 37.5740859,
+   "lon": 127.0188282,
+   "crossing": "uncontrolled",
+   "crossing_ref": null,
+   "island": "no",
+   "tactile": null
+  },
+  {
+   "id": 13199967221,
+   "lat": 37.5744913,
+   "lon": 127.0200277,
+   "crossing": "uncontrolled",
+   "crossing_ref": null,
+   "island": "no",
+   "tactile": "yes"
+  },
+  {
+   "id": 13199967223,
+   "lat": 37.5747515,
+   "lon": 127.0207999,
+   "crossing": "uncontrolled",
+   "crossing_ref": null,
+   "island": "no",
+   "tactile": "yes"
+  },
+  {
+   "id": 13199967224,
+   "lat": 37.5748668,
+   "lon": 127.0211131,
+   "crossing": "uncontrolled",
+   "crossing_ref": null,
+   "island": "no",
+   "tactile": "yes"
+  },
+  {
+   "id": 13199967226,
+   "lat": 37.5750233,
+   "lon": 127.021526,
+   "crossing": "uncontrolled",
+   "crossing_ref": null,
+   "island": "no",
+   "tactile": "yes"
+  },
+  {
+   "id": 13199967236,
+   "lat": 37.5746302,
+   "lon": 127.0212944,
+   "crossing": "uncontrolled",
+   "crossing_ref": null,
+   "island": "no",
+   "tactile": "yes"
+  },
+  {
+   "id": 13199967239,
+   "lat": 37.5738402,
+   "lon": 127.0189218,
+   "crossing": "uncontrolled",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": "yes"
+  },
+  {
+   "id": 13199967240,
+   "lat": 37.5736439,
+   "lon": 127.0183519,
+   "crossing": "uncontrolled",
+   "crossing_ref": null,
+   "island": "no",
+   "tactile": "yes"
+  },
+  {
+   "id": 13199967242,
+   "lat": 37.5733754,
+   "lon": 127.0176271,
+   "crossing": "uncontrolled",
+   "crossing_ref": null,
+   "island": "no",
+   "tactile": "yes"
+  },
+  {
+   "id": 13199967245,
+   "lat": 37.5733463,
+   "lon": 127.0174133,
+   "crossing": "uncontrolled",
+   "crossing_ref": null,
+   "island": "no",
+   "tactile": "yes"
+  },
+  {
+   "id": 13199967246,
+   "lat": 37.5732639,
+   "lon": 127.0171139,
+   "crossing": "uncontrolled",
+   "crossing_ref": null,
+   "island": "no",
+   "tactile": "yes"
+  },
+  {
+   "id": 13199967247,
+   "lat": 37.5731254,
+   "lon": 127.0165452,
+   "crossing": "uncontrolled",
+   "crossing_ref": null,
+   "island": "no",
+   "tactile": "yes"
+  },
+  {
+   "id": 13199967250,
+   "lat": 37.5733981,
+   "lon": 127.0173299,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": "yes"
+  },
+  {
+   "id": 13199967251,
+   "lat": 37.5735125,
+   "lon": 127.0172908,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": "yes"
+  },
+  {
+   "id": 13199967253,
+   "lat": 37.5739584,
+   "lon": 127.018755,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": "yes"
+  },
+  {
+   "id": 13199967254,
+   "lat": 37.5738566,
+   "lon": 127.0188044,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": "yes"
+  },
+  {
+   "id": 13199967256,
+   "lat": 37.5741872,
+   "lon": 127.0192598,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": "yes"
+  },
+  {
+   "id": 13199967257,
+   "lat": 37.5740308,
+   "lon": 127.0193318,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": "yes"
+  },
+  {
+   "id": 13199967260,
+   "lat": 37.5740907,
+   "lon": 127.0193023,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": "yes"
+  },
+  {
+   "id": 13199967262,
+   "lat": 37.5739112,
+   "lon": 127.018777,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": "yes"
+  },
+  {
+   "id": 13199967263,
+   "lat": 37.5748718,
+   "lon": 127.0213403,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": "yes"
+  },
+  {
+   "id": 13199967266,
+   "lat": 37.5747739,
+   "lon": 127.0214028,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": "yes"
+  },
+  {
+   "id": 13199967284,
+   "lat": 37.5729901,
+   "lon": 127.0154352,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": "no",
+   "tactile": "yes"
+  },
+  {
+   "id": 13199967285,
+   "lat": 37.5729254,
+   "lon": 127.0154672,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": "no",
+   "tactile": "yes"
+  },
+  {
+   "id": 13199967286,
+   "lat": 37.5730952,
+   "lon": 127.0158298,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": "no",
+   "tactile": "yes"
+  },
+  {
+   "id": 13199967287,
+   "lat": 37.5730321,
+   "lon": 127.0158583,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": "no",
+   "tactile": "yes"
+  },
+  {
+   "id": 13202049287,
+   "lat": 37.5730195,
+   "lon": 127.023206,
+   "crossing": "uncontrolled",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 13202049291,
+   "lat": 37.5723649,
+   "lon": 127.0232067,
+   "crossing": "uncontrolled",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 13202049298,
+   "lat": 37.5722204,
+   "lon": 127.0219487,
+   "crossing": "uncontrolled",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 13202101903,
+   "lat": 37.5719461,
+   "lon": 127.0202699,
+   "crossing": "uncontrolled",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 13202101905,
+   "lat": 37.5716177,
+   "lon": 127.019482,
+   "crossing": "uncontrolled",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 13202101906,
+   "lat": 37.574493,
+   "lon": 127.0231422,
+   "crossing": "uncontrolled",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 13204036881,
+   "lat": 37.5700935,
+   "lon": 127.0158547,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 13204036884,
+   "lat": 37.5700087,
+   "lon": 127.0156435,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 13204036889,
+   "lat": 37.5699945,
+   "lon": 127.0126165,
+   "crossing": "uncontrolled",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 13204036892,
+   "lat": 37.5700167,
+   "lon": 127.0140943,
+   "crossing": "uncontrolled",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 13204036894,
+   "lat": 37.5728105,
+   "lon": 127.0154909,
+   "crossing": "uncontrolled",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": "yes"
+  },
+  {
+   "id": 13204036897,
+   "lat": 37.5723401,
+   "lon": 127.0138607,
+   "crossing": "uncontrolled",
+   "crossing_ref": null,
+   "island": "no",
+   "tactile": "yes"
+  },
+  {
+   "id": 13204036898,
+   "lat": 37.5719959,
+   "lon": 127.0126984,
+   "crossing": "uncontrolled",
+   "crossing_ref": null,
+   "island": "no",
+   "tactile": "yes"
+  },
+  {
+   "id": 13204036899,
+   "lat": 37.571922,
+   "lon": 127.0124174,
+   "crossing": "uncontrolled",
+   "crossing_ref": null,
+   "island": "no",
+   "tactile": "yes"
+  },
+  {
+   "id": 13204084901,
+   "lat": 37.5717557,
+   "lon": 127.0116158,
+   "crossing": "uncontrolled",
+   "crossing_ref": null,
+   "island": "no",
+   "tactile": "yes"
+  },
+  {
+   "id": 13204084902,
+   "lat": 37.5716048,
+   "lon": 127.0109899,
+   "crossing": "uncontrolled",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 13204084903,
+   "lat": 37.5715547,
+   "lon": 127.0108827,
+   "crossing": "uncontrolled",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 13204084909,
+   "lat": 37.5721625,
+   "lon": 127.0156273,
+   "crossing": "uncontrolled",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 13204084911,
+   "lat": 37.5713196,
+   "lon": 127.0156641,
+   "crossing": "uncontrolled",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 13204084914,
+   "lat": 37.5707677,
+   "lon": 127.0156877,
+   "crossing": "uncontrolled",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 13204084916,
+   "lat": 37.5702289,
+   "lon": 127.0157377,
+   "crossing": "uncontrolled",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 13204084918,
+   "lat": 37.5725692,
+   "lon": 127.013669,
+   "crossing": "uncontrolled",
+   "crossing_ref": null,
+   "island": "no",
+   "tactile": null
+  },
+  {
+   "id": 13204084919,
+   "lat": 37.5722071,
+   "lon": 127.0124873,
+   "crossing": "uncontrolled",
+   "crossing_ref": null,
+   "island": "no",
+   "tactile": null
+  },
+  {
+   "id": 13204084921,
+   "lat": 37.5717298,
+   "lon": 127.0103127,
+   "crossing": "uncontrolled",
+   "crossing_ref": null,
+   "island": "no",
+   "tactile": "yes"
+  },
+  {
+   "id": 13204084922,
+   "lat": 37.5716141,
+   "lon": 127.0097331,
+   "crossing": "uncontrolled",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": "no"
+  },
+  {
+   "id": 13204084924,
+   "lat": 37.5721012,
+   "lon": 127.0121972,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": "yes"
+  },
+  {
+   "id": 13204084925,
+   "lat": 37.5719596,
+   "lon": 127.0122642,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": "yes"
+  },
+  {
+   "id": 13204084929,
+   "lat": 37.5717329,
+   "lon": 127.0109907,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": "yes"
+  },
+  {
+   "id": 13344994608,
+   "lat": 37.5757446,
+   "lon": 127.0231728,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": "yes"
+  },
+  {
+   "id": 13344994612,
+   "lat": 37.5751834,
+   "lon": 127.0232,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": "yes"
+  },
+  {
+   "id": 13345282173,
+   "lat": 37.5728649,
+   "lon": 127.0232737,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 13345282187,
+   "lat": 37.5720903,
+   "lon": 127.0233007,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 13401740447,
+   "lat": 37.5659951,
+   "lon": 126.9668947,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 13530650138,
+   "lat": 37.5759633,
+   "lon": 126.9692869,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 13530650139,
+   "lat": 37.5758668,
+   "lon": 126.9693714,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 13711217276,
+   "lat": 37.5725546,
+   "lon": 126.9634725,
+   "crossing": "unmarked",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 13721232782,
+   "lat": 37.5782698,
+   "lon": 126.9796152,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 13773030289,
+   "lat": 37.5832649,
+   "lon": 126.9795728,
+   "crossing": "marked",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 13773030293,
+   "lat": 37.5812514,
+   "lon": 126.980157,
+   "crossing": "marked",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 14109758853,
+   "lat": 37.5802046,
+   "lon": 126.9622832,
+   "crossing": "unmarked",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 14109758876,
+   "lat": 37.5841201,
+   "lon": 126.9638183,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 14111479831,
+   "lat": 37.5788601,
+   "lon": 126.9630484,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 14111578921,
+   "lat": 37.5837478,
+   "lon": 126.961778,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 14114141300,
+   "lat": 37.5842191,
+   "lon": 126.9638102,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 14121370565,
+   "lat": 37.5700431,
+   "lon": 127.0099307,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 14132897762,
+   "lat": 37.5904166,
+   "lon": 126.965329,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 14132928889,
+   "lat": 37.5893941,
+   "lon": 126.9653119,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 14134074828,
+   "lat": 37.580234,
+   "lon": 126.9620531,
+   "crossing": "unmarked",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 14134074830,
+   "lat": 37.5804238,
+   "lon": 126.9621194,
+   "crossing": "unmarked",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 14134156641,
+   "lat": 37.5767171,
+   "lon": 126.9557875,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 14143490615,
+   "lat": 37.5683375,
+   "lon": 126.9689417,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 14148425788,
+   "lat": 37.5883753,
+   "lon": 127.0033838,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 14188485175,
+   "lat": 37.5722608,
+   "lon": 127.0095762,
+   "crossing": "uncontrolled",
+   "crossing_ref": null,
+   "island": "no",
+   "tactile": "no"
+  },
+  {
+   "id": 14219255434,
+   "lat": 37.6000868,
+   "lon": 126.9580589,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 14219255435,
+   "lat": 37.6000453,
+   "lon": 126.9582938,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 14219255437,
+   "lat": 37.599869,
+   "lon": 126.9580329,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 14219255438,
+   "lat": 37.5999751,
+   "lon": 126.9581252,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 14219255441,
+   "lat": 37.5998532,
+   "lon": 126.9577843,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 14219255445,
+   "lat": 37.5995928,
+   "lon": 126.9581343,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 14247836214,
+   "lat": 37.5724399,
+   "lon": 126.9601441,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 14247836215,
+   "lat": 37.572618,
+   "lon": 126.9601749,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 14247836225,
+   "lat": 37.5720727,
+   "lon": 126.9604918,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 14247836227,
+   "lat": 37.5723999,
+   "lon": 126.9603346,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 14247836228,
+   "lat": 37.5722259,
+   "lon": 126.960499,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 14247836229,
+   "lat": 37.5720789,
+   "lon": 126.960746,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 14292524562,
+   "lat": 37.5925693,
+   "lon": 126.9658502,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 14295928843,
+   "lat": 37.5890023,
+   "lon": 126.9866091,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  },
+  {
+   "id": 14333395459,
+   "lat": 37.5685448,
+   "lon": 126.9684917,
+   "crossing": null,
+   "crossing_ref": null,
+   "island": null,
+   "tactile": null
+  }
+ ],
+ "ways": [
+  {
+   "id": 399211843,
+   "hw": "footway",
+   "footway": "crossing",
+   "crossing": "marked",
+   "crossing_ref": null,
+   "nodes": [
+    [
+     127.0008446,
+     37.5858303
+    ],
+    [
+     127.0009143,
+     37.5858796
+    ],
+    [
+     127.0010908,
+     37.5858903
+    ]
+   ],
+   "center": [
+    127.0009499,
+    37.5858667
+   ],
+   "bearing": 72.9,
+   "dir": "E"
+  },
+  {
+   "id": 446665406,
+   "hw": "footway",
+   "footway": "crossing",
+   "crossing": null,
+   "crossing_ref": null,
+   "nodes": [
+    [
+     126.9743995,
+     37.5760446
+    ],
+    [
+     126.974242,
+     37.5760298
+    ],
+    [
+     126.9741381,
+     37.5760105
+    ]
+   ],
+   "center": [
+    126.9742599,
+    37.5760283
+   ],
+   "bearing": 260.7,
+   "dir": "W"
+  },
+  {
+   "id": 446676119,
+   "hw": "footway",
+   "footway": "crossing",
+   "crossing": "marked",
+   "crossing_ref": null,
+   "nodes": [
+    [
+     126.9794829,
+     37.5764019
+    ],
+    [
+     126.9795808,
+     37.5764003
+    ],
+    [
+     126.9796283,
+     37.5763771
+    ],
+    [
+     126.9796432,
+     37.5763744
+    ]
+   ],
+   "center": [
+    126.9795838,
+    37.5763884
+   ],
+   "bearing": 102.2,
+   "dir": "E"
+  },
+  {
+   "id": 447954384,
+   "hw": "footway",
+   "footway": "crossing",
+   "crossing": null,
+   "crossing_ref": null,
+   "nodes": [
+    [
+     126.967648,
+     37.5748724
+    ],
+    [
+     126.967609,
+     37.574849
+    ],
+    [
+     126.9675601,
+     37.5748102
+    ]
+   ],
+   "center": [
+    126.9676057,
+    37.5748439
+   ],
+   "bearing": 228.2,
+   "dir": "SW"
+  },
+  {
+   "id": 447954385,
+   "hw": "footway",
+   "footway": "crossing",
+   "crossing": null,
+   "crossing_ref": null,
+   "nodes": [
+    [
+     126.9690258,
+     37.5761172
+    ],
+    [
+     126.9690768,
+     37.5761063
+    ],
+    [
+     126.9691187,
+     37.5760986
+    ]
+   ],
+   "center": [
+    126.9690738,
+    37.5761074
+   ],
+   "bearing": 104.2,
+   "dir": "E"
+  },
+  {
+   "id": 535747505,
+   "hw": "footway",
+   "footway": "crossing",
+   "crossing": "marked",
+   "crossing_ref": null,
+   "nodes": [
+    [
+     127.0229062,
+     37.5756747
+    ],
+    [
+     127.0229293,
+     37.5756626
+    ],
+    [
+     127.0230188,
+     37.5756867
+    ]
+   ],
+   "center": [
+    127.0229514,
+    37.5756747
+   ],
+   "bearing": 82.3,
+   "dir": "E"
+  },
+  {
+   "id": 535747506,
+   "hw": "footway",
+   "footway": "crossing",
+   "crossing": "marked",
+   "crossing_ref": null,
+   "nodes": [
+    [
+     127.023071,
+     37.5752484
+    ],
+    [
+     127.0230306,
+     37.5752118
+    ]
+   ],
+   "center": [
+    127.0230508,
+    37.5752301
+   ],
+   "bearing": 221.2,
+   "dir": "SW"
+  },
+  {
+   "id": 551184281,
+   "hw": "footway",
+   "footway": "crossing",
+   "crossing": "marked",
+   "crossing_ref": null,
+   "nodes": [
+    [
+     126.9794367,
+     37.5781564
+    ],
+    [
+     126.9794779,
+     37.5781536
+    ],
+    [
+     126.9795613,
+     37.5781478
+    ],
+    [
+     126.9796121,
+     37.5781483
+    ],
+    [
+     126.979698,
+     37.578141
+    ]
+   ],
+   "center": [
+    126.9795572,
+    37.5781494
+   ],
+   "bearing": 94.3,
+   "dir": "E"
+  },
+  {
+   "id": 551184282,
+   "hw": "footway",
+   "footway": "crossing",
+   "crossing": "marked",
+   "crossing_ref": null,
+   "nodes": [
+    [
+     126.9797923,
+     37.579976
+    ],
+    [
+     126.9798339,
+     37.5799631
+    ],
+    [
+     126.9798871,
+     37.5799528
+    ],
+    [
+     126.9799485,
+     37.5799405
+    ]
+   ],
+   "center": [
+    126.9798655,
+    37.5799581
+   ],
+   "bearing": 106.0,
+   "dir": "E"
+  },
+  {
+   "id": 551184283,
+   "hw": "footway",
+   "footway": "crossing",
+   "crossing": "marked",
+   "crossing_ref": null,
+   "nodes": [
+    [
+     126.9801064,
+     37.5812498
+    ],
+    [
+     126.980157,
+     37.5812514
+    ],
+    [
+     126.9802659,
+     37.5812548
+    ]
+   ],
+   "center": [
+    126.9801764,
+    37.581252
+   ],
+   "bearing": 87.7,
+   "dir": "E"
+  },
+  {
+   "id": 621513158,
+   "hw": "footway",
+   "footway": "crossing",
+   "crossing": "marked",
+   "crossing_ref": null,
+   "nodes": [
+    [
+     126.9706392,
+     37.5690901
+    ],
+    [
+     126.9705717,
+     37.5691543
+    ],
+    [
+     126.9705285,
+     37.5691954
+    ],
+    [
+     126.970511,
+     37.5692121
+    ],
+    [
+     126.9704754,
+     37.569246
+    ],
+    [
+     126.9704505,
+     37.5692696
+    ],
+    [
+     126.970408,
+     37.5693101
+    ],
+    [
+     126.9703473,
+     37.5693677
+    ]
+   ],
+   "center": [
+    126.9704914,
+    37.5692307
+   ],
+   "bearing": 320.2,
+   "dir": "NW"
+  },
+  {
+   "id": 629055214,
+   "hw": "footway",
+   "footway": "crossing",
+   "crossing": "marked",
+   "crossing_ref": null,
+   "nodes": [
+    [
+     126.9565614,
+     37.6085806
+    ],
+    [
+     126.9564942,
+     37.6084263
+    ]
+   ],
+   "center": [
+    126.9565278,
+    37.6085035
+   ],
+   "bearing": 199.0,
+   "dir": "S"
+  },
+  {
+   "id": 632698289,
+   "hw": "footway",
+   "footway": "crossing",
+   "crossing": "marked",
+   "crossing_ref": null,
+   "nodes": [
+    [
+     127.0039854,
+     37.5877047
+    ],
+    [
+     127.0040494,
+     37.5875808
+    ]
+   ],
+   "center": [
+    127.0040174,
+    37.5876428
+   ],
+   "bearing": 157.7,
+   "dir": "S"
+  },
+  {
+   "id": 632698291,
+   "hw": "footway",
+   "footway": "crossing",
+   "crossing": "marked",
+   "crossing_ref": null,
+   "nodes": [
+    [
+     127.0015439,
+     37.5851537
+    ],
+    [
+     127.001398,
+     37.5851349
+    ],
+    [
+     127.0011826,
+     37.5851116
+    ]
+   ],
+   "center": [
+    127.0013748,
+    37.5851334
+   ],
+   "bearing": 261.6,
+   "dir": "W"
+  },
+  {
+   "id": 632698292,
+   "hw": "footway",
+   "footway": "crossing",
+   "crossing": "marked",
+   "crossing_ref": null,
+   "nodes": [
+    [
+     127.001352,
+     37.585953
+    ],
+    [
+     127.0014245,
+     37.5859154
+    ],
+    [
+     127.0014748,
+     37.5858886
+    ],
+    [
+     127.0015063,
+     37.5858728
+    ],
+    [
+     127.0015365,
+     37.5858601
+    ],
+    [
+     127.0015849,
+     37.5858321
+    ],
+    [
+     127.0016391,
+     37.585804
+    ]
+   ],
+   "center": [
+    127.0015026,
+    37.5858751
+   ],
+   "bearing": 123.2,
+   "dir": "SE"
+  },
+  {
+   "id": 632698294,
+   "hw": "footway",
+   "footway": "crossing",
+   "crossing": "marked",
+   "crossing_ref": null,
+   "nodes": [
+    [
+     127.0011203,
+     37.585936
+    ],
+    [
+     127.0012466,
+     37.5859439
+    ],
+    [
+     127.001298,
+     37.5859476
+    ]
+   ],
+   "center": [
+    127.0012216,
+    37.5859425
+   ],
+   "bearing": 85.3,
+   "dir": "E"
+  },
+  {
+   "id": 632698298,
+   "hw": "footway",
+   "footway": "crossing",
+   "crossing": "marked",
+   "crossing_ref": null,
+   "nodes": [
+    [
+     127.0010324,
+     37.5851397
+    ],
+    [
+     127.0009677,
+     37.5851684
+    ],
+    [
+     127.0008568,
+     37.5852235
+    ],
+    [
+     127.000775,
+     37.5852615
+    ]
+   ],
+   "center": [
+    127.000908,
+    37.5851983
+   ],
+   "bearing": 300.8,
+   "dir": "NW"
+  },
+  {
+   "id": 637289921,
+   "hw": "footway",
+   "footway": "crossing",
+   "crossing": "marked",
+   "crossing_ref": null,
+   "nodes": [
+    [
+     126.97771,
+     37.6109772
+    ],
+    [
+     126.9777249,
+     37.6108382
+    ]
+   ],
+   "center": [
+    126.9777175,
+    37.6109077
+   ],
+   "bearing": 175.1,
+   "dir": "S"
+  },
+  {
+   "id": 637289922,
+   "hw": "footway",
+   "footway": "crossing",
+   "crossing": "marked",
+   "crossing_ref": null,
+   "nodes": [
+    [
+     126.9766918,
+     37.6105294
+    ],
+    [
+     126.9767608,
+     37.6104279
+    ]
+   ],
+   "center": [
+    126.9767263,
+    37.6104786
+   ],
+   "bearing": 151.7,
+   "dir": "SE"
+  },
+  {
+   "id": 754589532,
+   "hw": "footway",
+   "footway": "crossing",
+   "crossing": null,
+   "crossing_ref": null,
+   "nodes": [
+    [
+     126.9723978,
+     37.575753
+    ],
+    [
+     126.9724016,
+     37.5758776
+    ],
+    [
+     126.9724117,
+     37.5760254
+    ],
+    [
+     126.9724167,
+     37.5760789
+    ]
+   ],
+   "center": [
+    126.9724069,
+    37.5759337
+   ],
+   "bearing": 2.6,
+   "dir": "N"
+  },
+  {
+   "id": 754589533,
+   "hw": "footway",
+   "footway": "crossing",
+   "crossing": null,
+   "crossing_ref": null,
+   "nodes": [
+    [
+     126.9723824,
+     37.5761817
+    ],
+    [
+     126.9723698,
+     37.5761968
+    ],
+    [
+     126.9723376,
+     37.5762311
+    ]
+   ],
+   "center": [
+    126.9723633,
+    37.5762032
+   ],
+   "bearing": 324.3,
+   "dir": "NW"
+  },
+  {
+   "id": 756153429,
+   "hw": "footway",
+   "footway": "crossing",
+   "crossing": "marked",
+   "crossing_ref": null,
+   "nodes": [
+    [
+     126.9965209,
+     37.5790296
+    ],
+    [
+     126.9965956,
+     37.5790333
+    ],
+    [
+     126.9966719,
+     37.5790373
+    ],
+    [
+     126.9966936,
+     37.5790386
+    ],
+    [
+     126.9967801,
+     37.5790436
+    ],
+    [
+     126.9968521,
+     37.5790457
+    ]
+   ],
+   "center": [
+    126.9966857,
+    37.579038
+   ],
+   "bearing": 86.5,
+   "dir": "E"
+  },
+  {
+   "id": 848767973,
+   "hw": "footway",
+   "footway": "crossing",
+   "crossing": "marked",
+   "crossing_ref": null,
+   "nodes": [
+    [
+     126.9567382,
+     37.6090016
+    ],
+    [
+     126.9566694,
+     37.6089822
+    ],
+    [
+     126.9565778,
+     37.6089676
+    ]
+   ],
+   "center": [
+    126.9566618,
+    37.6089838
+   ],
+   "bearing": 255.0,
+   "dir": "W"
+  },
+  {
+   "id": 848767976,
+   "hw": "footway",
+   "footway": "crossing",
+   "crossing": "marked",
+   "crossing_ref": null,
+   "nodes": [
+    [
+     126.957179,
+     37.608379
+    ],
+    [
+     126.9571024,
+     37.6083288
+    ],
+    [
+     126.9569742,
+     37.6082628
+    ]
+   ],
+   "center": [
+    126.9570852,
+    37.6083235
+   ],
+   "bearing": 234.4,
+   "dir": "SW"
+  },
+  {
+   "id": 913173361,
+   "hw": "cycleway",
+   "footway": null,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "nodes": [
+    [
+     127.0235277,
+     37.5718996
+    ],
+    [
+     127.0235255,
+     37.5719397
+    ],
+    [
+     127.0235208,
+     37.5720721
+    ],
+    [
+     127.0233611,
+     37.5720879
+    ],
+    [
+     127.0233007,
+     37.5720903
+    ],
+    [
+     127.0232797,
+     37.5720925
+    ],
+    [
+     127.0232159,
+     37.5720995
+    ],
+    [
+     127.023214,
+     37.5720427
+    ],
+    [
+     127.0232128,
+     37.572007
+    ],
+    [
+     127.0232141,
+     37.5719705
+    ]
+   ],
+   "center": [
+    127.0233372,
+    37.5720302
+   ],
+   "bearing": 285.9,
+   "dir": "W"
+  },
+  {
+   "id": 913173362,
+   "hw": "cycleway",
+   "footway": null,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "nodes": [
+    [
+     127.0232159,
+     37.5720995
+    ],
+    [
+     127.0231757,
+     37.5721338
+    ],
+    [
+     127.0231513,
+     37.5721546
+    ]
+   ],
+   "center": [
+    127.023181,
+    37.5721293
+   ],
+   "bearing": 317.1,
+   "dir": "NW"
+  },
+  {
+   "id": 913173363,
+   "hw": "cycleway",
+   "footway": null,
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "nodes": [
+    [
+     127.0189553,
+     37.5712324
+    ],
+    [
+     127.0189294,
+     37.5712636
+    ],
+    [
+     127.0188974,
+     37.5713002
+    ],
+    [
+     127.0188291,
+     37.5712601
+    ],
+    [
+     127.0187188,
+     37.5711984
+    ],
+    [
+     127.0187457,
+     37.5711642
+    ],
+    [
+     127.0187714,
+     37.5711364
+    ]
+   ],
+   "center": [
+    127.0188353,
+    37.5712222
+   ],
+   "bearing": 236.6,
+   "dir": "SW"
+  },
+  {
+   "id": 1053334032,
+   "hw": "footway",
+   "footway": "crossing",
+   "crossing": null,
+   "crossing_ref": null,
+   "nodes": [
+    [
+     126.9769017,
+     37.5704123
+    ],
+    [
+     126.9769016,
+     37.5703973
+    ],
+    [
+     126.9769011,
+     37.5702796
+    ],
+    [
+     126.9769008,
+     37.570242
+    ],
+    [
+     126.9769144,
+     37.5702145
+    ],
+    [
+     126.9768999,
+     37.5701337
+    ],
+    [
+     126.9769001,
+     37.5701066
+    ]
+   ],
+   "center": [
+    126.9769028,
+    37.5702551
+   ],
+   "bearing": 180.2,
+   "dir": "S"
+  },
+  {
+   "id": 1084173188,
+   "hw": "footway",
+   "footway": "crossing",
+   "crossing": "marked",
+   "crossing_ref": null,
+   "nodes": [
+    [
+     126.9764081,
+     37.5750465
+    ],
+    [
+     126.9763613,
+     37.5750294
+    ],
+    [
+     126.9763191,
+     37.5750156
+    ]
+   ],
+   "center": [
+    126.9763628,
+    37.5750305
+   ],
+   "bearing": 246.3,
+   "dir": "SW"
+  },
+  {
+   "id": 1175509036,
+   "hw": "footway",
+   "footway": "crossing",
+   "crossing": "uncontrolled",
+   "crossing_ref": null,
+   "nodes": [
+    [
+     126.9796528,
+     37.5839055
+    ],
+    [
+     126.9796597,
+     37.5838802
+    ],
+    [
+     126.9796667,
+     37.5838543
+    ]
+   ],
+   "center": [
+    126.9796597,
+    37.58388
+   ],
+   "bearing": 167.9,
+   "dir": "S"
+  },
+  {
+   "id": 1181825404,
+   "hw": "footway",
+   "footway": "crossing",
+   "crossing": "uncontrolled",
+   "crossing_ref": null,
+   "nodes": [
+    [
+     126.9671166,
+     37.566564
+    ],
+    [
+     126.9671753,
+     37.566625
+    ],
+    [
+     126.9672222,
+     37.5666738
+    ]
+   ],
+   "center": [
+    126.9671714,
+    37.5666209
+   ],
+   "bearing": 37.3,
+   "dir": "NE"
+  },
+  {
+   "id": 1208521049,
+   "hw": "footway",
+   "footway": "crossing",
+   "crossing": null,
+   "crossing_ref": null,
+   "nodes": [
+    [
+     126.983157,
+     37.5757069
+    ],
+    [
+     126.9831749,
+     37.5756572
+    ],
+    [
+     126.9832114,
+     37.5755108
+    ]
+   ],
+   "center": [
+    126.9831811,
+    37.575625
+   ],
+   "bearing": 167.6,
+   "dir": "S"
+  },
+  {
+   "id": 1208521051,
+   "hw": "footway",
+   "footway": "crossing",
+   "crossing": null,
+   "crossing_ref": null,
+   "nodes": [
+    [
+     126.9829325,
+     37.5758056
+    ],
+    [
+     126.9830561,
+     37.575775
+    ],
+    [
+     126.9831458,
+     37.5757528
+    ]
+   ],
+   "center": [
+    126.9830448,
+    37.5757778
+   ],
+   "bearing": 107.3,
+   "dir": "E"
+  },
+  {
+   "id": 1209111146,
+   "hw": "footway",
+   "footway": "crossing",
+   "crossing": null,
+   "crossing_ref": null,
+   "nodes": [
+    [
+     126.976785,
+     37.5753063
+    ],
+    [
+     126.9767812,
+     37.5752542
+    ],
+    [
+     126.9767729,
+     37.5751409
+    ],
+    [
+     126.9767648,
+     37.5750304
+    ]
+   ],
+   "center": [
+    126.976776,
+    37.575183
+   ],
+   "bearing": 183.3,
+   "dir": "S"
+  },
+  {
+   "id": 1209117433,
+   "hw": "footway",
+   "footway": "crossing",
+   "crossing": null,
+   "crossing_ref": null,
+   "nodes": [
+    [
+     126.9797077,
+     37.5761266
+    ],
+    [
+     126.9796989,
+     37.5761151
+    ],
+    [
+     126.9796963,
+     37.5760871
+    ],
+    [
+     126.9796965,
+     37.5760552
+    ],
+    [
+     126.9797204,
+     37.5760091
+    ]
+   ],
+   "center": [
+    126.979704,
+    37.5760786
+   ],
+   "bearing": 175.1,
+   "dir": "S"
+  },
+  {
+   "id": 1209127729,
+   "hw": "footway",
+   "footway": "crossing",
+   "crossing": null,
+   "crossing_ref": null,
+   "nodes": [
+    [
+     126.9744039,
+     37.5754772
+    ],
+    [
+     126.9743147,
+     37.5754772
+    ],
+    [
+     126.9742161,
+     37.5754772
+    ]
+   ],
+   "center": [
+    126.9743116,
+    37.5754772
+   ],
+   "bearing": 270.0,
+   "dir": "W"
+  },
+  {
+   "id": 1212424781,
+   "hw": "footway",
+   "footway": "crossing",
+   "crossing": "marked",
+   "crossing_ref": null,
+   "nodes": [
+    [
+     126.9793428,
+     37.5763956
+    ],
+    [
+     126.9793884,
+     37.5763791
+    ],
+    [
+     126.9794146,
+     37.576373
+    ],
+    [
+     126.9794829,
+     37.5764019
+    ]
+   ],
+   "center": [
+    126.9794072,
+    37.5763874
+   ],
+   "bearing": 86.8,
+   "dir": "E"
+  },
+  {
+   "id": 1217116837,
+   "hw": "footway",
+   "footway": "crossing",
+   "crossing": null,
+   "crossing_ref": null,
+   "nodes": [
+    [
+     126.9768538,
+     37.5699945
+    ],
+    [
+     126.9768234,
+     37.5699565
+    ],
+    [
+     126.9768032,
+     37.5699312
+    ],
+    [
+     126.9767497,
+     37.5698633
+    ]
+   ],
+   "center": [
+    126.9768075,
+    37.5699364
+   ],
+   "bearing": 212.2,
+   "dir": "SW"
+  },
+  {
+   "id": 1455240788,
+   "hw": "footway",
+   "footway": "crossing",
+   "crossing": "marked",
+   "crossing_ref": null,
+   "nodes": [
+    [
+     127.0230353,
+     37.5755708
+    ],
+    [
+     127.0230222,
+     37.5756416
+    ],
+    [
+     127.0230188,
+     37.5756867
+    ],
+    [
+     127.0231026,
+     37.5757184
+    ],
+    [
+     127.0231728,
+     37.5757446
+    ],
+    [
+     127.0233019,
+     37.5758061
+    ]
+   ],
+   "center": [
+    127.0231089,
+    37.5756947
+   ],
+   "bearing": 41.9,
+   "dir": "NE"
+  },
+  {
+   "id": 1455240790,
+   "hw": "footway",
+   "footway": "crossing",
+   "crossing": "marked",
+   "crossing_ref": null,
+   "nodes": [
+    [
+     127.0230458,
+     37.5754394
+    ],
+    [
+     127.0230426,
+     37.5754664
+    ],
+    [
+     127.0230408,
+     37.5755064
+    ],
+    [
+     127.0230386,
+     37.5755235
+    ],
+    [
+     127.0230353,
+     37.5755708
+    ]
+   ],
+   "center": [
+    127.0230406,
+    37.5755013
+   ],
+   "bearing": 356.4,
+   "dir": "N"
+  },
+  {
+   "id": 1455240791,
+   "hw": "footway",
+   "footway": "crossing",
+   "crossing": "marked",
+   "crossing_ref": null,
+   "nodes": [
+    [
+     127.0231958,
+     37.5752533
+    ],
+    [
+     127.023071,
+     37.5752484
+    ],
+    [
+     127.023068,
+     37.5752863
+    ],
+    [
+     127.0230546,
+     37.5753666
+    ],
+    [
+     127.0230458,
+     37.5754394
+    ]
+   ],
+   "center": [
+    127.023087,
+    37.5753188
+   ],
+   "bearing": 327.4,
+   "dir": "NW"
+  },
+  {
+   "id": 1455240792,
+   "hw": "footway",
+   "footway": "crossing",
+   "crossing": "marked",
+   "crossing_ref": null,
+   "nodes": [
+    [
+     127.0233194,
+     37.5752568
+    ],
+    [
+     127.0231958,
+     37.5752533
+    ]
+   ],
+   "center": [
+    127.0232576,
+    37.575255
+   ],
+   "bearing": 268.0,
+   "dir": "W"
+  },
+  {
+   "id": 1461316095,
+   "hw": "footway",
+   "footway": "crossing",
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "nodes": [
+    [
+     126.9667001,
+     37.5661162
+    ],
+    [
+     126.9667735,
+     37.5660668
+    ],
+    [
+     126.9668393,
+     37.5660271
+    ]
+   ],
+   "center": [
+    126.966771,
+    37.56607
+   ],
+   "bearing": 128.9,
+   "dir": "SE"
+  },
+  {
+   "id": 1474916737,
+   "hw": "footway",
+   "footway": "crossing",
+   "crossing": null,
+   "crossing_ref": null,
+   "nodes": [
+    [
+     126.969405,
+     37.5758283
+    ],
+    [
+     126.9693714,
+     37.5758668
+    ],
+    [
+     126.9692869,
+     37.5759633
+    ],
+    [
+     126.9692469,
+     37.5760092
+    ]
+   ],
+   "center": [
+    126.9693276,
+    37.5759169
+   ],
+   "bearing": 325.3,
+   "dir": "NW"
+  },
+  {
+   "id": 1487805928,
+   "hw": "footway",
+   "footway": "crossing",
+   "crossing": "uncontrolled",
+   "crossing_ref": null,
+   "nodes": [
+    [
+     126.9689553,
+     37.5683607
+    ],
+    [
+     126.9690463,
+     37.568452
+    ]
+   ],
+   "center": [
+    126.9690008,
+    37.5684064
+   ],
+   "bearing": 38.3,
+   "dir": "NE"
+  },
+  {
+   "id": 1497011744,
+   "hw": "footway",
+   "footway": "crossing",
+   "crossing": "unmarked",
+   "crossing_ref": null,
+   "nodes": [
+    [
+     126.9635638,
+     37.5725567
+    ],
+    [
+     126.9634725,
+     37.5725546
+    ],
+    [
+     126.9634072,
+     37.572553
+    ]
+   ],
+   "center": [
+    126.9634812,
+    37.5725548
+   ],
+   "bearing": 268.3,
+   "dir": "W"
+  },
+  {
+   "id": 1551289063,
+   "hw": "footway",
+   "footway": "crossing",
+   "crossing": null,
+   "crossing_ref": null,
+   "nodes": [
+    [
+     126.9637653,
+     37.5842187
+    ],
+    [
+     126.9638102,
+     37.5842191
+    ],
+    [
+     126.9638824,
+     37.5842207
+    ]
+   ],
+   "center": [
+    126.9638193,
+    37.5842195
+   ],
+   "bearing": 88.8,
+   "dir": "E"
+  },
+  {
+   "id": 1551289066,
+   "hw": "footway",
+   "footway": "crossing",
+   "crossing": null,
+   "crossing_ref": null,
+   "nodes": [
+    [
+     126.9648966,
+     37.5890457
+    ],
+    [
+     126.9648225,
+     37.5890749
+    ],
+    [
+     126.9648114,
+     37.5890784
+    ],
+    [
+     126.964784,
+     37.589087
+    ]
+   ],
+   "center": [
+    126.9648286,
+    37.5890715
+   ],
+   "bearing": 294.8,
+   "dir": "NW"
+  },
+  {
+   "id": 1551428330,
+   "hw": "footway",
+   "footway": "crossing",
+   "crossing": null,
+   "crossing_ref": null,
+   "nodes": [
+    [
+     126.9630234,
+     37.5788366
+    ],
+    [
+     126.9630484,
+     37.5788601
+    ],
+    [
+     126.9630822,
+     37.5788913
+    ]
+   ],
+   "center": [
+    126.9630513,
+    37.5788627
+   ],
+   "bearing": 40.4,
+   "dir": "NE"
+  },
+  {
+   "id": 1551436292,
+   "hw": "footway",
+   "footway": "crossing",
+   "crossing": null,
+   "crossing_ref": null,
+   "nodes": [
+    [
+     126.961729,
+     37.5837699
+    ],
+    [
+     126.961778,
+     37.5837478
+    ],
+    [
+     126.9618299,
+     37.5837243
+    ]
+   ],
+   "center": [
+    126.961779,
+    37.5837473
+   ],
+   "bearing": 119.7,
+   "dir": "SE"
+  },
+  {
+   "id": 1553398181,
+   "hw": "footway",
+   "footway": "crossing",
+   "crossing": "uncontrolled",
+   "crossing_ref": null,
+   "nodes": [
+    [
+     126.9638503,
+     37.5865516
+    ],
+    [
+     126.9639177,
+     37.5865609
+    ],
+    [
+     126.9639957,
+     37.5865718
+    ]
+   ],
+   "center": [
+    126.9639212,
+    37.5865614
+   ],
+   "bearing": 80.1,
+   "dir": "E"
+  },
+  {
+   "id": 1553529100,
+   "hw": "footway",
+   "footway": "crossing",
+   "crossing": "unmarked",
+   "crossing_ref": null,
+   "nodes": [
+    [
+     126.9621004,
+     37.5802283
+    ],
+    [
+     126.9620531,
+     37.580234
+    ],
+    [
+     126.9619843,
+     37.5802422
+    ]
+   ],
+   "center": [
+    126.9620459,
+    37.5802348
+   ],
+   "bearing": 278.6,
+   "dir": "W"
+  },
+  {
+   "id": 1553529101,
+   "hw": "footway",
+   "footway": "crossing",
+   "crossing": "unmarked",
+   "crossing_ref": null,
+   "nodes": [
+    [
+     126.9621931,
+     37.5804163
+    ],
+    [
+     126.9621194,
+     37.5804238
+    ],
+    [
+     126.9620655,
+     37.5804294
+    ]
+   ],
+   "center": [
+    126.962126,
+    37.5804232
+   ],
+   "bearing": 277.4,
+   "dir": "W"
+  },
+  {
+   "id": 1554061820,
+   "hw": "footway",
+   "footway": "crossing",
+   "crossing": "uncontrolled",
+   "crossing_ref": null,
+   "nodes": [
+    [
+     126.9652661,
+     37.5908261
+    ],
+    [
+     126.9653096,
+     37.5907847
+    ],
+    [
+     126.9653497,
+     37.5907557
+    ],
+    [
+     126.9653713,
+     37.5907368
+    ]
+   ],
+   "center": [
+    126.9653242,
+    37.5907758
+   ],
+   "bearing": 137.0,
+   "dir": "SE"
+  },
+  {
+   "id": 1554932356,
+   "hw": "footway",
+   "footway": "crossing",
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "nodes": [
+    [
+     126.999117,
+     37.5922423
+    ],
+    [
+     126.9991801,
+     37.5922645
+    ],
+    [
+     126.9992222,
+     37.5922779
+    ]
+   ],
+   "center": [
+    126.9991731,
+    37.5922616
+   ],
+   "bearing": 66.9,
+   "dir": "NE"
+  },
+  {
+   "id": 1556492563,
+   "hw": "footway",
+   "footway": "crossing",
+   "crossing": "uncontrolled",
+   "crossing_ref": null,
+   "nodes": [
+    [
+     127.000014,
+     37.5778959
+    ],
+    [
+     126.9999726,
+     37.5779473
+    ]
+   ],
+   "center": [
+    126.9999933,
+    37.5779216
+   ],
+   "bearing": 327.4,
+   "dir": "NW"
+  },
+  {
+   "id": 1556492565,
+   "hw": "footway",
+   "footway": "crossing",
+   "crossing": "uncontrolled",
+   "crossing_ref": null,
+   "nodes": [
+    [
+     127.0007798,
+     37.5775625
+    ],
+    [
+     127.00067,
+     37.5775014
+    ]
+   ],
+   "center": [
+    127.0007249,
+    37.577532
+   ],
+   "bearing": 234.9,
+   "dir": "SW"
+  },
+  {
+   "id": 1556683573,
+   "hw": "footway",
+   "footway": "crossing",
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "nodes": [
+    [
+     127.0039854,
+     37.5877047
+    ],
+    [
+     127.0039377,
+     37.5877886
+    ]
+   ],
+   "center": [
+    127.0039615,
+    37.5877466
+   ],
+   "bearing": 335.7,
+   "dir": "NW"
+  },
+  {
+   "id": 1556683575,
+   "hw": "footway",
+   "footway": "crossing",
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "nodes": [
+    [
+     127.0040804,
+     37.5875315
+    ],
+    [
+     127.0040494,
+     37.5875808
+    ]
+   ],
+   "center": [
+    127.0040649,
+    37.5875561
+   ],
+   "bearing": 333.5,
+   "dir": "NW"
+  },
+  {
+   "id": 1559812443,
+   "hw": "footway",
+   "footway": "crossing",
+   "crossing": "unmarked",
+   "crossing_ref": null,
+   "nodes": [
+    [
+     127.0097858,
+     37.5716246
+    ],
+    [
+     127.0097331,
+     37.5716141
+    ]
+   ],
+   "center": [
+    127.0097595,
+    37.5716193
+   ],
+   "bearing": 255.9,
+   "dir": "W"
+  },
+  {
+   "id": 1562491425,
+   "hw": "footway",
+   "footway": "crossing",
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "nodes": [
+    [
+     126.9583435,
+     37.6000521
+    ],
+    [
+     126.9582938,
+     37.6000453
+    ],
+    [
+     126.9581718,
+     37.6000287
+    ],
+    [
+     126.9580589,
+     37.6000868
+    ],
+    [
+     126.9578786,
+     37.6001796
+    ]
+   ],
+   "center": [
+    126.9581493,
+    37.6000785
+   ],
+   "bearing": 289.1,
+   "dir": "W"
+  },
+  {
+   "id": 1562491426,
+   "hw": "footway",
+   "footway": "crossing",
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "nodes": [
+    [
+     126.9581718,
+     37.6000287
+    ],
+    [
+     126.9581252,
+     37.5999751
+    ],
+    [
+     126.9580329,
+     37.599869
+    ],
+    [
+     126.9579894,
+     37.599819
+    ]
+   ],
+   "center": [
+    126.9580798,
+    37.5999229
+   ],
+   "bearing": 214.6,
+   "dir": "SW"
+  },
+  {
+   "id": 1562491427,
+   "hw": "footway",
+   "footway": "crossing",
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "nodes": [
+    [
+     126.9576577,
+     37.5999239
+    ],
+    [
+     126.9577843,
+     37.5998532
+    ],
+    [
+     126.9578821,
+     37.5997985
+    ]
+   ],
+   "center": [
+    126.9577747,
+    37.5998585
+   ],
+   "bearing": 125.2,
+   "dir": "SE"
+  },
+  {
+   "id": 1564863749,
+   "hw": "footway",
+   "footway": "crossing",
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "nodes": [
+    [
+     126.9599085,
+     37.5722908
+    ],
+    [
+     126.9599988,
+     37.5723479
+    ],
+    [
+     126.9600092,
+     37.5723546
+    ],
+    [
+     126.9601441,
+     37.5724399
+    ],
+    [
+     126.9602384,
+     37.5725017
+    ],
+    [
+     126.9601749,
+     37.572618
+    ],
+    [
+     126.9601648,
+     37.572666
+    ]
+   ],
+   "center": [
+    126.9600912,
+    37.5724598
+   ],
+   "bearing": 28.4,
+   "dir": "NE"
+  },
+  {
+   "id": 1564863752,
+   "hw": "footway",
+   "footway": "crossing",
+   "crossing": "traffic_signals",
+   "crossing_ref": null,
+   "nodes": [
+    [
+     126.9602384,
+     37.5725017
+    ],
+    [
+     126.9603346,
+     37.5723999
+    ],
+    [
+     126.960499,
+     37.5722259
+    ],
+    [
+     126.9605961,
+     37.5721232
+    ],
+    [
+     126.960746,
+     37.5720789
+    ],
+    [
+     126.9608138,
+     37.5720589
+    ]
+   ],
+   "center": [
+    126.960538,
+    37.5722314
+   ],
+   "bearing": 134.2,
+   "dir": "SE"
+  },
+  {
+   "id": 1569364292,
+   "hw": "footway",
+   "footway": "crossing",
+   "crossing": "uncontrolled",
+   "crossing_ref": null,
+   "nodes": [
+    [
+     126.9865964,
+     37.5890316
+    ],
+    [
+     126.9866091,
+     37.5890023
+    ],
+    [
+     126.9866293,
+     37.588956
+    ]
+   ],
+   "center": [
+    126.9866116,
+    37.5889966
+   ],
+   "bearing": 161.0,
+   "dir": "S"
+  },
+  {
+   "id": 1569364294,
+   "hw": "footway",
+   "footway": "crossing",
+   "crossing": "uncontrolled",
+   "crossing_ref": null,
+   "nodes": [
+    [
+     126.9900158,
+     37.589204
+    ],
+    [
+     126.9900614,
+     37.5892532
+    ],
+    [
+     126.9900852,
+     37.5893239
+    ]
+   ],
+   "center": [
+    126.9900541,
+    37.5892604
+   ],
+   "bearing": 24.6,
+   "dir": "NE"
+  },
+  {
+   "id": 1573661767,
+   "hw": "footway",
+   "footway": "crossing",
+   "crossing": "unmarked",
+   "crossing_ref": null,
+   "nodes": [
+    [
+     127.0097331,
+     37.5716141
+    ],
+    [
+     127.0096962,
+     37.5716047
+    ]
+   ],
+   "center": [
+    127.0097147,
+    37.5716094
+   ],
+   "bearing": 252.2,
+   "dir": "W"
+  }
+ ]
+}
