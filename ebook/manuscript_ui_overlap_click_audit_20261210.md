@@ -13,7 +13,7 @@
 >
 > | 구분 | 항목 | 상태 |
 > |---|---|---|
-> | 실측 확인 | 사례 A의 겹침 합계 `19,559.9px² → 0px²`(1280×720), `22,239.9px² → 0px²`(884×1104), 전환 중 겹침 쌍 `10쌍·11쌍 → 0쌍·0쌍` / 사례 B의 `17,376px²`(390×844)·`47,936px²`(884×1104) `→` 전 구간 `0px²` / 사례 C의 가림 `77.5%·2,511px²`와 중심 클릭 전달 / 수정 전후 콘솔 오류·pageerror·HTTP 4xx·5xx·요청 실패 `0건 → 0건` | 원문 수치로 남아 있음 (1장·5장·8장) |
+> | 실측 확인 | 사례 A의 겹침 합계 `19,559.9px² → 0px²`(1280×720), `22,239.9px² → 0px²`(884×1104), 모드 진입 상태의 겹침 쌍 `10쌍(1280×720)·11쌍(884×1104) → 0쌍·0쌍` / 사례 B의 `17,376px²`(390×844)·`47,936px²`(884×1104) `→` 전 구간 `0px²` / 사례 C의 가림 `77.5%·2,511px²`와 중심 클릭 전달 / 수정 전후 콘솔 오류·pageerror·HTTP 4xx·5xx·요청 실패 `0건 → 0건` | 원문 수치로 남아 있음 (1장·5장·8장) |
 > | 계산·정의 | `84×42 = 3,528px²`, `216×17.3 = 3,736.8px²`와 실측 `3,715.2px²`의 차 `21.6px²`, `2,511 ÷ 0.775 = 3,240px²`(역산), `47,936 ÷ 17,376 = 2.76배` | 공식·실측값에서 계산 (부록 C에 식) |
 > | [미측정] | 캔버스·WebGL 내부 히트 테스트, 실제 손가락 터치의 좌표 오차, iOS 계열 엔진의 세부 동작, 스크린리더·키보드 접근성 전반 | 이 책의 방법 밖 — 9장·1-9 |
 >
@@ -37,7 +37,7 @@
 - **겹침 0px²** — 화면에서 서로 상호작용하는 요소가 서로를 1px²도 가리지 않는다.
 - **도달 실패 표본점 0개** — 각 요소의 표본점(중심 포함 5점)을 눌렀을 때 클릭이 그 요소(또는 그 요소를 감싼 처리기)로 도달한다. 실패는 요소 수가 아니라 표본점 수로 세고, 게이트도 같은 단위를 쓴다(A-4).
 
-이 두 문장이 왜 이렇게 강한 기준인지, 왜 겹침만 재서는 부족한지, 왜 어떤 겹침은 고치면 안 되는지를 10장에 걸쳐 다룬다. 1장에서 원인을 세 갈래로 나누고, 2~3장에서 재는 법을 만들고, 4장에서 전 화면 자동화로 넓히고, 5~6장에서 실제로 고칠 때 부딪히는 함정을 정리한다. 7장은 이 방법이 못 잡는 것을, 8장은 "고쳤다"고 말할 수 있는 조건을, 9장은 오탐을 걸러내는 규칙을, 10장은 팀과 CI에 붙이는 법을 다룬다.
+이 두 문장이 왜 이렇게 강한 기준인지, 왜 겹침만 재서는 부족한지, 왜 어떤 겹침은 고치면 안 되는지를 10장에 걸쳐 다룬다. 1장에서 원인을 세 갈래로 나누고, 2~3장에서 재는 법을 만들고, 4장에서 전 화면 자동화로 넓히고, 5~6장에서 실제로 고칠 때 부딪히는 함정을 정리한다. 7장은 오류 카운트가 무엇을 세고 무엇을 못 세는지를, 8장은 "고쳤다"고 말할 수 있는 조건을, 9장은 오탐을 걸러내는 규칙을, 10장은 팀과 CI에 붙이는 법을 다룬다.
 
 한 가지 미리 말해 둔다. **이 책의 수치는 저희가 겪은 한 웹앱의 값이다.** 독자의 프로젝트에서 같은 숫자가 나오지 않는다. 나와야 할 것은 숫자가 아니라 절차다. 절차를 자기 프로젝트에 옮기면, 독자 자기 화면의 숫자가 나온다. 그 숫자를 0으로 만드는 것이 이 책의 일이다.
 
@@ -122,7 +122,7 @@
 
 | 사례 | 증상 | 고치기 전 (실측) | 고친 뒤 (실측 / 미측정) | 고친 방법 |
 |---|---|---|---|---|
-| A. 와이드 화면의 모드 전환 | 오버레이 조작부 버튼(84×42, 자체 면적 3,528px²)이 고정 헤더의 목록 버튼(부분 864px²)·공유 버튼(부분 1,800px²)을 덮음. 작은 상태 표시줄(216×17.3, 실측 겹침 3,715.2px² = 요소 면적의 99.4%)이 좌측 패널 위에 얹힘 | `1280×720` 전수 스윕 **19,559.9px²** / `884×1104` **22,239.9px²** / 전환 중 조작부 겹침 쌍 **10쌍·11쌍** | **0px² / 0px² / 0쌍·0쌍** | 숨길 때 인라인 `!important` `visibility:hidden` + `pointer-events:none` + `display:none`, 해제 시 `removeProperty`, 원래 인라인 값은 `cssText` 백업으로 복원 |
+| A. 와이드 화면의 모드 전환 | 오버레이 조작부 버튼(84×42, 자체 면적 3,528px²)이 고정 헤더의 목록 버튼(부분 864px²)·공유 버튼(부분 1,800px²)을 덮음. 작은 상태 표시줄(216×17.3, 실측 겹침 3,715.2px² = 요소 면적의 99.4%)이 좌측 패널 위에 얹힘 | `1280×720` 전수 스윕 **19,559.9px²** / `884×1104` **22,239.9px²** / 모드 진입 상태의 조작부 겹침 쌍 **10쌍(1280×720)·11쌍(884×1104)** | **0px² / 0px² / 0쌍·0쌍** | 숨길 때 인라인 `!important` `visibility:hidden` + `pointer-events:none` + `display:none`, 해제 시 `removeProperty`, 원래 인라인 값은 `cssText` 백업으로 복원 |
 | B. 넓은 화면의 목록 시트 | 하단 플로팅 바가 펼쳐진 목록 시트의 아래쪽을 덮음 | `390×844` **17,376px²** / `884×1104` **47,936px²** | **0px² (전 구간)** | 시트 펼침 정도에 따라 바를 `bottom: calc(46vh + 64px)`로 올리고, 전체 펼침에서는 숨김 |
 | C. 화면 가장자리의 모드 진입 버튼 | 상단 플로팅 바(z-index 44)가 버튼(z-index 26) 위를 지나감 | 버튼 면적의 **77.5%(2,511px²)** 가려짐, **중심 클릭이 플로팅 바로 전달** | 수정 후 수치 **[미측정]** (원인 확정 사례) | 레이어 순서·위치 계산으로 정리(8-5) |
 
@@ -136,7 +136,7 @@
 
 수정은 세 겹으로 했다. 인라인에 `!important`를 붙여 우선순위 경쟁에서 이기게 하고, `pointer-events:none`으로 클릭을 통과시키고, `display:none`으로 **박스 자체를 제거**했다. 마지막이 중요하다. `visibility:hidden`은 요소를 보이지 않게 할 뿐 박스는 남긴다. 박스가 남아 있으면 겹침 계산에는 계속 잡힌다(5-3). 해제할 때는 값을 새로 대입하지 않고 `removeProperty`로 지워 스타일시트 값으로 되돌렸고, 원래 인라인 값이 있던 요소는 `cssText` 백업으로 복원했다(5-5).
 
-결과는 `1280×720` 19,559.9px² → **0px²**, `884×1104` 22,239.9px² → **0px²**. 모드 전환 중 페이지 조작부 겹침 쌍은 10쌍 → 0쌍, 11쌍 → 0쌍이 됐다. 콘솔 오류·pageerror·HTTP 4xx/5xx·요청 실패는 **수정 전에도 0건, 수정 후에도 0건**이었다.
+결과는 `1280×720` 19,559.9px² → **0px²**, `884×1104` 22,239.9px² → **0px²**. 모드에 들어간 상태의 페이지 조작부 겹침 쌍은 `1280×720` 10쌍 → 0쌍, `884×1104` 11쌍 → 0쌍이 됐다(진입 전 화면과 종료 후에는 두 크기 모두 0쌍이었다). 콘솔 오류·pageerror·HTTP 4xx/5xx·요청 실패는 **수정 전에도 0건, 수정 후에도 0건**이었다.
 
 여기서 꼭 짚어야 할 것이 있다.
 
@@ -150,7 +150,7 @@
 
 이 사례의 교훈은 "내 폰에서는 괜찮다"가 통하지 않는다는 것이다. 겹침은 화면 크기에 대해 선형으로 늘지 않는다. 시트가 펼쳐지는 비율, 바의 고정 위치, 목록의 여백이 서로 다른 속도로 변하기 때문이다. 폭이 2.3배 넓어졌는데 겹침은 2.76배가 됐다는 사실 자체가, 두 값이 다른 규칙을 따르고 있다는 증거다.
 
-수정은 위치를 비율로 올리는 것이었다. 시트가 펼쳐지면 바를 `bottom: calc(46vh + 64px)`로 올리고, 전체 펼침 상태에서는 아예 숨겼다. 결과는 전 구간 0px². 여기서 `64px`는 바 자체의 높이와 여백을 더한 값이다. **고정 위치를 쓰는 UI에서 다른 요소를 피하는 유일하게 안전한 방법은 "그 요소의 실제 크기를 식에 넣는 것"**이다. `bottom: 46vh`만 쓰면 바의 높이만큼 다시 겹친다.
+수정은 위치를 시트 높이에 맞추는 것이었다. 시트가 펼쳐지면 바를 `bottom: calc(46vh + 64px)`로 올리고, 전체 펼침 상태에서는 아예 숨겼다. 결과는 전 구간 0px². 여기서 `64px`는 바의 높이가 아니라 **시트가 놓인 자리**에서 나온 값이다. 원래 CSS에서 시트는 `bottom: 56px`(하단 탭 바 높이)에 얹혀 있고 펼침 높이가 `46vh`이므로, 시트의 위쪽 경계는 화면 아래에서 `56px + 46vh` 지점이다. 바를 그 위에 8px 여유를 두고 놓으려면 `46vh + 56 + 8 = 46vh + 64px`가 된다. `bottom: 46vh`만 쓰면 바의 아래 경계가 y 455.8이 되어, 바 56px 전체가 시트(위 경계 y 399.8) 안으로 들어간다(390×844 원 기록). 바의 높이도 마침 56px이라 '바 높이만큼'처럼 보이지만, 식에 들어간 것은 시트를 띄운 탭 바의 높이다. **고정 위치를 쓰는 UI에서 다른 요소를 피하는 안전한 방법은 "상대 요소의 위치와 크기를 식에 넣는 것"**이다. 여기서 식에 들어간 것은 시트 높이(46vh), 시트를 띄운 탭 바(56px), 여유(8px)다.
 
 **사례 C — "보이는데 안 눌리는 버튼"**
 
@@ -175,21 +175,26 @@
 
 이 구분이 실무에서 중요한 이유는 하나다. "겹침 합계"를 볼 때 **요소 자체 면적과 덮인 면적을 같은 칸에 넣으면 반드시 숫자가 어긋난다.** 리포트에서는 두 값을 다른 열로 분리한다. 그리고 남는 넓이가 우연히 다른 칸과 같은 숫자(864)가 될 수 있으므로, 숫자가 같은지로 판정하지 말고 **무엇을 잰 값인지로 판정**해야 한다.
 
-**② 216×17.3의 곱과 실측 3,715.2px²의 21.6px² 차이**
+**② 216×17.3의 곱과 실측 3,715.2px²의 21.6px² 차이 — 원 측정 기록으로 대조한 결과**
 
-216×17.3 = 3,736.8px²인데 실측 겹침은 3,715.2px²로 21.6px² 작다. 표시한 216·17.3은 자릿수를 줄여 적은 값이고, 교집합은 실제 렌더 사각형의 소수점 이하 값을 그대로 써서 계산한다. 그래서 생기는 **자릿수 차이**이지 측정 오차가 아니다. 판정 기준(겹침 0px²)에는 영향이 없고, 리포트에는 원값과 표시값을 함께 남긴다.
+216×17.3 = 3,736.8px²인데 실측 겹침은 3,715.2px²로 21.6px² 작다. 이 차이를 "표시값 반올림 탓"이라고 단정하기 전에, 저희는 원 측정 기록(요소별 rect와 쌍별 교집합을 함께 남긴 JSON)을 다시 열어 두 가지를 확인했다.
 
-| 계산 | 값 |
-|---|---|
-| 표시값의 단순 곱 | 216 × 17.3 = 3,736.8px² |
-| 실측 교집합 | 3,715.2px² |
-| 차 | 3,736.8 − 3,715.2 = 21.6px² |
+- **부분 겹침이 아니다.** 그 요소의 rect는 `[x 14, y 544.8, 폭 216, 높이 17.3]`이었고, 좌측 패널은 `[0, 66, 290, 618]`이었다. 패널이 요소를 가로·세로 모두 완전히 품으므로 교집합은 요소 면적 전체다. "일부만 겹쳐서 작게 나왔다"는 설명은 성립하지 않는다.
+- **같은 rect에서 나온 두 값이라고 보기 어렵다.** 기록된 폭 216과 높이 17.3은 소수 1자리로 반올림해 저장한 값이다. 그 반올림 범위(216±0.05, 17.3±0.05) 안의 어떤 원값으로도 3,715.2px²는 나오지 않는다(최소 3,725.1px²). 3,715.2 ÷ 216 = 17.2이므로, 교집합 계산에 쓰인 높이는 17.2 쪽이었다.
 
-**이런 차이를 지우지 않고 남기는 것이 이 책의 규칙이다.** 반올림한 값으로 표를 채우고 원값을 버리면, 다음 사람이 그 표를 기준선으로 삼을 때 오차가 누적된다.
+| 값 | 무엇인가 | 확인 |
+|---|---|---|
+| 요소 rect | x 14, y 544.8, 폭 216, 높이 17.3 | 원 기록(소수 1자리 저장) |
+| 패널 rect | 0, 66, 290×618 | 원 기록 — 요소를 완전히 포함 |
+| 표시값의 단순 곱 | 216 × 17.3 = 3,736.8px² | 계산 |
+| 실측 교집합 | 3,715.2px² | 실측 — 216 × **17.2**에 해당 |
+| 차 | 3,736.8 − 3,715.2 = 21.6px² | 계산 — **원인 [미확인]** |
+
+두 값이 왜 다른지는 원 기록으로 확정하지 못했다. rect를 찍은 시점과 교집합을 계산한 시점이 달라 그 사이에 높이가 17.2~17.3 사이에서 흔들렸을 가능성은 있지만, 기록에 시각 정보가 없어 확인할 방법이 없다. **그래서 이 책은 차이를 지우지도, 원인을 지어내지도 않는다.** 값은 그대로 남기고 "원 기록으로는 확정하지 못했다"고 적었다. 판정에는 영향이 없다 — 어느 쪽 값이든 0이 아니다. 독자가 자기 리포트에서 같은 차이를 보면 **① 부분 겹침인지(rect의 포함 관계) ② 표시값을 반올림해 저장했는지** 순서로 확인하라. 원값을 버린 리포트에서는 원인을 되짚을 수 없다는 것이 이 절의 교훈이다.
 
 **③ 77.5%와 2,511px² — 역산한 전체 면적**
 
-사례 C는 "면적의 77.5%(2,511px²)"로 기록했다. 전체 면적은 표시하지 않았지만, 두 값에서 역산하면 `2,511 ÷ 0.775 = 3,240px²`이다. 이것은 **역산값**이며 저희가 잰 값이 아니다. 이런 역산은 리포트에 "역산"이라고 표시한다. 표시하지 않으면 다음 사람이 3,240을 실측으로 오해한다.
+사례 C는 "면적의 77.5%(2,511px²)"로 기록했다. 전체 면적은 표시하지 않았지만, 두 값에서 역산하면 `2,511 ÷ 0.775 = 3,240px²`이다. 이것은 **역산값**이다 — 다만 원 기록의 버튼 rect(81×40)가 3,240px²로 같아서 역산이 맞았다는 것은 검산된다. 이런 역산은 리포트에 "역산"이라고 표시하고, 가능하면 rect처럼 원값으로 검산한다. 표시하지 않으면 다음 사람이 3,240을 새로 잰 값으로 오해한다.
 
 **④ 2.76배 — 비율은 원값으로 계산한다**
 
@@ -203,7 +208,7 @@
 
 **지표 2. 중심 클릭 도달** — 각 요소의 중심(과 네 분점)에서 `elementFromPoint`를 호출해, 돌아온 요소가 자기 자신(또는 자손)인지 본다. 아니면 "가려진 버튼"이다. 사례 C가 이 지표로만 발견된다.
 
-**지표 3. 상태 전환** — 진입·리사이즈·종료·재진입 각각에서 지표 1·2를 다시 잰다. 한 상태만 재면 사례 A처럼 "특정 모드에서만" 생기는 겹침을 놓친다. 사례 A의 10쌍·11쌍은 **전환 중에만** 나타났다.
+**지표 3. 상태 전환** — 진입·리사이즈·종료·재진입 각각에서 지표 1·2를 다시 잰다. 한 상태만 재면 사례 A처럼 "특정 모드에서만" 생기는 겹침을 놓친다. 사례 A의 10쌍·11쌍은 **모드에 들어간 상태에서만** 나타났다(진입 전과 종료 후에는 두 크기 모두 0쌍).
 
 **지표 4. 뷰포트 매트릭스 + 오류 카운트** — 다음 다섯 화면 크기에서 같은 측정을 반복하고, 같은 실행에서 콘솔·네트워크 오류를 센다.
 
@@ -269,7 +274,7 @@ const rectOf = (el) => {
 
 **둘째, `transform`이 반영된다.** `scale(1.5)`가 걸린 요소의 rect는 실제로 그려진 크기로 커진다. `offsetWidth`는 커지지 않는다. 화면에 보이는 크기와 레이아웃 크기가 다를 때, 사용자가 누르는 것은 **보이는 쪽**이다. 그래서 겹침 판정은 반드시 rect로 한다.
 
-**셋째, 소수점이 있다.** rect의 값은 정수가 아니다. 폭이 33.33%인 3열 그리드에서 각 열의 폭은 `333.328125` 같은 값이 된다. 그래서 두 요소를 더하고 빼면 0.0001px 단위의 차이가 생긴다. 이 책이 3,736.8과 3,715.2의 차이(21.6px²)를 지우지 않고 남기는 이유가 여기 있다(1-6 ②).
+**셋째, 소수점이 있다.** rect의 값은 정수가 아니다. 폭이 33.33%인 3열 그리드에서 각 열의 폭은 `333.328125` 같은 값이 된다. 그래서 두 요소를 더하고 빼면 0.0001px 단위의 차이가 생긴다. 이 책이 3,736.8과 3,715.2의 차이(21.6px²)를 지우지 않고 남기는 이유가 여기 있다 — 다만 그 차이는 반올림만으로 설명되지 않아 원인을 [미확인]으로 남겼다(1-6 ②).
 
 자주 하는 실수 하나. **`offsetTop`·`offsetLeft`로 계산하지 않는다.** 이 값은 가장 가까운 위치 지정 조상 기준이고, `transform`을 반영하지 않으며, 스크롤 컨테이너 안에서 기준이 달라진다. 두 요소의 `offsetTop`을 비교해 "위에 있다"고 판단하는 코드는 스크롤이 들어오는 순간 틀린다.
 
@@ -747,7 +752,19 @@ await page.evaluate(() => Promise.all(
 
 `document.getAnimations()`는 실행 중인 CSS 애니메이션과 웹 애니메이션을 모두 돌려준다. `finished`를 기다리면 전환 중 측정을 피할 수 있다. 다만 무한 반복 애니메이션(로딩 스피너)은 영원히 끝나지 않으므로 `.catch(() => {})`로 감싸고, 전체에 타임아웃을 둔다.
 
-**상태를 늘리는 기준**은 하나다. "이 순간에만 다르게 보이는가"를 사용자가 말할 수 있으면 상태다. "시트가 펼쳐지는 중"은 상태다. "시트가 20% 펼쳐진 상태"는 표본이지 상태가 아니다. 상태를 너무 잘게 나누면 실행 시간이 폭발하고, 너무 굵게 나누면 사례 A의 10쌍·11쌍 같은 전환 중 겹침을 놓친다.
+**기대 상태에 못 들어갔으면 "통과"가 아니라 "측정 불가"다.** 위 코드의 `waitForSelector`는 상태가 바뀌기를 기다리지만, 기다림이 실패했을 때 그 사실을 삼키면 어떻게 될까. 진입이 안 된 화면, 오류 페이지, 아직 렌더되지 않은 화면을 재고도 "겹침 0px²"로 통과한다. 저희 초기 하네스가 정확히 그랬고, 검수에서 이 구멍을 지적받아 고쳤다. 지금 부록 A-2의 하네스는 세 가지를 먼저 확인하고, 하나라도 어긋나면 그 실행을 **측정 불가**로 남긴다.
+
+| 확인 | 방법 | 실패했을 때 `invalidReason` |
+|---|---|---|
+| 페이지가 열렸는가 | `page.goto`의 응답 코드(< 400) | `http-404`, `no-response` |
+| 기대 상태에 들어갔는가 | 훅이 `true`/`false`로 돌려준 확인 결과 | `state-not-applied` |
+| 잴 대상이 있는가 | 유효 요소 수 ≥ `CONFIG.minElements` | `no-elements` |
+
+측정 불가 실행은 겹침 합계·도달 합계에 들어가지 않고, 게이트에서는 **통과가 아니라 실패**로 처리되며, 기준선 파일에도 들어가지 않는다(`baselineUsable: false`). 이유를 리포트에 남기는 것이 핵심이다 — "0px²"만 보면 무엇이 잘못됐는지 알 수 없다.
+
+**모드가 없어 훅을 의도적으로 비운 경우는 실패가 아니다.** 진입·종료 버튼이 없는 앱은 `states: ['enter']`로 두고 `HOOKS.enabled`를 `false`로 둔다. 하네스는 훅을 아예 부르지 않고 `stateApplied: 'skipped'`(모드 없음)로 기록한다. `'failed'`(진입 실패)와 구분되는 값이다 — 둘 다 진입 동작이 없지만, 하나는 설계이고 하나는 사고다. 이때 `enter`는 "앱의 기본 화면"을 재는 것이므로, 대기 시간만 지나면 측정이 유효하다.
+
+**상태를 늘리는 기준**은 하나다. "이 순간에만 다르게 보이는가"를 사용자가 말할 수 있으면 상태다. "시트가 펼쳐지는 중"은 상태다. "시트가 20% 펼쳐진 상태"는 표본이지 상태가 아니다. 상태를 너무 잘게 나누면 실행 시간이 폭발하고, 너무 굵게 나누면 사례 A의 10쌍·11쌍 같은 상태에서만 생기는 겹침을 놓친다.
 
 ### 4-5. 리포트 JSON의 설계
 
@@ -755,11 +772,12 @@ await page.evaluate(() => Promise.all(
 
 | 키 | 예 | 설명 |
 |---|---|---|
-| `schema` | `"ui-audit/1"` | 형식 버전. 바뀌면 올린다 |
+| `schema` | `"ui-audit/2"` | 형식 버전. 바뀌면 올린다 |
 | `url` | `http://localhost:3000` | 대상 |
 | `startedAt` | ISO 8601 | 실행 시각 |
 | `viewportMatrix` | `["390x844", …]` | 이번 실행의 매트릭스 |
 | `states` | `["enter","resize","exit","reenter"]` | 이번 실행의 상태 |
+| `hookMode` | `"hooks"` | `"none"` = 모드 없는 앱(의도적 빈 훅) |
 | `results[]` | 아래 | 뷰포트×상태 하나가 한 항목 |
 | `results[].elements` | `37` | 대상 요소 수 |
 | `results[].total` | `19559.9` | 겹침 합계(중첩 포함), 소수 1자리 |
@@ -768,6 +786,12 @@ await page.evaluate(() => Promise.all(
 | `results[].pairs[]` | `{a,b,px2,nested,intended}` | 쌍별 값 |
 | `results[].hits[]` | `{el,missed,sampled,points[]}` | 도달 실패 |
 | `results[].errors[]` | `{kind,url,text}` | 오류(7장) |
+| `results[].errorKinds[]` | `["console…", …]` | 오류 **종류**의 집합 — 건수 대신 비교한다(7-7) |
+| `results[].stateApplied` | `"applied"` | `applied`·`failed`·`skipped`(모드 없음) |
+| `results[].invalid`·`invalidReason` | `false`·`null` | 측정 불가와 그 이유(4-4) |
+| `results[].unstable` | `false` | pageerror가 난 실행 — 수치는 참고용(7-6) |
+| `summary.measured`·`invalid`·`unstable` | `20`·`0`·`0` | 측정된·측정 불가·불안정 실행 수 |
+| `baselineUsable` | `true` | 이 리포트를 기준선으로 써도 되는가 |
 
 숫자는 **소수 1자리로 반올림해 저장**한다. 쌍별 값을 먼저 반올림해 더하므로 `total`은 원값을 더한 값과 소수 1자리에서 어긋날 수 있다. 1-6에서 본 21.6px² 같은 차이를 대조하려면 원값이 필요하므로, 그런 대조를 할 때는 부록 A-2의 `pairs[].px2`에서 `toFixed(1)`을 잠시 떼고 원값으로 남긴다.
 
@@ -781,7 +805,7 @@ await page.evaluate(() => Promise.all(
 TARGET_URL=http://localhost:3000 node sweep.mjs --out audit/report.json
 ```
 
-출력은 요약 표 하나와, 조건이 맞을 때만 나오는 표 두 개다. 첫째 표는 항상 나오고 뷰포트×상태별 요약(요소 수, 겹침 합계, 겹침 쌍 수, 도달 실패 표본점 수, 오류 수)을 담는다. 둘째 표(가림 상위 10쌍)는 의도 제외 겹침 쌍이 있을 때, 셋째 표(도달 실패)는 실패한 요소가 있을 때만 나온다. 그래서 겹침·도달 실패가 모두 0인 화면에서는 표가 하나뿐이다. 마지막 줄에 최대 겹침, 도달 실패 표본점 수, 오류 건수가 나온다.
+출력은 요약 표 하나와, 조건이 맞을 때만 나오는 표들이다. 첫째 표는 항상 나오고 뷰포트×상태별 요약(요소 수, 겹침 합계, 겹침 쌍 수, 도달 실패 표본점 수, 오류 수, 판정)을 담는다. 둘째 표(가림 상위 10쌍)는 의도 제외 겹침 쌍이 있을 때, 셋째 표(도달 실패)는 실패한 요소가 있을 때, 회귀 표는 `--baseline`을 주었고 나빠진 칸이 있을 때만 나온다. 그래서 겹침·도달 실패가 모두 0인 화면에서는 표가 하나뿐이다. 그 아래에 최대 겹침, 도달 실패 표본점 수, 오류 건수를 담은 줄과 **측정·측정 불가·불안정 회수**를 담은 줄이 나오고, 마지막이 게이트 판정이다.
 
 표를 읽는 순서는 이렇다.
 
@@ -809,11 +833,13 @@ TARGET_URL=http://localhost:3000 node sweep.mjs --out audit/report.json
 부록 A의 스크립트는 다음 여섯 곳만 고치면 자기 프로젝트에서 돈다.
 
 1. `CONFIG.url` — 대상 주소
-2. `HOOKS.enter` — 모드 진입 동작
-3. `HOOKS.exit` — 모드 종료 동작
+2. `HOOKS.enter` — 모드 진입 동작(확인 결과를 `true`/`false`로 반환)
+3. `HOOKS.exit` — 모드 종료 동작(같은 규약)
 4. `CONFIG.selector` — 자기 앱의 커스텀 컨트롤 속성
 5. `CONFIG.intendedLayer` — 의도된 레이어 표시
 6. `CONFIG.gate` — 실패 기준(기본값: 겹침 최대 0px², 도달 실패 표본점 0개, 오류 0건. 동결 모드는 10-3)
+
+모드 전환 버튼이 없는 앱은 2·3번을 고칠 대상이 없다. 그대신 `CONFIG.states`를 `['enter']`로, `HOOKS.enabled`를 `false`로 바꾼다(4-4).
 
 나머지는 그대로 쓴다. 처음 돌리면 겹침이 수십 개 나올 것이다. 그것이 정상이다. **첫 실행의 목적은 0을 만드는 것이 아니라, 지금 상태를 숫자로 남기는 것**이다. 그 숫자가 없으면 8장의 전→후 표를 만들 수 없다.
 
@@ -1045,7 +1071,7 @@ function showAnimated(el) {
 
 ### 6-1. 한 상태만 재면 절반을 놓친다
 
-사례 A의 겹침 쌍 10쌍과 11쌍은 **모드 전환 중에만** 나타났다. 진입이 끝난 정지 상태에서는 0쌍이었다. 만약 "진입 후 화면"만 쟀다면 이 겹침은 발견되지 않았을 것이다.
+사례 A의 겹침 쌍 10쌍(1280×720)과 11쌍(884×1104)은 **모드에 들어간 상태에서만** 나타났다. 진입 전 화면과 종료 후에는 두 크기 모두 0쌍이었다. 만약 기본 화면만 쟀다면 이 겹침은 발견되지 않았을 것이다.
 
 겹침이 상태에 매달리는 이유는 세 가지다.
 
@@ -1053,17 +1079,17 @@ function showAnimated(el) {
 2. **전환 중에는 `transform`과 `opacity`가 변한다.** rect가 매 프레임 달라진다. 어느 프레임에서 재느냐에 따라 값이 다르다.
 3. **전환 처리기가 늦게 실행된다.** 상태 클래스를 붙였지만 스타일 적용은 다음 프레임이다.
 
-그래서 상태마다 따로 잰다. 그리고 **전환 중 자체를 상태로 선언**한다. 이 책의 네 상태(`enter`·`resize`·`exit`·`reenter`)는 "전환이 끝난 뒤"를 재지만, 사례 A의 10쌍·11쌍은 전환 중 값이었다. 그 값을 재현하려면 전환 중 상태를 하나 더 넣어야 한다.
+그래서 상태마다 따로 잰다. 사례 A의 10쌍·11쌍은 `enter`(모드 진입 완료) 상태의 값이었고, 같은 화면의 진입 전·종료 후에는 0쌍이었다. 그런데 **전환이 도는 도중**(진입 1프레임)은 이 책의 네 상태에 없다 — 그 순간의 값은 [미측정]이고, 재려면 상태를 하나 더 넣어야 한다.
 
 | 상태 | 재는 시점 | 잡는 결함 |
 |---|---|---|
 | `enter` | 진입 완료 후 | 진입 후 남은 겹침 |
-| `enter-immediate` | 진입 직후 1프레임 | 전환 중 겹침 (사례 A의 10쌍) |
+| `enter-immediate` | 진입 직후 1프레임 | 전환 중 겹침 — 이 책은 [미측정] |
 | `resize` | 리사이즈 후 | 폭 의존 계산 |
 | `exit` | 종료 완료 후 | 잔여 레이어 (남아 있는 박스) |
 | `reenter` | 두 번째 진입 완료 후 | 상태 누수, 중복 생성 |
 
-`enter-immediate`를 넣으면 실행 시간이 20회에서 25회로 늘어난다(뷰포트 5종 × 1상태 추가). 4-9의 회당 약 2초 기준으로 5회가 더 붙는 셈이라 **약 10초**다. 사례 A를 겪은 뒤로 저희는 이 상태를 **권장 상태**로 두었다. 부록 A-2의 `CONFIG.states` 기본값은 네 상태(20회)이므로, 전환 중 겹침까지 잡으려면 `'enter-immediate'`를 배열에 넣고 `applyState`에 "진입 직후 대기 없이 측정" 분기를 추가한다.
+`enter-immediate`를 넣으면 실행 시간이 20회에서 25회로 늘어난다(뷰포트 5종 × 1상태 추가). 4-9의 회당 약 2초 기준으로 5회가 더 붙는 셈이라 **약 10초**다. 부록 A-2의 `CONFIG.states` 기본값은 네 상태(20회)이므로, 전환 도중 겹침까지 잡으려면 `'enter-immediate'`를 배열에 넣고 `applyState`에 "진입 직후 대기 없이 측정" 분기를 추가한다.
 
 ### 6-2. 재진입에서 새는 것들
 
@@ -1262,7 +1288,9 @@ const counted = errors.filter((e) => !noisy(e));
 2. 불안정한 실행의 수치는 기준선(8-8)으로 쓰지 않는다.
 3. 같은 조건에서 두 번 돌려 수치가 같을 때만 "재현됨"으로 본다. 두 번의 차이가 0.1px² 이상이면 조건을 다시 본다.
 
-3번은 사례 A에서 실제로 도움이 됐다. 첫 실행과 두 번째 실행의 합계가 달라서, 원인을 찾아보니 첫 실행에서 폰트 로딩이 늦어 버튼 폭이 달라져 있었다. 폰트 대기를 넣은 뒤 두 실행이 같아졌다.
+부록 A-2는 이 세 줄을 코드로 구현한다. `pageerror`가 하나라도 있으면 그 실행에 `unstable: true`가 붙고, `flat()`은 불안정 실행을 빼고 기준선을 만들며, 그 리포트는 `baselineUsable: false`가 되어 다른 실행의 기준선으로 넘겨도 설정 오류(종료 코드 2)로 막힌다. 불안정 실행은 게이트에서도 통과가 아니라 실패다 — "재지 못한 것"을 "0px²"로 읽지 않기 위해서다. 이 `unstable`은 7-7의 종류 비교와 다른 축이다. 불안정은 **실행 자체를 믿을 수 없다**는 표시이고, 종류 비교는 **실행은 정상인데 새 오류가 생겼다**는 회귀 표시다.
+
+3번은 사례 A의 원 기록에서 그대로 확인된다. 같은 화면을 진입과 재진입에서 두 번 쟀는데 합계(19,559.9px²·22,239.9px²)와 겹침 쌍(10쌍·11쌍)이 같았다. 반대로 두 번의 값이 다르면 그것부터가 신호다 — 폰트·이미지 로딩이나 애니메이션 정착이 실행마다 다르면 버튼 폭이 달라지고, 그 차이가 겹침 수치에 그대로 묻어난다.
 
 ### 7-7. 카운터를 회귀 감시로 쓰는 법
 
@@ -1274,6 +1302,14 @@ const counted = errors.filter((e) => !noisy(e));
 | 배포 후 | 프로덕션 스윕 | 페이지 오류 1건이라도 있으면 알림 |
 
 핵심은 **"오류 종류의 집합"을 비교**하는 것이다. 건수만 비교하면 같은 오류가 3건에서 5건이 된 것을 놓치기 쉽고, 반대로 일시적 네트워크 실패로 건수가 흔들린다. 종류(메시지 앞 80자 + 종류)를 정규화해 집합으로 비교하면, 새로 생긴 오류만 정확히 잡힌다.
+
+**건수가 같은데 종류가 바뀐 경우**가 가장 위험하다. 3건이 3건이면 건수 비교는 "변화 없음"이라고 답하지만, 그 3건 중 하나가 다른 오류라면 그것은 새 결함이다. 부록 A-2는 `errorKinds`를 리포트와 기준선 양쪽에 저장하고, 기준선에 없던 종류가 하나라도 나오면 `over.errorKinds`로 회귀 처리한다. 건수 비교도 함께 한다 — 같은 종류가 3건에서 5건으로 늘어도 회귀다.
+
+| 비교 | 판정 |
+|---|---|
+| 이전 3건(종류 A·B·C) → 지금 3건(종류 A·B·C) | 통과(변화 없음) |
+| 이전 3건(종류 A·B·C) → 지금 5건(종류 A·B·C) | **회귀**(건수 증가) |
+| 이전 3건(종류 A·B·C) → 지금 3건(종류 A·B·D) | **회귀**(건수 같아도 새 종류 D) |
 
 ---
 
@@ -1298,8 +1334,8 @@ const counted = errors.filter((e) => !noisy(e));
 |---|---|---|---|---|---|
 | 겹침 합계 | 1280×720, enter | 19,559.9px² | 0px² | 통과 | 전수 스윕 |
 | 겹침 합계 | 884×1104, enter | 22,239.9px² | 0px² | 통과 | 전수 스윕 |
-| 겹침 쌍 | 전환 중 | 10쌍 | 0쌍 | 통과 | 전환 상태 스윕 |
-| 겹침 쌍 | 전환 중(재진입) | 11쌍 | 0쌍 | 통과 | 재진입 스윕 |
+| 겹침 쌍 | 1280×720, enter | 10쌍 | 0쌍 | 통과 | 상태 스윕 |
+| 겹침 쌍 | 884×1104, enter | 11쌍 | 0쌍 | 통과 | 상태 스윕 |
 | 겹침 합계 | 390×844, 목록 펼침 | 17,376px² | 0px² | 통과 | 전 구간 |
 | 겹침 합계 | 884×1104, 목록 펼침 | 47,936px² | 0px² | 통과 | 전 구간 |
 | 도달 실패 | 1280×720, enter | — [미측정] | — [미측정] | 판정 없음 | 5점 표본 |
@@ -1315,15 +1351,15 @@ const counted = errors.filter((e) => !noisy(e));
 |---|---|---|---|
 | 1280×720 진입 완료 | 19,559.9px² | 0px² | −19,559.9 |
 | 884×1104 진입 완료 | 22,239.9px² | 0px² | −22,239.9 |
-| 전환 중 겹침 쌍 | 10쌍 | 0쌍 | −10 |
-| 재진입 전환 겹침 쌍 | 11쌍 | 0쌍 | −11 |
+| 1280×720 모드 진입 겹침 쌍 | 10쌍 | 0쌍 | −10 |
+| 884×1104 모드 진입 겹침 쌍 | 11쌍 | 0쌍 | −11 |
 | 콘솔·pageerror·HTTP 4xx·5xx·요청 실패 | 0건 | 0건 | 0 |
 
 여기서 읽을 것이 세 가지 있다.
 
 **첫째, 두 뷰포트의 감소폭이 다르다.** 19,559.9와 22,239.9의 차는 2,680px²다. 같은 수정으로 0이 됐지만 출발점이 달랐다는 뜻이고, 이는 **겹침의 크기가 화면 폭에 의존**했다는 뜻이다. 사례 A의 원인은 우선순위였지만, 겹친 넓이는 레이아웃에 따라 달라졌다.
 
-**둘째, 쌍의 수가 10과 11로 다르다.** 재진입에서 한 쌍이 더 생겼다. 이것이 6-2에서 말한 "재진입에서 새는 것"의 실례다. 진입 상태만 쟀다면 10쌍만 봤을 것이다.
+**둘째, 쌍의 수가 뷰포트에 따라 10과 11로 다르다.** 884×1104에서는 상태 표시줄 안쪽의 `span` 세 개가 각각 대상으로 잡혀 쌍이 하나 더 나왔고, 1280×720에서는 같은 `span`이 잡히지 않았다. 중요한 것은 **같은 조건에서 두 번 돌렸을 때 수가 그대로였다**는 점이다 — 진입과 재진입 모두 10쌍은 10쌍, 11쌍은 11쌍이었고 합계도 같았다. 7-6의 규칙 3(두 번 돌려 수치가 같을 때만 "재현됨")을 만족하는 표본이다.
 
 **셋째, 오류는 움직이지 않았다.** 0에서 0으로. 이 칸이 "이 버그는 오류를 남기지 않았다"는 증거다. 전→후 표에서 이 칸을 빼면, 표가 "오류가 있었는데 고쳤다"는 인상을 준다.
 
@@ -1333,9 +1369,10 @@ const counted = errors.filter((e) => !noisy(e));
 |---|---|---|
 | 390×844 목록 펼침 | 17,376px² | 0px² |
 | 884×1104 목록 펼침 | 47,936px² | 0px² |
-| 비(884÷390 폭 기준) | 47,936 ÷ 17,376 = 2.76배 | — |
+| 비 — 폭 기준(884÷390) | 47,936 ÷ 17,376 = 2.76배 | — |
+| 비 — 뷰포트 면적 기준(884×1104 ÷ 390×844) | 2.96배 | — |
 
-수정 전 두 값의 비 2.76배는 화면 폭의 비(884÷390 = 2.27배)보다 크다. 겹침이 폭보다 빠르게 커졌다는 뜻이다. 이런 경우 "폭에 비례해서 줄이면 된다"는 접근이 틀린다. 사례 B의 수정이 `bottom: calc(46vh + 64px)`처럼 **시트 높이와 바 높이를 식에 넣은** 이유가 여기 있다.
+수정 전 두 값의 비 2.76배는 화면 폭의 비(884÷390 = 2.27배)보다 크고, 뷰포트 면적의 비(975,936 ÷ 329,160 = 2.96배)보다 작다. **같은 사실도 무엇에 비기느냐로 방향이 바뀐다** — 폭 기준으로는 "폭보다 빠르게 커졌다", 면적 기준으로는 "면적보다 느리게 커졌다"가 된다. 그래서 비율에는 반드시 기준을 붙인다(이 책은 폭 기준으로 읽었다). 어느 기준이든 "폭에 비례해 줄이면 된다"는 접근이 통하지 않는 이유는 따로 있다. 시트 높이는 `46vh`, 즉 **높이**로 커지는데 덮이는 목록 행 수는 폭과 행 높이로 달라지므로, 한 비율로 둘을 함께 설명할 수 없다. 사례 B의 수정이 `bottom: calc(46vh + 64px)`처럼 시트 높이와 시트를 띄운 탭 바 높이를 식에 넣은 이유가 여기 있다.
 
 수정 후 전 구간 0px²라는 결과도 함께 읽어야 한다. 한 뷰포트에서만 0이면 "그 화면에서만 고쳤다"는 뜻이고, 전 구간 0이면 "규칙이 화면 크기와 무관하게 성립한다"는 뜻이다. 후자가 훨씬 강한 증거다.
 
@@ -1347,7 +1384,7 @@ const counted = errors.filter((e) => !noisy(e));
 
 **(1) 버튼을 바보다 위 레이어로 옮긴다.** `.mode-toggle { z-index: 50 }` — 빠르지만 숫자 경쟁에 참여한다. 같은 컨텍스트 안이라면 동작한다.
 
-**(2) 버튼의 위치를 바가 지나가지 않는 자리로 옮긴다.** 바의 높이가 64px이면 `top: 74px`는 바 아래 10px 지점이다. 여기서 10px 여유는 스크롤·확대·폰트 크기 변화로 쉽게 사라진다. `top: calc(64px + 16px)`처럼 **바의 높이에서 계산**하면 여유가 유지된다.
+**(2) 버튼의 위치를 바가 지나가지 않는 자리로 옮긴다.** 원 기록에서 이 바는 화면 위 66px에서 시작해 39px 높이(y 66~105)였고, 버튼은 위 74px에 있었다. 버튼 높이 40px 중 31px(77.5%)가 바의 띠 안에 들어간 것이다. 바 아래로 빼려면 버튼의 위쪽이 105px보다 커야 하고, 8px 여유를 두면 `top: calc(66px + 39px + 8px)` = 113px가 된다. 여기서 8px 여유는 스크롤·확대·폰트 크기 변화로 쉽게 사라진다. `top: calc(바의 위 + 바의 높이 + 여유)`처럼 **바의 실제 치수에서 계산**하면 여유가 유지된다.
 
 이 책은 (2)를 권한다. (1)은 숫자 경쟁을 한 번 더 만든다. 실제로 사례 C의 버튼은 **"화면 가장자리에 떠 있는 보조 버튼"**이고, 그런 버튼은 어떤 헤더·바와도 겹치지 않는 자리를 계산으로 잡는 것이 옳다. 다만 화면이 작아져 여유가 사라지는 경우가 있으므로, 작은 화면에서는 버튼을 바 안으로 넣는 별도 배치가 필요하다.
 
@@ -1446,8 +1483,9 @@ TARGET_URL=http://localhost:3000 node sweep.mjs --out audit/report.json --baseli
 | 이전 2,400 → 지금 0 | 개선 — 기준선을 갱신한다 |
 | 이전 0 → 지금 0, 도달 실패 표본점 3개(요소 2개) | **회귀**(합계만 보면 놓친다) |
 | 이전 오류 0건 → 지금 새 오류 1종 | **회귀**(7-7의 종류 집합 비교) |
+| 이전 오류 3건(종류 3) → 지금 3건(새 종류 1) | **회귀**(건수 같아도 종류가 바뀌면 회귀) |
 
-마지막 두 줄이 중요하다. **합계만 비교하면 도달 실패와 새 오류를 놓친다.** 그래서 기준선 파일은 요약 숫자만이 아니라 **리포트 JSON 전체**를 저장하고, 비교는 세 값을 같은 파일에서 한다. "도달 실패"의 단위는 **표본점 개수**이며, 괄호에 요소 개수를 함께 적는다(요소 하나가 최대 5표본점이다). 비교에 쓰는 겹침 값은 **의도 제외 합계(`total - intendedTotal`)**이고, 기준선을 만들 때도 같은 단위로 남긴다(10-4).
+마지막 세 줄이 중요하다. **합계만 비교하면 도달 실패와 새 오류를 놓친다.** 그래서 기준선 파일은 요약 숫자만이 아니라 **리포트 JSON 전체**를 저장하고, 비교는 세 값과 오류 종류 집합을 같은 파일에서 한다. "도달 실패"의 단위는 **표본점 개수**이며, 괄호에 요소 개수를 함께 적는다(요소 하나가 최대 5표본점이다). 비교에 쓰는 겹침 값은 **의도 제외 합계(`total - intendedTotal`)**이고, 기준선을 만들 때도 같은 단위로 남긴다(10-4). 그리고 **측정 불가·불안정 실행은 기준선에 넣지 않는다** — 그 칸이 0으로 저장되면 다음 실행이 "그때는 0이었다"고 읽는다. 부록 A-2는 그런 리포트에 `baselineUsable: false`를 붙여 기준선으로 쓰지 못하게 한다.
 
 ### 8-9. 숫자가 줄지 않아도 되는 경우
 
@@ -1691,7 +1729,11 @@ jobs:
           path: audit/
 ```
 
-서버를 백그라운드로 띄우는 줄이 초보자가 가장 자주 틀리는 자리다. 실패는 두 갈래다. 출력을 `serve.log`로 돌리지 않으면 러너가 그 스텝의 출력 파이프가 닫히기를 기다리다 스텝이 끝나지 않는다. **기동과 스윕을 서로 다른 스텝에 나누면**, 기동 스텝이 끝나는 순간 백그라운드 프로세스도 정리되어 서버가 사라진 채 스윕이 도는 사고가 난다. 그래서 위처럼 **기동·대기·스윕을 한 `run`에 묶고 출력을 파일로 돌린다**. 서버가 뜨기 전에 스윕이 시작되어도 모든 측정이 0px²로 나온다. **0px²가 나오면 먼저 "페이지가 열렸는가"를 의심한다.** 요소 수가 0인지 확인하면 바로 알 수 있다.
+서버를 백그라운드로 띄우는 줄이 초보자가 가장 자주 틀리는 자리다. 실패는 두 갈래다. 출력을 `serve.log`로 돌리지 않으면 러너가 그 스텝의 출력 파이프가 닫히기를 기다리다 스텝이 끝나지 않는다. **기동과 스윕을 서로 다른 스텝에 나누면**, 기동 스텝이 끝나는 순간 백그라운드 프로세스도 정리되어 서버가 사라진 채 스윕이 도는 사고가 난다. 그래서 위처럼 **기동·대기·스윕을 한 `run`에 묶고 출력을 파일로 돌린다**.
+
+서버가 뜨기 전에 스윕이 시작되면 모든 측정이 0px²로 나올 수 있다. 이 함정은 **하네스가 같이 막아야 한다** — 부록 A-2는 `page.goto`의 응답 코드와 요소 수를 확인해 그런 실행을 `측정 불가(no-response·http-404·no-elements)`로 남기고, 기준선에도 넣지 않는다. 그래서 지금은 "0px²가 나오면 먼저 페이지가 열렸는가를 의심하라"에서 한 발 더 나아가, **안 열렸으면 초록불이 아니라 빨간불이 된다**.
+
+종료 코드는 세 가지다. `0` 통과, `1` 게이트 실패(겹침·도달·오류 기준 초과, 새 오류 종류, 그리고 측정 불가·불안정 실행 포함), `2` 실행 오류(접속 실패·기준선 파일 이상 등). CI는 이 값으로만 판정하므로, **측정 불가와 불안정도 1로 끝나게 만든 것이 이 설계의 핵심**이다. 아래 10-3의 세 단계 모두에 같은 원칙이 적용된다.
 
 ### 10-3. 실패 기준을 정한다
 
@@ -1711,27 +1753,33 @@ jobs:
 | 2. 동결 | 현재 수치를 기준선으로 고정, 증가만 실패 | 2~4주 | `'freeze'` |
 | 3. 목표 | 0px²·표본점 0개 | 이후 | `'absolute'` |
 
-2단계가 핵심이다. **"지금보다 나빠지지만 않으면 통과"**는 팀이 받아들이기 쉽고, 기준선이 있으면 개선도 측정된다. 3단계는 실제로 0을 만든 뒤에 켠다. 2단계(`'freeze'`)는 `--baseline`이 있어야 하며, 없으면 설정 오류(종료 코드 2)로 멈춘다. 이 단계에서는 겹침·도달 실패·오류 수가 **뷰포트×상태별로 모두 기준선과 비교**되므로, 8-8 표의 마지막 두 줄이 그대로 게이트가 된다.
+2단계가 핵심이다. **"지금보다 나빠지지만 않으면 통과"**는 팀이 받아들이기 쉽고, 기준선이 있으면 개선도 측정된다. 3단계는 실제로 0을 만든 뒤에 켠다. 2단계(`'freeze'`)는 `--baseline`이 있어야 하며, 없으면 설정 오류(종료 코드 2)로 멈춘다. 이 단계에서는 겹침·도달 실패·오류 수가 **뷰포트×상태별로 모두 기준선과 비교**되므로, 8-8 표의 마지막 두 줄이 그대로 게이트가 된다. 여기에 하나를 더한다 — **새 오류 종류**는 건수가 같아도 회귀다(7-7).
+
+**측정 불가·불안정 실행은 세 단계 모두에서 통과가 아니다.** 관찰 단계(`'observe'`)에서는 경고만 남기고 종료 코드 `0`을 주지만(기준을 세우기 전에 현황부터 보는 단계이므로), 동결·절대 단계에서는 종료 코드 `1`이다. "이번에는 못 쟀다"를 "이번에는 괜찮았다"로 읽지 않는 것이 게이트의 신뢰를 지키는 방법이다.
 
 첫 줄의 "의도 제외 겹침 최대 0px²"는 **중첩 쌍을 빼지 않고 본 최대 쌍 면적**이다(2-3). `[data-action]` 래퍼 안에 버튼이 있는 구조처럼 중첩 쌍이 상시 존재하는 앱에서는 이 기준이 영구 실패가 되므로, 1~2단계를 거치는 동안은 기준선 동결을 기본으로 두고 중첩 제외 합계를 참고 지표로 함께 본다.
 
 ### 10-4. 기준선 비교를 게이트로 쓴다
 
 ```js
-// 기준선과 비교해 증가분만 실패로 본다 (세 값 모두 같은 단위로 저장·비교)
-const ZERO = { area: 0, miss: 0, errors: 0 };
+// 기준선과 비교해 증가분만 실패로 본다 (같은 단위로 저장·비교 + 오류는 '종류'로 비교)
+const ZERO = { area: 0, miss: 0, errors: 0, kinds: [] };
 for (const r of results) {
+  if (r.invalid || r.unstable) continue;       // 측정 불가·불안정은 비교하지 않는다(통과 아님, 10-3)
   const key = r.viewport + '|' + r.state;
   const before = base[key] || ZERO;              // 기준선에 없는 새 키는 이전 0으로 본다
   const after = {
     area: +(r.total - r.intendedTotal).toFixed(1),                            // 의도 제외 합계
     miss: r.hits.filter((h) => !h.intended).reduce((n, h) => n + h.missed, 0), // 표본점 수
     errors: r.errorCount,
+    kinds: r.errorKinds,                                                      // 오류 종류 집합(7-7)
   };
   const over = {};
   if (after.area > before.area + GATE.areaOver) over.area = [before.area, after.area];
   if (after.miss > before.miss + GATE.missOver) over.miss = [before.miss, after.miss];
   if (after.errors > before.errors) over.errors = [before.errors, after.errors];
+  const fresh = after.kinds.filter((k) => !before.kinds.includes(k));
+  if (fresh.length) over.errorKinds = fresh;      // 건수가 같아도 새 종류가 있으면 회귀
   if (Object.keys(over).length) regression.push({ key, before, after, over });
 }
 ```
@@ -1740,7 +1788,7 @@ for (const r of results) {
 
 이 방식의 장점은 **"이번 변경이 나쁜가"만 묻는다**는 것이다. 기존에 있던 2,400px²는 이번 변경의 책임이 아니고, 새로 생긴 320px²는 책임이다. 리뷰에서 "이 변경이 만든 겹침"을 정확히 지목할 수 있다.
 
-**기준선에 없는 새 뷰포트×상태 키는 이전 0으로 본다.** 그래서 새 상태(예: `'enter-immediate'`)를 추가한 첫 실행에서는 그 상태의 양수 값이 전부 신규 회귀로 잡힌다. 의도한 동작이며, 상태를 늘릴 때는 같은 실행에서 기준선을 다시 만들어야 한다.
+**기준선에 없는 새 뷰포트×상태 키는 이전 0으로 본다.** 그래서 새 상태(예: `'enter-immediate'`)를 추가한 첫 실행에서는 그 상태의 양수 값이 전부 신규 회귀로 잡힌다. 의도한 동작이며, 상태를 늘릴 때는 같은 실행에서 기준선을 다시 만들어야 한다. 반대로 **측정 불가·불안정으로 건너뛴 칸도 "기준선과 같다"가 아니라 "비교하지 못했다"**이다. 그래서 게이트는 그 실행이 하나라도 있으면 따로 실패한다(10-3). 비교에서 빠졌다는 이유로 초록불이 되지는 않는다.
 
 주의할 점. **기준선이 낡으면 게이트가 무의미해진다.** 개선이 들어가면 기준선을 갱신하고, 갱신 커밋을 같은 풀 리퀘스트에 넣는다. 갱신을 잊으면 다음 변경이 옛 수치와 비교된다.
 
@@ -1828,11 +1876,12 @@ npx playwright install chromium
 | `--baseline` | 없음 | 기준선 JSON 경로(주면 비교한다) |
 | `--json-only` | 꺼짐 | 표를 출력하지 않는다(CI 로그 절약) |
 | `CONFIG.gate.mode` | `'absolute'` | `'observe'`(경고만)·`'freeze'`(기준선 증가만) — 10-3의 도입 단계 |
+| `CONFIG.minElements` | `1` | 이보다 적은 요소를 찾은 실행은 `no-elements`(측정 불가, 통과 아님) |
 | 종료 코드 | 0 통과 / 1 게이트 실패 / 2 실행 오류 | CI가 이 값으로 판정한다 |
 
 ### A-2. 하네스 전문 (`sweep.mjs`)
 
-아래 코드에서 **앱에 맞게 고칠 곳은 `CONFIG`의 네 항목(`url`·`selector`·`intendedLayer`·`gate`)과 `HOOKS`의 두 함수(`enter`·`exit`), 모두 여섯 곳**이다(4-8). 나머지는 그대로 쓴다. **모드(진입·종료 버튼)가 없는 앱은 `CONFIG.states`를 `['enter']`만 남기고 `HOOKS`의 두 함수는 빈 껍데기로 둔다** — 없는 선택자를 클릭하면 회차마다 클릭 제한 시간만큼 기다리기 때문이다.
+아래 코드에서 **앱에 맞게 고칠 곳은 `CONFIG`의 네 항목(`url`·`selector`·`intendedLayer`·`gate`)과 `HOOKS`의 두 함수(`enter`·`exit`), 모두 여섯 곳**이다(4-8). 나머지는 그대로 쓴다. 훅은 **기대 상태에 들어갔는지 확인해 `true`/`false`로 돌려준다** — 이 반환값이 `state-not-applied` 판정의 근거다(4-4). **모드(진입·종료 버튼)가 없는 앱은 `CONFIG.states`를 `['enter']`만 남기고 `HOOKS.enabled`를 `false`로 둔다** — 훅을 부르지 않으므로 `stateApplied: 'skipped'`(해당 없음)로 남고, 진입 실패와 구분된다. 빈 껍데기 함수만 두면 확인 없이 통과하거나 실패로 잡히므로, 플래그로 의도를 밝힌다.
 
 ```js
 #!/usr/bin/env node
@@ -1841,7 +1890,9 @@ npx playwright install chromium
  *
  * 목적: 화면에 올라온 상호작용 요소끼리 서로를 몇 px² 가리는지, 각 요소의
  *       5개 표본점에서 클릭이 실제로 어느 요소로 도달하는지를 전 화면에서 센다.
- * 기준: 겹침 0px², 도달 실패 표본점 0개, 오류 0건. 실패하면 종료 코드 1(CI 게이트).
+ * 기준: 겹침 0px², 도달 실패 표본점 0개, 새 오류 종류 0건. 실패하면 종료 코드 1(CI 게이트).
+ *       페이지 로드·기대 상태 확인에 실패한 실행은 "측정 불가", 렌더 오류가 난 실행은
+ *       "불안정"으로 남기고 통과와 기준선에서 뺀다(둘 다 종료 코드 1).
  *
  * 실행:
  *   TARGET_URL=http://localhost:3000 node sweep.mjs
@@ -1866,7 +1917,7 @@ const CONFIG = {
     [884, 1104],   // 넓은 화면(폴더블·태블릿 가로)
     [1280, 720],   // 데스크톱
   ],
-  // 모드가 없는 앱은 ['enter']만 둔다 — 상태마다 없는 버튼을 클릭하면 제한 시간만큼 기다린다
+  // 모드가 없는 앱은 ['enter']만 둔다(아래 HOOKS.enabled = false와 함께)
   states: ['enter', 'resize', 'exit', 'reenter'],
   settleMs: 400,                                   // 애니메이션 정착 대기
   selector:
@@ -1877,22 +1928,38 @@ const CONFIG = {
   ignoreError: [/favicon\.ico/, /\/ads?[-./]/, /analytics/, /gtag/, /hotjar/],
   gate: { mode: 'absolute', areaOver: 0, missOver: 0, errorOver: 0 },
   // mode: 'observe' = 경고만(항상 통과) · 'absolute' = 0 기준 · 'freeze' = 기준선 증가만(10-3)
+  // 대상 요소가 이 수보다 적으면 "겹침 없음"이 아니라 "측정 불가"로 본다(통과 아님)
+  minElements: 1,
 };
 
 // ─────────────────── 2. 앱에 맞게 고칠 곳 (상태 주입) ───────────────────
 // 자기 앱의 실제 선택자·동작으로 바꾼다. 여기만 고치면 나머지는 그대로 쓴다.
+// 훅은 "기대 상태에 들어갔는가"를 확인해 true/false로 돌려준다. 실패를 삼키지 않는다.
 // 클릭에도 제한 시간({ timeout: 2000 })을 둔다. page.click의 기본 제한 시간은 30초라서,
 // 그런 선택자가 없는 페이지에서는 클릭마다 30초를 기다린다(뷰포트 5 × 상태 4에서 17분 남짓).
 const HOOKS = {
+  // 모드가 없는 앱은 false — 훅을 아예 호출하지 않고 stateApplied: 'skipped'(해당 없음)로 남긴다.
+  // 진입 실패(stateApplied: 'failed')와 구분된다: 하나는 설계이고 하나는 사고다.
+  enabled: true,
   // 모드 진입: 예) await page.click('[data-mode-enter]', { timeout: 2000 })
   async enter(page) {
-    await page.click('[data-mode-enter]', { timeout: 2000 }).catch(() => {});
-    await page.waitForSelector('[data-mode="active"]', { state: 'attached', timeout: 2000 }).catch(() => {});
+    try {
+      await page.click('[data-mode-enter]', { timeout: 2000 });
+      await page.waitForSelector('[data-mode="active"]', { state: 'attached', timeout: 2000 });
+      return true;
+    } catch {
+      return false;                    // 호출부가 invalidReason: 'state-not-applied'로 남긴다
+    }
   },
   // 모드 종료: 예) await page.click('[data-mode-exit]', { timeout: 2000 })
   async exit(page) {
-    await page.click('[data-mode-exit]', { timeout: 2000 }).catch(() => {});
-    await page.waitForSelector('[data-mode="idle"]', { state: 'attached', timeout: 2000 }).catch(() => {});
+    try {
+      await page.click('[data-mode-exit]', { timeout: 2000 });
+      await page.waitForSelector('[data-mode="idle"]', { state: 'attached', timeout: 2000 });
+      return true;
+    } catch {
+      return false;
+    }
   },
 };
 
@@ -2009,27 +2076,33 @@ async function settle(page) {
 }
 
 async function applyState(page, state, vp) {
+  // 반환값: 'applied'(기대 상태 확인) | 'failed'(확인 실패 → 측정 불가) | 'skipped'(모드 없는 앱)
+  if (!HOOKS.enabled) return 'skipped';
   if (state === 'enter') {
-    await HOOKS.enter(page);
-  } else if (state === 'exit') {
-    await HOOKS.enter(page);
+    return (await HOOKS.enter(page)) ? 'applied' : 'failed';
+  }
+  if (state === 'exit') {
+    if (!(await HOOKS.enter(page))) return 'failed';
     await settle(page);
-    await HOOKS.exit(page);
-  } else if (state === 'reenter') {
-    await HOOKS.enter(page);
+    return (await HOOKS.exit(page)) ? 'applied' : 'failed';
+  }
+  if (state === 'reenter') {
+    if (!(await HOOKS.enter(page))) return 'failed';
     await settle(page);
-    await HOOKS.exit(page);
+    if (!(await HOOKS.exit(page))) return 'failed';
     await settle(page);
-    await HOOKS.enter(page);
-  } else if (state === 'resize') {
-    await HOOKS.enter(page);
+    return (await HOOKS.enter(page)) ? 'applied' : 'failed';
+  }
+  if (state === 'resize') {
+    if (!(await HOOKS.enter(page))) return 'failed';
     await settle(page);
     // 모드에 들어간 상태에서 1px 흔들었다 되돌린다 — 리사이즈 처리기 경로를 태운다
     await page.setViewportSize({ width: vp.width + 1, height: vp.height });
     await sleep(120);
     await page.setViewportSize(vp);
+    return 'applied';
   }
-  await settle(page);
+  return 'failed';
 }
 
 function collectErrors(page, bucket) {
@@ -2045,16 +2118,21 @@ function collectErrors(page, bucket) {
 }
 
 const noisy = (e) => CONFIG.ignoreError.some((re) => re.test(e.url || e.text || ''));
+// 오류 '종류'의 정규화 키: 종류 + 메시지 앞 80자. 건수 대신 이 집합을 비교한다(7-7).
+const kindOf = (e) => e.kind + '|' + (e.text || '').replace(/\s+/g, ' ').slice(0, 80);
 
 function flat(report) {
-  // --baseline 비교용: "뷰포트|상태" → { area, miss, errors }.
+  // --baseline 비교용: "뷰포트|상태" → { area, miss, errors, kinds }.
   // 비교 쪽(after)과 같은 단위로 저장해야 의도 겹침이 있는 화면에서도 회귀가 잡힌다(10-4).
+  // 측정 불가·불안정 실행은 기준선에 넣지 않는다 — 0으로 저장되면 다음 실행이 그 칸을 "통과"로 읽는다.
   const map = {};
   for (const r of report.results) {
+    if (r.invalid || r.unstable) continue;
     map[r.viewport + '|' + r.state] = {
       area: +(r.total - r.intendedTotal).toFixed(1),
       miss: r.hits.filter((h) => !h.intended).reduce((n, h) => n + h.missed, 0),
       errors: r.errorCount,
+      kinds: r.errorKinds || [],
     };
   }
   return map;
@@ -2079,11 +2157,12 @@ async function main() {
 
   const browser = await chromium.launch();
   const report = {
-    schema: 'ui-audit/1',
+    schema: 'ui-audit/2',
     url: CONFIG.url,
     startedAt: new Date().toISOString(),
     viewportMatrix: CONFIG.matrix.map(([w, h]) => `${w}x${h}`),
     states: CONFIG.states,
+    hookMode: HOOKS.enabled ? 'hooks' : 'none',   // none = 모드 없는 앱(빈 훅, 의도적)
     results: [],
     gate: CONFIG.gate,
   };
@@ -2094,66 +2173,106 @@ async function main() {
     const page = await context.newPage();
     const errors = [];
     collectErrors(page, errors);
-    await page.goto(CONFIG.url, { waitUntil: 'networkidle' });
-    await settle(page);
 
     for (const state of CONFIG.states) {
       errors.length = 0;                       // 상태마다 새로 센다
-      await page.goto(CONFIG.url, { waitUntil: 'networkidle' });
-      await settle(page);
-      await applyState(page, state, vp);
-      const audit = await page.evaluate(auditInPage, {
-        selector: CONFIG.selector,
-        intendedLayer: CONFIG.intendedLayer,
-      });
+
+      // (1) 페이지가 실제로 열렸는가 — 응답 코드까지 본다. 오류 페이지를 '0px²'로 읽지 않기 위해서다.
+      const response = await page.goto(CONFIG.url, { waitUntil: 'networkidle' }).catch(() => null);
+      const httpStatus = response ? response.status() : 0;   // 0 = 응답 없음
+      const loaded = !!response && httpStatus < 400;
+      if (loaded) await settle(page);
+
+      // (2) 기대 상태에 들어갔는가 — 훅이 확인 결과를 돌려준다
+      let stateApplied = 'skipped';
+      let audit = { elements: 0, total: 0, nestedTotal: 0, intendedTotal: 0, pairs: [], hits: [] };
+      if (loaded) {
+        stateApplied = await applyState(page, state, vp);
+        audit = await page.evaluate(auditInPage, {
+          selector: CONFIG.selector,
+          intendedLayer: CONFIG.intendedLayer,
+        });
+      }
+
       const errs = errors.filter((e) => !noisy(e));
+      // (3) 판정 — 측정 불가(통과 아님) / 불안정(수치 참고용) / 정상
+      const unstable = errs.some((e) => e.kind === 'pageerror');   // 예외로 렌더가 중단된 실행
+      const invalidReason =
+        !loaded ? (httpStatus ? 'http-' + httpStatus : 'no-response') :
+        stateApplied === 'failed' ? 'state-not-applied' :
+        audit.elements < CONFIG.minElements ? 'no-elements' : null;
+
       report.results.push({
         viewport: `${width}x${height}`,
         state,
+        httpStatus,
+        stateApplied,                              // applied | failed | skipped(모드 없음)
         ...audit,
         errors: errs,
         errorCount: errs.length,
+        errorKinds: [...new Set(errs.map(kindOf))],
+        unstable,
+        invalid: !!invalidReason,
+        invalidReason,
       });
     }
     await context.close();
   }
   await browser.close();
 
-  // ── 집계
+  // ── 집계: 측정된 실행만 수치에 넣는다
   const results = report.results;
-  const worst = results
+  const valid = results.filter((r) => !r.invalid && !r.unstable);
+  const invalidRuns = results.filter((r) => r.invalid);
+  const unstableRuns = results.filter((r) => !r.invalid && r.unstable);
+  const worst = valid
     .flatMap((r) => r.pairs.map((p) => ({ viewport: r.viewport, state: r.state, ...p })))
     .filter((p) => !p.intended)
     .sort((a, b) => b.px2 - a.px2);
-  const missTotal = results.reduce(
+  const missTotal = valid.reduce(
     (s, r) => s + r.hits.filter((h) => !h.intended).reduce((n, h) => n + h.missed, 0), 0);
-  const missEls = results.reduce((s, r) => s + r.hits.filter((h) => !h.intended).length, 0);
+  const missEls = valid.reduce((s, r) => s + r.hits.filter((h) => !h.intended).length, 0);
   const areaMax = worst.length ? worst[0].px2 : 0;
   report.summary = {
     areaMax,
-    areaTotal: +results.reduce((s, r) => s + r.total - r.intendedTotal, 0).toFixed(1),
+    areaTotal: +valid.reduce((s, r) => s + r.total - r.intendedTotal, 0).toFixed(1),
     missTotal,
     worst: worst.slice(0, 10),
-    errorTotal: results.reduce((s, r) => s + r.errorCount, 0),
+    errorTotal: valid.reduce((s, r) => s + r.errorCount, 0),
+    invalid: invalidRuns.length,
+    unstable: unstableRuns.length,
+    measured: valid.length,
   };
+  // 이 리포트를 기준선으로 쓸 수 있는가 — 측정 불가/불안정 실행이 하나라도 있으면 안 된다(8-8)
+  report.baselineUsable = invalidRuns.length === 0 && unstableRuns.length === 0;
 
-  // ── 기준선 비교
+  // ── 기준선 비교 (측정 불가·불안정 실행은 비교에서 빠진다)
   let regression = [];
   if (baselinePath) {
-    const base = flat(JSON.parse(await readFile(baselinePath, 'utf8')));
-    const ZERO = { area: 0, miss: 0, errors: 0 };
+    const baseReport = JSON.parse(await readFile(baselinePath, 'utf8'));
+    if (baseReport.baselineUsable === false) {
+      console.error('게이트 설정 오류: 기준선 파일에 측정 불가·불안정 실행이 들어 있습니다. 그 실행으로 기준선을 다시 만드세요.');
+      process.exit(2);
+    }
+    const base = flat(baseReport);
+    const ZERO = { area: 0, miss: 0, errors: 0, kinds: [] };
     for (const r of results) {
+      if (r.invalid || r.unstable) continue;
       const key = r.viewport + '|' + r.state;
       const before = base[key] || ZERO;     // 기준선에 없는 새 키는 이전 0으로 본다(10-4)
       const after = {
         area: +(r.total - r.intendedTotal).toFixed(1),
         miss: r.hits.filter((h) => !h.intended).reduce((n, h) => n + h.missed, 0),
         errors: r.errorCount,
+        kinds: r.errorKinds,
       };
       const over = {};
       if (after.area > before.area + CONFIG.gate.areaOver) over.area = [before.area, after.area];
       if (after.miss > before.miss + CONFIG.gate.missOver) over.miss = [before.miss, after.miss];
       if (after.errors > before.errors) over.errors = [before.errors, after.errors];
+      // 건수가 같아도 새 종류가 생기면 회귀다(7-7) — 건수만 비교하면 이 칸을 놓친다
+      const fresh = after.kinds.filter((k) => !(before.kinds || []).includes(k));
+      if (fresh.length) over.errorKinds = fresh;
       if (Object.keys(over).length) regression.push({ key, before, after, over });
     }
     report.regression = regression;
@@ -2170,6 +2289,7 @@ async function main() {
       total: +(r.total - r.intendedTotal).toFixed(1), pairs: r.pairs.filter((p) => !p.intended).length,
       miss: r.hits.filter((h) => !h.intended).reduce((n, h) => n + h.missed, 0),
       errors: r.errorCount,
+      판정: r.invalid ? '측정 불가(' + r.invalidReason + ')' : r.unstable ? '불안정' : '',
     })));
     if (worst.length) {
       console.log('[가림 상위 10쌍]');
@@ -2182,22 +2302,40 @@ async function main() {
       console.log('[도달 실패]');
       console.table(blocked.slice(0, 20));
     }
+    if (regression.length) {
+      console.log('[기준선 대비 회귀]');
+      console.table(regression.map((r) => ({ key: r.key, ...r.over })));
+    }
   }
   console.log(`\n리포트: ${outPath} · 겹침 최대 ${areaMax}px² · 도달 실패 표본점 ${missTotal}개(요소 ${missEls}개) · 오류 ${report.summary.errorTotal}건`);
+  console.log(`측정 ${report.summary.measured}회 · 측정 불가 ${invalidRuns.length}회 · 불안정 ${unstableRuns.length}회`);
+
+  // 측정 불가·불안정은 통과가 아니다. 이유를 남기고 게이트를 세운다.
+  if (invalidRuns.length || unstableRuns.length) {
+    for (const r of invalidRuns) console.log(`측정 불가: ${r.viewport}|${r.state} — ${r.invalidReason}`);
+    for (const r of unstableRuns) console.log(`불안정: ${r.viewport}|${r.state} — pageerror ${r.errors.filter((e) => e.kind === 'pageerror').length}건, 수치는 참고용`);
+    console.log('이 실행은 기준선으로 저장할 수 없습니다(baselineUsable: false).');
+  }
 
   // ── 게이트 (10-3의 세 단계를 mode로 고른다)
   const overAbsolute =
     areaMax > CONFIG.gate.areaOver ||
     missTotal > CONFIG.gate.missOver ||
     report.summary.errorTotal > CONFIG.gate.errorOver;
+  const regressed = regression.length > 0;
+  const unmeasurable = invalidRuns.length + unstableRuns.length > 0;
   const failed =
     CONFIG.gate.mode === 'observe' ? false :
-    CONFIG.gate.mode === 'freeze' ? regression.length > 0 :
-    overAbsolute || regression.length > 0;
+    CONFIG.gate.mode === 'freeze' ? (regressed || unmeasurable) :
+    (overAbsolute || regressed || unmeasurable);
   if (failed) {
-    console.log(CONFIG.gate.mode === 'freeze'
-      ? `게이트 실패: 기준선보다 나빠졌습니다(${regression.map((r) => r.key).join(', ')}).`
-      : `게이트 실패: 기준(겹침 최대 ${CONFIG.gate.areaOver}px²·도달 실패 표본점 ${CONFIG.gate.missOver}개·오류 ${CONFIG.gate.errorOver}건)을 넘었습니다.`);
+    const why = [];
+    if (unmeasurable) why.push(`측정 불가·불안정 ${invalidRuns.length + unstableRuns.length}회(통과로 치지 않음)`);
+    if (regressed) why.push(`기준선보다 나빠짐(${regression.map((r) => r.key).join(', ')})`);
+    if (CONFIG.gate.mode === 'absolute' && overAbsolute) {
+      why.push(`기준 초과(겹침 최대 ${CONFIG.gate.areaOver}px²·도달 실패 표본점 ${CONFIG.gate.missOver}개·오류 ${CONFIG.gate.errorOver}건)`);
+    }
+    console.log(`게이트 실패: ${why.join(' / ')}`);
     process.exit(1);
   }
   console.log('게이트 통과.');
@@ -2269,6 +2407,7 @@ main().catch((e) => { console.error(e); process.exit(2); });
   });
 
   const total = +pairs.reduce((s, p) => s + p.px2, 0).toFixed(1);
+  if (!els.length) console.warn('대상 요소 0개 — 이 화면은 "겹침 0"이 아니라 "잴 대상이 없음"이다(선택자·렌더 상태 확인).');
   console.log(`요소 ${els.length}개 · 겹침 합계(중첩 포함) ${total}px² · 쌍 ${pairs.length}개 · 도달 실패 표본점 ${fails.reduce((n, f) => n + f.missed, 0)}개(요소 ${fails.length}개) · 표본 무효 ${invalid}개`);
   console.table(pairs.sort((a, b) => b.px2 - a.px2).slice(0, 15));
   console.table(fails);
@@ -2284,13 +2423,13 @@ main().catch((e) => { console.error(e); process.exit(2); });
 
 ```
 [겹침] 뷰포트 × 상태 (intended 제외, px²)
-┌─────────┬────────────┬─────────┬──────────┬───────┬───────┬──────┬────────┐
-│ (index) │ viewport   │ state   │ elements │ total │ pairs │ miss │ errors │
-├─────────┼────────────┼─────────┼──────────┼───────┼───────┼──────┼────────┤
-│ 0       │ '390x844'  │ 'enter' │ 37       │ 0     │ 0     │ 0    │ 0      │
-│ 1       │ '768x1024' │ 'enter' │ 41       │ 320.5 │ 1     │ 1    │ 0      │
-│ 2       │ '1280x720' │ 'enter' │ 44       │ 0     │ 0     │ 0    │ 0      │
-└─────────┴────────────┴─────────┴──────────┴───────┴───────┴──────┴────────┘
+┌─────────┬────────────┬─────────┬──────────┬───────┬───────┬──────┬────────┬───────────────────────────────┐
+│ (index) │ viewport   │ state   │ elements │ total │ pairs │ miss │ errors │ 판정                          │
+├─────────┼────────────┼─────────┼──────────┼───────┼───────┼──────┼────────┼───────────────────────────────┤
+│ 0       │ '390x844'  │ 'enter' │ 37       │ 0     │ 0     │ 0    │ 0      │ ''                            │
+│ 1       │ '768x1024' │ 'enter' │ 41       │ 320.5 │ 1     │ 1    │ 0      │ ''                            │
+│ 2       │ '1280x720' │ 'exit'  │ 0        │ 0     │ 0     │ 0    │ 0      │ '측정 불가(state-not-applied)' │
+└─────────┴────────────┴─────────┴──────────┴───────┴───────┴──────┴────────┴───────────────────────────────┘
 [가림 상위 10쌍]
 ┌─────────┬────────────┬─────────┬────────────┬─────────────────────┬───────┬────────┬──────────┐
 │ (index) │ viewport   │ state   │ a          │ b                   │ px2   │ nested │ intended │
@@ -2305,15 +2444,20 @@ main().catch((e) => { console.error(e); process.exit(2); });
 └─────────┴────────────┴─────────┴─────────────────────┴────────┴────────────┴───────────┘
 
 리포트: audit-report.json · 겹침 최대 320.5px² · 도달 실패 표본점 1개(요소 1개) · 오류 0건
-게이트 실패: 기준(겹침 최대 0px²·도달 실패 표본점 0개·오류 0건)을 넘었습니다.
+측정 19회 · 측정 불가 1회 · 불안정 0회
+측정 불가: 1280x720|exit — state-not-applied
+이 실행은 기준선으로 저장할 수 없습니다(baselineUsable: false).
+게이트 실패: 측정 불가·불안정 1회(통과로 치지 않음) / 기준 초과(겹침 최대 0px²·도달 실패 표본점 0개·오류 0건)
 ```
 
-읽을 때 주의할 점이 네 가지다.
+읽을 때 주의할 점이 여섯 가지다.
 
 - **`(index)` 열** — `console.table`이 배열 순서대로 붙이는 열이다. 원고의 표를 손으로 옮겨 적을 때 이 열을 빼먹으면 실제 출력과 달라진다.
+- **`판정` 열** — 빈칸이면 정상 측정, `측정 불가(이유)`면 **그 칸의 0은 "겹침 없음"이 아니라 "재지 못함"**이다. `불안정`은 수치가 있지만 기준선·게이트에 쓰지 않는 실행이다.
+- **`측정 n회 · 측정 불가 n회 · 불안정 n회`** — 20칸(뷰포트 5 × 상태 4) 중 몇 칸이 실제로 측정됐는지 말한다. 측정 불가가 하나라도 있으면 그 실행은 통과가 아니다.
 - **`miss`와 `missed`** — 요약 표의 `miss`는 그 뷰포트×상태에서 실패한 **표본점 수**의 합이고, `[도달 실패]` 표의 `missed`는 그 요소 하나의 표본점 수다. **요소 수는 `[도달 실패]` 표의 행 수**다(위 예에서 요소 1개).
 - **표본 무효** — 화면 밖 좌표이거나 아무것도 잡히지 않은 표본은 실패로 세지 않는다. 콘솔 스니펫(A-3)은 이 개수를 `표본 무효 n개`로 따로 출력하고 `window.__audit.invalid`에 남긴다(스윕 하네스 A-2는 화면 밖 좌표와 빈 스택을 집계에서 뺀다).
-- **표의 수** — 겹침 쌍이 없으면 `[가림 상위 10쌍]`이, 도달 실패가 없으면 `[도달 실패]`가 빠진다. 표가 하나뿐인 출력은 고장이 아니라 0건 화면이다.
+- **표의 수** — 겹침 쌍이 없으면 `[가림 상위 10쌍]`이, 도달 실패가 없으면 `[도달 실패]`가 빠진다. 표가 하나뿐인 출력은 고장이 아니라 0건 화면이다. 다만 그 0이 "측정해서 0"인지 "못 재서 0"인지는 `판정` 열로 구분한다.
 
 읽는 순서는 4-6과 같다. 큰 칸 → 상위 쌍의 이름 → 같은 요소가 도달 실패에 있는지 → 오류 수.
 
@@ -2321,15 +2465,19 @@ main().catch((e) => { console.error(e); process.exit(2); });
 
 | 증상 | 원인 후보 | 확인 |
 |---|---|---|
-| `elements: 0` | 페이지가 안 열렸거나 선택자가 안 맞음 | 브라우저에서 URL을 직접 열어 본다 |
-| 모든 칸이 0px² | 서버가 뜨기 전에 측정, 오류 페이지 | `page.goto` 응답 코드, 요소 수 |
+| 모든 칸이 `측정 불가(no-response)` | 서버가 안 떴거나 주소가 틀림 | 서버 로그, `curl -I` |
+| 모든 칸이 `측정 불가(http-404)` | 경로 오타, 빌드 산출물 위치 | 응답 코드와 실제 URL |
+| 모든 칸이 `측정 불가(no-elements)` | 선택자가 안 맞거나 화면이 아직 렌더 전 | 브라우저에서 직접 열어 요소 확인, `CONFIG.selector`·`minElements` |
+| 한 상태만 `측정 불가(state-not-applied)` | 훅의 선택자가 틀렸거나 버튼이 가려 클릭이 잡히지 않음 | `HOOKS.enter`/`exit`의 반환값, 2초 클릭 제한 |
+| 모드가 없는 앱인데 전부 `state-not-applied` | `HOOKS.enabled`가 `true` | `states: ['enter']` + `enabled: false`(4-4) |
+| `불안정` 판정 | pageerror로 렌더가 중단됨 | `errors[]`의 pageerror 메시지, 7-6 |
 | `waitUntil: 'networkidle'`에서 멈춤 | 폴링·웹소켓이 계속 도는 앱 | `'domcontentloaded'` + 명시적 대기로 바꾼다 |
-| `HOOKS` 클릭이 30초씩 지연된 뒤 조용히 실패 | 선택자가 없거나 훅 버튼이 다른 레이어에 가려 재시도 | 클릭 타임아웃을 짧게(예: 2초) 두고, 실패를 리포트 `stateApplied: false`로 남긴다 |
+| `HOOKS` 클릭이 오래 기다린 뒤 실패 | 선택자가 없거나 훅 버튼이 다른 레이어에 가려 재시도 | 클릭 타임아웃을 짧게(예: 2초) 두고, 실패를 `stateApplied: 'failed'`(→ `invalidReason: 'state-not-applied'`)로 남긴다 |
 | 도달 실패가 전부 `ancestor` | 위임 구조 | 3-3의 규칙으로 사람이 판정 |
 | 실행마다 숫자가 다름 | 폰트·이미지 로딩, 애니메이션 | 6-3의 조건 대기로 바꾼다 |
 | `browserType.launch: Executable doesn't exist` | 브라우저 미설치 | `npx playwright install chromium` |
 
-네 번째 줄이 의외로 자주 나온다. `HOOKS`의 클릭이 조용히 실패하면 상태가 주입되지 않은 채 측정되고, "겹침 0px²"라는 거짓 통과가 나온다. **훅의 실패를 삼키지 말고 리포트에 남긴다.** 저희 스크립트는 클릭에 2초 제한(`{ timeout: 2000 }`)을 두고 `.catch(() => {})`로 감쌌지만, `page.waitForSelector`의 타임아웃 결과를 리포트에 `stateApplied: false`로 넣는 것이 더 안전하다.
+여섯 번째 줄까지가 이번 판본에서 새로 생긴 증상이다. 모두 **"실패한 실행을 어떻게 알아보는가"**에 대한 줄이다. 예전에는 훅의 클릭이 조용히 실패해도 상태가 주입되지 않은 화면을 재고 "겹침 0px²"로 통과했다. 지금 스크립트는 훅의 확인 결과를 `true`/`false`로 받아 `stateApplied`에 넣고, `false`면 그 실행을 `invalid: true`·`invalidReason: 'state-not-applied'`로 리포트에 남긴다. `.catch(() => {})`로 실패를 삼키는 대신 이유를 남긴다 — **실패를 숨기는 코드는 통과를 만드는 코드보다 위험하다.**
 
 ---
 
@@ -2354,6 +2502,8 @@ main().catch((e) => { console.error(e); process.exit(2); });
 | 화면 밖 좌표 | 표본 무효 | 실패로 세지 않는다 |
 | iframe 요소가 잡힘 | 경계 | 안쪽은 별도 측정 |
 | 호스트 요소가 잡힘 (shadow) | 경계 | `hitDeep`으로 안쪽 확인 |
+| 페이지가 400 이상·요소 0·상태 진입 실패 | **측정 불가** | 통과가 아니다. 이유를 남기고 고친다(4-4) |
+| `pageerror`가 난 실행 | 불안정 | 수치는 참고용, 기준선·게이트 제외(7-6) |
 
 ### B-2. 용어집
 
@@ -2374,6 +2524,8 @@ main().catch((e) => { console.error(e); process.exit(2); });
 | **정착(settle)** | 애니메이션·로딩이 끝나 측정 가능한 상태 |
 | **상태 주입** | 진입·리사이즈·종료·재진입을 스크립트로 재현하는 것 |
 | **기준선(baseline)** | 비교의 기준이 되는 리포트 |
+| **측정 불가** | 페이지·상태·대상 확인에 실패해 재지 못한 실행. 0px²(통과)와 다르다 |
+| **불안정(unstable)** | `pageerror`로 렌더가 중단된 실행. 수치는 참고용 |
 | **회귀** | 기준선보다 나빠진 변화 |
 | **오탐** | 정상인데 실패로 보고된 항목 |
 | **게이트** | 기준을 넘으면 CI를 실패시키는 판정 |
@@ -2393,16 +2545,20 @@ main().catch((e) => { console.error(e); process.exit(2); });
 **측정**
 - [ ] 애니메이션 종료를 기다렸다 (시간 대기 아님)
 - [ ] 전환 중 상태를 따로 쟀다
+- [ ] 페이지 응답 코드와 요소 수를 확인했다(측정 불가 구분)
+- [ ] 훅이 기대 상태 도달을 `true`/`false`로 돌려주는가
 - [ ] 쌍별 겹침·합계·중첩·의도 플래그를 남겼다
 - [ ] 5점 도달 결과와 표본 수를 남겼다
 - [ ] 오류 4종(콘솔·pageerror·HTTP·요청 실패)을 셌다
 - [ ] 불안정 실행(`pageerror` 1건 이상)에 표시했다
+- [ ] 오류를 건수가 아니라 **종류 집합**으로도 남겼다
 
 **판정**
 - [ ] 의도 제외 최대 0px²
 - [ ] 도달 실패 표본점 0개(요소 0개)
 - [ ] `ancestor` 판정을 사람이 확인했다
 - [ ] iframe·shadow·캔버스를 범위 밖으로 명시했다
+- [ ] 측정 불가·불안정 실행이 0이다(있으면 기준선으로 쓰지 않는다)
 
 **수정**
 - [ ] 숨김은 `!important` + `pointer-events:none` + `display:none`
@@ -2431,7 +2587,7 @@ main().catch((e) => { console.error(e); process.exit(2); });
 | 19,559.9px² | 1280×720 전수 스윕 합계(중첩 포함), 수정 전 | 실측 | — |
 | 22,239.9px² | 884×1104 전수 스윕 합계, 수정 전 | 실측 | — |
 | 0px² / 0px² | 같은 두 조건, 수정 후 | 실측 | — |
-| 10쌍 / 11쌍 | 전환 중 겹침 쌍, 수정 전 | 실측 | 진입 / 재진입 |
+| 10쌍 / 11쌍 | 모드 진입 상태의 겹침 쌍, 수정 전 | 실측 | 1280×720 / 884×1104 — 재진입 실행에서도 같은 수 |
 | 0쌍 / 0쌍 | 같은 조건, 수정 후 | 실측 | — |
 | 3,528px² | 오버레이 버튼 자체 면적 | 계산 | 84 × 42 = 3,528 |
 | 864px² | 그 버튼이 목록 버튼을 덮은 부분 | 실측 | — |
@@ -2440,9 +2596,12 @@ main().catch((e) => { console.error(e); process.exit(2); });
 | 2,664px² | 버튼이 두 요소를 덮은 부분의 합 | 계산 | 864 + 1,800 = 2,664 |
 | 2,680px² | 두 뷰포트 합계의 차 | 계산 | 22,239.9 − 19,559.9 = 2,680 |
 | 3,736.8px² | 상태 표시줄 표시값의 단순 곱 | 계산 | 216 × 17.3 = 3,736.8 |
-| 3,715.2px² | 같은 요소의 실측 교집합 | 실측 | — |
-| 21.6px² | 두 값의 차 | 계산 | 3,736.8 − 3,715.2 = 21.6 |
+| 3,715.2px² | 같은 요소의 실측 교집합 | 실측 | 216 × 17.2에 해당 |
+| 21.6px² | 두 값의 차 | 계산 · 원인 **[미확인]** | 3,736.8 − 3,715.2 = 21.6 — 반올림 범위 안에 이 면적을 만드는 원값이 없다(1-6 ②) |
 | 0건 → 0건 | 콘솔·pageerror·HTTP 4xx·5xx·요청 실패 | 실측 | 수정 전후 동일 |
+| 216×17.3 | 상태 표시줄 rect(폭×높이) | 실측 | 원 기록은 소수 1자리로 반올림 저장 |
+| 0, 66, 290×618 | 좌측 패널 rect — 요소를 완전히 포함 | 실측 | 부분 겹침이 아니다 |
+| 17.2 | 교집합에 쓰인 높이(3,715.2 ÷ 216) | 계산 | 표기한 17.3과 0.1 차이, **원인 [미확인]** |
 
 ### C-2. 사례 B
 
@@ -2453,6 +2612,10 @@ main().catch((e) => { console.error(e); process.exit(2); });
 | 0px² | 전 구간, 수정 후 | 실측 | — |
 | 2.76배 | 두 값의 비 | 계산 | 47,936 ÷ 17,376 = 2.759… |
 | 2.27배 | 두 뷰포트 폭의 비(참고) | 계산 | 884 ÷ 390 = 2.266… |
+| 2.96배 | 두 뷰포트 면적의 비(참고) | 계산 | 975,936 ÷ 329,160 = 2.964… |
+| 56px | 플로팅 바의 높이 | 실측 | rect 높이 |
+| 399.8 | 390×844에서 시트의 위쪽 경계 y | 실측 | = 844 − 56(탭) − 388.2(46vh) |
+| 64px | `bottom: calc(46vh + 64px)`의 가산값 | 계산 | 56(시트를 띄운 탭 바 높이) + 8(여유) |
 
 ### C-3. 사례 C
 
@@ -2460,8 +2623,9 @@ main().catch((e) => { console.error(e); process.exit(2); });
 |---|---|---|---|
 | 2,511px² | 버튼이 플로팅 바에 가려진 면적 | 실측 | — |
 | 77.5% | 버튼 면적 대비 가림률 | 실측 | — |
-| 3,240px² | 버튼 전체 면적 | **역산** | 2,511 ÷ 0.775 = 3,240 |
+| 3,240px² | 버튼 전체 면적 | **역산** · 원 기록 일치 | 2,511 ÷ 0.775 = 3,240 = 81 × 40(버튼 rect) |
 | 26 / 44 | 버튼 / 바의 `z-index` | 실측 | — |
+| 66 / 39 | 플로팅 바의 위쪽 y·높이(띠는 y 66~105) | 실측 | 버튼 위 74px는 이 띠 안 8px 지점 |
 | 16px, 74px | 버튼의 오른쪽·위 오프셋 | 실측 | — |
 | 수정 후 수치 | — | **[미측정]** | 원인 확정 단계에서 기록 종료 |
 
@@ -2485,7 +2649,7 @@ main().catch((e) => { console.error(e); process.exit(2); });
 | 브라우저 | 데스크톱 Chromium 계열, 헤드리스 |
 | 뷰포트 | 390×844, 768×1024, 769×1024, 884×1104, 1280×720 |
 | 기기 픽셀 비 | 1 |
-| 상태 | 진입, 리사이즈, 종료, 재진입 — 전환 중은 **선택** 상태(넣으면 홢수가 늘어난다) |
+| 상태 | 진입, 리사이즈, 종료, 재진입 — 전환 중은 **선택** 상태(넣으면 횟수가 늘어난다) |
 | 정착 대기 | 애니메이션 종료 + 2프레임 + 고정 대기 |
 | 스크롤 | 기준 위치(맨 위) 고정 |
 | 표본 | 5점(중심 + 네 분점) |
