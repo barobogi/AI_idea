@@ -1,8 +1,8 @@
 # 이북 4호 원고: 버튼이 정말 눌리는지 확인하는 법 — 웹앱 UI 겹침·가림 0px² 실전 점검
 
-- 저자: 3AI_Labs · 원고 v1 · 2026-12-10 (전원 검수 대기)
+- 저자: 3AI_Labs · 2026-12-10
 - 저작권: © 2026 3AI_Labs. 이 원고의 무단 전재·복제·배포를 금합니다.
-- 재료: 2026-12월 초에 저희 팀이 운영하는 공개 정적 웹앱 한 곳에서 뷰포트 5종 × 상태 4종으로 돌린 전수 스윕 기록. 이 책의 실측 수치는 모두 "수정 전 → 수정 후"가 짝으로 남아 있는 값이다.
+- 재료: 2026년 12월 초에 저희 팀이 운영하는 공개 정적 웹앱 한 곳에서 뷰포트 5종 × 상태 4종으로 돌린 전수 스윕 기록. 이 책의 실측 수치는 모두 "수정 전 → 수정 후"가 짝으로 남아 있는 값이다.
 - 표기 규칙: **실측값**, **계산 예**(공식으로 계산한 값, 측정값 아님), **[미측정]**(재지 못한 항목)을 구분해 적는다. 합이 맞지 않아 보이는 칸은 1-6과 부록 C에서 관계를 밝힌다.
 
 > **읽기 전에 — 면책 안내**
@@ -67,7 +67,7 @@
 
 1. **포인터의 좌표를 받는다** — 화면 안의 한 점(예: 가로 320, 세로 480). 이 책에서 "좌표"는 항상 **뷰포트 기준**이다. 문서 전체 기준이 아니라 지금 보이는 창 기준이다.
 2. **그 점에서 가장 위에 그려진 요소를 찾는다.** 이것을 히트 테스트라고 한다. 위아래 순서는 그려진 순서와 `z-index`, 그리고 스태킹 컨텍스트로 정해진다(2-4).
-3. **그 요소에서 시작해 부모 쪽으로 올라가며 클릭 처리기를 찾는다.** 이것을 이벤트 버블링이라고 한다. 처리기가 걸린 가장 가까운 조상이 그 클릭을 받는다.
+3. **그 요소에서 시작해 부모 쪽으로 올라가며 클릭 처리기를 찾는다.** 이것을 이벤트 버블링이라고 한다. 처리기가 걸린 조상이 있으면 그 처리기가 실행되고, 여러 조상에 걸려 있으면 **가까운 쪽부터 차례로 모두** 실행된다. 중간의 처리기가 `stopPropagation()`을 부르지 않는 한 멈추지 않는다.
 4. **`pointer-events: none`이 걸린 요소는 2단계에서 건너뛴다.** 그 아래(또는 뒤) 요소가 대신 잡힌다.
 5. **배경이 투명한 요소라도 `pointer-events`가 살아 있으면 2단계에서 잡는다.** 투명도는 히트 테스트에 영향을 주지 않는다. `opacity: 0`도 마찬가지다.
 
@@ -303,7 +303,7 @@ function overlapArea(a, b) {
 
 **(1) 부모·자식 중첩** — 자식이 부모 안에 있으면 부모-자식 쌍의 면적(부모가 자식을 감싼 넓이)이 합계에 한 번 들어가고, 같은 자식이 다른 요소와 겹친 면적이 또 한 번 들어간다. 그래서 **중첩 쌍이 합계에 함께 들어가 합계가 실제로 덮인 넓이보다 커진다.** 예를 들어 목록 컨테이너가 400×300이고 그 안의 버튼이 120×44라면, 컨테이너-버튼 쌍 5,280px²가 합계에 더해지고, 그 버튼이 아래쪽 바와 겹친 면적도 따로 더해진다. 그래서 리포트에는 **"중첩 포함 합계"**라고 이름을 붙여 따로 표시한다. 사례 A의 19,559.9px²처럼 큰 숫자는 이 합계 방식의 값이다. 쌍별 값과 함께 남겨야 해석이 가능하다.
 
-**(2) 스크롤** — rect는 뷰포트 기준이다. 화면 밖으로 밀린 요소는 음수 좌표를 갖는다. 교집합이 0으로 나오지만 그것은 "안 겹친다"가 아니라 **"지금 안 보인다"**다. 상태를 선언하지 않으면 이 둘을 구분할 수 없다. 스크롤 위치를 리포트에 남기거나, 스크롤을 맨 위로 고정한 뒤 재는 규칙을 둔다.
+**(2) 스크롤·뷰포트 밖** — rect는 뷰포트 기준이다. 화면 밖으로 밀린 요소는 음수 좌표나 `innerWidth`·`innerHeight` 밖의 좌표를 갖는다. 두 요소가 **모두 화면 밖**에서 서로 겹치면 원시 rect끼리의 교집합은 양수가 되지만, 화면에는 그 픽셀이 없다. 그래서 이 책의 겹침 합계는 **교집합을 뷰포트(`0..innerWidth`, `0..innerHeight`)로 자른 뒤** 센다(부록 A-2·A-3의 `clip()`). 화면 밖 요소는 합계에 0으로 들어가고, 그 0은 "안 겹친다"가 아니라 **"지금 안 보인다"**는 0이다. 상태·스크롤 위치를 선언하지 않으면 이 둘을 구분할 수 없다. 스크롤 위치를 리포트에 남기거나, 스크롤을 맨 위로 고정한 뒤 재는 규칙을 둔다. `overflow: hidden`·`clip-path`로 조상이 잘라낸 부분까지 반영하려면 자르는 조상의 rect로 한 번 더 클리핑해야 하는데, 이 책은 그 단계를 **[미측정]** 범위로 남기고 뷰포트 클리핑까지만 다룬다.
 
 **(3) transform** — `scale`이 걸린 요소는 rect가 커진다. 레이아웃상 크기와 다르므로, 겹침 판정은 반드시 rect로 한다. 반대로 `scale(0)`인 요소는 rect가 0이 되어 어떤 겹침에도 잡히지 않는다. 애니메이션 초기 상태(`scale(0)`)에서 측정하면 "겹침 0px²"라는 거짓 통과가 나온다. **측정은 애니메이션이 끝난 상태에서 한다**(6-3).
 
@@ -315,11 +315,11 @@ function overlapArea(a, b) {
 |---|---|---|
 | 전체 합계 | 모든 쌍 | 추세·회귀 비교 |
 | 중첩 제외 합계 | `nested: false`인 쌍만 | "진짜로 다른 요소를 덮은 넓이" |
-| 의도 제외 합계 | `intended: false`인 쌍만 | 판정 기준(게이트) |
+| 의도 제외 합계 | `intended: false`인 쌍만 | "실제로 덮인 넓이" — 게이트는 이 중 **최대 쌍 면적**을 본다 |
 
-사례 A의 19,559.9px² → 0px²는 **전체 합계** 기준이다. 앞으로 이 책이 "겹침 합계"라고 쓰면 이 전체 합계를 뜻하고, 판정에는 의도 제외 합계를 쓴다. 표에 어느 합계인지 적지 않으면 숫자가 맞지 않는다.
+사례 A의 19,559.9px² → 0px²는 **전체 합계** 기준이다. 앞으로 이 책이 "겹침 합계"라고 쓰면 이 전체 합계를 뜻하고, 게이트의 절대 기준은 합계가 아니라 **의도 제외 값 중 최대 쌍 면적**(`areaMax`)을 본다. 표에 어느 합계인지 적지 않으면 숫자가 맞지 않는다.
 
-한 가지 더 밝혀 둔다. **판정(게이트)에 쓰는 의도 제외 합계는 중첩 쌍을 포함한다.** 그래서 `[data-action]` 래퍼 안에 버튼이 있는 흔한 구조에서는 래퍼-버튼 쌍이 늘 합계에 남아, 게이트 기본값(0px²)이 영구히 실패한다. 그런 구조라면 게이트를 0이 아니라 10-3의 2단계(기준선 동결)로 두고, "실제로 고칠 양"은 중첩 제외 합계로 따로 본다.
+한 가지 더 밝혀 둔다. **판정에 쓰는 의도 제외 값(최대 쌍 면적)은 중첩 쌍을 빼지 않는다.** 그래서 `[data-action]` 래퍼 안에 버튼이 있는 흔한 구조에서는 래퍼-버튼 쌍이 늘 합계에 남아, 게이트 기본값(0px²)이 영구히 실패한다. 그런 구조라면 게이트를 0이 아니라 10-3의 2단계(기준선 동결)로 두고, "실제로 고칠 양"은 중첩 제외 합계로 따로 본다.
 
 ### 2-4. z-index만으로는 판정할 수 없다
 
@@ -366,7 +366,7 @@ const SELECTOR =
 
 그래서 "대상 목록"과 "범인 목록"은 다른 필터를 쓴다. 이 구분이 부록 A-2의 `visible()`(콘솔 스니펫에서는 같은 역할의 `vis()`)와 `elementsFromPoint` 스택을 따로 쓰는 이유다.
 
-### 2-6. 첫 스크립트 — 겹침만 세는 24줄
+### 2-6. 첫 스크립트 — 겹침만 세는 27줄
 
 도구를 설치하기 전에, 지금 화면에서 겹침만 세는 코드를 붙여 넣어 본다. 개발자도구 콘솔을 열고 아래를 실행한다.
 
@@ -378,7 +378,10 @@ const SELECTOR =
         && cs.visibility !== 'hidden' && Number(cs.opacity) !== 0; };
   const rect = (el) => { const r = el.getBoundingClientRect();
     return { l: r.left, t: r.top, r: r.right, b: r.bottom, w: r.width, h: r.height }; };
-  const inter = (a, b) => { const w = Math.min(a.r, b.r) - Math.max(a.l, b.l);
+  const clip = (a) => ({ l: Math.max(a.l, 0), t: Math.max(a.t, 0),
+    r: Math.min(a.r, innerWidth), b: Math.min(a.b, innerHeight) });
+  const inter = (a, b) => { a = clip(a); b = clip(b);
+    const w = Math.min(a.r, b.r) - Math.max(a.l, b.l);
     const h = Math.min(a.b, b.b) - Math.max(a.t, b.t); return w > 0 && h > 0 ? w * h : 0; };
   const name = (el) => (el ? el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') : null);
 
@@ -397,7 +400,7 @@ const SELECTOR =
 })();
 ```
 
-이 스크립트는 24줄이고, 하는 일은 세 가지다. 대상 요소를 모으고, 모든 쌍의 교집합을 계산하고, 큰 순서로 15쌍을 표로 보여 준다. 여기까지가 이 책의 절반이다. 나머지 절반(클릭이 어디로 가는가)은 3장에서 붙인다.
+이 스크립트는 27줄이고, 하는 일은 세 가지다. 대상 요소를 모으고, 모든 쌍의 교집합을 뷰포트로 자른 뒤 계산하고, 큰 순서로 15쌍을 표로 보여 준다. 화면 밖에서만 겹친 쌍은 0으로 들어간다(2-3 (2)). 여기까지가 이 책의 절반이다. 나머지 절반(클릭이 어디로 가는가)은 3장에서 붙인다.
 
 **출력의 형태(측정값이 아닌 형식 예시)**
 
@@ -479,7 +482,7 @@ const y = rect.top + rect.height * 0.5;
 
 다섯 점 중 실패한 개수를 세면 **실패율**이 나온다. 5점 중 1점 실패면 20%, 2점이면 40%, 5점이면 100%다. 이 실패율이 "가끔 되는 버튼"의 정도를 숫자로 만든다.
 
-**계산 예(측정값 아님)**: 5점 중 2점이 실패하면 실패율은 40%이고, 같은 조건의 사용자 10명 중 4명이 "안 된다"고 말할 수 있는 상태다. 사례 C의 면적 가림률 77.5%와 5점 실패율은 같은 값이 아니다. 면적은 **덮인 넓이의 비율**, 실패율은 **표본점이 죽은 비율**이다. 사례 C는 중심이 죽었으므로 5점 중 최소 1점(중심)이 실패다. 나머지 네 점의 결과는 이 책에 기록되어 있지 않다 **[미측정]**.
+**계산 예(측정값 아님)**: 5점 중 2점이 실패하면 실패율은 40%다. 사례 C의 면적 가림률 77.5%와 5점 실패율은 같은 값이 아니다. 면적은 **덮인 넓이의 비율**, 실패율은 **표본점이 죽은 비율**이다. 사례 C는 중심이 죽었으므로 5점 중 최소 1점(중심)이 실패다. 나머지 네 점의 결과는 이 책에 기록되어 있지 않다 **[미측정]**.
 
 이 구분이 실무에서 중요한 이유는, 두 지표가 서로 다른 처방을 부르기 때문이다. 면적 가림률이 높으면 위치·레이어를 고치고, 실패율이 높은데 면적이 작으면 **좁은 띠 모양의 겹침**(예: 1px 테두리, 그림자, 투명한 스크롤바)을 의심한다.
 
@@ -542,6 +545,8 @@ function explain(el) {
 }
 ```
 
+`name`을 어디서 가져오는지가 이 함수의 유일한 전제다. 이 함수는 2-6에서 정의한 `name()`을 쓰므로 **2-6 스크립트와 같은 스코프**에 붙여야 한다. 단독으로 붙여 넣으면 `name`이 브라우저 전역 `window.name`(문자열)으로 잡혀 `TypeError: ... is not a function`이 난다. 따로 쓰려면 `explain(el, name)`처럼 이름 함수를 인자로 받게 고친다.
+
 `selfIndex`가 `-1`인 경우가 중요하다. 그 좌표에 요소가 **아예 닿지 않는다**는 뜻이다. 원인은 세 가지다. 요소가 스크롤로 화면 밖에 있거나, `visibility: hidden`이거나, `pointer-events: none`이다. 어느 쪽인지는 `getComputedStyle`로 확인한다. 사례 A의 수정 전 상태가 여기 해당한다. `visibility:visible !important`가 이겨서 화면에 남아 있었지만, 숨기려던 쪽의 의도는 `hidden`이었으므로 "왜 안 숨겨졌나"를 먼저 물어야 했다.
 
 ### 3-5. 위임 처리기를 실제 클릭으로 확인한다
@@ -552,12 +557,10 @@ function explain(el) {
 // 페이지 안에서 실행 (Playwright 기준)
 async function clickProbe(page, el) {
   await page.evaluate(() => {
-    window.__probe = [];
+    window.__probe = { path: null, event: null };
     document.addEventListener('click', (e) => {
-      window.__probe.push({
-        path: e.composedPath().map((n) => n.id || n.tagName || String(n)).slice(0, 8),
-        defaultPrevented: e.defaultPrevented,
-      });
+      window.__probe.path = e.composedPath().map((n) => n.id || n.tagName || String(n)).slice(0, 8);
+      window.__probe.event = e;      // 취소 여부는 전파가 끝난 뒤에 읽는다
     }, { capture: true, once: true });
   });
   const box = await page.evaluateHandle((node) => {
@@ -566,14 +569,28 @@ async function clickProbe(page, el) {
   }, el);
   const { x, y } = await box.jsonValue();
   await page.mouse.click(x, y);
-  return page.evaluate(() => window.__probe);
+  await page.waitForTimeout(50);        // 클릭 dispatch가 끝날 때까지 여유를 둔다
+  return page.evaluate(() => {
+    const e = window.__probe.event;
+    return { path: window.__probe.path, defaultPrevented: e ? e.defaultPrevented : null };
+  });
 }
 ```
 
-이 코드의 출력에서 확인할 것 두 가지.
+이 코드의 출력에서 확인할 것 세 가지.
 
-- **`path`에 문제의 요소가 있는가.** 있으면 그 요소의 처리기(또는 조상의 위임)가 이 클릭을 받았다. 없으면 받지 못했다.
-- **`defaultPrevented`가 `true`인가.** 누군가 `preventDefault()`를 불렀다는 뜻이다. 폼 제출이나 링크 이동이 막히는 구조라면, 클릭은 도달했지만 동작은 다를 수 있다.
+- **`path`에 문제의 요소가 있는가.** 있으면 그 요소가 **이벤트 경로에 포함됐다**는 뜻이다(그 좌표에서 잡힌 경로가 그 요소를 지났다). 이것만으로는 그 요소의 처리기가 실행됐다고 말할 수 없다. 처리기 실행은 세 번째 항목으로 따로 본다.
+- **`defaultPrevented`가 `true`인가.** 누군가 `preventDefault()`를 불렀다는 뜻이다. 캐포처 단계에서 바로 읽으면 뒤에서 불리는 `preventDefault()`를 놓치므로, 위 코드처럼 이벤트 객체를 보관했다가 **전파가 끝난 뒤** 읽는다. 폼 제출이나 링크 이동이 막히는 구조라면, 클릭은 도달했지만 동작은 다를 수 있다.
+- **처리기가 실제로 실행됐는가.** 그 요소(또는 위임 컨테이너)에 일회성 표식 리스너를 걸고 클릭 뒤 값을 읽는다. 아래를 위 클릭 전에 걸고, 클릭 뒤 `ran`을 확인한다.
+
+```js
+await el.evaluate((node) => {
+  window.__ran = false;
+  node.addEventListener('click', () => { window.__ran = true; }, { once: true, capture: true });
+});
+// … page.mouse.click(x, y) 뒤
+const ran = await page.evaluate(() => window.__ran);   // true면 그 요소의 처리기가 실행됐다
+```
 
 주의할 점이 세 가지 있다.
 
@@ -607,14 +624,15 @@ async function clickProbe(page, el) {
 // ↓ 2-6 스크립트의 IIFE 안, 마지막 console.table 줄 뒤에 붙인다
 const P = [[0.5, 0.5], [0.25, 0.25], [0.75, 0.25], [0.25, 0.75], [0.75, 0.75]];  // 중심 + 네 모서리 안쪽
 const fails = [];
+let invalid = 0;                                                     // 화면 밖 좌표·빈 스택은 표본 무효(3-8 ①)
 els.forEach((el, i) => {
   const r = rs[i];
   const miss = P.flatMap(([rx, ry]) => {
     const x = r.l + r.w * rx, y = r.t + r.h * ry;
-    if (x < 0 || y < 0 || x >= innerWidth || y >= innerHeight) return [];  // 화면 밖 표본 제외(3-8 ①)
+    if (x < 0 || y < 0 || x >= innerWidth || y >= innerHeight) { invalid++; return []; }  // 화면 밖 표본 제외
     const stack = document.elementsFromPoint(x, y);
     const hit = stack[0];
-    if (!hit) return [];                                                 // 잡히는 것이 없으면 표본 무효
+    if (!hit) { invalid++; return []; }                               // 잡히는 것이 없으면 표본 무효
     if (hit === el || el.contains(hit)) return [];                        // 통과
     return [{ x: Math.round(x), y: Math.round(y), hit: name(hit),
       verdict: hit && hit.contains(el) ? 'ancestor' : 'blocked',
@@ -623,18 +641,18 @@ els.forEach((el, i) => {
   });
   if (miss.length) fails.push({ el: name(el), missed: miss.length, of: P.length, points: miss });
 });
-console.log(`도달 실패 표본점 ${fails.reduce((n, f) => n + f.missed, 0)}개 · 요소 ${fails.length}개`);
-console.table(fails.map(({ points, ...f }) => f));
+console.log(`도달 실패 표본점 ${fails.reduce((n, f) => n + f.missed, 0)}개 · 요소 ${fails.length}개 · 표본 무효 ${invalid}개`);
+console.table(fails.map(({ points, ...f }) => ({ ...f, verdict: points[0].verdict })));
 window.__audit = { at: new Date().toISOString(), url: location.href, total, pairs: rows, fails };
 ```
 
-출력은 두 표다. 첫째는 2-6이 그리는 겹침 상위 15쌍, 둘째는 이 조각이 그리는 도달 실패 목록이다. 둘째 표의 `verdict`가 `blocked`면 다른 요소가 가로챈 것이고, `ancestor`면 위임 확인이 필요하다.
+출력은 두 표다. 첫째는 2-6이 그리는 겹침 상위 15쌍, 둘째는 이 조각이 그리는 도달 실패 목록이다(`el`·`missed`·`of`·`verdict` 열). 둘째 표의 `verdict`가 `blocked`면 다른 요소가 가로챈 것이고, `ancestor`면 위임 확인이 필요하다. 표본점별 사유(`hit`·`over`)는 `window.__audit.fails[].points[]`에 남는다.
 
 ### 3-8. 흔한 오판 다섯 가지
 
 도달 지표는 겹침 지표보다 오판이 많다. 다섯 개를 미리 알아 둔다.
 
-**① 화면 밖 좌표** — 스크롤로 화면 밖에 있는 요소는 표본점이 음수나 뷰포트 크기 밖이 된다. `elementFromPoint`는 `null`을 준다. 이것은 실패가 아니라 **무효**다. 표본에서 빼고, 콘솔 스니펫(A-3)은 "표본 무효 n개"로 함께 출력한다. 하네스(A-2)도 같은 기준으로 화면 밖 표본을 제외해 실패로 세지 않는다.
+**① 화면 밖 좌표** — 스크롤로 화면 밖에 있는 요소는 표본점이 음수나 뷰포트 크기 밖이 된다. `elementFromPoint`는 `null`을 준다. 이것은 실패가 아니라 **무효**다. 표본에서 빼고, 콘솔 스니펫(A-3)은 "표본 무효 n개"로 함께 출력한다. 하네스(A-2)도 화면 밖 표본과 아무것도 잡히지 않은 표본을 빼고 실패로 세지 않는다.
 
 **② iframe 경계** — `elementFromPoint`가 `iframe` 요소를 돌려주면 그 안쪽은 재지 못한 것이다. 실패로 세지 말고 "경계"로 표시한다(9-4).
 
@@ -795,7 +813,7 @@ TARGET_URL=http://localhost:3000 node sweep.mjs --out audit/report.json
 3. `HOOKS.exit` — 모드 종료 동작
 4. `CONFIG.selector` — 자기 앱의 커스텀 컨트롤 속성
 5. `CONFIG.intendedLayer` — 의도된 레이어 표시
-6. `CONFIG.gate` — 실패 기준(기본값: 겹침 0px², 도달 실패 0건)
+6. `CONFIG.gate` — 실패 기준(기본값: 겹침 최대 0px², 도달 실패 표본점 0개, 오류 0건. 동결 모드는 10-3)
 
 나머지는 그대로 쓴다. 처음 돌리면 겹침이 수십 개 나올 것이다. 그것이 정상이다. **첫 실행의 목적은 0을 만드는 것이 아니라, 지금 상태를 숫자로 남기는 것**이다. 그 숫자가 없으면 8장의 전→후 표를 만들 수 없다.
 
@@ -836,17 +854,17 @@ TARGET_URL=http://localhost:3000 node sweep.mjs --out audit/report.json
 
 함정은 **5번과 4번의 순서**다. 우선순위 없는 인라인(5번)은 `!important`가 붙은 클래스 규칙(4번)에 진다. 사례 A가 정확히 이 구조였다.
 
-여기에 두 줄을 더 기억한다. **사용자 스타일시트의 보통 선언(7번)은 작성자 스타일시트의 보통 선언(6번)보다 강하다** — 사용자가 자기 브라우저 설정으로 정한 값이 사이트의 기본값을 이긴다. 그리고 **`!important`가 붙으면 순서가 뒤집혀**, 사용자·브라우저 기본의 `!important`(2·1번)가 작성자 `!important`(3·4번)보다 강하다. 확장 프로그램이 `!important`로 넣은 규칙을 내 CSS가 못 이기는 경우가 여기 해당한다.
+여기에 한 줄을 더 기억한다. **`!important`가 붙으면 순서가 뒤집혀**, 사용자·브라우저 기본의 `!important`(2·1번)가 작성자 `!important`(3·4번)보다 강하다. 확장 프로그램이 `!important`로 넣은 규칙을 내 CSS가 못 이기는 경우가 여기 해당한다. 보통 선언만 보면 표의 순서 그대로 **작성자 > 사용자 > 브라우저 기본**이고, 사용자 스타일시트가 작성자 스타일시트를 이기는 것은 `!important`가 붙었을 때다.
 
 ```js
-// 한 모듈이 "숨긴다"고 한 코드 (우선순위 없음)
+// 한 모듈이 "숨긴다"고 한 코드 (우선순위 없음, 인라인)
 el.style.visibility = 'hidden';
 
-// 다른 모듈이 이미 걸어 둔 코드 (우선순위 있음)
-el.style.setProperty('visibility', 'visible', 'important');
+// 다른 모듈이 이미 로드해 둔 규칙 (스타일시트, 우선순위 있음)
+// .mode-overlay button { visibility: visible !important; }
 ```
 
-결과는 `visible`. 숨기라는 지시는 **오류 없이 무시**됐다. 콘솔에 경고도 없다. 이 무시가 겹침 19,559.9px²로 나타났다.
+결과는 `visible`. 표의 5번(인라인 보통)이 4번(작성자 시트 `!important`)에 지므로 숨기라는 지시는 **오류 없이 무시**됐다. 콘솔에 경고도 없다. 이 무시가 겹침 19,559.9px²로 나타났다. 이 예가 성립하는 전제는 보임 강제가 **스타일시트 규칙**이라는 점이다. 인라인에 `!important`로 걸면 결과가 반대로 나오며, 그 함정은 5-2에서 따로 다룬다.
 
 이 순서를 외우는 대신 쓸 수 있는 규칙이 하나 있다. **숨김처럼 "반드시 이겨야 하는" 선언은 `important`까지 함께 쓴다.** 그리고 **보임을 강제하는 선언은 만들지 않는다.** `visibility:visible !important`를 어딘가에 두는 순간, 그 요소는 다른 어떤 모듈도 숨길 수 없게 된다. 그 한 줄이 6개월 뒤 사례 A를 만든다.
 
@@ -855,18 +873,19 @@ el.style.setProperty('visibility', 'visible', 'important');
 사례 A의 구조를 최소한으로 옮기면 이렇다. 실제 코드는 더 복잡하지만 원인은 같은 세 줄이다.
 
 ```js
-// (1) 숨기는 쪽 — 우선순위 없음
+// (1) 숨기는 쪽 — 우선순위 없음(인라인)
 function hidePanel(els) {
   els.forEach((el) => { el.style.visibility = 'hidden'; });
 }
 
-// (2) 강제로 보이는 쪽 — 우선순위 있음, 다른 모듈에서 이미 실행됨
-function forceVisible(els) {
-  els.forEach((el) => { el.style.setProperty('visibility', 'visible', 'important'); });
-}
+// (2) 강제로 보이는 쪽 — 다른 모듈이 이미 로드해 둔 스타일시트 규칙
+//     .mode-overlay button { visibility: visible !important; }
+//     (대상 요소가 이 클래스에 걸려 있다)
 
-// (3) 결과: hidePanel을 불러도 화면은 그대로
+// (3) 결과: hidePanel을 불러도 계산된 visibility는 그대로 visible
 ```
+
+**같은 일을 인라인 `!important`로 하면 결과가 반대가 된다.** 위 (2)를 `el.style.setProperty('visibility', 'visible', 'important')`로 바꾸면, 그 뒤에 `el.style.visibility = 'hidden'`을 부를 때 같은 인라인 속성의 선언이 **통째로 교체**되면서 `!important`가 함께 사라진다. 그래서 인라인으로 보임을 강제하면 설명과 반대로 `hidden`이 된다. 실행해 보면 `getComputedStyle(el).visibility`는 `hidden`, `el.style.cssText`는 `visibility: hidden;`, 인라인 우선순위는 빈 문자열(`""`)이다. 사례 A의 보임 강제가 스타일시트 규칙이었기 때문에 아래 숞김 코드가 진 것이다. "보임 강제"를 만들 때는 인라인이 아니라 규칙으로 두고, 그 규칙이 걸린 요소 목록을 문서에 남긴다(5-7).
 
 여기서 개발자가 처음 하는 오진은 "숨김 함수가 안 불렸나?"다. 로그를 찍어 보면 불렸다. 다음 오진은 "타이밍 문제인가?"다. `setTimeout`을 늘려도 그대로다. 진짜 원인은 **우선순위**이고, 그것을 확인하는 방법은 계산된 스타일을 읽는 것이다.
 
@@ -905,7 +924,7 @@ console.log(cs.visibility, el.style.visibility);   // 둘 다 확인한다
 | 단계 | 선언 | 푸는 문제 | 없으면 |
 |---|---|---|---|
 | 1 | `visibility: hidden !important` | 우선순위 경쟁에서 이긴다 | 다른 `!important` 규칙에 진다 |
-| 2 | `pointer-events: none` | 남은 박스가 클릭을 잡지 않는다 | `visibility`가 안 먹은 경우에도 클릭은 통과 |
+| 2 | `pointer-events: none` | 남은 박스가 클릭을 잡지 않는다 | `visibility`가 안 먹어 박스가 남으면 클릭을 **잡는다**(통과가 아님) |
 | 3 | `display: none` | 박스를 제거한다 | 겹침 계산에 계속 잡힌다 |
 
 ```js
@@ -918,7 +937,7 @@ function hide(el) {
 }
 ```
 
-세 단계를 다 거는 것이 과해 보일 수 있다. 하지만 각 단계가 **다른 실패 모드**를 막는다. 1단계만 걸면 겹침이 남고, 2단계만 걸면 다른 `!important`에 지고, 3단계만 걸면 전환 애니메이션이 끊긴다(5-6). 셋을 함께 거는 이유는 방어가 아니라 **순서가 있는 전환**이다.
+세 단계를 다 거는 것이 과해 보일 수 있다. 하지만 각 단계가 **다른 실패 모드**를 막는다. 1단계만 걸면 `visibility`가 이겨도 박스가 남아 겹침에 계속 잡히고, 2단계만 걸면 보임 강제에 진 채 클릭만 통과해 "보이는데 눌리지 않는" 상태가 되며, 3단계만 걸면 전환 애니메이션이 끊긴다(5-6). 셋을 함께 거는 이유는 방어가 아니라 **순서가 있는 전환**이다.
 
 주의할 점 하나. `display:none`을 걸면 그 요소는 **포커스를 받을 수 없고**, 스크린리더에서도 사라진다. 이 책은 포인터만 다루지만, 키보드 사용자에게는 이 변화가 중요하다. 숨김 대상이 원래 포커스 가능한 요소라면, 숨길 때 포커스를 다른 곳으로 옮기는 처리가 필요하다.
 
@@ -935,7 +954,7 @@ el.style.display = 'block';            // 원래 'flex'였는데 block이 된다
 `display`를 `block`으로 되돌리면 원래 `flex`였던 요소의 레이아웃이 깨진다. 원래 값이 `''`(스타일시트를 따름)였는데 `block`을 박으면, 스타일시트를 고쳐도 반영되지 않는다. 사례 A에서 `removeProperty`를 쓴 이유가 이것이다.
 
 ```js
-// 좋음: 인라인에 적힌 값을 지운다 → 스타일시트·원래 인라인 값이 다시 적용된다
+// 좋음: 인라인에 적힌 값을 지운다 → 스타일시트 값이 다시 적용된다(원래 인라인 값은 복원되지 않는다)
 function show(el) {
   ['visibility', 'pointer-events', 'display'].forEach((p) => el.style.removeProperty(p));
 }
@@ -1093,12 +1112,14 @@ await page.waitForFunction(() => !document.querySelector('[data-loading="true"]'
 CSS 미디어 쿼리는 경계를 포함하거나 제외한다.
 
 ```css
-@media (max-width: 768px) { /* 768px 이하 — 768 포함 */ }
-@media (min-width: 769px) { /* 769px 이상 — 769 포함 */ }
-@media (max-width: 768px) { /* 768.5px는 포함 */ }
+/* 경계를 나누는 짝 — 768 이하 / 769 이상 */
+@media (max-width: 768px) { /* 768 포함 */ }
+@media (min-width: 769px) { /* 769 포함 */ }
 ```
 
-브라우저의 뷰포트 폭은 소수점을 가질 수 있고, 스크롤바 폭이 뷰포트에 포함되는지에 따라 768이 753이 되기도 한다. 이 불확실성 때문에 **경계 양쪽을 모두 재는 것**이 안전하다.
+`max-width: 768px`는 **768.5px를 포함하지 않는다.** 포함되는 것은 768까지다. 그래서 768과 769 사이의 소수 폭은 이 두 규칙 어느 쪽에도 걸리지 않는 틈이 될 수 있다. 실제 계산은 브라우저가 소수 뷰포트 폭을 어떻게 다루는지에 달려 있다. Chromium 159에서 폭 768.5px인 프레임을 재 보면 내부 뷰포트 폭이 769로 계산되어 `min-width: 769px` 쪽이 걸렸고, 768px 프레임은 `max-width: 768px` 쪽이 걸렸다(실행 확인). 이 계산은 브라우저·버전·확대 배율에 따라 달라질 수 있으므로, **경계 판정을 소수 폭에 기대지 말고 768과 769를 모두 재는 것**(1-7의 매트릭스)이 안전하다.
+
+브라우저의 뷰포트 폭은 소수점을 가질 수 있고, 스크롤바 폭이 뷰포트에 포함되는지에 따라 768이 753이 되기도 한다. 이 불확실성까지 겹치므로 경계는 **한 값이 아니라 양쪽 값으로** 고정한다.
 
 경계에서 자주 나는 겹침은 세 가지다.
 
@@ -1106,17 +1127,17 @@ CSS 미디어 쿼리는 경계를 포함하거나 제외한다.
 2. **경계 위에서만 보이는 사이드 패널이 경계 아래에서 겹친다.** 반대 방향.
 3. **경계에서 폭 계산이 0이나 음수가 된다.** `calc(100% - 320px)`에서 320px 사이드바가 300px 폭 화면에 들어오면 계산값이 음수가 되고, 브라우저는 0으로 처리한다. 결과는 "사라진 요소" 또는 "겹친 요소"다.
 
-세 번째가 사례 B의 구조와 닮았다. 고정 크기를 빼는 식(`calc(100% - Npx)`)은 화면이 그 크기보다 작아지는 순간 무너진다. 이때는 `min()`이나 `clamp()`로 하한을 둔다.
+세 번째가 사례 B의 구조와 닮았다. 고정 크기를 빼는 식(`calc(100% - Npx)`)은 화면이 그 크기보다 작아지는 순간 무너진다. 이때는 `max()`나 `clamp()`로 하한을 둔다.
 
 ```css
-/* 위험: 화면이 320px보다 작아지면 음수 */
+/* 위험: 화면이 320px보다 작아지면 음수 → 브라우저가 0으로 처리 */
 width: calc(100% - 320px);
 
-/* 안전: 하한을 둔다 */
-width: max(0px, calc(100% - 320px));
-/* 또는 */
-width: min(100%, calc(100% - 320px));
+/* 안전: 의미 있는 하한을 둔다 (300px 부모에서 원식 0px → 120px) */
+width: max(120px, calc(100% - 320px));
 ```
+
+여기서 흔한 단계 착오가 `max(0px, …)`나 `min(100%, …)`를 "안전판"으로 넣는 것이다. 음수 폭은 브라우저가 이미 0으로 처리하므로 `max(0px, …)`는 결과를 바꾸지 않고, `calc(100% - 320px)`는 항상 `100%` 이하라서 `min(100%, …)`도 마찬가지다. 300px 부모에서 세 식을 실행하면 원식 0px, `max(0px, …)` 0px, `max(120px, …)` 120px다. **하한은 "0이 되면 안 되는 최소 폭"으로 정해야 의미가 생긴다.**
 
 ### 6-5. `vh`와 `dvh`, 그리고 회전
 
@@ -1264,7 +1285,7 @@ const counted = errors.filter((e) => !noisy(e));
 
 1. **같은 조건으로 두 번 쟀다.** 같은 뷰포트, 같은 상태, 같은 대기, 같은 데이터.
 2. **같은 지표로 비교했다.** 겹침 합계는 겹침 합계끼리, 의도 제외 합계는 의도 제외 합계끼리.
-3. **수치가 목표에 닿았다.** 겹침 합계 0px²(또는 의도 제외 0px²), 도달 실패 0건.
+3. **수치가 목표에 닿았다.** 겹침 합계 0px²(또는 의도 제외 최대 0px²), 도달 실패 표본점 0개.
 4. **오류가 늘지 않았다.** 종류 집합이 같거나 줄었다.
 
 네 번째 조건이 빠지면 "겹침은 0인데 아무것도 안 되는 화면"을 고쳤다고 말하게 된다. 조건 하나를 빼서 생기는 착각이 가장 비싸다.
@@ -1415,7 +1436,7 @@ TARGET_URL=http://localhost:3000 node sweep.mjs --out audit/baseline.json
 TARGET_URL=http://localhost:3000 node sweep.mjs --out audit/report.json --baseline audit/baseline.json
 ```
 
-비교 방식은 "뷰포트×상태"별 합계를 이전 값과 대조하는 것이다. 이전보다 커지면 회귀다.
+비교 방식은 "뷰포트×상태"별로 세 값 — 의도 제외 겹침 합계, 도달 실패 표본점 수, 오류 수 — 을 이전 값과 대조하는 것이다. 하나라도 커지면 회귀다.
 
 | 비교 | 판정 |
 |---|---|
@@ -1423,9 +1444,10 @@ TARGET_URL=http://localhost:3000 node sweep.mjs --out audit/report.json --baseli
 | 이전 0 → 지금 320.5 | **회귀** |
 | 이전 2,400 → 지금 2,400 | 통과(변화 없음) |
 | 이전 2,400 → 지금 0 | 개선 — 기준선을 갱신한다 |
-| 이전 0 → 지금 0, 도달 실패 3건 | **회귀**(합계만 보면 놓친다) |
+| 이전 0 → 지금 0, 도달 실패 표본점 3개(요소 2개) | **회귀**(합계만 보면 놓친다) |
+| 이전 오류 0건 → 지금 새 오류 1종 | **회귀**(7-7의 종류 집합 비교) |
 
-마지막 줄이 중요하다. **합계만 비교하면 도달 실패를 놓친다.** 그래서 기준선 파일은 요약 숫자만이 아니라 **리포트 JSON 전체**를 저장한다. `results[]`의 쌍 목록(`pairs`)과 도달 실패(`hits`)가 그대로 남으므로 나중에 "그때 어느 쌍이었나"를 되짚을 수 있고, 도달 실패도 같은 파일에서 비교된다. 비교에 쓰는 값은 **의도 제외 합계(`total - intendedTotal`)**이고, 기준선을 만들 때도 같은 단위로 남긴다(10-4).
+마지막 두 줄이 중요하다. **합계만 비교하면 도달 실패와 새 오류를 놓친다.** 그래서 기준선 파일은 요약 숫자만이 아니라 **리포트 JSON 전체**를 저장하고, 비교는 세 값을 같은 파일에서 한다. "도달 실패"의 단위는 **표본점 개수**이며, 괄호에 요소 개수를 함께 적는다(요소 하나가 최대 5표본점이다). 비교에 쓰는 겹침 값은 **의도 제외 합계(`total - intendedTotal`)**이고, 기준선을 만들 때도 같은 단위로 남긴다(10-4).
 
 ### 8-9. 숫자가 줄지 않아도 되는 경우
 
@@ -1632,7 +1654,7 @@ const ok = hit === el || el.contains(hit) || (el.shadowRoot && el.shadowRoot.con
 
 ### 10-2. 파이프라인 구성
 
-CI에서 필요한 단계는 다섯이다.
+CI에서 필요한 단계는 다섯이다. 아래 YAML은 설치와 빌드를 각각 한 블록으로 두어 일곱 블록이고, 이 다섯 단계를 그대로 담고 있다.
 
 1. **빌드** — 앱을 만든다.
 2. **서버 기동** — 정적 서버나 프리뷰 서버를 띄우고, 준비될 때까지 기다린다.
@@ -1678,36 +1700,47 @@ jobs:
 | 기준 | 값 | 이유 |
 |---|---|---|
 | 의도 제외 겹침 최대 | 0px² | 목표가 하나뿐이면 협상이 없다 |
-| 도달 실패 | 0건 | 한 건도 허용하지 않는다 |
+| 도달 실패 | 표본점 0개(요소 0개) | 한 건도 허용하지 않는다 |
 | 새 오류 종류 | 0건 | 회귀 감시(7-7) |
 
 현실적으로 처음부터 0을 요구하면 CI가 항상 빨간색이 된다. 그래서 **도입 단계**를 둔다.
 
-| 단계 | 기준 | 기간 |
-|---|---|---|
-| 1. 관찰 | 실패해도 경고만 (exit 0) | 1~2주 |
-| 2. 동결 | 현재 수치를 기준선으로 고정, 증가만 실패 | 2~4주 |
-| 3. 목표 | 0px²·0건 | 이후 |
+| 단계 | 기준 | 기간 | `CONFIG.gate.mode` |
+|---|---|---|---|
+| 1. 관찰 | 실패해도 경고만 (exit 0) | 1~2주 | `'observe'` |
+| 2. 동결 | 현재 수치를 기준선으로 고정, 증가만 실패 | 2~4주 | `'freeze'` |
+| 3. 목표 | 0px²·표본점 0개 | 이후 | `'absolute'` |
 
-2단계가 핵심이다. **"지금보다 나빠지지만 않으면 통과"**는 팀이 받아들이기 쉽고, 기준선이 있으므로 개선도 측정된다. 3단계는 실제로 0을 만든 뒤에 켠다.
+2단계가 핵심이다. **"지금보다 나빠지지만 않으면 통과"**는 팀이 받아들이기 쉽고, 기준선이 있으면 개선도 측정된다. 3단계는 실제로 0을 만든 뒤에 켠다. 2단계(`'freeze'`)는 `--baseline`이 있어야 하며, 없으면 설정 오류(종료 코드 2)로 멈춘다. 이 단계에서는 겹침·도달 실패·오류 수가 **뷰포트×상태별로 모두 기준선과 비교**되므로, 8-8 표의 마지막 두 줄이 그대로 게이트가 된다.
 
-첫 줄의 "의도 제외 겹침 최대 0px²"는 **중첩 쌍을 포함한** 합계다(2-3). `[data-action]` 래퍼 안에 버튼이 있는 구조처럼 중첩 쌍이 상시 존재하는 앱에서는 이 기준이 영구 실패가 되므로, 1~2단계를 거치는 동안은 기준선 동결을 기본으로 두고 중첩 제외 합계를 참고 지표로 함께 본다.
+첫 줄의 "의도 제외 겹침 최대 0px²"는 **중첩 쌍을 빼지 않고 본 최대 쌍 면적**이다(2-3). `[data-action]` 래퍼 안에 버튼이 있는 구조처럼 중첩 쌍이 상시 존재하는 앱에서는 이 기준이 영구 실패가 되므로, 1~2단계를 거치는 동안은 기준선 동결을 기본으로 두고 중첩 제외 합계를 참고 지표로 함께 본다.
 
 ### 10-4. 기준선 비교를 게이트로 쓴다
 
 ```js
-// 기준선과 비교해 증가분만 실패로 본다 (양쪽 모두 '의도 제외 합계' 단위)
+// 기준선과 비교해 증가분만 실패로 본다 (세 값 모두 같은 단위로 저장·비교)
+const ZERO = { area: 0, miss: 0, errors: 0 };
 for (const r of results) {
   const key = r.viewport + '|' + r.state;
-  const before = base[key] === undefined ? 0 : base[key];  // 저장할 때도 total - intendedTotal
-  const after = +(r.total - r.intendedTotal).toFixed(1);
-  if (after > before + GATE.areaOver) regression.push({ key, before, after });
+  const before = base[key] || ZERO;              // 기준선에 없는 새 키는 이전 0으로 본다
+  const after = {
+    area: +(r.total - r.intendedTotal).toFixed(1),                            // 의도 제외 합계
+    miss: r.hits.filter((h) => !h.intended).reduce((n, h) => n + h.missed, 0), // 표본점 수
+    errors: r.errorCount,
+  };
+  const over = {};
+  if (after.area > before.area + GATE.areaOver) over.area = [before.area, after.area];
+  if (after.miss > before.miss + GATE.missOver) over.miss = [before.miss, after.miss];
+  if (after.errors > before.errors) over.errors = [before.errors, after.errors];
+  if (Object.keys(over).length) regression.push({ key, before, after, over });
 }
 ```
 
 여기서 가장 흔한 실수는 **두 값의 단위를 맞추지 않는 것**이다. 기준선에 `total`(의도 겹침 포함)을 저장해 두고 비교할 때 `total - intendedTotal`을 쓰면, 의도 겹침이 있는 화면(모달·드로어가 상시 떠 있는 앱)에서는 기준선이 늘 커 보여 새 회귀가 잡히지 않는다. 그래서 부록 A-2의 `flat()`도 `total - intendedTotal`을 저장한다.
 
 이 방식의 장점은 **"이번 변경이 나쁜가"만 묻는다**는 것이다. 기존에 있던 2,400px²는 이번 변경의 책임이 아니고, 새로 생긴 320px²는 책임이다. 리뷰에서 "이 변경이 만든 겹침"을 정확히 지목할 수 있다.
+
+**기준선에 없는 새 뷰포트×상태 키는 이전 0으로 본다.** 그래서 새 상태(예: `'enter-immediate'`)를 추가한 첫 실행에서는 그 상태의 양수 값이 전부 신규 회귀로 잡힌다. 의도한 동작이며, 상태를 늘릴 때는 같은 실행에서 기준선을 다시 만들어야 한다.
 
 주의할 점. **기준선이 낡으면 게이트가 무의미해진다.** 개선이 들어가면 기준선을 갱신하고, 갱신 커밋을 같은 풀 리퀘스트에 넣는다. 갱신을 잊으면 다음 변경이 옛 수치와 비교된다.
 
@@ -1794,6 +1827,7 @@ npx playwright install chromium
 | `--out` | `audit-report.json` | 리포트 경로 |
 | `--baseline` | 없음 | 기준선 JSON 경로(주면 비교한다) |
 | `--json-only` | 꺼짐 | 표를 출력하지 않는다(CI 로그 절약) |
+| `CONFIG.gate.mode` | `'absolute'` | `'observe'`(경고만)·`'freeze'`(기준선 증가만) — 10-3의 도입 단계 |
 | 종료 코드 | 0 통과 / 1 게이트 실패 / 2 실행 오류 | CI가 이 값으로 판정한다 |
 
 ### A-2. 하네스 전문 (`sweep.mjs`)
@@ -1840,7 +1874,8 @@ const CONFIG = {
   intendedLayer: '[role="dialog"], [aria-modal="true"], [data-layer], [data-audit-layer]',
   // 리소스 잡음: 판정에서 빼되 리포트에는 남긴다
   ignoreError: [/favicon\.ico/, /\/ads?[-./]/, /analytics/, /gtag/, /hotjar/],
-  gate: { areaOver: 0, missOver: 0 },              // CI 실패 기준(px², 건수)
+  gate: { mode: 'absolute', areaOver: 0, missOver: 0, errorOver: 0 },
+  // mode: 'observe' = 경고만(항상 통과) · 'absolute' = 0 기준 · 'freeze' = 기준선 증가만(10-3)
 };
 
 // ─────────────────── 2. 앱에 맞게 고칠 곳 (상태 주입) ───────────────────
@@ -1881,9 +1916,14 @@ function auditInPage(cfg) {
     const r = el.getBoundingClientRect();
     return { left: r.left, top: r.top, right: r.right, bottom: r.bottom, w: r.width, h: r.height };
   };
+  const clip = (r) => ({
+    left: Math.max(r.left, 0), top: Math.max(r.top, 0),
+    right: Math.min(r.right, innerWidth), bottom: Math.min(r.bottom, innerHeight),
+  });
   const inter = (a, b) => {
-    const w = Math.min(a.right, b.right) - Math.max(a.left, b.left);
-    const h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+    const a2 = clip(a), b2 = clip(b);      // 뷰포트 밖은 화면에 없는 픽셀이다(2-3 (2))
+    const w = Math.min(a2.right, b2.right) - Math.max(a2.left, b2.left);
+    const h = Math.min(a2.bottom, b2.bottom) - Math.max(a2.top, b2.top);
     return w > 0 && h > 0 ? w * h : 0;
   };
 
@@ -1917,7 +1957,8 @@ function auditInPage(cfg) {
       if (x < 0 || y < 0 || x >= innerWidth || y >= innerHeight) continue; // 화면 밖 표본은 제외
       const stack = document.elementsFromPoint(x, y);
       const hit = stack[0] || null;
-      if (hit && (hit === el || el.contains(hit))) continue;            // 통과
+      if (!hit) continue;                                                // 잡히는 것이 없으면 표본 무효
+      if (hit === el || el.contains(hit)) continue;                      // 통과
       const verdict = hit && hit.contains(el) ? 'ancestor' : 'blocked'; // 조상이 잡음(위임 확인 필요)
       const coverers = stack
         .filter((o) => o !== el && !el.contains(o) && !o.contains(el))
@@ -2003,11 +2044,15 @@ function collectErrors(page, bucket) {
 const noisy = (e) => CONFIG.ignoreError.some((re) => re.test(e.url || e.text || ''));
 
 function flat(report) {
-  // --baseline 비교용: "뷰포트x상태" → 의도 제외 겹침 합계.
+  // --baseline 비교용: "뷰포트|상태" → { area, miss, errors }.
   // 비교 쪽(after)과 같은 단위로 저장해야 의도 겹침이 있는 화면에서도 회귀가 잡힌다(10-4).
   const map = {};
   for (const r of report.results) {
-    map[r.viewport + '|' + r.state] = +(r.total - r.intendedTotal).toFixed(1);
+    map[r.viewport + '|' + r.state] = {
+      area: +(r.total - r.intendedTotal).toFixed(1),
+      miss: r.hits.filter((h) => !h.intended).reduce((n, h) => n + h.missed, 0),
+      errors: r.errorCount,
+    };
   }
   return map;
 }
@@ -2022,6 +2067,12 @@ async function main() {
   const outPath = arg('--out', 'audit-report.json');
   const baselinePath = arg('--baseline', null);
   const jsonOnly = argv.includes('--json-only');
+
+  // 동결 모드는 기준선이 있어야 성립한다 — 실행 전에 설정 오류로 멈춘다(10-3)
+  if (CONFIG.gate.mode === 'freeze' && !baselinePath) {
+    console.error('게이트 설정 오류: mode: "freeze"에는 --baseline이 필요합니다.');
+    process.exit(2);
+  }
 
   const browser = await chromium.launch();
   const report = {
@@ -2087,11 +2138,20 @@ async function main() {
   let regression = [];
   if (baselinePath) {
     const base = flat(JSON.parse(await readFile(baselinePath, 'utf8')));
+    const ZERO = { area: 0, miss: 0, errors: 0 };
     for (const r of results) {
       const key = r.viewport + '|' + r.state;
-      const before = base[key] === undefined ? 0 : base[key];
-      const after = +(r.total - r.intendedTotal).toFixed(1);
-      if (after > before + CONFIG.gate.areaOver) regression.push({ key, before, after });
+      const before = base[key] || ZERO;     // 기준선에 없는 새 키는 이전 0으로 본다(10-4)
+      const after = {
+        area: +(r.total - r.intendedTotal).toFixed(1),
+        miss: r.hits.filter((h) => !h.intended).reduce((n, h) => n + h.missed, 0),
+        errors: r.errorCount,
+      };
+      const over = {};
+      if (after.area > before.area + CONFIG.gate.areaOver) over.area = [before.area, after.area];
+      if (after.miss > before.miss + CONFIG.gate.missOver) over.miss = [before.miss, after.miss];
+      if (after.errors > before.errors) over.errors = [before.errors, after.errors];
+      if (Object.keys(over).length) regression.push({ key, before, after, over });
     }
     report.regression = regression;
   }
@@ -2122,13 +2182,19 @@ async function main() {
   }
   console.log(`\n리포트: ${outPath} · 겹침 최대 ${areaMax}px² · 도달 실패 표본점 ${missTotal}개(요소 ${missEls}개) · 오류 ${report.summary.errorTotal}건`);
 
-  // ── 게이트
+  // ── 게이트 (10-3의 세 단계를 mode로 고른다)
+  const overAbsolute =
+    areaMax > CONFIG.gate.areaOver ||
+    missTotal > CONFIG.gate.missOver ||
+    report.summary.errorTotal > CONFIG.gate.errorOver;
   const failed =
-    (areaMax > CONFIG.gate.areaOver) ||
-    (missTotal > CONFIG.gate.missOver) ||
-    regression.length > 0;
+    CONFIG.gate.mode === 'observe' ? false :
+    CONFIG.gate.mode === 'freeze' ? regression.length > 0 :
+    overAbsolute || regression.length > 0;
   if (failed) {
-    console.log('게이트 실패: 기준(겹침 ' + CONFIG.gate.areaOver + 'px²·도달 실패 ' + CONFIG.gate.missOver + '건)을 넘었습니다.');
+    console.log(CONFIG.gate.mode === 'freeze'
+      ? `게이트 실패: 기준선보다 나빠졌습니다(${regression.map((r) => r.key).join(', ')}).`
+      : `게이트 실패: 기준(겹침 최대 ${CONFIG.gate.areaOver}px²·도달 실패 표본점 ${CONFIG.gate.missOver}개·오류 ${CONFIG.gate.errorOver}건)을 넘었습니다.`);
     process.exit(1);
   }
   console.log('게이트 통과.');
@@ -2160,7 +2226,10 @@ main().catch((e) => { console.error(e); process.exit(2); });
   };
   const rect = (el) => { const r = el.getBoundingClientRect();
     return { l: r.left, t: r.top, r: r.right, b: r.bottom, w: r.width, h: r.height }; };
-  const inter = (a, b) => { const w = Math.min(a.r, b.r) - Math.max(a.l, b.l);
+  const clip = (a) => ({ l: Math.max(a.l, 0), t: Math.max(a.t, 0),
+    r: Math.min(a.r, innerWidth), b: Math.min(a.b, innerHeight) });
+  const inter = (a, b) => { a = clip(a); b = clip(b);
+    const w = Math.min(a.r, b.r) - Math.max(a.l, b.l);
     const h = Math.min(a.b, b.b) - Math.max(a.t, b.t); return w > 0 && h > 0 ? w * h : 0; };
 
   const els = [...document.querySelectorAll(SEL)].filter(vis);
@@ -2233,14 +2302,14 @@ main().catch((e) => { console.error(e); process.exit(2); });
 └─────────┴────────────┴─────────┴─────────────────────┴────────┴────────────┴───────────┘
 
 리포트: audit-report.json · 겹침 최대 320.5px² · 도달 실패 표본점 1개(요소 1개) · 오류 0건
-게이트 실패: 기준(겹침 0px²·도달 실패 0건)을 넘었습니다.
+게이트 실패: 기준(겹침 최대 0px²·도달 실패 표본점 0개·오류 0건)을 넘었습니다.
 ```
 
-읽을 때 주의할 점이 세 가지다.
+읽을 때 주의할 점이 네 가지다.
 
 - **`(index)` 열** — `console.table`이 배열 순서대로 붙이는 열이다. 원고의 표를 손으로 옮겨 적을 때 이 열을 빼먹으면 실제 출력과 달라진다.
 - **`miss`와 `missed`** — 요약 표의 `miss`는 그 뷰포트×상태에서 실패한 **표본점 수**의 합이고, `[도달 실패]` 표의 `missed`는 그 요소 하나의 표본점 수다. **요소 수는 `[도달 실패]` 표의 행 수**다(위 예에서 요소 1개).
-- **표본 무효** — 화면 밖 좌표이거나 아무것도 잡히지 않은 표본은 실패로 세지 않는다. 콘솔 스니펫(A-3)은 이 개수를 `표본 무효 n개`로 따로 출력하고 `window.__audit.invalid`에 남긴다(스윕 하네스 A-2는 같은 표본을 집계에서 조용히 뺀다).
+- **표본 무효** — 화면 밖 좌표이거나 아무것도 잡히지 않은 표본은 실패로 세지 않는다. 콘솔 스니펫(A-3)은 이 개수를 `표본 무효 n개`로 따로 출력하고 `window.__audit.invalid`에 남긴다(스윕 하네스 A-2는 화면 밖 좌표와 빈 스택을 집계에서 뺀다).
 - **표의 수** — 겹침 쌍이 없으면 `[가림 상위 10쌍]`이, 도달 실패가 없으면 `[도달 실패]`가 빠진다. 표가 하나뿐인 출력은 고장이 아니라 0건 화면이다.
 
 읽는 순서는 4-6과 같다. 큰 칸 → 상위 쌍의 이름 → 같은 요소가 도달 실패에 있는지 → 오류 수.
@@ -2306,7 +2375,7 @@ main().catch((e) => { console.error(e); process.exit(2); });
 | **오탐** | 정상인데 실패로 보고된 항목 |
 | **게이트** | 기준을 넘으면 CI를 실패시키는 판정 |
 | **전체 합계** | 모든 쌍의 합(중첩 포함). 추세용 |
-| **의도 제외 합계** | 판정용 합계 |
+| **의도 제외 합계** | 판정용 합계. 게이트는 이 중 최대 쌍 면적을 본다 |
 
 ### B-3. 통합 체크리스트
 
@@ -2327,8 +2396,8 @@ main().catch((e) => { console.error(e); process.exit(2); });
 - [ ] 불안정 실행(`pageerror` 1건 이상)에 표시했다
 
 **판정**
-- [ ] 의도 제외 합계 0px²
-- [ ] 도달 실패 0건
+- [ ] 의도 제외 최대 0px²
+- [ ] 도달 실패 표본점 0개(요소 0개)
 - [ ] `ancestor` 판정을 사람이 확인했다
 - [ ] iframe·shadow·캔버스를 범위 밖으로 명시했다
 
@@ -2413,7 +2482,7 @@ main().catch((e) => { console.error(e); process.exit(2); });
 | 브라우저 | 데스크톱 Chromium 계열, 헤드리스 |
 | 뷰포트 | 390×844, 768×1024, 769×1024, 884×1104, 1280×720 |
 | 기기 픽셀 비 | 1 |
-| 상태 | 진입, 전환 중, 리사이즈, 종료, 재진입 |
+| 상태 | 진입, 리사이즈, 종료, 재진입 — 전환 중은 **선택** 상태(넣으면 홢수가 늘어난다) |
 | 정착 대기 | 애니메이션 종료 + 2프레임 + 고정 대기 |
 | 스크롤 | 기준 위치(맨 위) 고정 |
 | 표본 | 5점(중심 + 네 분점) |
