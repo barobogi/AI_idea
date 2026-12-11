@@ -885,7 +885,7 @@ function hidePanel(els) {
 // (3) 결과: hidePanel을 불러도 계산된 visibility는 그대로 visible
 ```
 
-**같은 일을 인라인 `!important`로 하면 결과가 반대가 된다.** 위 (2)를 `el.style.setProperty('visibility', 'visible', 'important')`로 바꾸면, 그 뒤에 `el.style.visibility = 'hidden'`을 부를 때 같은 인라인 속성의 선언이 **통째로 교체**되면서 `!important`가 함께 사라진다. 그래서 인라인으로 보임을 강제하면 설명과 반대로 `hidden`이 된다. 실행해 보면 `getComputedStyle(el).visibility`는 `hidden`, `el.style.cssText`는 `visibility: hidden;`, 인라인 우선순위는 빈 문자열(`""`)이다. 사례 A의 보임 강제가 스타일시트 규칙이었기 때문에 아래 숞김 코드가 진 것이다. "보임 강제"를 만들 때는 인라인이 아니라 규칙으로 두고, 그 규칙이 걸린 요소 목록을 문서에 남긴다(5-7).
+**같은 일을 인라인 `!important`로 하면 결과가 반대가 된다.** 위 (2)를 `el.style.setProperty('visibility', 'visible', 'important')`로 바꾸면, 그 뒤에 `el.style.visibility = 'hidden'`을 부를 때 같은 인라인 속성의 선언이 **통째로 교체**되면서 `!important`가 함께 사라진다. 그래서 인라인으로 보임을 강제하면 설명과 반대로 `hidden`이 된다. 실행해 보면 `getComputedStyle(el).visibility`는 `hidden`, `el.style.cssText`는 `visibility: hidden;`, 인라인 우선순위는 빈 문자열(`""`)이다. 사례 A의 보임 강제가 스타일시트 규칙이었기 때문에 아래 숨김 코드가 진 것이다. "보임 강제"를 만들 때는 인라인이 아니라 규칙으로 두고, 그 규칙이 걸린 요소 목록을 문서에 남긴다(5-7).
 
 여기서 개발자가 처음 하는 오진은 "숨김 함수가 안 불렸나?"다. 로그를 찍어 보면 불렸다. 다음 오진은 "타이밍 문제인가?"다. `setTimeout`을 늘려도 그대로다. 진짜 원인은 **우선순위**이고, 그것을 확인하는 방법은 계산된 스타일을 읽는 것이다.
 
