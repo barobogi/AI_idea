@@ -1,0 +1,112 @@
+{
+  "task": "1211_PO_11",
+  "title": "privacy.html·404 화면·모바일 앱 '정보' 탭 문구 점검",
+  "base_commit": "523b09b73fd9cfcbc943b00a387b7a747629299e",
+  "measured_at_kst": "2026-12-11 19:35~19:41",
+  "live_sync": {
+    "files": [
+      "privacy.html",
+      "404.html",
+      "mobile/app.html",
+      "mobile/m_index.html"
+    ],
+    "result": "all identical to base commit"
+  },
+  "findings": [
+    {
+      "id": 1,
+      "severity": "상",
+      "file": "privacy.html",
+      "lines": [
+        31,
+        36,
+        41
+      ],
+      "issue": "description이 보관 기간·이용자의 권리 절을 약속하나 본문에 없음",
+      "proposed": "수집 항목과 저장 범위, 문의 채널을 안내합니다(또는 본문 보강)"
+    },
+    {
+      "id": 2,
+      "severity": "상",
+      "file": "privacy.html",
+      "lines": [
+        74
+      ],
+      "issue": "localStorage 저장 항목 나열이 실제 키(HMYS_USER_AUTH_V1, HMYS_MY_PINS_V1, k3d_stamps_11110, hm_low_power)와 어긋남 — 나만의 핀·모의 입장 정보 누락",
+      "proposed": "나열 항목에 나만의 핀과 체험 모의 입장 정보 추가"
+    },
+    {
+      "id": 3,
+      "severity": "상",
+      "file": "mobile/app.html",
+      "lines": [
+        1772
+      ],
+      "issue": "정보 탭에 지형 고도 원천(terrain3d.js 사용, terms#sources 6번 항목) 표기 없음",
+      "proposed": "지형 고도 출처 줄 추가"
+    },
+    {
+      "id": 4,
+      "severity": "중",
+      "file": "404.html",
+      "lines": [
+        49
+      ],
+      "issue": "'순차 오픈 준비 중' 문구가 256곳 전부 오픈 실측과 어긋남",
+      "proposed": "잘못된 경로이거나 페이지가 옮겨졌습니다."
+    },
+    {
+      "id": 5,
+      "severity": "중",
+      "file": "mobile/app.html",
+      "lines": [
+        1772
+      ],
+      "issue": "건축물대장 표기에 국토교통부 명시와 지상층수 기반 추정 한정 누락",
+      "proposed": "국토교통부 건축물대장 표제부 지상층수 기반 추정(공공데이터포털 오픈API 15134735, 이용허락범위 제한 없음)"
+    },
+    {
+      "id": 6,
+      "severity": "중",
+      "file": "mobile/app.html",
+      "lines": [
+        1772
+      ],
+      "issue": "OSM 크레딧 © 누락, 도로명·역 이름표 줄 콜론 중복",
+      "proposed": "© OpenStreetMap contributors (ODbL 1.0) 표기와 줄 정리"
+    },
+    {
+      "id": 7,
+      "severity": "중",
+      "file": "privacy.html",
+      "lines": [
+        47,
+        49
+      ],
+      "issue": "[초안] 배지와 (정식 오픈 대비 정본) 병기 충돌",
+      "proposed": "(정식 오픈 전 검토본)"
+    },
+    {
+      "id": 8,
+      "severity": "소",
+      "file": "PRIVACY.md",
+      "issue": "문의 링크가 issues 목록으로 privacy.html(템플릿 직행)과 불일치",
+      "proposed": "템플릿 링크 통일"
+    }
+  ],
+  "reference_out_of_scope": [
+    {
+      "file": "b/11110/index.html",
+      "lines": [
+        3382
+      ],
+      "issue": "체험 모달 'OAuth UID 해시와 닉네임만 보관됩니다' — 실제는 OAuth 없이 랜덤 모의 해시를 localStorage에만 저장"
+    }
+  ],
+  "verified_ok": [
+    "추적·광고 스크립트 0건",
+    "Mock 입장 localStorage 전용 실측",
+    "og:image·템플릿·링크·앵커 200/존재",
+    "정보 탭 링크 경로 유효"
+  ]
+}
