@@ -1,0 +1,21 @@
+{
+  "task": "1211_PO_03",
+  "title": "외부 자료 출처·라이선스 표기 대조표",
+  "generated_by": "PO (Fo)",
+  "date": "2026-12-11",
+  "baseline": {"repo": "korea-3d-map-site", "head": "1b11d53529f920c85372fa357e05a69e0619704f", "read_date": "2026-12-11"},
+  "rows": [
+    {"no": 1, "source": "OpenStreetMap 전반", "requirement": "attribution notice + ODbL 명시 (osm.org/copyright 2026-12-11, OSMF Attribution Guidelines 2021-06-25, ODbL 4.2~4.5)", "current": "ATTRIBUTION.md 다수 섹션·terms.html 원문 인용·UI 배지·데이터 src 필드", "result": "일치 방향", "tensions": ["road_labels_regions.json src에 ODbL 표기 없음", "ATTRIBUTION.md 조항 번호 4.4/4.5는 원문 기준 share-alike/예외이고 고지는 4.2/4.3", "파생 DB 공개 실행 여부 (?)"]},
+    {"no": 2, "source": "Copernicus DEM GLO-30", "requirement": "출처 원문 + 변형 시 produced using 문구 + 면책 (License-COPDEM-30.pdf 2026-12-11)", "current": "ATTRIBUTION.md 2장·terms.html 2-6 원문 인용", "result": "원문 일치", "tensions": []},
+    {"no": 3, "source": "AWS Terrain Tiles (joerd)", "requirement": "joerd attribution.md 블록 + 각 원천 라이선스 직접 조사 책임 (2026-12-11)", "current": "한국 해당 원천 2건(ETOPO1/NOAA, GMTED2010·SRTM/USGS) 원문 인용 + 한국 지역 판정 근거", "result": "원문 일치", "tensions": ["사용 원천만 표기로 충족인지는 문서가 기준을 주지 않음 (?)"]},
+    {"no": 4, "source": "기상청 단기예보 (15084084)", "requirement": "KOGL 제1유형 출처표시 (data.go.kr 열람 실패 ?)", "current": "ATTRIBUTION.md 3장·terms.html 2-5", "result": "일치 방향", "tensions": ["포털 원문 재확인 (?)"]},
+    {"no": 5, "source": "건축물대장 표제부 (15134735)", "requirement": "이용허락범위 제한 없음(제1유형) + 출처표시 (열람 실패 ?, 사이트 기재 확인일 2026-12-04)", "current": "ATTRIBUTION.md 4장·terms.html 2-4·pc_parity.js UI", "result": "일치 방향", "tensions": []},
+    {"no": 6, "source": "ITS 교통 CCTV", "requirement": "이용약관 표기 요건 — 열람 실패(?) https://openapi.its.go.kr", "current": "ATTRIBUTION.md 8장 출처 URL + 정책 위임 문구", "result": "긴장점", "tensions": ["구체 고지 문구 미기재 (?)"]},
+    {"no": 7, "source": "visitkorea·국가유산청·공공 콘텐츠", "requirement": "KOGL 제1유형 출처표시·공공저작물 출처표시 (kogl.or.kr 열람 미완 ?)", "current": "models 섹션 항목별 근거 URL + 라이선스 라벨", "result": "라벨 수준 일치 방향", "tensions": ["표시 형식 수준 (?)"]},
+    {"no": 8, "source": "위키백과 (CC BY-SA)", "requirement": "저작자·라이선스·원문 표기 (원문 열람 안 함 ?)", "current": "'위키백과(CC BY-SA, 보조 출처)' 라벨 + 팔달문 문서 URL 1건", "result": "긴장점", "tensions": ["문서별 저작자·라이선스 링크 없음"]},
+    {"no": 9, "source": "Three.js (MIT)", "requirement": "저작권 + permission notice 포함 (원문 열람 안 함 ?)", "current": "three.min.js 헤더 Copyright 2010-2023 + SPDX MIT, ATTRIBUTION.md 5장 요약(전문 미동봉)", "result": "차이", "tensions": ["ATTRIBUTION.md 연도 2010-2026 vs vendored 헤더 2010-2023", "permission notice 전문 부재"]},
+    {"no": 10, "source": "hls.js (Apache 2.0)", "requirement": "license 원문 동봉·NOTICE 유지 (원문 열람 안 함 ?)", "current": "vendor/hls.LICENSE.txt 동봉 + SHA-256/SRI 기재", "result": "라이선스 동봉 확인", "tensions": ["NOTICE 파일 존재 여부 (?)"]}
+  ],
+  "notes": ["Geofabrik pbf는 가공 원천(크레딧 본체는 OSM)", "주차장 표준데이터 15012896은 사이트 미사용으로 확인", "법적 결론 단정 없음, 긴장점만 나열"],
+  "confirm_requests": ["road_labels_regions.json ODbL 표기 여부", "Three.js 연도 정정 + notice 전문 동봉", "ITS 약관 열람 담당"]
+}
