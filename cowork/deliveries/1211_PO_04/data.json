@@ -1,0 +1,49 @@
+{
+  "task": "1211_PO_04",
+  "title": "도라산전망대·태종대 전망대·백양사박물관·의암 논개상 OSM 외곽선·층수·높이 자료",
+  "verified_at": "2026-12-11 15:10~15:25 KST",
+  "method": "OSM API 0.6 (element/map, 실측 태그 전수) + Nominatim 검색. Overpass API는 12/11 15:10 KST 기준 전체 미러에서 502(용량 초과)로 실측 실패, 우회 경로로 OSM API 직접 조회로 대체.",
+  "site_anchor": "사이트 내 블록 데이터(b/<지역>/block.json)의 osm_ref와 1:1 대조 완료. 4곳 모두 사이트 좌표와 OSM 개체 일치.",
+  "summary": {"외곽선 보유": "1/4 (도라산전망대)", "층수(building:levels) 태그 보유": "0/4", "높이(height) 태그 보유": "0/4"},
+  "landmarks": [
+    {
+      "name": "도라산전망대",
+      "site_ref": "b/41480/block.json 41480_B02 (경기도 파주시)",
+      "osm": {"type": "way", "id": 1191591303, "coords_wgs84": [126.705529, 37.909751], "tags": {"tourism": "viewpoint", "wikidata": "Q484428", "name:en": "Dorasan Observatory"}},
+      "outline": {"available": true, "shape": "닫힌 다각형(15 nd refs, 고유 노드 14개)", "bbox": [37.908247, 126.704239, 37.911916, 126.706942], "size_approx": "남북 약 408m, 동서 약 290m", "note": "전망대 건물 단독 외곽선이 아니라 전망대 부지(viewpoint) 전체 외곽선. 건물 단독 등재는 주변 300m 검색에서 이름 붙은 개체 없음."},
+      "building_levels": null,
+      "height": null,
+      "osm_url": "https://www.openstreetmap.org/way/1191591303"
+    },
+    {
+      "name": "태종대 유원지 전망대",
+      "site_ref": "b/26200/block.json 26200_B02 (부산광역시 영도구 전망로 일원)",
+      "osm": {"type": "node", "id": 1480695712, "coords_wgs84": [129.088288, 35.050391], "tags": {"man_made": "tower", "tower:type": "observation"}},
+      "outline": {"available": false, "shape": "노드 1개(외곽선 없음)"},
+      "building_levels": null,
+      "height": null,
+      "extra": "유원지 전체 외곽선은 별도 존재: way/131451630(태종대유원지, landuse=forest, 255 노드, wikidata Q490572). 주변 500m에 이름 없는 건물 2개(way/268369683, 20노드 / way/463036364, 5노드)가 있으나 전망대 건물과의 대응 근거 없음 (?).",
+      "osm_url": "https://www.openstreetmap.org/node/1480695712"
+    },
+    {
+      "name": "백양사박물관",
+      "site_ref": "b/12840/block.json 12840_B07 (전남 장성군)",
+      "osm": {"type": "node", "id": 368735255, "coords_wgs84": [126.88233, 35.434607], "tags": {"tourism": "museum"}},
+      "outline": {"available": false, "shape": "노드 1개(외곽선 없음)"},
+      "building_levels": null,
+      "height": null,
+      "extra": "주변 300m에 이름 없는 건물 2개(way/1250192049, way/1250192051, 각 5노드)가 있으나 박물관과의 대응 근거 없음 (?).",
+      "osm_url": "https://www.openstreetmap.org/node/368735255"
+    },
+    {
+      "name": "의암주논개상",
+      "site_ref": "b/52740/block.json 52740_B02 (전북 장수군)",
+      "osm": {"type": "node", "id": 2214146050, "coords_wgs84": [127.621318, 35.679977], "tags": {"historic": "memorial", "source": "survey"}},
+      "outline": {"available": false, "shape": "노드 1개(외곽선 없음)"},
+      "building_levels": null,
+      "height": null,
+      "extra": "과제 표기 '의암 논개상'은 사이트 블록 데이터 기준 의암주논개상(전북 장수군 논개생가 부지)으로 대응. 주변에 논개생가식당(node/2214129423)·논개생가 매점(node/2214146047) 노드 존재.",
+      "osm_url": "https://www.openstreetmap.org/node/2214146050"
+    }
+  ]
+}
