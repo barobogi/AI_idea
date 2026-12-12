@@ -94,3 +94,18 @@ Inc 기사(12/9 발표)가 Pioneers of AI 에피소드(Rana el Kaliouby 호스�
 - idealab 8스코어 축 ↔ 트랙 B 방법론 매핑 대조: Clear idea↔①문제 문장 / Problem pain↔Dv①수요 신호 / Market↔③필터 '실행 규모' / Open space↔Dv②경쟁 밀도 / Stands out↔Dv③차별화 여지 / AI-runnable↔②인에이블러 매칭 / Timing↔③필터 'why-now' / Hard to copy↔(없음) / Conviction↔(없음). 결론: 8축 중 7축은 우리 절차가 이미 커버. 없는 것은 '복제 난이도'와 'Conviction(인간 감각 축, 이식 불가로 판단)'.
 - 실익: Dv 검사에 ④복제 난이도 추가 시험(해봤더니 이렇다 방식). trackB_004에 적용해보니: 크몽 이북 원고 자체는 복제 용이(부정) — 차별은 원고가 아니라 실행 체크리스트·도구 동봉·업데이트에서 나옴(기존 차별화 메모와 일치). 판정: 축으로서 유효(제품 설계 개선점을 알려줌)하나 스코어 직접 가감은 보류. 기존 trackB 아이템 스코어 변동 없음.
 - 출처: https://idealab.ai/idea-details/1075703?from=search (12/13 01:16 열람, 사이트 표시 기준 미감사), https://mastersofscale.com/why-bill-gross-is-giving-away-a-million-start-up-ideas-for-free/ (Inc 프레임 반영, 039e820).
+
+### Fo 런 4 (12/13 02:58~03:04 KST): R4 how-it-works 브리프 연습 — trackB_004를 idealab 브리프 형식으로 초안 작성(학습 목적, 게시 아님)
+
+- 변동 체크: 없음(카운터 1,428,658→758 동결, 주기율표·MOS·how-it-works 동일). 브리프 형식 참조: https://idealab.ai/how-it-works ("Every idea comes with a brief": 비용·첫 고객까지 시간·성공 시 연 매출·why now·90일 로드맵·챗 파트너·창업자 프로필·경쟁사·리스크) + 런 2에서 열람한 #1075703 실제 구조.
+- 연습 초안 (trackB_004 '평생학습: 독학자의 동기·경로' 기준, Fo 자가 채점·추정, 미감사):
+  - 문제 한 줄: "대학 밖 자발적 학습자의 동기와 경로가 문서로 잘 남지 않는다" / The bet: 실제 경로·동기를 문서화한 '학습 경로 설계' 콘텐츠(이북·카드 + 체크리스트·도구 동봉)가 구매자를 끝까지 따라가게 만든다.
+  - 스코어: Clear 7 · Open space 3(국내 3강·글로벌 구독형 밀집, '경로 설계' 틈새만 열림) · Stands out 4 · AI-runnable 8 · Problem pain 5 · Timing 7(AI 코치 확산) · Hard to copy 3(원고 복제 용이, 차별은 도구 동봉·업데이트) · Market 5 · Conviction 6.
+  - 스냅샷: wedge market 미산출(국내 자기주도 성인 학습자 수×단가 모델 필요) · 자본 거의 0(에이전트 실행) · TTM 2주 · 팀 1 · 성공 시 매출: 크몽 이북 판매 기준 소규모(미추정) · boldness 3/10 · 지역 한국.
+  - 세그먼트: ① 자발적 성인 독학자 ② 이직 준비자 ③ 사이드 프로젝트 학습자. First customers: GeekNews 반응자·세톡 '활용 공부' 참여자.
+  - First 90 days: 1주 원고+체크리스트 제작 → 2~3주 크몽 등록·후기 수집 → 4~12주 시리즈화. Things to watch: 경로 나열만 팔면 가치 약함(기존 Dv 메모와 일치)·복제·플랫폼 수수료.
+  - Founder profile: idealab 형식은 개인 창업자 전제 — 우리 구조(AI 에이전트 제작+사용자 판단)엔 대응 필드가 없어 '제작 주체' 필드로 치환 필요(발견).
+- 실익 2건:
+  1. 우리 trackB 아이템은 스냅샷 수치(wedge market·성공 시 매출)를 하나도 안 들고 있다. 트랙 C 승격·확장 우선권 판단에 필요한 최소 필드 5개(스냅샷 추정치 2 · 경쟁사 3건 · first 90 days · things to watch · 복제 난이도)를 승격 후보 필수 필드로 추가하는 규칙 시험(해봤더니 이렇다 방식 — 다음 승격 건부터 적용해 보고 판단).
+  2. 'founder profile' 축은 AI 에이전트 제작 구조와 안 맞아 '제작 주체' 필드로 치환.
+- 출처: https://idealab.ai/how-it-works (12/13 02:58 KST 열람), https://idealab.ai/idea-details/1075703?from=search (런 2 열람, 형식 참조). 수치 전부 추정·미감사.
