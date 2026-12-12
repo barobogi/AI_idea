@@ -39,3 +39,31 @@ Inc 기사(12/9 발표)가 Pioneers of AI 에피소드(Rana el Kaliouby 호스�
 - 트랙 C에 바로 쓸 평가 렌즈: 아이디어 우월성 대신 (1) 지금 시장이 받아들일 타이밍 (2) 미션은 유지한 채 경로를 수정할 수 있는가 (3) 구매자 언어로 설명되는가
 
 추적 상태(12/12 23:39 KST 재확인): idealab.ai 카운터 1,428,758 동결, 31단계 목록·주기율표 변동 없음.
+
+## 심층 런 로그 (1시간 주기, 2026-12-12 23:45 사용자 지시)
+
+### 런 1 (12/13 00:13~00:15 KST): R1 주기율표 심층 — "수요·성장(Demand & Growth)" 패밀리
+
+원소 15개(순번·코드·스테이지), 공급자 대표만 기록. 출처: https://idealab.ai/elements-of-business (12/13 00:14 KST 열람, 사이트 표시 기준 미감사).
+
+- 1 Dv 수요 검증 · Genesis P1 — Feedback.com(Idealab), Strella, Conveo, Google/Meta 스모크 테스트, Listen Labs, Wynter, Simile AI, Aaru, Maze, SurveyMonkey, Qualtrics
+- 3 Mi 시장·경쟁 인텔 · Formation P2 — Exa/Tavily, Perplexity Enterprise, Crayon, Similarweb, Semrush .Trends, AlphaSense
+- 4 Bi 브랜드 아이덴티티 · Formation P2 — Brandmark.io, Namelix, Looka, Tailor Brands, Canva
+- 11 Lg 리드 생성 · First revenue P3 — Exa/Firecrawl, Ocean.io, Outscraper, Clay, Apollo.io, ZoomInfo
+- 12 Cc 콘텐츠 생성 · First revenue P3 — Copy.ai, Synthesia/HeyGen, ElevenLabs, Midjourney/Ideogram/Flux, Jasper, Descript, Writer, Canva Magic
+- 19 Oo 아웃바운드 아웃리치 · Growth P4 — AiSDR, Artisan (Ava), Instantly, Smartlead, 11x, Nooks/Orum, Outreach/Salesloft
+- 20 Em 이메일 마케팅 · Growth P4 — Resend, Customer.io, Beehiiv/Kit, Klaviyo, Iterable/Braze, Mailchimp
+- 37 Se SEO/GEO · Scale P5 — ProRata Gist GEO, Profound/Peec/Otterly, Surfer/Clearscope, Ahrefs, Semrush
+- 38 Sm 소셜 미디어 · Scale P5 — Predis/Ocoya/Lately, Idealab.ai native social agent, Buffer, Typefully, Hootsuite/Sprout
+- 39 Co 캠페인 최적화 · Scale P5 — Idealab.ai native media agent, Madgicx, AdCreative.ai, Smartly, Google Performance Max/Meta Advantage+
+- 40 Ac 광고 크리에이티브 · Scale P5 — Creatopy/Bannerbear, HeyGen/Creatify, Pencil/Arcads, Human: Fiverr/Upwork/Superside, Canva/Adobe Express
+- 55 Am 파트너 마케팅 · Expansion P6 — Idealab.ai native partner network, PartnerStack/Impact, Crossbeam, Everflow
+- 56 Ev 이벤트·커뮤니티 · Expansion P6 — Idealab.ai native events agent, Luma, Circle/Skool/Discord/Slack, Eventbrite
+- 72 Pc PR·평판 · Enterprise P7 — Idealab.ai native PR agent, Featured/Qwoted, Prowly/Prezly, Meltwater/Cision, PR Newswire
+- 73 Lo 현지화 · Enterprise P7 — Weglot/Localazy/Tolgee, LLM-native, Lokalise/Phrase/Crowdin, DeepL, Smartling
+
+심층 정리:
+- 자동화 가능성: 이 패밀리는 robotics-gated·human signature required 원소가 0개 — 수요 쪽은 전부 에이전트 영역이라는 설계 의도. 15개 중 5개(Sm·Co·Am·Ev·Pc)에 "Idealab.ai native" 에이전트를 직접 만들겠다는 표기, Ac만 "Human:" 행(Fiverr/Upwork)으로 사람 옵션을 남겨둠.
+- 스테이지 분포: P1 1개(Dv)~P7 2개(Pc·Lo). Dv가 최초 단계(Genesis)에 배치된 점이 발표 31단계의 "수요 20"과 상응 — 아이디어 생성 전 단계의 도구까지 표에 넣었다는 뜻.
+- 우리 도메인(이북·카드·콘텐츠 자동화) 연결점: ① Cc·Em·Sm은 지금 우리가 이미 에이전트로 하는 일(이북 초안·아침 브리핑·세톡/Threads 공지)과 1:1 대응 — 트랙 B 방법론의 "도메인 매핑" 근거가 강화됨. ② Dv(스모크 테스트·설문 공급자)는 트랙 B 필터(실행 규모·초기 자본)를 실제로 검증하는 수단 — 스코어에 "Dv 도구로 저비용 검증 가능 여부" 항목 추가를 제안(미감사, Fo 재량). ③ Lo(LLM-native)는 KIPRIS·해외 리서치와 이북 번역에 그대로 쓸 수 있는 원소.
+- 31단계 연관 추정(추정 명시): 시그널 3분류(기회/인에이블러/변화, how-it-works)가 수요 20의 축약형일 가능성, Dv·Mi가 그 앞단계라는 가설 — 미확정, 목록 공개 시 대조.
