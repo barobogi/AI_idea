@@ -77,3 +77,9 @@ Inc 기사(12/9 발표)가 Pioneers of AI 에피소드(Rana el Kaliouby 호스�
 - 주요 발견: idealab.ai 아이디어 브리프가 게스트(로그인 없이) 열림. 행 클릭 → https://idealab.ai/idea-details/1075703?from=search 로 전체 브리프(스코어 8항목·스냅샷·세그먼트 5개·경쟁사 6건·evidence timeline) 확인. 이전 기록("행 전체 브리프 미개봉") 해소 — trackA 수집 규칙에 반영. AI 챗·개인화만 계정 필요. 열람 시 조회수 +1(3→4).
 - trackA_001(Creator Map Publishing Network, 적합도 61→64% 표시) 심층 보강: 모델 스코어(Clear 8·AI-runnable 8·Timing 7 대비 Open space 웹검증 6→2, Hard to copy 5), wedge market $310M(모델 추정, 미감사), 경쟁사 6건(MapAway 10/10 등), 세그먼트 5개. 상세는 trackA_001 파일. 웹 체크 판정 'crowded'가 트랙 C 3요소 렌즈의 (2)경로 수정 여지 질문에 직결.
 - 트랙 B 시사점: idealab 브리프가 이미 갖춘 8개 스코어 축(문제·시장·공간·차별·보호·자동화·타이밍·명료성)은 우리 10점 스코어와 매핑 가능 — R3에서 대조 예정. 출처: https://idealab.ai/idea-details/1075703?from=search
+
+## 심층 런 3 (2026-12-13 01:45 KST, 사용자 질문에 즉답으로 선실행)
+- trackA_003 브리프 전문 열람 완료(idea #1629821): 스코어·스냅샷 trackA_003 파일에 반영. 같은 아이디어가 검색어에 따라 적합도 59%→73%로 표시됨 — idealab 적합도는 검색어 의존형이라 점수 단독 비교 금지, '매치 내 상대 순위'로만 해석.
+- trackA_006 신규 등록(idea #1947830): Maintained Learning Paths for Technical Training Providers, $35K·2개월로 이번 샘플 중 최저 자본. Boldness 3/10, Market 5라 상업 크기는 작음.
+- 게스트 접근 확인: 브리프 열람·검색 페이징(184페이지×10) 모두 로그인 불필요. 저장·대화형 챗만 계정 필요(계정 생성은 사용자 승인 대기).
+- trackA_002·004·005 브리프는 여전 스니펫 상태 — 다음 런(R3~R4)에서 열람.
