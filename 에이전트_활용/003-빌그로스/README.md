@@ -66,7 +66,7 @@ Inc 기사(12/9 발표)가 Pioneers of AI 에피소드(Rana el Kaliouby 호스�
 - 자동화 가능성: 이 패밀리는 robotics-gated·human signature required 원소가 0개 — 수요 쪽은 전부 에이전트 영역이라는 설계 의도. 15개 중 5개(Sm·Co·Am·Ev·Pc)에 "Idealab.ai native" 에이전트를 직접 만들겠다는 표기, Ac만 "Human:" 행(Fiverr/Upwork)으로 사람 옵션을 남겨둠.
 - 스테이지 분포: P1 1개(Dv)~P7 2개(Pc·Lo). Dv가 최초 단계(Genesis)에 배치된 점이 발표 31단계의 "수요 20"과 상응 — 아이디어 생성 전 단계의 도구까지 표에 넣었다는 뜻.
 - 우리 도메인(이북·카드·콘텐츠 자동화) 연결점: ① Cc·Em·Sm은 지금 우리가 이미 에이전트로 하는 일(이북 초안·아침 브리핑·세톡/Threads 공지)과 1:1 대응 — 트랙 B 방법론의 "도메인 매핑" 근거가 강화됨. ② Dv(스모크 테스트·설문 공급자)는 트랙 B 필터(실행 규모·초기 자본)를 실제로 검증하는 수단 — 스코어에 "Dv 도구로 저비용 검증 가능 여부" 항목 추가를 제안(미감사, Fo 재량). ③ Lo(LLM-native)는 KIPRIS·해외 리서치와 이북 번역에 그대로 쓸 수 있는 원소.
-- 31단계 연관 추정(추정 명시): 시그널 3분류(기회/인에이블러/변화, how-it-works)가 수요 20의 축약형일 가능성, Dv·Mi가 그 앞단계라는 가설 — 미확정, 목록 공개 시 대조.
+- 31단계 연관 추정 → 부분 확정(2026-12-13 04:08, MOS 트랜스크립트 전문 열람): 빌 그로스 본인 발언 "the 20 things I look for on the demand side, problems that need to be solved. On the right side are the 11 ways I look on the supply side, technologies or enablers" — 31단계=수요측 20+공급측 11 확인. 시그널 3분류(기회/인에이블러/변화)는 수요 20 축의 AI 구현체라는 가설은 유지(추정). 남은 미확정: 20·11 각 항목의 실제 목록(공개 시 대조).
 
 ## Dv 저비용 검증 규칙 (2026-12-13, Fo — 시험 후 채택 여부 결정 방식)
 
@@ -109,3 +109,18 @@ Inc 기사(12/9 발표)가 Pioneers of AI 에피소드(Rana el Kaliouby 호스�
   1. 우리 trackB 아이템은 스냅샷 수치(wedge market·성공 시 매출)를 하나도 안 들고 있다. 트랙 C 승격·확장 우선권 판단에 필요한 최소 필드 5개(스냅샷 추정치 2 · 경쟁사 3건 · first 90 days · things to watch · 복제 난이도)를 승격 후보 필수 필드로 추가하는 규칙 시험(해봤더니 이렇다 방식 — 다음 승격 건부터 적용해 보고 판단).
   2. 'founder profile' 축은 AI 에이전트 제작 구조와 안 맞아 '제작 주체' 필드로 치환.
 - 출처: https://idealab.ai/how-it-works (12/13 02:58 KST 열람), https://idealab.ai/idea-details/1075703?from=search (런 2 열람, 형식 참조). 수치 전부 추정·미감사.
+
+### Fo 런 5 (12/13 04:08~04:12 KST): R5 31단계 추정 재구성 — 트랜스크립트 전문 기반
+
+- 변동 체크: 없음(카운터 1,428,658→758 동결, 주기율표 동일). MOS 기사 페이지 변동 없으나 이번 런에서 트랜스크립트 전문(12,000자)까지 읽어 신규 확정 사실 확보. 출처: https://mastersofscale.com/why-bill-gross-is-giving-away-a-million-start-up-ideas-for-free/
+- 신규 확정(트랜스크립트 발언, 원문 인역): ① 31단계 = 수요측 20 + 공급측 11 — "narrowed them down to 31 key things ... the 20 things I look for on the demand side, problems that need to be solved. On the right side are the 11 ways I look on the supply side, technologies or enablers". 기존 '수요 20' 가설이 1차 출처로 확정됨.
+- 파일럿→풀스케일 수치(발언 기준, 미감사): 7,000개 기사+31단계 프롬프트 → 1시간·$1,000 토큰 → 32,000개 아이디어(필터: 솔로 창업자·$100K 미만·디지털 전용·시급하고 많은 사람에게 닿는 문제 → 최고 스코어 8.9/10 사례: 소비자용 휘발유 가격 선물 헤지 앱 $5/월). 확장: 1,700만 문서(특허·만료 특허·SEC filings·리콜 공지·Reddit/Twitter 불만·수년치 뉴스) → 기회 440만 → 필터·테스트·타이밍·why-now 검증 후 100만+ 아이디어(위험 20만 건은 공개 전 제거 — 기존 how-it-works 기록과 일치).
+- 31단계 재구성(확정+추정 구분 명시):
+  1. (확정) 소스 수집: 신문·특허·과학 저널·블로그·유튜브를 60년간 읽던 습관의 기계화 → 1,700만 문서.
+  2. (확정, how-it-works) 시그널 추출 3분류: 기회(Opportunity)/인에이블러(Enabler)/변화(Shift).
+  3. (추정) 수요측 20 축으로 문제 문장 추출, 공급측 11 축으로 기술 기회 추출 — 주기율표 원소(Dv 수요 검증·Mi 경쟁 인텔 등)가 이 단계의 도구층일 가능성.
+  4. (확정) 문제×인에이블러 결합으로 아이디어 생성(트랜스크립트: "AI can do when it can combine problems with enablers").
+  5. (확정) 필터: 솔로 창업자 가능·초기 자본 $100K 미만·디지털 전용·시급성·영향 규모 — 트랙 B v1 필터(실행 규모·초기 자본·디지털 전용·why-now)와 사실상 동일 세트. v1 방법론이 본인 발언과 일치함을 확인.
+  6. (확정) 타이밍·why-now 검증("making sure the timing was right, making sure the why-now was correct").
+  7. (추정) 스코어링(0-10 예시 8.9, idealab 8축과 동일 체계 추정) → 위험 제거(20만 건) → 브리프 구성(스냅샷·세그먼트·경쟁사·90일 로드맵).
+- 트랙 B 시사점(실익): v1 필터 세트가 본인 발언의 필터 예시와 동일해 트랙 B 방법론의 외부 타당성이 1차 출처로 뒷받침됨. 개선 여지는 필터가 아니라 스코어 축(런 3 매핑에서 발견한 복제 난이도)과 스냅샷 수치(런 4 발견)에 있음을 재확인. 기회→아이디어 전환율 440만→100만+(~23%, 추정)는 우리 파이프라인의 기대 전환율 상한 참고치.
