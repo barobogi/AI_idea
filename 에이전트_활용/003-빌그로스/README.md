@@ -83,3 +83,14 @@ Inc 기사(12/9 발표)가 Pioneers of AI 에피소드(Rana el Kaliouby 호스�
 - trackA_006 신규 등록(idea #1947830): Maintained Learning Paths for Technical Training Providers, $35K·2개월로 이번 샘플 중 최저 자본. Boldness 3/10, Market 5라 상업 크기는 작음.
 - 게스트 접근 확인: 브리프 열람·검색 페이징(184페이지×10) 모두 로그인 불필요. 저장·대화형 챗만 계정 필요(계정 생성은 사용자 승인 대기).
 - trackA_002·004·005 브리프는 여전 스니펫 상태 — 다음 런(R3~R4)에서 열람.
+### 런 3 (12/13 02:05~02:10 KST): R3 트랙C 3요소 렌즈 적용 + idealab 8축↔트랙B 매핑 대조
+
+- 변동 체크: 없음(카운터 1,428,658→758 애니메이션, 주기율표·MOS 기사 동일).
+- Inc 3요소 렌즈를 trackA_001(Creator Map Publishing Network)에 적용 — 판독(추정 명시):
+  1. 시장 타이밍: 브리프 Timing 7. why-now 명확 — AI가 흩어진 크리에이터 콘텐츠 임포트·매칭 비용을 무너뜨림. 단 Open space 웹검증 6→2·'crowded'라 타이밍만으론 부족.
+  2. 미션 유지한 경로 수정: 미션('흩어진 로컬 지식을 출판형 지도로')은 유지하되 B2C 크리에이터 지도 경로(경쟁 6건 밀집)에서 라이선스·B2B 경로(관광청·출판사·지역 미디어 = 세그먼트 2·3)로 수정할 여지가 브리프 자체에 있음 — 경쟁사 중 Sightfield·ViaPlot이 '라이선스 타깃'으로 명시, license potential 7. 렌즈상 이 아이템이 살아남는다면 이 경로(추정).
+  3. 구매자 언어: 크리에이터 세그먼트엔 문제 문장("Scattered city tips lose repeat readers")이 구매자 언어로 강함. 관광청·출판사엔 '크리에이터 제작 비주얼 목적지 가이드' 언어가 필요하고 브리프 세그먼트 2·3이 이미 그 언어를 씀. 종합: 구매자 언어 축은 통과.
+  - 렌즈 종합 판정: 타이밍 통과·경로 수정 가능·구매자 언어 통과 — 단 복제 난이도 5·crowded라 B2C 그대로는 약하고 라이선스 경로 전환이 관건(추정, 미감사).
+- idealab 8스코어 축 ↔ 트랙 B 방법론 매핑 대조: Clear idea↔①문제 문장 / Problem pain↔Dv①수요 신호 / Market↔③필터 '실행 규모' / Open space↔Dv②경쟁 밀도 / Stands out↔Dv③차별화 여지 / AI-runnable↔②인에이블러 매칭 / Timing↔③필터 'why-now' / Hard to copy↔(없음) / Conviction↔(없음). 결론: 8축 중 7축은 우리 절차가 이미 커버. 없는 것은 '복제 난이도'와 'Conviction(인간 감각 축, 이식 불가로 판단)'.
+- 실익: Dv 검사에 ④복제 난이도 추가 시험(해봤더니 이렇다 방식). trackB_004에 적용해보니: 크몽 이북 원고 자체는 복제 용이(부정) — 차별은 원고가 아니라 실행 체크리스트·도구 동봉·업데이트에서 나옴(기존 차별화 메모와 일치). 판정: 축으로서 유효(제품 설계 개선점을 알려줌)하나 스코어 직접 가감은 보류. 기존 trackB 아이템 스코어 변동 없음.
+- 출처: https://idealab.ai/idea-details/1075703?from=search (12/13 01:16 열람, 사이트 표시 기준 미감사), https://mastersofscale.com/why-bill-gross-is-giving-away-a-million-start-up-ideas-for-free/ (Inc 프레임 반영, 039e820).
