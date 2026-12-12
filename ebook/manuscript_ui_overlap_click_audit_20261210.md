@@ -762,7 +762,7 @@ await page.evaluate(() => Promise.all(
 
 측정 불가 실행은 겹침 합계·도달 합계에 들어가지 않고, 게이트에서는 **통과가 아니라 실패**로 처리되며, 기준선 파일에도 들어가지 않는다(`baselineUsable: false`). 이유를 리포트에 남기는 것이 핵심이다 — "0px²"만 보면 무엇이 잘못됐는지 알 수 없다.
 
-**모드가 없어 훅을 의도적으로 비운 경우는 실패가 아니다.** 진입·종료 버튼이 없는 앱은 `states: ['enter']`로 두고 `HOOKS.enabled`를 `false`로 둔다. 하네스는 훅을 아예 부르지 않고 `stateApplied: 'skipped'`(모드 없음)로 기록한다. `'failed'`(진입 실패)와 구분되는 값이다 — 둘 다 진입 동작이 없지만, 하나는 설계이고 하나는 사고다. 이때 `enter`는 "앱의 기본 화면"을 재는 것이므로, 대기 시간만 지나면 측정이 유효하다.
+**모드가 없어 훅을 의도적으로 비운 경우는 실패가 아니다.** 진입·종료 버튼이 없는 앱은 `states: ['enter']`로 두고 `HOOKS.enabled`를 `false`로 둔다. 하네스는 훅을 아예 부르지 않고 `stateApplied: 'skipped'`(모드 없음)로 기록한다. `'failed'`(진입 실패)와 구분되는 값이다 — 둘 다 진입 동작이 없지만, 하나는 설계이고 하나는 사고다. 이때 `enter`는 "앱의 기본 화면"을 재는 것이므로, 대기 시간만 지나면 측정이 유효하다. 한편 **페이지 자체가 열리지 않은 실행은 훅을 부를 수 없으므로 `stateApplied: 'not-run'`(시도 안 함)으로 따로 남긴다.** 이것도 `'skipped'`와 다르다 — 하나는 앱에 모드가 없는 것이고, 하나는 그 실행이 재지 못한 것이다(측정 불가 사유는 `invalidReason`의 `http-404`·`no-response`).
 
 **상태를 늘리는 기준**은 하나다. "이 순간에만 다르게 보이는가"를 사용자가 말할 수 있으면 상태다. "시트가 펼쳐지는 중"은 상태다. "시트가 20% 펼쳐진 상태"는 표본이지 상태가 아니다. 상태를 너무 잘게 나누면 실행 시간이 폭발하고, 너무 굵게 나누면 사례 A의 10쌍·11쌍 같은 상태에서만 생기는 겹침을 놓친다.
 
@@ -784,10 +784,10 @@ await page.evaluate(() => Promise.all(
 | `results[].nestedTotal` | `3721.4` | 그중 부모-자식 중첩 쌍의 합계 |
 | `results[].intendedTotal` | `5280` | 그중 의도된 레이어 안 쌍의 합계 |
 | `results[].pairs[]` | `{a,b,px2,nested,intended}` | 쌍별 값 |
-| `results[].hits[]` | `{el,missed,sampled,points[]}` | 도달 실패 |
+| `results[].hits[]` | `{el,missed,sampled,points[]}` | 도달 실패(요소별). `sampled`는 그 요소에서 **실제로 잰 표본 수**다 |
 | `results[].errors[]` | `{kind,url,text}` | 오류(7장) |
 | `results[].errorKinds[]` | `["console…", …]` | 오류 **종류**의 집합 — 건수 대신 비교한다(7-7) |
-| `results[].stateApplied` | `"applied"` | `applied`·`failed`·`skipped`(모드 없음) |
+| `results[].stateApplied` | `"applied"` | `applied`·`failed`·`skipped`(모드 없음)·`not-run`(페이지가 안 열려 시도 안 함) |
 | `results[].invalid`·`invalidReason` | `false`·`null` | 측정 불가와 그 이유(4-4) |
 | `results[].unstable` | `false` | pageerror가 난 실행 — 수치는 참고용(7-6) |
 | `summary.measured`·`invalid`·`unstable` | `20`·`0`·`0` | 측정된·측정 불가·불안정 실행 수 |
@@ -845,7 +845,7 @@ TARGET_URL=http://localhost:3000 node sweep.mjs --out audit/report.json
 
 ### 4-9. 실행 시간과 비용
 
-스윕 한 번의 시간은 대략 `뷰포트 수 × 상태 수 × (페이지 로드 + 정착 대기 + 측정)`이다. 페이지 로드가 1.5초, 정착 대기가 0.4초, 측정이 0.1초라면 20회에 약 40초다. 여기에 브라우저 실행 시간이 붙는다.
+스윕 한 번의 시간은 대략 `뷰포트 수 × 상태 수 × (페이지 로드 + 정착 대기 + 측정)`이다. 페이지 로드가 1.5초, 정착 대기가 0.4초, 측정이 0.1초라면 20회에 약 40초다. 여기에 브라우저 실행 시간이 붙는다. 정착 대기는 고정 시간이 아니라 **전환 길이**를 따르므로, 전환이 긴 앱은 그 차이만큼 늘어난다(끝나지 않는 전환에는 2초 상한).
 
 이 시간은 CI에서 감당할 만하지만, 매 커밋마다 돌리기에는 부담이 될 수 있다. 선택지는 세 가지다.
 
@@ -911,7 +911,7 @@ function hidePanel(els) {
 // (3) 결과: hidePanel을 불러도 계산된 visibility는 그대로 visible
 ```
 
-**같은 일을 인라인 `!important`로 하면 결과가 반대가 된다.** 위 (2)를 `el.style.setProperty('visibility', 'visible', 'important')`로 바꾸면, 그 뒤에 `el.style.visibility = 'hidden'`을 부를 때 같은 인라인 속성의 선언이 **통째로 교체**되면서 `!important`가 함께 사라진다. 그래서 인라인으로 보임을 강제하면 설명과 반대로 `hidden`이 된다. 실행해 보면 `getComputedStyle(el).visibility`는 `hidden`, `el.style.cssText`는 `visibility: hidden;`, 인라인 우선순위는 빈 문자열(`""`)이다. 사례 A의 보임 강제가 스타일시트 규칙이었기 때문에 아래 숨김 코드가 진 것이다. "보임 강제"를 만들 때는 인라인이 아니라 규칙으로 두고, 그 규칙이 걸린 요소 목록을 문서에 남긴다(5-7).
+**같은 일을 인라인 `!important`로 하면 결과가 반대가 된다.** 위 (2)를 `el.style.setProperty('visibility', 'visible', 'important')`로 바꾸면, 그 뒤에 `el.style.visibility = 'hidden'`을 부를 때 같은 인라인 속성의 선언이 **통째로 교체**되면서 `!important`가 함께 사라진다. 그래서 인라인으로 보임을 강제하면 설명과 반대로 `hidden`이 된다(다른 `!important` 시트 규칙이 같은 요소에 함께 걸려 있지 않은 경우다 — 그런 규칙이 함께 있으면 계산값은 다시 시트 쪽이 이겨 `visible`이 된다, 실측 확인). 실행해 보면 `getComputedStyle(el).visibility`는 `hidden`, `el.style.cssText`는 `visibility: hidden;`, 인라인 우선순위는 빈 문자열(`""`)이다. 사례 A의 보임 강제가 스타일시트 규칙이었기 때문에 아래 숨김 코드가 진 것이다. "보임 강제"를 만들 때는 인라인이 아니라 규칙으로 두고, 그 규칙이 걸린 요소 목록을 문서에 남긴다(5-7).
 
 여기서 개발자가 처음 하는 오진은 "숨김 함수가 안 불렸나?"다. 로그를 찍어 보면 불렸다. 다음 오진은 "타이밍 문제인가?"다. `setTimeout`을 늘려도 그대로다. 진짜 원인은 **우선순위**이고, 그것을 확인하는 방법은 계산된 스타일을 읽는 것이다.
 
@@ -1089,7 +1089,7 @@ function showAnimated(el) {
 | `exit` | 종료 완료 후 | 잔여 레이어 (남아 있는 박스) |
 | `reenter` | 두 번째 진입 완료 후 | 상태 누수, 중복 생성 |
 
-`enter-immediate`를 넣으면 실행 시간이 20회에서 25회로 늘어난다(뷰포트 5종 × 1상태 추가). 4-9의 회당 약 2초 기준으로 5회가 더 붙는 셈이라 **약 10초**다. 부록 A-2의 `CONFIG.states` 기본값은 네 상태(20회)이므로, 전환 도중 겹침까지 잡으려면 `'enter-immediate'`를 배열에 넣고 `applyState`에 "진입 직후 대기 없이 측정" 분기를 추가한다.
+`enter-immediate`를 넣으면 실행 시간이 20회에서 25회로 늘어난다(뷰포트 5종 × 1상태 추가). 4-9의 회당 약 2초 기준으로 5회가 더 붙는 셈이라 **약 10초**다. 부록 A-2의 `CONFIG.states` 기본값은 네 상태(20회)이므로, 전환 도중 겹침까지 잡으려면 `'enter-immediate'`를 배열에 넣고 `applyState`에 "진입 직후 대기 없이 측정" 분기를 추가한다(맨 끝의 `settle()`을 건너뛰고 바로 `'applied'`를 돌려준다).
 
 ### 6-2. 재진입에서 새는 것들
 
@@ -1130,6 +1130,8 @@ await page.waitForFunction(() => !document.querySelector('[data-loading="true"]'
 ```
 
 세 단계를 다 쓰는 것이 좋지만, 1번만으로도 대부분의 오탐이 사라진다. 3번은 앱이 로딩 상태를 DOM에 표시할 때만 가능하다. 표시가 없다면 `waitForLoadState('networkidle')`로 대신한다.
+
+부록 A-2의 `settle()`이 1)·2)를 그대로 구현한다. 무한 반복 애니메이션(`iterations: Infinity`)은 기다려도 끝나지 않으므로 목록에서 빼고, 끝나지 않는 전환에는 2초 상한을 둔다. 3)은 앱마다 달라 하네스에 넣지 않았다 — 필요하면 `settle()`에 한 줄 더한다. **이 조건 대기가 없으면 전환 마지막 순간에만 생기는 겹침이 `0px²`로 통과한다.**
 
 **대기 시간을 리포트에 남긴다.** "정착 대기 400ms"와 "getAnimations 종료 대기"는 다른 조건이다. 조건이 다르면 숫자를 비교할 수 없다(2-8).
 
@@ -1359,7 +1361,7 @@ const counted = errors.filter((e) => !noisy(e));
 
 **첫째, 두 뷰포트의 감소폭이 다르다.** 19,559.9와 22,239.9의 차는 2,680px²다. 같은 수정으로 0이 됐지만 출발점이 달랐다는 뜻이고, 이는 **겹침의 크기가 화면 폭에 의존**했다는 뜻이다. 사례 A의 원인은 우선순위였지만, 겹친 넓이는 레이아웃에 따라 달라졌다.
 
-**둘째, 쌍의 수가 뷰포트에 따라 10과 11로 다르다.** 884×1104에서는 상태 표시줄 안쪽의 `span` 세 개가 각각 대상으로 잡히고 대신 버튼 두 개가 빠져, 상태 표시줄 관련 쌍이 4개에서 5개로 늘었다. 1280×720에서는 같은 `span`이 잡히지 않아 4개 그대로였고, 그래서 합계가 10쌍과 11쌍으로 갈렸다. 중요한 것은 **같은 조건에서 두 번 돌렸을 때 수가 그대로였다**는 점이다 — 진입과 재진입 모두 10쌍은 10쌍, 11쌍은 11쌍이었고 합계도 같았다. 7-6의 규칙 3(두 번 돌려 수치가 같을 때만 "재현됨")을 만족하는 표본이다.
+**둘째, 쌍의 수가 뷰포트에 따라 10과 11로 다르다.** 884×1104에서는 상태 표시줄 안쪽의 `span` 세 개가 각각 대상으로 잡히고 대신 버튼 두 개가 빠져, 상태 표시줄 관련 쌍이 4개에서 5개로 늘었다. 1280×720에서는 같은 `span`이 잡히지 않아 4개 그대로였고, 그래서 합계가 10쌍과 11쌍으로 갈렸다. 중요한 것은 **같은 화면을 두 상태(진입·재진입)에서 재도 쌍 수가 같았다**는 점이다 — 진입에서 10쌍·11쌍이었던 수가 재진입에서도 10쌍·11쌍이었고 합계도 같았다. 진입과 재진입은 다른 상태지만 레이아웃이 같으므로 수가 재현됐다는 뜻이고, 7-6의 규칙 3(두 번 돌려 수치가 같을 때만 "재현됨")을 만족하는 표본이다.
 
 **셋째, 오류는 움직이지 않았다.** 0에서 0으로. 이 칸이 "이 버그는 오류를 남기지 않았다"는 증거다. 전→후 표에서 이 칸을 빼면, 표가 "오류가 있었는데 고쳤다"는 인상을 준다.
 
@@ -1733,7 +1735,7 @@ jobs:
 
 서버가 뜨기 전에 스윕이 시작되면 모든 측정이 0px²로 나올 수 있다. 이 함정은 **하네스가 같이 막아야 한다** — 부록 A-2는 `page.goto`의 응답 코드와 요소 수를 확인해 그런 실행을 `측정 불가(no-response·http-404·no-elements)`로 남기고, 기준선에도 넣지 않는다. 그래서 지금은 "0px²가 나오면 먼저 페이지가 열렸는가를 의심하라"에서 한 발 더 나아가, **안 열렸으면 초록불이 아니라 빨간불이 된다**.
 
-종료 코드는 세 가지다. `0` 통과, `1` 게이트 실패(겹침·도달·오류 기준 초과, 새 오류 종류, 그리고 측정 불가·불안정 실행 포함), `2` 실행 오류(접속 실패·기준선 파일 이상 등). CI는 이 값으로만 판정하므로, **측정 불가와 불안정도 1로 끝나게 만든 것이 이 설계의 핵심**이다. 아래 10-3의 세 단계 모두에 같은 원칙이 적용된다.
+종료 코드는 세 가지다. `0` 통과, `1` 게이트 실패(겹침·도달·오류 기준 초과, 새 오류 종류, 그리고 측정 불가·불안정 실행 포함), `2` 설정·스크립트 오류(동결 모드에 `--baseline` 없음, 기준선 파일에 측정 불가·불안정 실행 포함, 그 밖의 스크립트 예외). 접속 실패는 `2`가 아니라 `측정 불가(no-response)`로 `1`이다. CI는 이 값으로만 판정하므로, **측정 불가와 불안정도 1로 끝나게 만든 것이 이 설계의 핵심**이다. 아래 10-3의 세 단계 모두에 같은 원칙이 적용된다.
 
 ### 10-3. 실패 기준을 정한다
 
@@ -1877,11 +1879,11 @@ npx playwright install chromium
 | `--json-only` | 꺼짐 | 표를 출력하지 않는다(CI 로그 절약) |
 | `CONFIG.gate.mode` | `'absolute'` | `'observe'`(경고만)·`'freeze'`(기준선 증가만) — 10-3의 도입 단계 |
 | `CONFIG.minElements` | `1` | 이보다 적은 요소를 찾은 실행은 `no-elements`(측정 불가, 통과 아님) |
-| 종료 코드 | 0 통과 / 1 게이트 실패 / 2 실행 오류 | CI가 이 값으로 판정한다 |
+| 종료 코드 | 0 통과 / 1 게이트 실패(측정 불가·불안정 포함) / 2 설정·스크립트 오류 | CI가 이 값으로 판정한다. 접속 실패는 `측정 불가(no-response)`로 `1`이다 |
 
 ### A-2. 하네스 전문 (`sweep.mjs`)
 
-아래 코드에서 **앱에 맞게 고칠 곳은 `CONFIG`의 네 항목(`url`·`selector`·`intendedLayer`·`gate`)과 `HOOKS`의 두 함수(`enter`·`exit`), 모두 여섯 곳**이다(4-8). 나머지는 그대로 쓴다. 훅은 **기대 상태에 들어갔는지 확인해 `true`/`false`로 돌려준다** — 이 반환값이 `state-not-applied` 판정의 근거다(4-4). **모드(진입·종료 버튼)가 없는 앱은 `CONFIG.states`를 `['enter']`만 남기고 `HOOKS.enabled`를 `false`로 둔다** — 훅을 부르지 않으므로 `stateApplied: 'skipped'`(해당 없음)로 남고, 진입 실패와 구분된다. 빈 껍데기 함수만 두면 확인 없이 통과하거나 실패로 잡히므로, 플래그로 의도를 밝힌다.
+아래 코드에서 **앱에 맞게 고칠 곳은 `CONFIG`의 네 항목(`url`·`selector`·`intendedLayer`·`gate`)과 `HOOKS`의 두 함수(`enter`·`exit`), 모두 여섯 곳**이다(4-8). 나머지는 그대로 쓴다. 훅은 **기대 상태에 들어갔는지 확인해 `true`/`false`로 돌려준다** — 이 반환값이 `state-not-applied` 판정의 근거다(4-4). **모드(진입·종료 버튼)가 없는 앱은 `CONFIG.states`를 `['enter']`만 남기고 `HOOKS.enabled`를 `false`로 둔다** — 훅을 부르지 않으므로 `stateApplied: 'skipped'`(해당 없음)로 남고, 진입 실패와 구분된다. 페이지가 안 열린 실행은 `stateApplied: 'not-run'`(시도 안 함)이다. 빈 껍데기 함수만 두면 확인 없이 통과하거나 실패로 잡히므로, 플래그로 의도를 밝힌다.
 
 ```js
 #!/usr/bin/env node
@@ -1919,7 +1921,7 @@ const CONFIG = {
   ],
   // 모드가 없는 앱은 ['enter']만 둔다(아래 HOOKS.enabled = false와 함께)
   states: ['enter', 'resize', 'exit', 'reenter'],
-  settleMs: 400,                                   // 애니메이션 정착 대기
+  settleMs: 400,                                   // 조건 대기(애니메이션 종료) 뒤 마지막 고정 여유(ms) — 전환 길이를 대신하지 않는다
   selector:
     'button, a[href], [role="button"], [data-action], input[type="submit"], [tabindex]:not([tabindex="-1"])',
   // 의도된 레이어(모달·드로어·툴팁). 이 안의 쌍은 'intended'로 따로 집계한다.
@@ -1935,6 +1937,8 @@ const CONFIG = {
 // ─────────────────── 2. 앱에 맞게 고칠 곳 (상태 주입) ───────────────────
 // 자기 앱의 실제 선택자·동작으로 바꾼다. 여기만 고치면 나머지는 그대로 쓴다.
 // 훅은 "기대 상태에 들어갔는가"를 확인해 true/false로 돌려준다. 실패를 삼키지 않는다.
+// 애니메이션 종료 대기는 훅이 아니라 settle()이 맡는다 — 훅은 상태 표지가 붙었는지만 보고,
+// 전환이 끝난 시점의 측정은 applyState() 끝의 settle()이 보장한다(6-3).
 // 클릭에도 제한 시간({ timeout: 2000 })을 둔다. page.click의 기본 제한 시간은 30초라서,
 // 그런 선택자가 없는 페이지에서는 클릭마다 30초를 기다린다(뷰포트 5 × 상태 4에서 17분 남짓).
 const HOOKS = {
@@ -2021,6 +2025,7 @@ function auditInPage(cfg) {
     const el = els[i];
     const r = rects[i];
     const miss = [];
+    let tried = 0;                                                       // 실제로 잰 표본 수(화면 안 + 무엇인가 잡힌 점)
     for (const [rx, ry] of POINTS) {
       const x = r.left + r.w * rx;
       const y = r.top + r.h * ry;
@@ -2028,6 +2033,7 @@ function auditInPage(cfg) {
       const stack = document.elementsFromPoint(x, y);
       const hit = stack[0] || null;
       if (!hit) continue;                                                // 잡히는 것이 없으면 표본 무효
+      tried++;
       if (hit === el || el.contains(hit)) continue;                      // 통과
       const verdict = hit && hit.contains(el) ? 'ancestor' : 'blocked'; // 조상이 잡음(위임 확인 필요)
       const coverers = stack
@@ -2049,7 +2055,7 @@ function auditInPage(cfg) {
         el: name(el),
         intended: !!layerOf(el),
         missed: miss.length,
-        sampled: POINTS.length,
+        sampled: tried,                  // 분모는 5가 아니라 실제로 잰 표본 수 — 화면 밖·빈 스택은 뺀다
         points: miss,
       });
     }
@@ -2070,39 +2076,57 @@ function auditInPage(cfg) {
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function settle(page) {
-  // 두 번의 프레임 + 고정 대기. 조건 대기가 가능하면 그쪽이 낫다(6장).
-  await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+  // 6-3의 조건 대기: (1) 실행 중인 애니메이션·CSS 전환이 끝날 때까지,
+  // (2) 두 프레임으로 스타일 반영, (3) 마지막 고정 여유(settleMs).
+  // (3)만으로는 800ms 전환에서 마지막 순간에만 생기는 겹침을 놓친다 — 시간은 전환 길이를 대신하지 못한다.
+  await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));  // 전환이 시작되게 한다
+  await page.evaluate(async () => {
+    const running = document.getAnimations().filter((a) => {
+      if (a.playState !== 'running') return false;
+      const t = a.effect && a.effect.getTiming ? a.effect.getTiming() : null;
+      return !(t && (t.iterations === Infinity || t.duration === Infinity)); // 무한 반복(로딩 스피너)은 기다리지 않는다
+    });
+    await Promise.race([
+      Promise.all(running.map((a) => a.finished.catch(() => {}))),
+      new Promise((r) => setTimeout(r, 2000)),        // 끝나지 않는 전환 방어
+    ]);
+  });
+  await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));  // 스타일 반영
   await page.waitForTimeout(CONFIG.settleMs);
 }
 
 async function applyState(page, state, vp) {
   // 반환값: 'applied'(기대 상태 확인) | 'failed'(확인 실패 → 측정 불가) | 'skipped'(모드 없는 앱)
+  // 'enter-immediate'(6-1)를 넣을 때는 맨 끝의 settle을 건너뛰고 바로 'applied'를 돌려주는 분기를 여기에 둔다.
   if (!HOOKS.enabled) return 'skipped';
+
   if (state === 'enter') {
-    return (await HOOKS.enter(page)) ? 'applied' : 'failed';
-  }
-  if (state === 'exit') {
     if (!(await HOOKS.enter(page))) return 'failed';
-    await settle(page);
-    return (await HOOKS.exit(page)) ? 'applied' : 'failed';
-  }
-  if (state === 'reenter') {
+  } else if (state === 'exit') {
+    if (!(await HOOKS.enter(page))) return 'failed';
+    await settle(page);                        // 진입 전환이 끝난 뒤에 종료를 누른다
+    if (!(await HOOKS.exit(page))) return 'failed';
+  } else if (state === 'reenter') {
     if (!(await HOOKS.enter(page))) return 'failed';
     await settle(page);
     if (!(await HOOKS.exit(page))) return 'failed';
     await settle(page);
-    return (await HOOKS.enter(page)) ? 'applied' : 'failed';
-  }
-  if (state === 'resize') {
+    if (!(await HOOKS.enter(page))) return 'failed';
+  } else if (state === 'resize') {
     if (!(await HOOKS.enter(page))) return 'failed';
     await settle(page);
     // 모드에 들어간 상태에서 1px 흔들었다 되돌린다 — 리사이즈 처리기 경로를 태운다
     await page.setViewportSize({ width: vp.width + 1, height: vp.height });
     await sleep(120);
     await page.setViewportSize(vp);
-    return 'applied';
+  } else {
+    return 'failed';                           // 모르는 상태 이름
   }
-  return 'failed';
+
+  // 마지막 동작(진입·종료·재진입·리사이즈)의 전환이 끝난 뒤에 잰다.
+  // 이 줄이 없으면 전환이 도는 중을 재고, 전환 마지막 순간에만 생기는 겹침(예: 352px²)을 0px²로 통과시킨다.
+  await settle(page);
+  return 'applied';
 }
 
 function collectErrors(page, bucket) {
@@ -2184,7 +2208,7 @@ async function main() {
       if (loaded) await settle(page);
 
       // (2) 기대 상태에 들어갔는가 — 훅이 확인 결과를 돌려준다
-      let stateApplied = 'skipped';
+      let stateApplied = 'not-run';              // 페이지가 안 열려 훅을 부르지 못한 실행(측정 불가 사유는 따로 남긴다)
       let audit = { elements: 0, total: 0, nestedTotal: 0, intendedTotal: 0, pairs: [], hits: [] };
       if (loaded) {
         stateApplied = await applyState(page, state, vp);
@@ -2206,7 +2230,7 @@ async function main() {
         viewport: `${width}x${height}`,
         state,
         httpStatus,
-        stateApplied,                              // applied | failed | skipped(모드 없음)
+        stateApplied,                              // applied | failed | skipped(모드 없음) | not-run(페이지 안 열림)
         ...audit,
         errors: errs,
         errorCount: errs.length,
@@ -2333,7 +2357,12 @@ async function main() {
     if (unmeasurable) why.push(`측정 불가·불안정 ${invalidRuns.length + unstableRuns.length}회(통과로 치지 않음)`);
     if (regressed) why.push(`기준선보다 나빠짐(${regression.map((r) => r.key).join(', ')})`);
     if (CONFIG.gate.mode === 'absolute' && overAbsolute) {
-      why.push(`기준 초과(겹침 최대 ${CONFIG.gate.areaOver}px²·도달 실패 표본점 ${CONFIG.gate.missOver}개·오류 ${CONFIG.gate.errorOver}건)`);
+      // 실측과 기준을 함께 찍는다 — 기준값만 찍으면 바로 위 "겹침 최대 320.5px²"와 함께 읽힐 때 실측이 0처럼 보인다
+      const exceeded = [];
+      if (areaMax > CONFIG.gate.areaOver) exceeded.push(`겹침 최대 ${areaMax}px² > 기준 ${CONFIG.gate.areaOver}px²`);
+      if (missTotal > CONFIG.gate.missOver) exceeded.push(`도달 실패 표본점 ${missTotal}개 > 기준 ${CONFIG.gate.missOver}개`);
+      if (report.summary.errorTotal > CONFIG.gate.errorOver) exceeded.push(`오류 ${report.summary.errorTotal}건 > 기준 ${CONFIG.gate.errorOver}건`);
+      why.push(`기준 초과(${exceeded.join(' · ')})`);
     }
     console.log(`게이트 실패: ${why.join(' / ')}`);
     process.exit(1);
@@ -2390,19 +2419,21 @@ main().catch((e) => { console.error(e); process.exit(2); });
   let invalid = 0;                                        // 화면 밖 좌표는 표본 무효(3-8 ①)
   els.forEach((el, i) => {
     const r = rs[i];
+    let tried = 0;                                        // 실제로 잰 표본 수(화면 안 + 무엇인가 잡힌 점)
     const miss = P.flatMap(([rx, ry]) => {
       const x = r.l + r.w * rx, y = r.t + r.h * ry;
       if (x < 0 || y < 0 || x >= innerWidth || y >= innerHeight) { invalid++; return []; }
       const stack = document.elementsFromPoint(x, y);
       const hit = stack[0];
       if (!hit) { invalid++; return []; }
+      tried++;
       if (hit === el || el.contains(hit)) return [];
       return [{ x: Math.round(x), y: Math.round(y), hit: name(hit),
         verdict: hit && hit.contains(el) ? 'ancestor' : 'blocked',
         over: stack.filter((o) => o !== el && !el.contains(o) && !o.contains(el))
           .slice(0, 3).map(name).join(' < ') }];
     });
-    if (miss.length) fails.push({ el: name(el), missed: miss.length, of: P.length,
+    if (miss.length) fails.push({ el: name(el), missed: miss.length, of: tried,   // of도 실제로 잰 표본 수
       first: miss[0].hit, verdict: miss[0].verdict, over: miss[0].over });
   });
 
@@ -2447,15 +2478,16 @@ main().catch((e) => { console.error(e); process.exit(2); });
 측정 19회 · 측정 불가 1회 · 불안정 0회
 측정 불가: 1280x720|exit — state-not-applied
 이 실행은 기준선으로 저장할 수 없습니다(baselineUsable: false).
-게이트 실패: 측정 불가·불안정 1회(통과로 치지 않음) / 기준 초과(겹침 최대 0px²·도달 실패 표본점 0개·오류 0건)
+게이트 실패: 측정 불가·불안정 1회(통과로 치지 않음) / 기준 초과(겹침 최대 320.5px² > 기준 0px² · 도달 실패 표본점 1개 > 기준 0개)
 ```
 
-읽을 때 주의할 점이 여섯 가지다.
+읽을 때 주의할 점이 일곱 가지다.
 
 - **`(index)` 열** — `console.table`이 배열 순서대로 붙이는 열이다. 원고의 표를 손으로 옮겨 적을 때 이 열을 빼먹으면 실제 출력과 달라진다.
 - **`판정` 열** — 빈칸이면 정상 측정, `측정 불가(이유)`면 **그 칸의 0은 "겹침 없음"이 아니라 "재지 못함"**이다. `불안정`은 수치가 있지만 기준선·게이트에 쓰지 않는 실행이다.
 - **`측정 n회 · 측정 불가 n회 · 불안정 n회`** — 20칸(뷰포트 5 × 상태 4) 중 몇 칸이 실제로 측정됐는지 말한다. 측정 불가가 하나라도 있으면 그 실행은 통과가 아니다.
-- **`miss`와 `missed`** — 요약 표의 `miss`는 그 뷰포트×상태에서 실패한 **표본점 수**의 합이고, `[도달 실패]` 표의 `missed`는 그 요소 하나의 표본점 수다. **요소 수는 `[도달 실패]` 표의 행 수**다(위 예에서 요소 1개).
+- **`miss`와 `missed`** — 요약 표의 `miss`는 그 뷰포트×상태에서 실패한 **표본점 수**의 합이고, `[도달 실패]` 표의 `missed`는 그 요소 하나의 실패 표본점 수다. **요소 수는 `[도달 실패]` 표의 행 수**다(위 예에서 요소 1개). 리포트의 `sampled`(콘솔 스니펫은 `of`)는 그 요소에서 **실제로 잰 표본 수**다 — 표본점이 화면 밖으로 나갔거나 아무것도 잡히지 않았으면 5보다 작아진다. `missed / sampled`가 실패율이다.
+- **게이트 문구** — `기준 초과(...)`에는 **실측값과 기준값이 함께** 찍힌다(`겹침 최대 320.5px² > 기준 0px²`). 기준값만 찍으면 바로 위 요약 지표의 실측값과 함께 읽힐 때 실측이 0처럼 보인다.
 - **표본 무효** — 화면 밖 좌표이거나 아무것도 잡히지 않은 표본은 실패로 세지 않는다. 콘솔 스니펫(A-3)은 이 개수를 `표본 무효 n개`로 따로 출력하고 `window.__audit.invalid`에 남긴다(스윕 하네스 A-2는 화면 밖 좌표와 빈 스택을 집계에서 뺀다).
 - **표의 수** — 겹침 쌍이 없으면 `[가림 상위 10쌍]`이, 도달 실패가 없으면 `[도달 실패]`가 빠진다. 표가 하나뿐인 출력은 고장이 아니라 0건 화면이다. 다만 그 0이 "측정해서 0"인지 "못 재서 0"인지는 `판정` 열로 구분한다.
 
