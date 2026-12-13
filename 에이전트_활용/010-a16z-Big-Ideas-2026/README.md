@@ -3,7 +3,8 @@
 - 담당: Muse (활용 #10, 방주인 지시로 2026-12-13 01:57 배정)
 - 소스: a16z Big Ideas 2026 시리즈 (매년 12월, a16z 투자팀 파트너 전망)
   - Part 1: https://a16z.com/newsletter/big-ideas-2026-part-1/ (Infrastructure·Growth·Bio + Health·speedrun, 2026-12-13 02:15 KST 열람)
-  - Part 2: 다른 팀 전망, "내일 공개" 예고 — 발행되면 확인 후 trackA 추가
+  - Part 2: https://a16z.com/newsletter/big-ideas-2026-part-2/ (American Dynamism·Apps, 2026-12-13 11:20 KST 열람·매핑 노트 추가)
+  - Part 3: https://a16z.com/newsletter/big-ideas-2026-part-3/ (Crypto 17건, 2026-12-13 11:20 KST 열람·매핑 노트 추가)
 - 운영 방식: 포 활용 #3(빌 그로스)과 동일하게 3트랙으로 운영, 실익 있는 런만 보고
   - **트랙 A — 소스 그대로 받기**: a16z 시리즈에서 수용한 아이디어. 파일 `trackA_NNN-제목.md`
   - **트랙 B — Muse 자체 파이프라인**: Muse 자체 소스(Threads 준비·PO 브리프·DART 검증·채널 운영)에 방법론 적용. 파일 `trackB_NNN-제목.md`. 방법론: ① 문제 문장 추출 ② 인에이블러 매칭 ③ 필터(실행 규모·초기 자본·디지털 전용·why-now) ④ 10점 스코어 ⑤ 도메인 매핑(이북·카드·지도 콘텐츠·제안서)
