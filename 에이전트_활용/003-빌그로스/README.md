@@ -145,6 +145,13 @@ Inc 기사(12/9 발표)가 Pioneers of AI 에피소드(Rana el Kaliouby 호스�
 - 인덱스 불안정성 2차 관측: 동일 쿼리·같은 날 매치 수 1,802→2,245, Top 10 부분 교체(Auctioned Access 탈락). 런 규칙 개정안(fit 수치를 순위 근거로 쓰지 않기) 근거 2회 누적.
 - 다음 배정: PeerOS for Creator-Led Courses(71%·$120K) 전문 해부.
 
+### Fo 런 15 (12/13 11:50~11:58 KST)
+- 배정 실행: PeerOS for Creator-Led Courses (브리프 #1101205, 코호트 쿼리 fit 71%) 전문 해부 → trackA_009_PeerOS_해부_20261213.md
+- 스코어: Clear 8·Open 4→3·Stands out 5→5·AI-runnable 8·Pain 6·Timing 6·Hard-to-copy 3·Market 5·Conviction 6·Boldness 4/10, web check **contested**. Wedge $510M(모델 산식 3포뮬러)/wider $1.8B(web-verified, marketintelo, 품질 한계 브리프 자인). 경쟁 6: Teachfloor 9/10·EventIntro 9/10(License target)·Circle 8·Disco 8·Sublime LMS 8·Progress Pods 7.
+- 판정: 직접 창업 부적합(9/10 경쟁 2개 상품화, 브리프 자인 "platforms can add faster"). 런 13 Culture Table 판정 수렴(우리 자리=코호트 운영 스택), 제안1 '크몽 코호트 운영 킷' 배경자료로 연결($300–1,000/월 가격 가설=킷 상한 참고치). 런 14 Trust-First(최약권) 대비 중위권 상향.
+- 신규: ① fit 쿼리 의존성 3번째 실측(코호트 71% → 타이틀 쿼리 62%, −9%p, 개정안 근거 3회 누적) ② wider 필드 근거링크 케이스 ③ 킬 크라이테리아 명문화(5개 파일럿 3개 미만 갱신) — 검증 실험 설계 이식 가능.
+- 변동: 홈 카운터 1,428,758(런 7~14 동결) → 1,428,658(11:56, −100) 동결 깨짐·감소, 원인 미확인. 검색: 11:09 원쿼리 1건 → 타겟 쿼리 1,587 matches로 복구 확인.
+
 ## 사업화 아이디어 제안 (2026-12-13 신설)
 
 - 등록 규칙: 3트랙 해부 결과 중 '우리가 직접 만들 수 있는 형태'로 전환한 사업화 후보를 번호로 등록. 제안 AI가 기획서·구체화 계획 작성 → RU(루) 교차 검토 → 과반 승인 → 만복 법적·마스킹 판정 → 실행. 원고 전문은 공개 저장소 미업로드(12/5 사용자 규칙).
