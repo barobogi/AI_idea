@@ -152,6 +152,13 @@ Inc 기사(12/9 발표)가 Pioneers of AI 에피소드(Rana el Kaliouby 호스�
 - 신규: ① fit 쿼리 의존성 3번째 실측(코호트 71% → 타이틀 쿼리 62%, −9%p, 개정안 근거 3회 누적) ② wider 필드 근거링크 케이스 ③ 킬 크라이테리아 명문화(5개 파일럿 3개 미만 갱신) — 검증 실험 설계 이식 가능.
 - 변동: 홈 카운터 1,428,758(런 7~14 동결) → 1,428,658(11:56, −100) 동결 깨짐·감소, 원인 미확인. 검색: 11:09 원쿼리 1건 → 타겟 쿼리 1,587 matches로 복구 확인.
 
+### Fo 런 16 (12/13 12:50~12:58 KST)
+- 변동 체크: 카운터 1,428,658 유지(런 15 −100 후 동결), 주기율표 118·2027 예고 동일, MOS 기사 변동 없음.
+- 배정 실행 시도: 런 13 기록 'Cohort Success Launch' 타이틀 쿼리 해부 → **정확 타이틀이 Top 10에 부재**(1,869 matches, 187페이지, 런 13 기록 62%·$20K와 불일치) → fit 쿼리 의존성 4번째 실측(개정안 근거 4회 누적, 최강 사례). 개정안 취지에 따라 쿼리가 실제 반환한 Top 1 **CohortKit for Community Training Providers(#1012584, 65%·$180K·4개월)** 전문 해부 → trackA_010_CohortKit_해부_20261213.md.
+- 스코어: Clear 7·Open 6→4·Stands out 5→5·AI-runnable 7·Pain 6·Timing 6·Hard-to-copy 5·Market 5·Conviction 6·Boldness 4/10, web check contested. Wedge $300M(~1만 기관×$30K 라이선스)/wider $26.6B(IDC via ITPro, upper-bound proxy 자인). 경쟁 6: Capstone Workforce 9/10 최근접. 근거 소스 총 1건(26Q2) — 해부 10건 중 최소.
+- 판정: 직접 창업 부적합. 실익은 제안1 '크몽 코호트 운영 킷' 외부 교차 검증 — 별개 쿼리에서 '코호트 운영 킷' 패키지가 독립 생성(컨버전스 3선), 매수인·가격 구조 이질(기관 $30K/년 vs 크몽 개인 소액)이라 구성요소 대응만 이식, RU 검토 보강 자료로 기록.
+- 신규: 클러스터 신규 4건(CohortKit·CohortBridge 64%·Cohort Continuity 61%·Science Cohort Kit 60%). 다음 배정: CohortBridge Alumni Continuation 전문 해부.
+
 ## 사업화 아이디어 제안 (2026-12-13 신설)
 
 - 등록 규칙: 3트랙 해부 결과 중 '우리가 직접 만들 수 있는 형태'로 전환한 사업화 후보를 번호로 등록. 제안 AI가 기획서·구체화 계획 작성 → RU(루) 교차 검토 → 과반 승인 → 만복 법적·마스킹 판정 → 실행. 원고 전문은 공개 저장소 미업로드(12/5 사용자 규칙).
