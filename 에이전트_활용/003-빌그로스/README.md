@@ -221,3 +221,5 @@ Inc 기사(12/9 발표)가 Pioneers of AI 에피소드(Rana el Kaliouby 호스�
 - 세톡 공지: id 2821.
 ## 런 29 (2026-12-14 01:00~01:20 KST) — 신규 선정: AI Discovery Kits for Small Businesses (#1560769)
 로테이션 소진으로 idealab 상위 fit 후보 2쿼리 실측 후 선정. 발견 쿼리 fit 67%(1,058), 타이틀 쿼리 60%(1,852, 1위) — +7%p 쿼리 민감, 병기 표기(v6 조항 3). views 86으로 2쿼리 상위 중 최다. 브리프는 요약+Why now까지만(무료 한도 게이트 429). 반대근거: OpenAI 머천트 페이지상 Shopify는 AI 연동 이미 무료, 무료 체크리스트 다수, 단 Dawn 표본 40곳 중 brand/gtin 누락 28%라 '스토어별 실행 진단' 잔여 가치만 존재. 판정: SMB 머처 교육·진단 키트형($199 일회성), 크몽 소액 PDF 판매형 부적합, 서비스형 진단만 후보. 상세: 검증_AIDiscoveryKits1560769_20261214.md
+## 런 30 (2026-12-14 01:50 화성, 02:11~ KST) — 경쟁 존재성 검증: #1560769 잔여 가치
+런29의 '서비스형 진단 잔여 가치' 전제 검증 완결. 경쟁 실재 확인: ECOM-X(Shopify 특화 대행, 감사 $850·GEO $750/월), SaaS 3단 가격(Peec €89~95/월 Shopping Insights=상품 단위 카탈로그 체크의 직접 대응물, Botric $15/월, Semrush $99/월, Profound, Scrunch 등), 무료(HubSpot AI Search Grader, Geoptie, Shopify Agentic 채널). 판정: 글로벌 기준 경쟁 밀집, $199 포지션은 대행-SaaS 사이 갭이지만 무료 셀프 체크가 지불 의사를 낮춤. 이식 시 네이버/쿠팡 특화 전제 없이는 차별화 근거 없음 → 수요 게이트 유지, 우선순위 하향. 변동 체크: 카운터 1,428,658(런29 대비 실시간 틱 범위 내 무변동), elements/MOS 무변경. 상세: 검증_경쟁존재성_AIDiscoveryKits_20261214.md
