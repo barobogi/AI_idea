@@ -1,0 +1,362 @@
+[
+ {
+  "file": "ds_boy_meteor_shower",
+  "size": [
+   1048,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 926
+ },
+ {
+  "file": "ds_boy_surfing",
+  "size": [
+   981,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 817
+ },
+ {
+  "file": "ds_boy_swallowtail",
+  "size": [
+   1050,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 708
+ },
+ {
+  "file": "ds_boy_valley_fishing",
+  "size": [
+   1052,
+   985
+  ],
+  "margin_px": 6,
+  "kb": 1086
+ },
+ {
+  "file": "ds_boy_waterski",
+  "size": [
+   1052,
+   1021
+  ],
+  "margin_px": 6,
+  "kb": 814
+ },
+ {
+  "file": "ds_cat_trumpet_vine",
+  "size": [
+   1052,
+   986
+  ],
+  "margin_px": 6,
+  "kb": 838
+ },
+ {
+  "file": "ds_couple_fireworks",
+  "size": [
+   911,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 919
+ },
+ {
+  "file": "ds_couple_kayak",
+  "size": [
+   1052,
+   897
+  ],
+  "margin_px": 6,
+  "kb": 897
+ },
+ {
+  "file": "ds_dog_tongue_out",
+  "size": [
+   904,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 511
+ },
+ {
+  "file": "ds_family_duck_soup",
+  "size": [
+   1052,
+   1009
+  ],
+  "margin_px": 6,
+  "kb": 1108
+ },
+ {
+  "file": "ds_family_outdoor_movie",
+  "size": [
+   1052,
+   971
+  ],
+  "margin_px": 6,
+  "kb": 1097
+ },
+ {
+  "file": "ds_family_waterpark",
+  "size": [
+   1052,
+   1032
+  ],
+  "margin_px": 6,
+  "kb": 1127
+ },
+ {
+  "file": "ds_girl_packing_vacation",
+  "size": [
+   1002,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 1017
+ },
+ {
+  "file": "ds_girl_paddleboard",
+  "size": [
+   1022,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 677
+ },
+ {
+  "file": "ds_girl_snorkeling",
+  "size": [
+   1052,
+   962
+  ],
+  "margin_px": 6,
+  "kb": 772
+ },
+ {
+  "file": "ds_girl_yuja_ade",
+  "size": [
+   767,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 705
+ },
+ {
+  "file": "ds_grandma_jeonbokjuk",
+  "size": [
+   827,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 629
+ },
+ {
+  "file": "ds_grandma_sand_bath",
+  "size": [
+   1052,
+   1007
+  ],
+  "margin_px": 6,
+  "kb": 926
+ },
+ {
+  "file": "ds_grandpa_minuhoe",
+  "size": [
+   872,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 742
+ },
+ {
+  "file": "ds_kids_banana_boat",
+  "size": [
+   1052,
+   884
+  ],
+  "margin_px": 6,
+  "kb": 885
+ },
+ {
+  "file": "p_chogye_guksu",
+  "size": [
+   1052,
+   982
+  ],
+  "margin_px": 6,
+  "kb": 883
+ },
+ {
+  "file": "p_crape_myrtle_flower",
+  "size": [
+   763,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 685
+ },
+ {
+  "file": "p_daeseo_calendar",
+  "size": [
+   1052,
+   1026
+  ],
+  "margin_px": 6,
+  "kb": 643
+ },
+ {
+  "file": "p_dongchimi_bowl",
+  "size": [
+   1052,
+   1021
+  ],
+  "margin_px": 6,
+  "kb": 800
+ },
+ {
+  "file": "p_dotori_muk",
+  "size": [
+   1052,
+   928
+  ],
+  "margin_px": 6,
+  "kb": 912
+ },
+ {
+  "file": "p_duck_soup",
+  "size": [
+   1052,
+   870
+  ],
+  "margin_px": 6,
+  "kb": 772
+ },
+ {
+  "file": "p_eggplant",
+  "size": [
+   833,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 369
+ },
+ {
+  "file": "p_fig",
+  "size": [
+   945,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 774
+ },
+ {
+  "file": "p_grapefruit_ade_glass",
+  "size": [
+   804,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 516
+ },
+ {
+  "file": "p_ice_box",
+  "size": [
+   963,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 571
+ },
+ {
+  "file": "p_iced_tea_glass",
+  "size": [
+   728,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 571
+ },
+ {
+  "file": "p_jeonbok_porridge",
+  "size": [
+   1052,
+   1001
+  ],
+  "margin_px": 6,
+  "kb": 902
+ },
+ {
+  "file": "p_minuhoe_plate",
+  "size": [
+   1052,
+   911
+  ],
+  "margin_px": 6,
+  "kb": 927
+ },
+ {
+  "file": "p_mulhoe_bowl",
+  "size": [
+   1052,
+   971
+  ],
+  "margin_px": 6,
+  "kb": 1059
+ },
+ {
+  "file": "p_perilla_leaves",
+  "size": [
+   956,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 675
+ },
+ {
+  "file": "p_portulaca_flower",
+  "size": [
+   645,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 355
+ },
+ {
+  "file": "p_trumpet_vine_flower",
+  "size": [
+   866,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 561
+ },
+ {
+  "file": "p_yuja",
+  "size": [
+   963,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 595
+ },
+ {
+  "file": "p_yuja_ade_glass",
+  "size": [
+   774,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 571
+ },
+ {
+  "file": "p_zucchini",
+  "size": [
+   550,
+   1176
+  ],
+  "margin_px": 6,
+  "kb": 416
+ }
+]
