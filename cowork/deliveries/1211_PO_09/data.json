@@ -1,0 +1,21 @@
+{
+  "task": "1211_PO_09",
+  "assigned_by": "만복 #280 코멘트 7613056539 (2026-12-11 16:35 KST)",
+  "collected_at_kst": "2026-12-11 16:35~16:42",
+  "request": "청운교 수치(높이 3.82m·폭 5.16m·33계단·국보 지정번호) 뒷받침 공공기관 페이지 1~2개, 미확인 시 '못 찾음'",
+  "context": "PO_08에서 청운교 근거 페이지가 오류 페이지로 판정",
+  "figures": [
+    {"figure": "국보 지정번호(제23호)", "verdict": "확인(스냅샷)", "sources": ["https://www.gb.go.kr/Main/open_contents/section/archive/page.do?mnu_uid=5104&cmd=2&id=000010 (스냅샷: 국보 제23호)", "http://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1113700230000 (라이브 2026-12-11: 국보, 1962.12.20 지정, 번호 미표기)"]},
+    {"figure": "높이 3.82m", "verdict": "확인(스냅샷)", "sources": ["https://www.gb.go.kr/Main/open_contents/section/archive/page.do?mnu_uid=5104&cmd=2&id=000010 (스냅샷: 청운교 높이 3.82m 폭 5.14m)", "https://digital.khs.go.kr/heri/heriDetail.do?ctptUid=13898859665947200024&ctptNo=1113700230000 (스냅샷: 크기 높이 3820)"]},
+    {"figure": "폭 5.16m", "verdict": "미확인", "note": "공공기관 기재는 5.14m(경북 아카이브 스냅샷). 5.16m는 신라척 16척 환산 수치로 비공공(시사저널 2009, 블로그)에만 있음", "sources": ["https://www.sisajournal.com/news/articleView.html?idxno=127285 (비공공)"]},
+    {"figure": "33계단", "verdict": "미뒷받침·상충", "note": "공공기관 기술은 위 청운교 16단·아래 백운교 18단 = 34계단. 민백 라이브 확인(2026-12-11), 국가유산포털 설명 스냅샷도 동일. 33계단(아래 청운교 17단)은 불국사고금창기 서열 전통으로 비공공에만 있음", "sources": ["https://encykorea.aks.ac.kr/Article/E0024948 (라이브)"]}
+  ],
+  "public_pages": [
+    {"name": "국가유산포털(국가유산청) 국보 경주 불국사 청운교 및 백운교", "url": "http://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1113700230000", "read": "라이브 2026-12-11 16:36 KST: 국보, 지정일 1962.12.20, 수량 1기, 소재지 경북 경주시 불국로 385. 수치·계단수·지정번호 표기 없음"},
+    {"name": "경상북도청 지정문화재 조회", "url": "https://www.gb.go.kr/Main/open_contents/section/archive/page.do?mnu_uid=5104&cmd=2&id=000010", "read": "스냅샷만: 국보 제23호, 밑의 것이 청운교·위의 것이 백운교, 청운교 높이 3.82m 폭 5.14m, 백운교 3.15m/5.09m, 백운교 16단. 라이브 판독 3회 실패(타임아웃 2, 자동접근 차단 1)"},
+    {"name": "국가유산 디지털 서비스 원형데이터(국가유산청)", "url": "https://digital.khs.go.kr/heri/heriDetail.do?ctptUid=13898859665947200024&ctptNo=1113700230000", "read": "스냅샷만: 유형 석교, 재질 화강암, 크기 높이 3820. 라이브는 오류 페이지"}
+  ],
+  "non_public_refs": [
+    {"name": "시사저널 2009-10-13", "url": "https://www.sisajournal.com/news/articleView.html?idxno=127285", "claim": "청운교 높이 신라척 12척(3.82m), 폭 16척(5.16m)"}
+  ]
+}
