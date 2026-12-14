@@ -1,0 +1,295 @@
+{
+ "task": "1210_PO_05",
+ "title": "북촌·익선동 건물 높이·층수 태그 현황",
+ "data": "Geofabrik south-korea pbf 12/8 스냅샷 293,769,761B (동일 파일)",
+ "method": "지역: 북촌=OSM 행정 relation 가회동(3883981)·삼청동(3888557) 폐곡 링 내부 판정, 익선동=법정동 단위 relation이 이 pbf 스냅샷에 없어 bbox(37.568~37.575, 126.982~126.990) 근사(?). 건물=building=* 웨이, 중심점 판정. 높이 값 파싱: '숫자 m/미터' 형식, 층수 추정은 P26 기법(1층=3.3m) 참고.",
+ "counts": {
+  "total": 3432,
+  "by_zone": {
+   "가회동": 1262,
+   "삼청동": 1139,
+   "익선동(bbox)": 1031
+  }
+ },
+ "key_result": {
+  "값 없음(height·levels 모두 없음)": 3234,
+  "height<3m": 7,
+  "값 없음 또는 3m 미만 합계": 3241,
+  "값 없음 비율": 94.2
+ },
+ "per_zone": {
+  "가회동": {
+   "total": 1262,
+   "height_tag": 8,
+   "levels_tag": 25,
+   "no_value": 1231,
+   "height_lt3m": 0,
+   "levels_est_lt3m": 0
+  },
+  "삼청동": {
+   "total": 1139,
+   "height_tag": 22,
+   "levels_tag": 69,
+   "no_value": 1069,
+   "height_lt3m": 5,
+   "levels_est_lt3m": 0
+  },
+  "익선동(bbox)": {
+   "total": 1031,
+   "height_tag": 61,
+   "levels_tag": 74,
+   "no_value": 934,
+   "height_lt3m": 2,
+   "levels_est_lt3m": 0
+  }
+ },
+ "representative_20": [
+  {
+   "id": "way/222969939",
+   "zone": "삼청동",
+   "name": "한국금융연수원",
+   "type": "yes",
+   "center_lonlat": [
+    126.9827234,
+    37.5857658
+   ],
+   "area_deg2": 3e-07,
+   "note": "height·levels 태그 없음"
+  },
+  {
+   "id": "way/222969935",
+   "zone": "삼청동",
+   "name": null,
+   "type": "hospital",
+   "center_lonlat": [
+    126.9830139,
+    37.5883354
+   ],
+   "area_deg2": 3e-07,
+   "note": "height·levels 태그 없음"
+  },
+  {
+   "id": "way/1010036911",
+   "zone": "삼청동",
+   "name": null,
+   "type": "public",
+   "center_lonlat": [
+    126.98519,
+    37.587794
+   ],
+   "area_deg2": 2e-07,
+   "note": "height·levels 태그 없음"
+  },
+  {
+   "id": "way/517933797",
+   "zone": "삼청동",
+   "name": null,
+   "type": "yes",
+   "center_lonlat": [
+    126.9802595,
+    37.5784956
+   ],
+   "area_deg2": 2e-07,
+   "note": "height·levels 태그 없음"
+  },
+  {
+   "id": "way/517933798",
+   "zone": "삼청동",
+   "name": null,
+   "type": "yes",
+   "center_lonlat": [
+    126.980583,
+    37.5788349
+   ],
+   "area_deg2": 2e-07,
+   "note": "height·levels 태그 없음"
+  },
+  {
+   "id": "way/258903074",
+   "zone": "삼청동",
+   "name": "정독도서관",
+   "type": "yes",
+   "center_lonlat": [
+    126.9829664,
+    37.5814195
+   ],
+   "area_deg2": 2e-07,
+   "note": "height·levels 태그 없음"
+  },
+  {
+   "id": "way/355937391",
+   "zone": "익선동(bbox)",
+   "name": "나이스파크 종로 세종주차장",
+   "type": "yes",
+   "center_lonlat": [
+    126.9891499,
+    37.5688983
+   ],
+   "area_deg2": 2e-07,
+   "note": "height·levels 태그 없음"
+  },
+  {
+   "id": "way/1430205459",
+   "zone": "삼청동",
+   "name": "삼청제1공영주차장",
+   "type": "yes",
+   "center_lonlat": [
+    126.9830901,
+    37.5877192
+   ],
+   "area_deg2": 2e-07,
+   "note": "height·levels 태그 없음"
+  },
+  {
+   "id": "way/517933799",
+   "zone": "삼청동",
+   "name": null,
+   "type": "yes",
+   "center_lonlat": [
+    126.9799949,
+    37.5788846
+   ],
+   "area_deg2": 1e-07,
+   "note": "height·levels 태그 없음"
+  },
+  {
+   "id": "way/789114753",
+   "zone": "익선동(bbox)",
+   "name": "서울교동초등학교",
+   "type": "school",
+   "center_lonlat": [
+    126.9882195,
+    37.5749935
+   ],
+   "area_deg2": 1e-07,
+   "note": "height·levels 태그 없음"
+  },
+  {
+   "id": "way/223418693",
+   "zone": "익선동(bbox)",
+   "name": "서울종로경찰서",
+   "type": "yes",
+   "center_lonlat": [
+    126.9841878,
+    37.5718287
+   ],
+   "area_deg2": 1e-07,
+   "note": "height·levels 태그 없음"
+  },
+  {
+   "id": "way/1118584938",
+   "zone": "가회동",
+   "name": null,
+   "type": "school",
+   "center_lonlat": [
+    126.9880028,
+    37.5822559
+   ],
+   "area_deg2": 1e-07,
+   "note": "height·levels 태그 없음"
+  },
+  {
+   "id": "way/1010038817",
+   "zone": "가회동",
+   "name": "통일부 남북회담 본부",
+   "type": "yes",
+   "center_lonlat": [
+    126.9875663,
+    37.5877596
+   ],
+   "area_deg2": 1e-07,
+   "note": "height·levels 태그 없음"
+  },
+  {
+   "id": "way/1118584937",
+   "zone": "가회동",
+   "name": null,
+   "type": "school",
+   "center_lonlat": [
+    126.9879552,
+    37.5818462
+   ],
+   "area_deg2": 1e-07,
+   "note": "height·levels 태그 없음"
+  },
+  {
+   "id": "way/1214927464",
+   "zone": "가회동",
+   "name": "노무현시민센터",
+   "type": "yes",
+   "center_lonlat": [
+    126.9888931,
+    37.5808629
+   ],
+   "area_deg2": 1e-07,
+   "note": "height·levels 태그 없음"
+  },
+  {
+   "id": "way/789114759",
+   "zone": "가회동",
+   "name": null,
+   "type": "school",
+   "center_lonlat": [
+    126.9858,
+    37.5799057
+   ],
+   "area_deg2": 1e-07,
+   "note": "height·levels 태그 없음"
+  },
+  {
+   "id": "way/1010035886",
+   "zone": "가회동",
+   "name": null,
+   "type": "house",
+   "center_lonlat": [
+    126.9842655,
+    37.5848897
+   ],
+   "area_deg2": 1e-07,
+   "note": "height·levels 태그 없음"
+  },
+  {
+   "id": "way/468610972",
+   "zone": "가회동",
+   "name": "계동빌딩",
+   "type": "yes",
+   "center_lonlat": [
+    126.9859191,
+    37.5858942
+   ],
+   "area_deg2": 1e-07,
+   "note": "height·levels 태그 없음"
+  },
+  {
+   "id": "way/1175612631",
+   "zone": "익선동(bbox)",
+   "name": null,
+   "type": "yes",
+   "center_lonlat": [
+    126.9890104,
+    37.571243
+   ],
+   "area_deg2": 1e-07,
+   "note": "height·levels 태그 없음"
+  },
+  {
+   "id": "way/775107684",
+   "zone": "익선동(bbox)",
+   "name": null,
+   "type": "yes",
+   "center_lonlat": [
+    126.9861293,
+    37.571573
+   ],
+   "area_deg2": 1e-07,
+   "note": "height·levels 태그 없음"
+  }
+ ],
+ "limits": [
+  "익선동은 법정동 relation 미확보로 bbox 근사(?)",
+  "경계 링 단일 폐곡 기준, hole·enclave 미포함(?)",
+  "height 파싱 불가 값(단위 혼재)은 값 없음 처리 아님 — hv=None인데 levels 있으면 levels 기준으로 분류(?)",
+  "코드·라이브 수정 없음"
+ ],
+ "recs_count": 3432
+}
