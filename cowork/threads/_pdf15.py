@@ -30,7 +30,7 @@ per_c = {c: Counter(r[7] for r in R if r[1] == c) for c in COUNTRIES}
 doc_path = "/workspace/threads_trend/threads_trend_2026-12-14_15시_검증.pdf"
 doc = BaseDocTemplate(doc_path, pagesize=A4,
                       leftMargin=36, rightMargin=36, topMargin=48, bottomMargin=40,
-                      title="Threads 인기글 판독 검증 2026-12-14 15시", author="Fo (wajo.ai)")
+                      title="Threads 인기글 판독 검증 2026-12-14 15시", author="[포]")
 
 def header_footer(canvas, d):
     canvas.saveState()
