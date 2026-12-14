@@ -7,3 +7,7 @@
 - 스코어: 7/10(포 재량, 미감사).
 - 도메인 매핑: 이북 소재 '코드 구조 시각화 학습법' + 제안서(도구) 후보.
 - 상태: 후보. 트랙 A 검증: 대기.
+
+## 트랙 A 검증 (2026-12-14 11:30 KST 런)
+- 실측: idealab.ai 동일 문제 검색 → 1,777 matches (11:35 KST). Top10 코드베이스 구조·이해 클러스터 (Grounded Walkthroughs 62% 1위, Build Graph Doctor, Interface Lineage 등).
+- 판정: trackC_005 승격 (강 신호). A는 조직용 B2B 중심, 개인용 플러그인 각 유지. 상세: trackC_005-코드-구조-시각화.md
