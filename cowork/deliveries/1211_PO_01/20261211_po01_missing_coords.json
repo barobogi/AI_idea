@@ -1,0 +1,18 @@
+{
+  "task": "1211_PO_01",
+  "check_date": "2026-12-11",
+  "source": "Geofabrik south-korea pbf 12/8 스냅샷 (293,769,761B) 전수 name 스캔 (name/name:ko/name:en/alt_name/official_name/operator/brand)",
+  "method": "pyosmium 전체 객체(노드·웨이·릴레이션) name 태그 검색. 창원NC파크는 NC파크/엔씨파크/런이그레이스/경마(전국)/sport=horse_racing/leisure=horse_riding 보조 검색 포함",
+  "results": [
+    {"no": 1, "requested": "창원NC파크", "result": "없음", "note": "NC파크·엔씨파크·런이그레이스·'경마' 전국 name 스캔·sport=horse_racing·leisure=horse_riding 검색에서 창원권 히트 0건. horse_racing 트랙은 서울(렛츠런파크 서울, 과천)·제주·영천만 확인됨. (?)"},
+    {"no": 2, "requested": "마산어시장", "result": "없음", "note": "'마산'+'시장/수산/어시장' 조합 매칭 8건(마산청과시장·마산농산물도매시장·신마산시장길 등) 모두 어시장과 불일치."},
+    {"no": 3, "requested": "북항친수공원", "result": "발견", "osm_type": "way", "osm_id": 1562454530, "osm_name": "북항친수공원", "wgs84": {"lat": 35.108897, "lon": 129.044595}, "bbox": [35.105129, 35.11515, 129.039279, 129.051281], "tags": {"leisure": "park", "addr:city": "부산광역시", "addr:district": "동구", "addr:street": "이순신대로", "website": "https://www.bisco.or.kr/northportwaterfrontpark"}, "note": "부산 북항친수공원(부산시설공단 웹사이트 일치). 의도가 창원 마산 북항이라면 다른 장소이므로 만복 확인 필요. (?)"},
+    {"no": 4, "requested": "대전 성심당 본점", "result": "발견", "osm_type": "node", "osm_id": 6443238585, "osm_name": "성심당", "wgs84": {"lat": 36.327730, "lon": 127.427286}, "tags": {"shop": "bakery", "addr:city": "대전광역시", "addr:district": "중구", "addr:street": "대종로480번길", "website": "https://www.sungsimdangmall.co.kr", "name:en": "Sungsimdang Bakery"}, "note": "OSM name은 '성심당'(본점 명시 없음). 대종로480번길 주소가 본점 위치와 일치."},
+    {"no": 5, "requested": "미성온천", "result": "없음", "note": "'미성' name 매칭은 전부 아파트·버스정류장."},
+    {"no": 6, "requested": "귀비고", "result": "없음", "note": "'귀비' 매칭 4건(양귀비한의원·귀비산 등) 모두 무관."},
+    {"no": 7, "requested": "대전어린이회관", "result": "없음", "note": "'어린이회관' 매칭 14건은 서울 광진·강동, 부산, 전북 등 타 지역."},
+    {"no": 8, "requested": "광주광역시역사민속박물관", "result": "발견(동일시설 추정)", "osm_type": "node", "osm_id": 368733972, "osm_name": "광주시립민속박물관", "wgs84": {"lat": 35.184168, "lon": 126.888643}, "tags": {"tourism": "museum", "wikidata": "Q4896377", "name:en": "Gwangjusirip Folk Museum"}, "note": "OSM 명칭 '광주시립민속박물관', wikidata Q4896377. 요청 명칭과 표기 차이가 있어 동일시설 여부는 만복 확인 필요. (?)"},
+    {"no": 9, "requested": "한방생명과학관", "result": "없음", "note": "'한방'+'과학관/박물관/전시/체험' 조합 히트 0건."},
+    {"no": 10, "requested": "목각전시체험장", "result": "없음", "note": "'목각' name 히트 0건."}
+  ]
+}
