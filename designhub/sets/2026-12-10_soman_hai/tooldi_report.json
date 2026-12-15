@@ -1,0 +1,402 @@
+[
+ {
+  "file": "sm_farmer_barley",
+  "size": [
+   1052,
+   1011
+  ],
+  "margin_px": 6,
+  "kb": 1245,
+  "pure_black_opaque_pct": 0.0
+ },
+ {
+  "file": "sm_grandpa_threshing",
+  "size": [
+   1035,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 993,
+  "pure_black_opaque_pct": 0.0
+ },
+ {
+  "file": "sm_boy_potato",
+  "size": [
+   836,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 900,
+  "pure_black_opaque_pct": 0.0
+ },
+ {
+  "file": "sm_farmer_onion",
+  "size": [
+   951,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 849,
+  "pure_black_opaque_pct": 0.0
+ },
+ {
+  "file": "sm_bear_icecream",
+  "size": [
+   707,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 542,
+  "pure_black_opaque_pct": 0.0
+ },
+ {
+  "file": "sm_squirrel_raspberry",
+  "size": [
+   1052,
+   859
+  ],
+  "margin_px": 6,
+  "kb": 856,
+  "pure_black_opaque_pct": 0.0
+ },
+ {
+  "file": "sm_granddaughter_carnation",
+  "size": [
+   921,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 824,
+  "pure_black_opaque_pct": 0.0
+ },
+ {
+  "file": "sm_girl_thankyou_letter",
+  "size": [
+   598,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 607,
+  "pure_black_opaque_pct": 0.0
+ },
+ {
+  "file": "sm_couple_hand_in_hand",
+  "size": [
+   747,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 715,
+  "pure_black_opaque_pct": 0.0
+ },
+ {
+  "file": "sm_girl_coming_of_age_gift",
+  "size": [
+   705,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 741,
+  "pure_black_opaque_pct": 0.0
+ },
+ {
+  "file": "sm_girl_hydrangea",
+  "size": [
+   760,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 702,
+  "pure_black_opaque_pct": 0.0
+ },
+ {
+  "file": "sm_rabbit_lily",
+  "size": [
+   862,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 600,
+  "pure_black_opaque_pct": 0.0
+ },
+ {
+  "file": "sm_girl_iris",
+  "size": [
+   826,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 779,
+  "pure_black_opaque_pct": 0.0
+ },
+ {
+  "file": "sm_girl_balsam_nails",
+  "size": [
+   827,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 862,
+  "pure_black_opaque_pct": 0.0
+ },
+ {
+  "file": "sm_grandma_hollyhock",
+  "size": [
+   1052,
+   1033
+  ],
+  "margin_px": 6,
+  "kb": 1232,
+  "pure_black_opaque_pct": 0.0
+ },
+ {
+  "file": "sm_boy_cicada",
+  "size": [
+   971,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 943,
+  "pure_black_opaque_pct": 0.0
+ },
+ {
+  "file": "sm_boy_beetle",
+  "size": [
+   818,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 822,
+  "pure_black_opaque_pct": 0.0
+ },
+ {
+  "file": "sm_cat_dragonfly",
+  "size": [
+   1050,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 891,
+  "pure_black_opaque_pct": 0.0
+ },
+ {
+  "file": "sm_kids_summer_rain",
+  "size": [
+   1052,
+   843
+  ],
+  "margin_px": 6,
+  "kb": 914,
+  "pure_black_opaque_pct": 0.0
+ },
+ {
+  "file": "sm_boy_barley_flute",
+  "size": [
+   802,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 835,
+  "pure_black_opaque_pct": 0.0
+ },
+ {
+  "file": "p_barley_bundle",
+  "size": [
+   929,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 811,
+  "pure_black_opaque_pct": 0.0
+ },
+ {
+  "file": "p_new_potatoes_basket",
+  "size": [
+   985,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 974,
+  "pure_black_opaque_pct": 0.0
+ },
+ {
+  "file": "p_onion_net",
+  "size": [
+   841,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 919,
+  "pure_black_opaque_pct": 0.0
+ },
+ {
+  "file": "p_garlic_plate",
+  "size": [
+   1052,
+   851
+  ],
+  "margin_px": 6,
+  "kb": 539,
+  "pure_black_opaque_pct": 0.0
+ },
+ {
+  "file": "p_raspberry_plate",
+  "size": [
+   1052,
+   797
+  ],
+  "margin_px": 6,
+  "kb": 784,
+  "pure_black_opaque_pct": 0.0
+ },
+ {
+  "file": "p_carnation",
+  "size": [
+   705,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 419,
+  "pure_black_opaque_pct": 0.0
+ },
+ {
+  "file": "p_carnation_bouquet",
+  "size": [
+   914,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 729,
+  "pure_black_opaque_pct": 0.0
+ },
+ {
+  "file": "p_teachers_day_card",
+  "size": [
+   822,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 634,
+  "pure_black_opaque_pct": 0.0
+ },
+ {
+  "file": "p_hydrangea",
+  "size": [
+   1052,
+   898
+  ],
+  "margin_px": 6,
+  "kb": 790,
+  "pure_black_opaque_pct": 0.0
+ },
+ {
+  "file": "p_lily",
+  "size": [
+   834,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 379,
+  "pure_black_opaque_pct": 0.0
+ },
+ {
+  "file": "p_iris",
+  "size": [
+   586,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 425,
+  "pure_black_opaque_pct": 0.0
+ },
+ {
+  "file": "p_balsam",
+  "size": [
+   877,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 471,
+  "pure_black_opaque_pct": 0.0
+ },
+ {
+  "file": "p_hollyhock",
+  "size": [
+   517,
+   1418
+  ],
+  "margin_px": 6,
+  "kb": 633,
+  "pure_black_opaque_pct": 0.0
+ },
+ {
+  "file": "p_dianthus",
+  "size": [
+   706,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 484,
+  "pure_black_opaque_pct": 0.0
+ },
+ {
+  "file": "p_bleeding_heart",
+  "size": [
+   1052,
+   780
+  ],
+  "margin_px": 6,
+  "kb": 460,
+  "pure_black_opaque_pct": 0.0
+ },
+ {
+  "file": "p_morning_glory",
+  "size": [
+   780,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 583,
+  "pure_black_opaque_pct": 0.0
+ },
+ {
+  "file": "p_buchu_jeon",
+  "size": [
+   1052,
+   856
+  ],
+  "margin_px": 6,
+  "kb": 1108,
+  "pure_black_opaque_pct": 0.0
+ },
+ {
+  "file": "p_sujeonggwa",
+  "size": [
+   1052,
+   900
+  ],
+  "margin_px": 6,
+  "kb": 731,
+  "pure_black_opaque_pct": 0.0
+ },
+ {
+  "file": "p_rhino_beetle",
+  "size": [
+   1052,
+   984
+  ],
+  "margin_px": 6,
+  "kb": 617,
+  "pure_black_opaque_pct": 0.0
+ },
+ {
+  "file": "p_soman_calendar",
+  "size": [
+   1052,
+   973
+  ],
+  "margin_px": 6,
+  "kb": 642,
+  "pure_black_opaque_pct": 0.0
+ }
+]
