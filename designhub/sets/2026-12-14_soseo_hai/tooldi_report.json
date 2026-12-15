@@ -1,0 +1,362 @@
+[
+ {
+  "file": "p_beach_towel",
+  "size": [
+   1052,
+   764
+  ],
+  "margin_px": 6,
+  "kb": 379
+ },
+ {
+  "file": "p_blueberry_plate",
+  "size": [
+   1052,
+   834
+  ],
+  "margin_px": 6,
+  "kb": 584
+ },
+ {
+  "file": "p_bokbunja_plate",
+  "size": [
+   1052,
+   955
+  ],
+  "margin_px": 6,
+  "kb": 853
+ },
+ {
+  "file": "p_camping_lantern",
+  "size": [
+   632,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 343
+ },
+ {
+  "file": "p_chueotang_bowl",
+  "size": [
+   1052,
+   1005
+  ],
+  "margin_px": 6,
+  "kb": 1120
+ },
+ {
+  "file": "p_ginseng_root",
+  "size": [
+   602,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 348
+ },
+ {
+  "file": "p_grilled_eel_plate",
+  "size": [
+   1052,
+   896
+  ],
+  "margin_px": 6,
+  "kb": 885
+ },
+ {
+  "file": "p_ice_pack",
+  "size": [
+   1052,
+   808
+  ],
+  "margin_px": 6,
+  "kb": 392
+ },
+ {
+  "file": "p_iced_americano",
+  "size": [
+   712,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 393
+ },
+ {
+  "file": "p_jujube_handful",
+  "size": [
+   1052,
+   837
+  ],
+  "margin_px": 6,
+  "kb": 674
+ },
+ {
+  "file": "p_mango",
+  "size": [
+   979,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 423
+ },
+ {
+  "file": "p_mini_fan",
+  "size": [
+   669,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 345
+ },
+ {
+  "file": "p_mosquito_racket",
+  "size": [
+   632,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 403
+ },
+ {
+  "file": "p_pineapple",
+  "size": [
+   655,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 457
+ },
+ {
+  "file": "p_rain_boots",
+  "size": [
+   1024,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 525
+ },
+ {
+  "file": "p_raincoat_soseo",
+  "size": [
+   897,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 424
+ },
+ {
+  "file": "p_samgyetang_bowl",
+  "size": [
+   1052,
+   928
+  ],
+  "margin_px": 6,
+  "kb": 752
+ },
+ {
+  "file": "p_soseo_calendar",
+  "size": [
+   956,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 466
+ },
+ {
+  "file": "p_swim_goggles",
+  "size": [
+   1052,
+   594
+  ],
+  "margin_px": 6,
+  "kb": 355
+ },
+ {
+  "file": "p_swimsuit",
+  "size": [
+   816,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 453
+ },
+ {
+  "file": "ss_boy_chueotang",
+  "size": [
+   859,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 642
+ },
+ {
+  "file": "ss_boy_ice_pack_forehead",
+  "size": [
+   632,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 456
+ },
+ {
+  "file": "ss_boy_pool_dive",
+  "size": [
+   975,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 644
+ },
+ {
+  "file": "ss_boy_summer_homework",
+  "size": [
+   872,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 682
+ },
+ {
+  "file": "ss_boy_watermelon_stream",
+  "size": [
+   1052,
+   1048
+  ],
+  "margin_px": 6,
+  "kb": 920
+ },
+ {
+  "file": "ss_cat_air_conditioner",
+  "size": [
+   788,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 482
+ },
+ {
+  "file": "ss_couple_moonlight_walk",
+  "size": [
+   863,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 592
+ },
+ {
+  "file": "ss_couple_yacht",
+  "size": [
+   936,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 641
+ },
+ {
+  "file": "ss_dog_beach_wave",
+  "size": [
+   1052,
+   1004
+  ],
+  "margin_px": 6,
+  "kb": 595
+ },
+ {
+  "file": "ss_family_night_market",
+  "size": [
+   1052,
+   947
+  ],
+  "margin_px": 6,
+  "kb": 993
+ },
+ {
+  "file": "ss_family_summer_camping",
+  "size": [
+   1052,
+   888
+  ],
+  "margin_px": 6,
+  "kb": 913
+ },
+ {
+  "file": "ss_girl_iced_americano",
+  "size": [
+   857,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 636
+ },
+ {
+  "file": "ss_girl_rainbow_after_monsoon",
+  "size": [
+   752,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 469
+ },
+ {
+  "file": "ss_girl_sunscreen",
+  "size": [
+   961,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 714
+ },
+ {
+  "file": "ss_grandma_boiling_samgyetang",
+  "size": [
+   788,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 576
+ },
+ {
+  "file": "ss_grandpa_eel",
+  "size": [
+   768,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 687
+ },
+ {
+  "file": "ss_kids_fountain",
+  "size": [
+   1052,
+   1003
+  ],
+  "margin_px": 6,
+  "kb": 969
+ },
+ {
+  "file": "ss_kids_puddle_raincoat",
+  "size": [
+   1052,
+   1044
+  ],
+  "margin_px": 6,
+  "kb": 878
+ },
+ {
+  "file": "ss_penguin_swimsuit",
+  "size": [
+   835,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 525
+ },
+ {
+  "file": "ss_samgyetang_family",
+  "size": [
+   1052,
+   1031
+  ],
+  "margin_px": 6,
+  "kb": 1039
+ }
+]
