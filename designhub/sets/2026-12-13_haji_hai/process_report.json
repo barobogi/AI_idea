@@ -1,0 +1,522 @@
+[
+ {
+  "file": "hj_bear_melon",
+  "src_file": "hj_bear_melon",
+  "size": [
+   913,
+   1186
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 79,
+  "semi_bright_px": 114
+ },
+ {
+  "file": "hj_boy_cherry_picking",
+  "src_file": "hj_boy_cherry_picking",
+  "size": [
+   1022,
+   1186
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 5829,
+  "semi_bright_px": 201
+ },
+ {
+  "file": "hj_boy_feet_ice_water",
+  "src_file": "hj_boy_feet_ice_water",
+  "size": [
+   700,
+   1230
+  ],
+  "pad": 73,
+  "upscaled": true,
+  "margin_px": 75,
+  "white_opaque_px": 2677,
+  "semi_bright_px": 644
+ },
+ {
+  "file": "hj_boy_sandcastle",
+  "src_file": "hj_boy_sandcastle",
+  "size": [
+   1055,
+   1186
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 5824,
+  "semi_bright_px": 565
+ },
+ {
+  "file": "hj_boy_shadow_measure",
+  "src_file": "hj_boy_shadow_measure",
+  "size": [
+   877,
+   1186
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 7477,
+  "semi_bright_px": 205
+ },
+ {
+  "file": "hj_boy_stargazing_short_night",
+  "src_file": "hj_boy_stargazing_short_night",
+  "size": [
+   1186,
+   1123
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 1334,
+  "semi_bright_px": 252
+ },
+ {
+  "file": "hj_boy_sundial",
+  "src_file": "hj_boy_sundial",
+  "size": [
+   1186,
+   1150
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 2179,
+  "semi_bright_px": 316
+ },
+ {
+  "file": "hj_boys_ssireum",
+  "src_file": "hj_boys_ssireum",
+  "size": [
+   1186,
+   1079
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 2734,
+  "semi_bright_px": 306
+ },
+ {
+  "file": "hj_cat_electric_fan",
+  "src_file": "hj_cat_electric_fan",
+  "size": [
+   1186,
+   879
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 20774,
+  "semi_bright_px": 7785
+ },
+ {
+  "file": "hj_duck_swim_ring",
+  "src_file": "hj_duck_swim_ring",
+  "size": [
+   1186,
+   1086
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 11065,
+  "semi_bright_px": 7042
+ },
+ {
+  "file": "hj_family_late_sunset",
+  "src_file": "hj_family_late_sunset",
+  "size": [
+   1186,
+   1146
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 3669,
+  "semi_bright_px": 158
+ },
+ {
+  "file": "hj_family_parasol",
+  "src_file": "hj_family_parasol",
+  "size": [
+   1186,
+   1141
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 22562,
+  "semi_bright_px": 6663
+ },
+ {
+  "file": "hj_girl_dano_fan",
+  "src_file": "hj_girl_dano_fan",
+  "size": [
+   1020,
+   1186
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 5005,
+  "semi_bright_px": 120
+ },
+ {
+  "file": "hj_girl_grape_picking",
+  "src_file": "hj_girl_grape_picking",
+  "size": [
+   1167,
+   1186
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 36897,
+  "semi_bright_px": 305
+ },
+ {
+  "file": "hj_girl_iris_hair",
+  "src_file": "hj_girl_iris_hair",
+  "size": [
+   884,
+   1186
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 6542,
+  "semi_bright_px": 253
+ },
+ {
+  "file": "hj_girl_lotus_umbrella",
+  "src_file": "hj_girl_lotus_umbrella",
+  "size": [
+   939,
+   1186
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 955,
+  "semi_bright_px": 60
+ },
+ {
+  "file": "hj_girl_shell_collecting",
+  "src_file": "hj_girl_shell_collecting",
+  "size": [
+   1078,
+   1186
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 12816,
+  "semi_bright_px": 187
+ },
+ {
+  "file": "hj_grandma_rice_cake",
+  "src_file": "hj_grandma_rice_cake",
+  "size": [
+   1186,
+   1107
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 12445,
+  "semi_bright_px": 3526
+ },
+ {
+  "file": "hj_grandpa_fan_shade",
+  "src_file": "hj_grandpa_fan_shade",
+  "size": [
+   1131,
+   1186
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 5613,
+  "semi_bright_px": 296
+ },
+ {
+  "file": "hj_kids_beachball",
+  "src_file": "hj_kids_beachball",
+  "size": [
+   1186,
+   945
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 1650,
+  "semi_bright_px": 71
+ },
+ {
+  "file": "p_bamboo_fan",
+  "src_file": "p_bamboo_fan",
+  "size": [
+   1022,
+   1186
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 9871,
+  "semi_bright_px": 116
+ },
+ {
+  "file": "p_beach_ball",
+  "src_file": "p_beach_ball",
+  "size": [
+   1140,
+   1186
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 4413,
+  "semi_bright_px": 6611
+ },
+ {
+  "file": "p_cherry_dish",
+  "src_file": "p_cherry_dish",
+  "size": [
+   1186,
+   1009
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 5487,
+  "semi_bright_px": 119
+ },
+ {
+  "file": "p_conch_shell",
+  "src_file": "p_conch_shell",
+  "size": [
+   964,
+   1186
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 12531,
+  "semi_bright_px": 3382
+ },
+ {
+  "file": "p_dano_fan",
+  "src_file": "p_dano_fan",
+  "size": [
+   904,
+   1186
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 19650,
+  "semi_bright_px": 3785
+ },
+ {
+  "file": "p_electric_fan",
+  "src_file": "p_electric_fan",
+  "size": [
+   906,
+   1186
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 36570,
+  "semi_bright_px": 39
+ },
+ {
+  "file": "p_grape_bunch",
+  "src_file": "p_grape_bunch",
+  "size": [
+   961,
+   1186
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 1204,
+  "semi_bright_px": 91
+ },
+ {
+  "file": "p_haji_calendar",
+  "src_file": "p_haji_calendar",
+  "size": [
+   1186,
+   1109
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 15444,
+  "semi_bright_px": 6553
+ },
+ {
+  "file": "p_ice_basket",
+  "src_file": "p_ice_basket",
+  "size": [
+   1099,
+   1186
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 18508,
+  "semi_bright_px": 7087
+ },
+ {
+  "file": "p_iris_bundle",
+  "src_file": "p_iris_bundle",
+  "size": [
+   976,
+   1186
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 13,
+  "semi_bright_px": 86
+ },
+ {
+  "file": "p_lemonade_glass",
+  "src_file": "p_lemonade_glass",
+  "size": [
+   1068,
+   1186
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 7006,
+  "semi_bright_px": 5697
+ },
+ {
+  "file": "p_lotus_flower",
+  "src_file": "p_lotus_flower",
+  "size": [
+   973,
+   1186
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 45,
+  "semi_bright_px": 132
+ },
+ {
+  "file": "p_lotus_leaf",
+  "src_file": "p_lotus_leaf",
+  "size": [
+   1186,
+   1154
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 1,
+  "semi_bright_px": 101
+ },
+ {
+  "file": "p_mugwort_rice_cake_plate",
+  "src_file": "p_mugwort_rice_cake_plate",
+  "size": [
+   1186,
+   1067
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 580,
+  "semi_bright_px": 173
+ },
+ {
+  "file": "p_sand_bucket_shovel",
+  "src_file": "p_sand_bucket_shovel",
+  "size": [
+   1186,
+   1152
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 8922,
+  "semi_bright_px": 1866
+ },
+ {
+  "file": "p_sun_cap",
+  "src_file": "p_sun_cap",
+  "size": [
+   1084,
+   1186
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 2308,
+  "semi_bright_px": 159
+ },
+ {
+  "file": "p_sundial",
+  "src_file": "p_sundial",
+  "size": [
+   1176,
+   1186
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 2613,
+  "semi_bright_px": 4578
+ },
+ {
+  "file": "p_swim_ring",
+  "src_file": "p_swim_ring",
+  "size": [
+   1168,
+   1186
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 8230,
+  "semi_bright_px": 7512
+ },
+ {
+  "file": "p_whole_melon",
+  "src_file": "p_whole_melon",
+  "size": [
+   985,
+   1186
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 2970,
+  "semi_bright_px": 5746
+ },
+ {
+  "file": "p_zinnia_flower",
+  "src_file": "p_zinnia_flower",
+  "size": [
+   861,
+   1186
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 23,
+  "semi_bright_px": 224
+ }
+]

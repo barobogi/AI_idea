@@ -1,0 +1,362 @@
+[
+ {
+  "file": "hj_bear_melon",
+  "size": [
+   779,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 522
+ },
+ {
+  "file": "hj_boy_cherry_picking",
+  "size": [
+   888,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 717
+ },
+ {
+  "file": "hj_boy_feet_ice_water",
+  "size": [
+   562,
+   1092
+  ],
+  "margin_px": 6,
+  "kb": 506
+ },
+ {
+  "file": "hj_boy_sandcastle",
+  "size": [
+   921,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 635
+ },
+ {
+  "file": "hj_boy_shadow_measure",
+  "size": [
+   743,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 535
+ },
+ {
+  "file": "hj_boy_stargazing_short_night",
+  "size": [
+   1052,
+   989
+  ],
+  "margin_px": 6,
+  "kb": 780
+ },
+ {
+  "file": "hj_boy_sundial",
+  "size": [
+   1052,
+   1016
+  ],
+  "margin_px": 6,
+  "kb": 833
+ },
+ {
+  "file": "hj_boys_ssireum",
+  "size": [
+   1052,
+   945
+  ],
+  "margin_px": 6,
+  "kb": 766
+ },
+ {
+  "file": "hj_cat_electric_fan",
+  "size": [
+   1052,
+   745
+  ],
+  "margin_px": 6,
+  "kb": 558
+ },
+ {
+  "file": "hj_duck_swim_ring",
+  "size": [
+   1052,
+   952
+  ],
+  "margin_px": 6,
+  "kb": 530
+ },
+ {
+  "file": "hj_family_late_sunset",
+  "size": [
+   1052,
+   1012
+  ],
+  "margin_px": 6,
+  "kb": 681
+ },
+ {
+  "file": "hj_family_parasol",
+  "size": [
+   1052,
+   1007
+  ],
+  "margin_px": 6,
+  "kb": 793
+ },
+ {
+  "file": "hj_girl_dano_fan",
+  "size": [
+   886,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 701
+ },
+ {
+  "file": "hj_girl_grape_picking",
+  "size": [
+   1033,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 1037
+ },
+ {
+  "file": "hj_girl_iris_hair",
+  "size": [
+   750,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 708
+ },
+ {
+  "file": "hj_girl_lotus_umbrella",
+  "size": [
+   805,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 503
+ },
+ {
+  "file": "hj_girl_shell_collecting",
+  "size": [
+   944,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 800
+ },
+ {
+  "file": "hj_grandma_rice_cake",
+  "size": [
+   1052,
+   973
+  ],
+  "margin_px": 6,
+  "kb": 563
+ },
+ {
+  "file": "hj_grandpa_fan_shade",
+  "size": [
+   997,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 715
+ },
+ {
+  "file": "hj_kids_beachball",
+  "size": [
+   1052,
+   811
+  ],
+  "margin_px": 6,
+  "kb": 632
+ },
+ {
+  "file": "p_bamboo_fan",
+  "size": [
+   888,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 541
+ },
+ {
+  "file": "p_beach_ball",
+  "size": [
+   1006,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 425
+ },
+ {
+  "file": "p_cherry_dish",
+  "size": [
+   1052,
+   875
+  ],
+  "margin_px": 6,
+  "kb": 653
+ },
+ {
+  "file": "p_conch_shell",
+  "size": [
+   830,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 376
+ },
+ {
+  "file": "p_dano_fan",
+  "size": [
+   770,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 506
+ },
+ {
+  "file": "p_electric_fan",
+  "size": [
+   772,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 478
+ },
+ {
+  "file": "p_grape_bunch",
+  "size": [
+   827,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 440
+ },
+ {
+  "file": "p_haji_calendar",
+  "size": [
+   1052,
+   975
+  ],
+  "margin_px": 6,
+  "kb": 499
+ },
+ {
+  "file": "p_ice_basket",
+  "size": [
+   965,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 735
+ },
+ {
+  "file": "p_iris_bundle",
+  "size": [
+   842,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 458
+ },
+ {
+  "file": "p_lemonade_glass",
+  "size": [
+   934,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 470
+ },
+ {
+  "file": "p_lotus_flower",
+  "size": [
+   839,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 420
+ },
+ {
+  "file": "p_lotus_leaf",
+  "size": [
+   1052,
+   1020
+  ],
+  "margin_px": 6,
+  "kb": 426
+ },
+ {
+  "file": "p_mugwort_rice_cake_plate",
+  "size": [
+   1052,
+   933
+  ],
+  "margin_px": 6,
+  "kb": 878
+ },
+ {
+  "file": "p_sand_bucket_shovel",
+  "size": [
+   1052,
+   1018
+  ],
+  "margin_px": 6,
+  "kb": 491
+ },
+ {
+  "file": "p_sun_cap",
+  "size": [
+   950,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 458
+ },
+ {
+  "file": "p_sundial",
+  "size": [
+   1042,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 641
+ },
+ {
+  "file": "p_swim_ring",
+  "size": [
+   1034,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 570
+ },
+ {
+  "file": "p_whole_melon",
+  "size": [
+   851,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 640
+ },
+ {
+  "file": "p_zinnia_flower",
+  "size": [
+   727,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 469
+ }
+]
