@@ -1,0 +1,136 @@
+{
+  "deliverable": "1215_PO_03",
+  "title": "Seedance 공식 조건 표",
+  "produced_at": "2026-12-15",
+  "deadline": "2026-12-16T12:00:00+09:00",
+  "versions": {
+    "2.5": {
+      "model_id_byteplus": "dreamina-seedance-2-5-260628",
+      "max_single_generation_seconds": 30,
+      "multi_round_extension": true,
+      "resolutions": [
+        "480p",
+        "720p",
+        "1080p",
+        "4K"
+      ],
+      "reference_assets": {
+        "total": 50,
+        "images": 30,
+        "videos": 10,
+        "audio": 10
+      },
+      "draft_mode": {
+        "exists": true,
+        "fixed_resolution": "480p",
+        "billed_as_normal_480p": true
+      },
+      "price_usd_per_1m_tokens_no_video_input": {
+        "480p_720p": 10.7,
+        "1080p": 11.7,
+        "4K": 4.7
+      },
+      "price_usd_per_1m_tokens_with_video_input": {
+        "480p_720p": 6.4,
+        "1080p": 7.0,
+        "4K": 2.9
+      },
+      "per_5s_16_9_no_video_input": {
+        "480p": 0.514,
+        "720p": 1.156,
+        "1080p": 2.843,
+        "4K": 4.568
+      },
+      "per_second_no_video_input": {
+        "480p": 0.103,
+        "720p": 0.231,
+        "1080p": 0.569,
+        "4K": 0.914
+      }
+    },
+    "2.5-flash": {
+      "model_id_byteplus": "dreamina-seedance-2-5-flash-261115",
+      "max_single_generation_seconds": 30,
+      "resolutions": [
+        "480p",
+        "720p"
+      ],
+      "price_usd_per_1m_tokens_no_video_input": {
+        "480p_720p": 7.0
+      },
+      "price_usd_per_1m_tokens_with_video_input": {
+        "480p_720p": 4.3
+      },
+      "per_5s_16_9_no_video_input": {
+        "480p": 0.34,
+        "720p": 0.76
+      },
+      "per_second_no_video_input": {
+        "480p": 0.07,
+        "720p": 0.15
+      }
+    },
+    "2.0": {
+      "model_id_byteplus": "dreamina-seedance-2-0-260128",
+      "max_single_generation_seconds": 15,
+      "resolutions": [
+        "480p",
+        "720p",
+        "1080p",
+        "4K"
+      ],
+      "price_usd_per_1m_tokens_no_video_input": {
+        "480p_720p": 7.0,
+        "1080p": 7.7,
+        "4K": 4.0
+      },
+      "per_5s_16_9_no_video_input": {
+        "480p": 0.35,
+        "720p": 0.76,
+        "1080p": 1.87,
+        "4K": 3.89
+      },
+      "per_second_no_video_input": {
+        "480p": 0.07,
+        "720p": 0.15,
+        "1080p": 0.37,
+        "4K": 0.78
+      }
+    }
+  },
+  "billing": {
+    "unit": "output tokens (USD/1M, BytePlus online inference)",
+    "formula": "(input_video_duration + output_duration) * width * height * fps / 1024",
+    "success_only": true,
+    "min_token_floor_with_video_input": true,
+    "copyrighted_ip_surcharge": "official: videos using copyrighted IPs billed by output duration, per-IP unit prices",
+    "example_30s_720p_2.5_usd": 6.93
+  },
+  "activation": {
+    "byteplus": "balance > USD 30, or AI Savings Plan USD 30 tier+, or Seedance 2.5 resource pack",
+    "volcengine_cn": "balance > CNY 200, or savings plan 200+ tier, or resource pack",
+    "resource_pack_example": "2.5 5M tokens 210 CNY, 90-day validity"
+  },
+  "unconfirmed": [
+    "29초 표기의 출처 (공식은 30초만 확인)",
+    "상업 이용·출력물 권리 약관 원문",
+    "무료 크레딧 구체 수치",
+    "동시 처리 한도(개인 3/기업 10)와 워터마크 기본값의 공식 원문"
+  ],
+  "sources_official": [
+    "https://docs.byteplus.com/docs/en/modelark/model-pricing",
+    "https://www.byteplus.com/en/product/seedance",
+    "https://docs.byteplus.com/en/docs/ModelArk/2607688",
+    "https://docs.volcengine.com/docs/ark/seedance-2-5?lang=zh",
+    "https://docs.volcengine.com/docs/ark/model-pricing?lang=zh",
+    "https://docs.volcengine.com/docs/ark/seedance-model-activation-usage-and-refund?lang=en",
+    "https://docs.volcengine.com/docs/ark/seedance-2-0-model-resource-pack-rules?lang=zh",
+    "https://dreamina.capcut.com/ko-kr/seedance/seedance-2-5"
+  ],
+  "sources_third_party": [
+    "https://www.atlascloud.ai/blog/tips/seedance-2.5-pricing-guide",
+    "https://blog.laozhang.ai/en/posts/seedance-2-pricing-free-vs-paid-guide",
+    "https://ai.gotry.io/models/seedance-2-5",
+    "https://www.seeddance.io/blog/seedance-2-5-api-guide"
+  ]
+}
