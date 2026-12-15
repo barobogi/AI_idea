@@ -1,0 +1,522 @@
+[
+ {
+  "file": "p_wedding_boutonniere",
+  "src_file": "p_wedding_boutonniere",
+  "size": [
+   930,
+   1186
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 6895,
+  "semi_bright_px": 152
+ },
+ {
+  "file": "p_wedding_bridal_bouquet",
+  "src_file": "p_wedding_bridal_bouquet",
+  "size": [
+   1080,
+   1186
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 3224,
+  "semi_bright_px": 149
+ },
+ {
+  "file": "p_wedding_bridal_shoes",
+  "src_file": "p_wedding_bridal_shoes",
+  "size": [
+   1186,
+   1125
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 34131,
+  "semi_bright_px": 5643
+ },
+ {
+  "file": "p_wedding_cake_3tier",
+  "src_file": "p_wedding_cake_3tier",
+  "size": [
+   977,
+   1186
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 17676,
+  "semi_bright_px": 4935
+ },
+ {
+  "file": "p_wedding_candle_holder",
+  "src_file": "p_wedding_candle_holder",
+  "size": [
+   1098,
+   1186
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 1863,
+  "semi_bright_px": 219
+ },
+ {
+  "file": "p_wedding_champagne_bottle",
+  "src_file": "p_wedding_champagne_bottle",
+  "size": [
+   700,
+   1285
+  ],
+  "pad": 73,
+  "upscaled": true,
+  "margin_px": 79,
+  "white_opaque_px": 700,
+  "semi_bright_px": 602
+ },
+ {
+  "file": "p_wedding_champagne_glasses",
+  "src_file": "p_wedding_champagne_glasses",
+  "size": [
+   1086,
+   1186
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 3479,
+  "semi_bright_px": 15
+ },
+ {
+  "file": "p_wedding_decorated_car",
+  "src_file": "p_wedding_decorated_car",
+  "size": [
+   1186,
+   908
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 11503,
+  "semi_bright_px": 4999
+ },
+ {
+  "file": "p_wedding_diamond_ring",
+  "src_file": "p_wedding_diamond_ring",
+  "size": [
+   922,
+   1186
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 17904,
+  "semi_bright_px": 1528
+ },
+ {
+  "file": "p_wedding_doves",
+  "src_file": "p_wedding_doves",
+  "size": [
+   1186,
+   809
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 14353,
+  "semi_bright_px": 3884
+ },
+ {
+  "file": "p_wedding_flower_arch",
+  "src_file": "p_wedding_flower_arch",
+  "size": [
+   1097,
+   1186
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 2051,
+  "semi_bright_px": 134
+ },
+ {
+  "file": "p_wedding_gift_box",
+  "src_file": "p_wedding_gift_box",
+  "size": [
+   1088,
+   1186
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 13485,
+  "semi_bright_px": 6885
+ },
+ {
+  "file": "p_wedding_invitation_card",
+  "src_file": "p_wedding_invitation_card",
+  "size": [
+   891,
+   1186
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 6798,
+  "semi_bright_px": 5562
+ },
+ {
+  "file": "p_wedding_invitation_envelope",
+  "src_file": "p_wedding_invitation_envelope",
+  "size": [
+   1125,
+   1186
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 5956,
+  "semi_bright_px": 5203
+ },
+ {
+  "file": "p_wedding_petal_basket",
+  "src_file": "p_wedding_petal_basket",
+  "size": [
+   1186,
+   1175
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 12095,
+  "semi_bright_px": 7620
+ },
+ {
+  "file": "p_wedding_rings_case",
+  "src_file": "p_wedding_rings_case",
+  "size": [
+   947,
+   1186
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 870,
+  "semi_bright_px": 9
+ },
+ {
+  "file": "p_wedding_seating_card",
+  "src_file": "p_wedding_seating_card",
+  "size": [
+   1155,
+   1186
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 7748,
+  "semi_bright_px": 6937
+ },
+ {
+  "file": "p_wedding_veil_tiara",
+  "src_file": "p_wedding_veil_tiara",
+  "size": [
+   1128,
+   1186
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 33071,
+  "semi_bright_px": 2606
+ },
+ {
+  "file": "p_wedding_vow_card",
+  "src_file": "p_wedding_vow_card",
+  "size": [
+   1001,
+   1186
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 5141,
+  "semi_bright_px": 5276
+ },
+ {
+  "file": "p_wedding_welcome_board",
+  "src_file": "p_wedding_welcome_board",
+  "size": [
+   1057,
+   1186
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 9107,
+  "semi_bright_px": 6085
+ },
+ {
+  "file": "wed_arch_couple",
+  "src_file": "wed_arch_couple",
+  "size": [
+   1107,
+   1186
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 30124,
+  "semi_bright_px": 10837
+ },
+ {
+  "file": "wed_bouquet_toss",
+  "src_file": "wed_bouquet_toss",
+  "size": [
+   965,
+   1186
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 19801,
+  "semi_bright_px": 7000
+ },
+ {
+  "file": "wed_bride",
+  "src_file": "wed_bride",
+  "size": [
+   1020,
+   1186
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 17452,
+  "semi_bright_px": 2682
+ },
+ {
+  "file": "wed_bride_bouquet",
+  "src_file": "wed_bride_bouquet",
+  "size": [
+   803,
+   1186
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 2893,
+  "semi_bright_px": 3327
+ },
+ {
+  "file": "wed_bridesmaid",
+  "src_file": "wed_bridesmaid",
+  "size": [
+   700,
+   1196
+  ],
+  "pad": 73,
+  "upscaled": true,
+  "margin_px": 73,
+  "white_opaque_px": 3005,
+  "semi_bright_px": 464
+ },
+ {
+  "file": "wed_cake_cutting",
+  "src_file": "wed_cake_cutting",
+  "size": [
+   869,
+   1186
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 11795,
+  "semi_bright_px": 3964
+ },
+ {
+  "file": "wed_car_couple",
+  "src_file": "wed_car_couple",
+  "size": [
+   1186,
+   1089
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 11431,
+  "semi_bright_px": 5504
+ },
+ {
+  "file": "wed_champagne_groom",
+  "src_file": "wed_champagne_groom",
+  "size": [
+   1049,
+   1186
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 1909,
+  "semi_bright_px": 165
+ },
+ {
+  "file": "wed_father_walk",
+  "src_file": "wed_father_walk",
+  "size": [
+   1009,
+   1186
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 20019,
+  "semi_bright_px": 4412
+ },
+ {
+  "file": "wed_first_dance",
+  "src_file": "wed_first_dance",
+  "size": [
+   1172,
+   1186
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 54544,
+  "semi_bright_px": 6510
+ },
+ {
+  "file": "wed_flower_girl",
+  "src_file": "wed_flower_girl",
+  "size": [
+   962,
+   1186
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 1768,
+  "semi_bright_px": 75
+ },
+ {
+  "file": "wed_groom",
+  "src_file": "wed_groom",
+  "size": [
+   700,
+   1216
+  ],
+  "pad": 73,
+  "upscaled": true,
+  "margin_px": 74,
+  "white_opaque_px": 2085,
+  "semi_bright_px": 477
+ },
+ {
+  "file": "wed_groomsman",
+  "src_file": "wed_groomsman",
+  "size": [
+   700,
+   1234
+  ],
+  "pad": 73,
+  "upscaled": true,
+  "margin_px": 75,
+  "white_opaque_px": 1767,
+  "semi_bright_px": 500
+ },
+ {
+  "file": "wed_hanbok_bride",
+  "src_file": "wed_hanbok_bride",
+  "size": [
+   807,
+   1186
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 3861,
+  "semi_bright_px": 61
+ },
+ {
+  "file": "wed_hanbok_groom",
+  "src_file": "wed_hanbok_groom",
+  "size": [
+   707,
+   1186
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 1135,
+  "semi_bright_px": 39
+ },
+ {
+  "file": "wed_invitation_couple",
+  "src_file": "wed_invitation_couple",
+  "size": [
+   1186,
+   1186
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 7531,
+  "semi_bright_px": 5005
+ },
+ {
+  "file": "wed_photographer",
+  "src_file": "wed_photographer",
+  "size": [
+   895,
+   1186
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 4395,
+  "semi_bright_px": 36
+ },
+ {
+  "file": "wed_ring_bearer_bear",
+  "src_file": "wed_ring_bearer_bear",
+  "size": [
+   850,
+   1186
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 233,
+  "semi_bright_px": 43
+ },
+ {
+  "file": "wed_ring_exchange",
+  "src_file": "wed_ring_exchange",
+  "size": [
+   1072,
+   1186
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 39550,
+  "semi_bright_px": 7209
+ },
+ {
+  "file": "wed_singer",
+  "src_file": "wed_singer",
+  "size": [
+   830,
+   1186
+  ],
+  "pad": 73,
+  "upscaled": false,
+  "margin_px": 73,
+  "white_opaque_px": 884,
+  "semi_bright_px": 11
+ }
+]

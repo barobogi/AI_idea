@@ -1,0 +1,14 @@
+웨딩·청첩장 세트 40개 수정내역 (2026-12-10 저녁 처리)
+
+원본: 하이 납품 20261212_wedding_hai_35_6apv.zip (투명 PNG 40개 + metadata.csv 초안 + README.txt)
+
+수정 내용 (전 항목 공통, v4.5 process_v4t.py):
+1. 흰 프린지 디컨태미네이션: 반투명 테두리 픽셀의 흰색 오염을 복원하고 저알파 노이즈를 제거함. 어두운 픽셀(음영)은 원색 그대로 유지해 흰 오브젝트(웨딩드레스·베일·3단 케이크·슈즈)가 먹히지 않게 함.
+2. 피사체 바운딩박스 크롭 후 캔버스 7% 패딩: 여백 73px 확보(피사체가 가장자리에 닿지 않음).
+3. 120dpi 유지, 양변 700~9,800px 맞춤. 최소 변이 700px 미만인 4건(p_wedding_champagne_bottle, wed_bridesmaid, wed_groom, wed_groomsman)만 Lanczos 확대.
+4. 메타데이터를 디자인허브 공식 양식으로 변환: fileName(확장자 없이), uniqueId 공란, elementName, keywords 12개씩, tier=Premium, contentType=PNG element, UTF-8.
+5. 툴디용 타이트 크롭본 40개 별도 제작: 피사체 바운딩박스 + 6px 여백, 긴 변 1,052px 이상, 120dpi, 10MB 이하.
+
+검수: 어두운 배경 콘택트 시트 40개 전수 + 고프린지 8종 확대 검수 통과. 문제 항목·재가공 0건.
+
+파일명 변경 없음 (wed_* 20개 + p_wedding_* 20개, 기존 663개 파일명과 겹침 0건).
