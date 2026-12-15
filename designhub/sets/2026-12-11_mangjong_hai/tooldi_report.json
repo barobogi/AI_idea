@@ -1,0 +1,362 @@
+[
+ {
+  "file": "mj_bear_kongguksu",
+  "size": [
+   800,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 514
+ },
+ {
+  "file": "mj_boy_green_pepper",
+  "size": [
+   1048,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 912
+ },
+ {
+  "file": "mj_boy_planting_beans",
+  "size": [
+   873,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 611
+ },
+ {
+  "file": "mj_boy_rain_clouds",
+  "size": [
+   683,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 342
+ },
+ {
+  "file": "mj_boy_stag_beetle",
+  "size": [
+   945,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 802
+ },
+ {
+  "file": "mj_cat_grasshopper",
+  "size": [
+   1052,
+   906
+  ],
+  "margin_px": 6,
+  "kb": 560
+ },
+ {
+  "file": "mj_couple_sunflower_photo",
+  "size": [
+   1052,
+   1033
+  ],
+  "margin_px": 6,
+  "kb": 1038
+ },
+ {
+  "file": "mj_farmer_barley_sacks",
+  "size": [
+   969,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 838
+ },
+ {
+  "file": "mj_farmer_paddy_water",
+  "size": [
+   1006,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 741
+ },
+ {
+  "file": "mj_farmer_wheat",
+  "size": [
+   973,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 972
+ },
+ {
+  "file": "mj_girl_corn_picking",
+  "size": [
+   1033,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 910
+ },
+ {
+  "file": "mj_girl_perilla_seedling",
+  "size": [
+   928,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 780
+ },
+ {
+  "file": "mj_girl_rain_window",
+  "size": [
+   910,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 855
+ },
+ {
+  "file": "mj_grandma_kneading_dough",
+  "size": [
+   779,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 597
+ },
+ {
+  "file": "mj_grandma_tomato",
+  "size": [
+   1037,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 934
+ },
+ {
+  "file": "mj_grandpa_mosquito_coil",
+  "size": [
+   1031,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 873
+ },
+ {
+  "file": "mj_grandpa_porch_nap",
+  "size": [
+   1052,
+   916
+  ],
+  "margin_px": 6,
+  "kb": 643
+ },
+ {
+  "file": "mj_grandpa_wheat_threshing",
+  "size": [
+   1023,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 778
+ },
+ {
+  "file": "mj_rabbit_daylily",
+  "size": [
+   1037,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 710
+ },
+ {
+  "file": "mj_squirrel_corn",
+  "size": [
+   1013,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 657
+ },
+ {
+  "file": "p_apricot_plate",
+  "size": [
+   1052,
+   908
+  ],
+  "margin_px": 6,
+  "kb": 622
+ },
+ {
+  "file": "p_bamboo_hug_pillow",
+  "size": [
+   1617,
+   488
+  ],
+  "margin_px": 6,
+  "kb": 773
+ },
+ {
+  "file": "p_cherry_tomatoes",
+  "size": [
+   1052,
+   1007
+  ],
+  "margin_px": 6,
+  "kb": 621
+ },
+ {
+  "file": "p_daylily",
+  "size": [
+   715,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 448
+ },
+ {
+  "file": "p_flour_sack",
+  "size": [
+   930,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 618
+ },
+ {
+  "file": "p_grasshopper",
+  "size": [
+   1052,
+   815
+  ],
+  "margin_px": 6,
+  "kb": 403
+ },
+ {
+  "file": "p_green_corn",
+  "size": [
+   750,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 419
+ },
+ {
+  "file": "p_green_pepper_plate",
+  "size": [
+   1052,
+   915
+  ],
+  "margin_px": 6,
+  "kb": 749
+ },
+ {
+  "file": "p_hoe",
+  "size": [
+   1052,
+   1026
+  ],
+  "margin_px": 6,
+  "kb": 231
+ },
+ {
+  "file": "p_jadu_plate",
+  "size": [
+   1052,
+   956
+  ],
+  "margin_px": 6,
+  "kb": 697
+ },
+ {
+  "file": "p_kalguksu_bowl",
+  "size": [
+   932,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 442
+ },
+ {
+  "file": "p_mangjong_calendar",
+  "size": [
+   1052,
+   1018
+  ],
+  "margin_px": 6,
+  "kb": 503
+ },
+ {
+  "file": "p_mosquito_coil",
+  "size": [
+   1052,
+   1043
+  ],
+  "margin_px": 6,
+  "kb": 535
+ },
+ {
+  "file": "p_mosquito_net",
+  "size": [
+   939,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 375
+ },
+ {
+  "file": "p_omija_tea",
+  "size": [
+   1052,
+   806
+  ],
+  "margin_px": 6,
+  "kb": 493
+ },
+ {
+  "file": "p_peach",
+  "size": [
+   1028,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 309
+ },
+ {
+  "file": "p_stag_beetle",
+  "size": [
+   788,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 446
+ },
+ {
+  "file": "p_sunflower",
+  "size": [
+   761,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 417
+ },
+ {
+  "file": "p_wheat_bundle",
+  "size": [
+   929,
+   1052
+  ],
+  "margin_px": 6,
+  "kb": 624
+ },
+ {
+  "file": "p_yeolmu_kimchi",
+  "size": [
+   1052,
+   840
+  ],
+  "margin_px": 6,
+  "kb": 854
+ }
+]
