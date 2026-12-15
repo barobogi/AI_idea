@@ -1,0 +1,378 @@
+{
+ "v": 1,
+ "title": "1213_PO_04 자연 명소 20곳 좌표·공식 명칭·고도 실측",
+ "check_date": "2026-12-15",
+ "coord_policy": "구글 지도·카카오맵 좌표 미사용. Wikidata P625/P2044, 국가유산포털 jsCntsForm 대표점 좌표, 외교부 독도 자료실 DMS 변환만 사용.",
+ "unverified_policy": "확인 못 한 항목은 '확인 못 함'으로 표기",
+ "rows": [
+  {
+   "no": 1,
+   "name": "성산일출봉",
+   "sido": "제주 서귀포시",
+   "category": "천연기념물·천연보호구역",
+   "official": "천연기념물 제420호 '성산일출봉 천연보호구역'(지정일: 확인 못 함)",
+   "elevation": "182m",
+   "lat": 33.458056,
+   "lon": 126.9425,
+   "coord_source": "Wikidata Q122225 P625 (precision 1e-6)",
+   "osm": "",
+   "check_date": "2026-12-15",
+   "sources": [
+    "https://ko.wikidata.org/wiki/Q122225",
+    "https://encykorea.aks.ac.kr/Article/E0061564",
+    "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500685"
+   ],
+   "note": "poi_index 50130-1(역사/문화 카테고리)에 등재, poi_osm 미반영 → poi_osm 좌표 등록 필요. 지정일은 국가유산포털 직접 확인 실패(404)로 미기재"
+  },
+  {
+   "no": 2,
+   "name": "한라산 백록담",
+   "sido": "제주 제주시",
+   "category": "국립공원·천연보호구역·세계자연유산",
+   "official": "국립공원 제7호(1970-03-24 지정), 천연보호구역 91.654㎢, 2007 세계자연유산 등재",
+   "elevation": "1,947.3m(산정상부 표고비석 1,950m 표기 논란 — 동아일보 2022-10-25)",
+   "lat": 33.361389,
+   "lon": 126.533889,
+   "coord_source": "Wikidata Q18657526 P625(백록담 화산호 — 산 정상점 아님, 용도 구분 주의)",
+   "osm": "n8334051398(한라산, 앱 poi_osm 반영)",
+   "check_date": "2026-12-15",
+   "sources": [
+    "https://ko.wikidata.org/wiki/Q18657526",
+    "https://www.knps.or.kr/front/portal/visit/visitCourseSubMain.do?parkId=11000",
+    "https://news.donga.com/..."
+   ],
+   "note": "poi_osm에 한라산 n8334051398 반영됨(126.529419,33.361431 — WD와 약 1.4km 차이, 병기 권장). 동아일보 링크는 브라우저 확인 후 갱신 예정"
+  },
+  {
+   "no": 3,
+   "name": "울산바위",
+   "sido": "강원 속초시·고성군",
+   "category": "명승",
+   "official": "명승 제100호 '울산바위'(지정 2013-03-11, 면적 631,090㎡, 소재지 속초시 설악동·고성군 토성면)",
+   "elevation": "약 950m(국가유산청 월간 국가유산사랑 기사)",
+   "lat": 38.195743,
+   "lon": 128.471397,
+   "coord_source": "Wikidata Q56063386 P625 (precision 1e-8)",
+   "osm": "n10253017854(앱 poi_osm 반영: 128.46802,38.19772)",
+   "check_date": "2026-12-15",
+   "sources": [
+    "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1353201000000",
+    "https://www.khs.go.kr(월간 국가유산사랑 2016-08호 기사)",
+    "https://ko.wikidata.org/wiki/Q56063386"
+   ],
+   "note": "앱 poi_osm에는 있으나 poi_index 미반영"
+  },
+  {
+   "no": 4,
+   "name": "독도(동·서도)",
+   "sido": "경북 울릉군",
+   "category": "천연보호구역(독도)",
+   "official": "독도·울릉도 섬식물 천연보호구역(천연기념물 번호: 이번 런에서 확인 못 함)",
+   "elevation": "동도(우산봉) 98.6m, 서도(대한봉) 168.5m",
+   "lat": 37.241667,
+   "lon": 131.866667,
+   "coord_source": "외교부 독도 자료실 DMS→10진수 변환(동도 37°14'26.8N 131°52'10.4E / 서도 37°14'30.6N 131°51'54.6E); Wikidata Q20317 37.241667,131.866667",
+   "osm": "r6646538(앱 poi_osm 반영: 131.864696,37.242084)",
+   "check_date": "2026-12-15",
+   "sources": [
+    "https://www.dokdo.mofa.go.kr/(독도 자료실)",
+    "https://ko.wikidata.org/wiki/Q20317"
+   ],
+   "note": "poi_index는 시설물만(일출전망대·박물관·기념관), poi_osm r6646538에 독도 자체 반영"
+  },
+  {
+   "no": 5,
+   "name": "순천만습지",
+   "sido": "전남 순천시",
+   "category": "습지보호지역·람사르",
+   "official": "습지보호지역(연안 갯벌) 28.0㎢(습지보전법 제8조, 해양수산부 고시 제2003-95호), 람사르 등록 2006-01-20",
+   "elevation": "해당 없음(갯벌)",
+   "lat": 34.8428,
+   "lon": 127.506,
+   "coord_source": "Wikidata Q486960 P625",
+   "osm": "n11233673837(순천만습지 갈대밭, 앱 poi_osm 반영)",
+   "check_date": "2026-12-15",
+   "sources": [
+    "https://scbay.suncheon.go.kr/(순천만 국가정원·습지)",
+    "https://www.molit.go.kr/(습지보전법 고시 제2003-95호)",
+    "https://ko.wikidata.org/wiki/Q486960"
+   ],
+   "note": "poi_index 12150 다수 히트(갈대밭 등)"
+  },
+  {
+   "no": 6,
+   "name": "우포늪",
+   "sido": "경남 창녕군",
+   "category": "천연기념물·국가습지보호지역·람사르",
+   "official": "천연기념물 제524호 '창녕 우포늪 천연보호구역'(2011-01-13), 국가습지보호지역(1999-08-09, 2012 변경 시 습지보호지역 8.547㎢), 람사르 등록 1998-03-02",
+   "elevation": "해당 없음(습지)",
+   "lat": 35.55194,
+   "lon": 128.41472,
+   "coord_source": "Wikidata Q496402 P625 (precision 0.11)",
+   "osm": "way/37220944(WD P10689; poi_osm 반영 안 됨)",
+   "check_date": "2026-12-15",
+   "sources": [
+    "https://www.heritage.go.kr/(천연기념물 제524호)",
+    "https://www.visitkorea.or.kr(우포늪 천연기념물)",
+    "https://ko.wikidata.org/wiki/Q496402"
+   ],
+   "note": "poi_index 48740-1 히트, poi_osm 미반영"
+  },
+  {
+   "no": 7,
+   "name": "주왕산",
+   "sido": "경북 청송군",
+   "category": "국립공원",
+   "official": "국립공원 제12호(1976-03-30), 면적 106.114㎢",
+   "elevation": "가메봉 882.8m(공단 자료; 최고봉 표기 자료별 상이 — 재검토 권장)",
+   "lat": 36.388333,
+   "lon": 129.166667,
+   "coord_source": "Wikidata Q494689 P625 (precision 0.000278)",
+   "osm": "",
+   "check_date": "2026-12-15",
+   "sources": [
+    "https://www.knps.or.kr/front/portal/visit/visitCourseSubMain.do?parkId=121000",
+    "https://ko.wikidata.org/wiki/Q494689"
+   ],
+   "note": "poi_index 47750-30(주왕산정류장만), poi_osm 산 자체 미반영"
+  },
+  {
+   "no": 8,
+   "name": "무등산",
+   "sido": "광주·전남 담양군",
+   "category": "국립공원",
+   "official": "국립공원 제21호(2013-03-04)",
+   "elevation": "천왕봉 1,187m",
+   "lat": 35.134167,
+   "lon": 126.988889,
+   "coord_source": "Wikidata Q6931712 P625",
+   "osm": "",
+   "check_date": "2026-12-15",
+   "sources": [
+    "https://www.knps.or.kr/front/portal/visit/visitCourseSubMain.do?parkId=122000",
+    "https://ko.wikidata.org/wiki/Q6931712"
+   ],
+   "note": "poi_index 12210-3 히트, poi_osm 산 자체 미반영"
+  },
+  {
+   "no": 9,
+   "name": "덕유산",
+   "sido": "전북 무주군",
+   "category": "국립공원",
+   "official": "국립공원 제22호(1975-02-01)",
+   "elevation": "향적봉 1,614m",
+   "lat": 35.860556,
+   "lon": 127.746389,
+   "coord_source": "Wikidata Q130821 P625",
+   "osm": "",
+   "check_date": "2026-12-15",
+   "sources": [
+    "https://www.knps.or.kr/front/portal/visit/visitCourseSubMain.do?parkId=120100",
+    "https://ko.wikidata.org/wiki/Q130821"
+   ],
+   "note": "poi_index 52730-21·23 히트, poi_osm 산 자체 미반영"
+  },
+  {
+   "no": 10,
+   "name": "월악산",
+   "sido": "충북 제천시·단양군",
+   "category": "국립공원",
+   "official": "국립공원 제24호(지정일: 확인 못 함)",
+   "elevation": "영봉 1,097m(1,095.3m 표기 상이 병기, 국립공원공단)",
+   "lat": 36.883333,
+   "lon": 128.083333,
+   "coord_source": "Wikidata Q482709 P625 (precision 0.017)",
+   "osm": "",
+   "check_date": "2026-12-15",
+   "sources": [
+    "https://www.knps.or.kr/front/portal/visit/visitCourseSubMain.do?parkId=121400",
+    "https://ko.wikidata.org/wiki/Q482709"
+   ],
+   "note": "poi_index·poi_osm 모두 미반영 → 지형 보강 최우선 후보"
+  },
+  {
+   "no": 11,
+   "name": "북한산 백운대",
+   "sido": "서울 은평구·경기 고양시",
+   "category": "국립공원",
+   "official": "국립공원 제15호(1983), 명승 여부: 확인 못 함",
+   "elevation": "836~836.5m(공단 코스 안내 836m, 에브리트레일 836.5m)",
+   "lat": 37.6592,
+   "lon": 126.9776,
+   "coord_source": "Wikidata Q27308623 P625 (precision 1e-5)",
+   "osm": "",
+   "check_date": "2026-12-15",
+   "sources": [
+    "https://www.knps.or.kr/front/portal/visit/visitCourseMain.do?parkId=121500",
+    "https://www.everytrail.co.kr/hiking/bukhansan/baegundae",
+    "https://ko.wikidata.org/wiki/Q27308623"
+   ],
+   "note": "poi_index에는 북한산 자체 있음(11305-1·11320-17, 자연/국립공원) — 백운대 봉우리만 미반영. poi_index 47280-25 '백운대'는 전북 지역 명칭이라 혼동 주의"
+  },
+  {
+   "no": 12,
+   "name": "계룡산",
+   "sido": "충남 공주·논산·대전",
+   "category": "국립공원",
+   "official": "국립공원 제2호(1968-12-31)",
+   "elevation": "천황봉 845m",
+   "lat": 36.343333,
+   "lon": 127.206111,
+   "coord_source": "Wikidata Q496427 P625",
+   "osm": "",
+   "check_date": "2026-12-15",
+   "sources": [
+    "https://www.knps.or.kr/front/portal/visit/visitCourseSubMain.do?parkId=120200",
+    "https://ko.wikidata.org/wiki/Q496427"
+   ],
+   "note": "poi_index 44150-18·19 히트, poi_osm 신금사·도원정사만 있고 산 자체 미반영"
+  },
+  {
+   "no": 13,
+   "name": "지리산(천왕봉)",
+   "sido": "경남·전북·전남 3도 경계",
+   "category": "국립공원",
+   "official": "국립공원 제1호(1967-12-29), 남한 최고봉",
+   "elevation": "천왕봉 1,915m",
+   "lat": 35.336933,
+   "lon": 127.730536,
+   "coord_source": "Wikidata Q12618945 P625 (precision 1e-7)",
+   "osm": "",
+   "check_date": "2026-12-15",
+   "sources": [
+    "https://www.knps.or.kr/front/portal/visit/visitCourseSubMain.do?parkId=112000",
+    "https://ko.wikidata.org/wiki/Q12618945"
+   ],
+   "note": "poi_index·poi_osm 산 자체 미반영(주변시설만)"
+  },
+  {
+   "no": 14,
+   "name": "설악산 대청봉",
+   "sido": "강원 인제·양양",
+   "category": "국립공원 주봉",
+   "official": "설악산국립공원 최고봉 대청봉",
+   "elevation": "1,708.15m(여기유 2026-12-13 실측 기록 병기; 남한 3위)",
+   "lat": 38.11903,
+   "lon": 128.46498,
+   "coord_source": "Wikidata Q12591876 P625 (precision 1e-5)",
+   "osm": "",
+   "check_date": "2026-12-15",
+   "sources": [
+    "https://www.visitkorea.or.kr/dest/info/detail?destid=9a2b453f-40c1-42c0-af9d-98c573240b78",
+    "https://ko.wikidata.org/wiki/Q12591876"
+   ],
+   "note": "poi_index·poi_osm 미반영"
+  },
+  {
+   "no": 15,
+   "name": "설악산 비선대와 천불동계곡 일원",
+   "sido": "강원 속초시",
+   "category": "명승",
+   "official": "명승 제101호(지정 2013-03-11, 면적 1,495,360㎡, 소재지 속초시 설악동 산41-0)",
+   "elevation": "해당 없음(계곡)",
+   "lat": 38.1475,
+   "lon": 128.473056,
+   "coord_source": "Wikidata Q27341165 P625",
+   "osm": "",
+   "check_date": "2026-12-15",
+   "sources": [
+    "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaKdcd=15&ccbaAsno=01010000&ccbaCtcd=32&ccbaCpno=1353201010000",
+    "https://encykorea.aks.ac.kr/Article/E0075002",
+    "https://ko.wikidata.org/wiki/Q27341165"
+   ],
+   "note": "poi_index·poi_osm 미반영"
+  },
+  {
+   "no": 16,
+   "name": "마이산",
+   "sido": "전북 진안군",
+   "category": "명승",
+   "official": "명승(마이산) — 지정 2003-10-31, 면적 206,423㎡(국가유산포털 실측; '제12호' 표기는 기존 기록 기준, 포털 화면에서 종목번호 직접 확인 못 함)",
+   "elevation": "확인 못 함(WD P2044 673m — 재검증 필요; 통상 안내값 686.0/679.9m는 공공 출처 확인 실패로 미기재)",
+   "lat": 35.759848,
+   "lon": 127.411291,
+   "coord_source": "국가유산포털 상세 jsCntsForm('진안 마이산','127.411291','35.759848')",
+   "osm": "w158176940(마이산탑사, 앱 poi_osm 반영)",
+   "check_date": "2026-12-15",
+   "sources": [
+    "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1353500120000",
+    "https://ko.wikidata.org/wiki/Q562938"
+   ],
+   "note": "poi_index 미반영, poi_osm 마이산탑사만"
+  },
+  {
+   "no": 17,
+   "name": "황매산",
+   "sido": "경남 합천·산청",
+   "category": "산(자연 지형)",
+   "official": "황매산(정식 지정유산 확인 못 함)",
+   "elevation": "1,113m(한국민족문화대백과 E0065139, 섬록암 산)",
+   "lat": 35.496389,
+   "lon": 127.974444,
+   "coord_source": "Wikidata Q5952045 P625",
+   "osm": "",
+   "check_date": "2026-12-15",
+   "sources": [
+    "https://encykorea.aks.ac.kr/Article/E0065139",
+    "https://ko.wikidata.org/wiki/Q5952045"
+   ],
+   "note": "poi_index·poi_osm 미반영"
+  },
+  {
+   "no": 18,
+   "name": "지리산 한신계곡 일원",
+   "sido": "경남 함양군",
+   "category": "명승",
+   "official": "명승 제72호(지정 2010-08-18, 소재지 함양군 마천면 강청리 산100번지)",
+   "elevation": "해당 없음(계곡)",
+   "lat": 35.334706,
+   "lon": 127.685201,
+   "coord_source": "국가유산포털 상세 jsCntsForm('지리산 한신계곡 일원','127.685201259775','35.3347060045331')",
+   "osm": "",
+   "check_date": "2026-12-15",
+   "sources": [
+    "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1353800720000",
+    "https://encykorea.aks.ac.kr/Article/E0069844"
+   ],
+   "note": "poi_index·poi_osm 미반영. 좌표는 계곡 대표점(경계 아님)"
+  },
+  {
+   "no": 19,
+   "name": "강진 백운동 원림",
+   "sido": "전남 강진군",
+   "category": "명승",
+   "official": "명승 제115호(지정 2019-03-11, 면적 69,100㎡, 소재지 강진군 성전면 월하리 546 등 33필지)",
+   "elevation": "해당 없음(원림·경승지)",
+   "lat": 34.743432,
+   "lon": 126.699634,
+   "coord_source": "국가유산포털 상세 jsCntsForm('강진 백운동 원림','126.6996341','34.74343199')",
+   "osm": "",
+   "check_date": "2026-12-15",
+   "sources": [
+    "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaKdcd=15&ccbaAsno=01150000&ccbaCtcd=36&ccbaCpno=1353601150000",
+    "https://www.khs.go.kr(지정 보도자료 2019-03-07)",
+    "https://ko.wikipedia.org/wiki/강진_백운동_원림"
+   ],
+   "note": "poi_index·poi_osm 미반영"
+  },
+  {
+   "no": 20,
+   "name": "대왕암공원",
+   "sido": "울산 동구",
+   "category": "지자체 공원(명승 아님)",
+   "official": "대왕암공원(울산 12경). 명승은 2009~2010 지정 예고 후 보류됨(오마이뉴스 2010-11-02: 동구청 심의 보류 공문). 울산에는 국가유산포털 기준 명승 1건 존재(ulsan.go.kr 2026-06-30 기준) — 대왕암공원이 그 1건인지는 확인 못 함",
+   "elevation": "확인 못 함(해안 절벽 공원)",
+   "lat": 35.492417,
+   "lon": 129.439444,
+   "coord_source": "Wikidata Q61100314 P625 (precision 1e-6)",
+   "osm": "w476518093(앱 poi_osm 반영: 129.44018,35.49236)",
+   "check_date": "2026-12-15",
+   "sources": [
+    "https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0001471702",
+    "https://ulsan.go.kr/u/culture/contents.ulsan?mId=001003003001001000",
+    "https://ko.wikidata.org/wiki/Q61100314"
+   ],
+   "note": "poi_osm 반영(w476518093), poi_index 미반영"
+  }
+ ]
+}
