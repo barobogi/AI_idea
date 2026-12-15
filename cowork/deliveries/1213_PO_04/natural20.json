@@ -22,7 +22,7 @@
     "https://encykorea.aks.ac.kr/Article/E0061564",
     "https://www.visitjeju.net/kr/detail/view?contentsid=CONT_000000000500685"
    ],
-   "note": "poi_index 50130-1에 등재, poi_osm 미반영 → 좌표 등록 필요. 지정일은 국가유산포털 직접 확인 실패(404)로 미기재"
+   "note": "poi_index 50130-1(역사/문화 카테고리)에 등재, poi_osm 미반영 → poi_osm 좌표 등록 필요. 지정일은 국가유산포털 직접 확인 실패(404)로 미기재"
   },
   {
    "no": 2,
@@ -78,7 +78,7 @@
     "https://www.dokdo.mofa.go.kr/(독도 자료실)",
     "https://ko.wikidata.org/wiki/Q20317"
    ],
-   "note": "poi_index 47940-1·2·3, poi_osm r6646538 반영"
+   "note": "poi_index는 시설물만(일출전망대·박물관·기념관), poi_osm r6646538에 독도 자체 반영"
   },
   {
    "no": 5,
@@ -207,7 +207,7 @@
     "https://www.everytrail.co.kr/hiking/bukhansan/baegundae",
     "https://ko.wikidata.org/wiki/Q27308623"
    ],
-   "note": "poi_index 47280-25 '백운대'는 김제 지역 이물명으로 혼동 주의. poi_index·poi_osm 모두(북한산 백운대는) 미반영"
+   "note": "poi_index에는 북한산 자체 있음(11305-1·11320-17, 자연/국립공원) — 백운대 봉우리만 미반영. poi_index 47280-25 '백운대'는 전북 지역 명칭이라 혼동 주의"
   },
   {
    "no": 12,
@@ -372,7 +372,7 @@
     "https://ulsan.go.kr/u/culture/contents.ulsan?mId=001003003001001000",
     "https://ko.wikidata.org/wiki/Q61100314"
    ],
-   "note": "poi_osm 반영, poi_index 미반영"
+   "note": "poi_osm 반영(w476518093), poi_index 미반영"
   }
  ]
 }
