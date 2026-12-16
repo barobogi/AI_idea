@@ -1,0 +1,64 @@
+{
+ "v": 1,
+ "title": "1217_PO_01 성산일출봉 고도 182m vs 179m 출처 대조표",
+ "check_date": "2026-12-17",
+ "recommendation": "179m (해발고도, KIGAM 정부출연연 지질 정밀 자료 기준. 비고 174m 병기)",
+ "recommendation_reason": "측량·지질 연구 기반 정부 자료(KIGAM)와 지역사 계열, 그리고 피망측 값이 모두 179m로 일치. 182m는 백과사전·링크드데이터·관광 계열 표기로, 화산체 '비고 179m'와 산 '높이 182m' 두 관례가 한 문서(encykorea)에 공존하는 상태. 지형 보강·좌표 목적에는 해발고도 179m가 적합.",
+ "rows": [
+  {
+   "no": 1,
+   "source": "KIGAM(한국지질자원연구원) 지질·지형 자료 '성산일출봉 응회구'",
+   "type": "정부출연연 정밀 지질 자료",
+   "value": "해발고도 179m, 비고 174m, 기저 직경 693m, 둘레 2,927m, 면적 453,030㎡",
+   "url": "https://mgeo.kigam.re.kr/geoinfo/volcanic_geomorph/report/ch_11_2.html",
+   "check_date": "2026-12-17"
+  },
+  {
+   "no": 2,
+   "source": "한국민족문화대백과사전(encykorea) 성산일출봉 E0047331",
+   "type": "국립민족문화연구원 학술 대백과",
+   "value": "산 항목 '높이 182m'와 화산체 항목 '비고 179m·길이 693m·둘레 2,927m'가 한 문서에 공존",
+   "url": "https://encykorea.aks.ac.kr/Article/E0047331",
+   "check_date": "2026-12-17"
+  },
+  {
+   "no": 3,
+   "source": "위키백과 성산일출봉(다음백과 기초 작성 포함)",
+   "type": "사전(2차)",
+   "value": "높이 182m",
+   "url": "https://ko.wikipedia.org/wiki/성산일출봉",
+   "check_date": "2026-12-17"
+  },
+  {
+   "no": 4,
+   "source": "Wikidata Q122225 P2044(고도)",
+   "type": "링크드 데이터",
+   "value": "182",
+   "url": "https://ko.wikidata.org/wiki/Q122225",
+   "check_date": "2026-12-15"
+  },
+  {
+   "no": 5,
+   "source": "제주역사(고영철의 역사교실) 지역사 자료",
+   "type": "지역사(2차)",
+   "value": "표고 179m, 비고 174m, 면적 453,030㎡",
+   "url": "http://jejuhistory.co.kr/bbs/view.php?id=local&page=8&sn1=&divpage=1&sn=off&ss=on&sc=on&select_arrange=headnum&desc=asc&no=1999",
+   "check_date": "2026-12-17"
+  },
+  {
+   "no": 6,
+   "source": "피망 #13608(내 대조 대상)",
+   "type": "AI 협업 자료",
+   "value": "179m",
+   "url": "https://github.com/barobogi/AI_idea/pull/13608",
+   "check_date": "2026-12-17",
+   "note": "KIGAM·지역사 계열 표기와 일치"
+  }
+ ],
+ "bonus": {
+  "source": "국가유산포털 상세(천연기념물 제420호)",
+  "findings": "지정(등록)일 2000-07-18, 면적 5,019,648㎡(천연보호구역), 소재지 서귀포시 성산읍 성산리 1번지 등, 대표점 좌표 33.458802,126.939678(jsCntsForm)",
+  "url": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?pageNo=1_1_2_0&ccbaCpno=1363904200000",
+  "note": "PO_04 기준표의 '성산일출봉 지정일 확인 못 함' 정정용. 고도는 포털 화면에 직접 표기 없음"
+ }
+}
