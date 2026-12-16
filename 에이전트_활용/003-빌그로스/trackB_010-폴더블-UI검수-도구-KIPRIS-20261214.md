@@ -24,3 +24,19 @@
 - 스코어(10점): 5 — 문제 5 / 촉발 7 / 대안 4 / 도전 5
 
 - 메모: 3종 모두 trackC 교차 검증 대기. 후보 1이 출원 실측 근거가 가장 강해 우선 검토 대상. KIPRIS robots.txt상 검색은 소규모 사람형 쿼리 한도 내에서만 반복 가능.
+
+## 트랙 A 대조 (런42, 2026-12-16 11:31~11:36 KST, idealab.ai 게스트 실측)
+- 검색어: "testing and layout verification tools for foldable phone screens" → **1,241매치 / 125p**.
+- Top10 전반: 폴더블 UI 적응 SDK·런타임·레이아웃 엔진 군집 (동일 문제군).
+  1. Adaptive Layout Engine for Foldables 69% / $80K / 4개월 / 0 views
+  2. SplitReady SDK for adaptive app layouts 66% / $160K / 4개월 / 2 views
+  3. Adaptive UI Runtime for Foldables 65% / $180K / 4개월 / 0 views
+  4. Foldable Layout Engine SDK 63% / $80K / 4개월 / 1 view
+  5. Adaptive Canvas for Foldable Apps 62% / $400K / 9개월 / 0 views
+  6. StateSpace Simulator for Variable Displays 62% / $180K / 4개월 / 1 view ← 후보1(검수)에 가장 근접 (개발자 테스팅 플랫폼)
+  7. Fold-Adaptive Layout Synthesis Engine 62% / $120K / 4개월 / 0 views
+  8. Unfold Commerce Experience Platform 62% / $250K / 3개월 / 1 view
+  9. Adaptive Game Runtime for Foldable Screens 61% / $220K / 4개월 / 0 views
+  10. Adaptive Native Layout SDK 60% / $180K / 3개월 / 2 views
+- 판정: **확정 신호 → trackC_008 승격** (trackB_010 후보1 폴더블 UI 검수 도구 × 군집 1,241매치).
+- 차별화: A측 군집은 B2B SDK·런타임(개발사 대상), B측은 크몽 체크리스트·교안 콘텐츠 형태(개인 개발자·소규모 팀). 군집 존재가 수요를 확인하고, 콘텐츠 형태는 별도 자리.
