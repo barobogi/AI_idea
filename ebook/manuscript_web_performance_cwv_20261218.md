@@ -10,7 +10,7 @@
 | 원고 작성일 | 2026-12-18 |
 | 실측 확인일 | 2026-12-18 (로컬 픽스처 실측), 2026-12-18 (범용 웹앱 공개 페이지 참고 사례) |
 | 실측 도구 | Lighthouse 12.8.2 CLI · `@lhci/cli` 0.14.0 · Chrome for Testing 159.0.8154.6(headless) · Playwright 1.65.2(클릭 지연 실측) |
-| 실측 규모 | 주 픽스처 2벌 × 3회 = 6회 + 원인별 실험 픽스처 4벌 × 2회 = 8회 + 클릭 상호작용 2벌 × 3회 = 6회 + CI 게이트 2회 = **22회 실행** |
+| 실측 규모 | 주 픽스처 2벌 × 3회 = 6회 + 원인별 실험 픽스처 4벌 × 2회 = 8회 + 클릭 상호작용 2벌 × 3회 = 6회 + CI 게이트 2회 = **주 실측 22회** + 참고 사례(3D 씬 뷰어 3페이지 × 3회 = 9회, 네트워크 2회) |
 | 대상 독자 | AI 코딩 도구로 사이트를 만든 비전공 실무자·1인 개발자·작은 팀의 기획자 |
 | 확정 제목 | 바이브코딩 사이트 성능 검증: LCP·INP·CLS |
 
@@ -73,11 +73,11 @@
 
 | 지표 | 무엇을 재나 | 사용자 질문 | 합격선(좋음) |
 |---|---|---|---|
-| **LCP** (Largest Contentful Paint) | 뷰포트에서 가장 큰 콘텐츠(이미지·제목·텍스트 블록)가 그려진 시각 | "보이는 게 언제 뜨나?" | ≤ 2.5초 |
+| **LCP** (Largest Contentful Paint) | 뷰포트에서 가장 큰 콘텐츠(이미지·제목·텍스트 요소)가 그려진 시각 | "보이는 게 언제 뜨나?" | ≤ 2.5초 |
 | **INP** (Interaction to Next Paint) | 사용자가 누르고·입력하고·스크롤한 뒤 화면이 다음 반응을 그린 시각까지의 지연 | "누르면 언제 반응하나?" | ≤ 200밀리초 |
 | **CLS** (Cumulative Layout Shift) | 페이지 수명 동안 예상치 못하게 콘텐츠가 움직인 정도의 누적 점수 | "읽는 중에 화면이 흔들리나?" | ≤ 0.1 |
 
-이 세 지표는 2024년 3월 12일부터 INP가 FID(First Input Delay)를 대신하면서 현재의 3종 체제가 되었습니다(사양: web.dev Core Web Vitals). 각 지표의 등급 경계는 이 책 1장에서 표로 한 번 더 고정합니다.
+이 세 지표는 2024년 3월 12일부터 INP가 FID(First Input Delay)를 대신하면서 현재의 3종 체제가 되었습니다(사양: web.dev Core Web Vitals — https://web.dev/articles/vitals, 2026-12-18 확인). 각 지표의 등급 경계는 이 책 1장에서 표로 한 번 더 고정합니다.
 
 **왜 75백분위(p75)인가.** CWV 판정은 평균이 아니라 사용자 경험의 **75번째 백분위** 값으로 합니다. "방문 100번 중 75번은 이 값 이하에서 좋은 경험을 했다"는 뜻입니다. 평균은 빠른 회선의 소수 방문에 끌려가기 쉽습니다. 느린 방문 4분의 1이 고통받는 사이트는 평균이 멀쩡해 보여도 p75에서는 드러납니다. 그래서 이 책의 랩 측정도 **단일 실행이 아니라 3회 중앙값**으로 적고, 필드 측정은 p75를 읽습니다. 평균 이야기는 최대한 하지 않습니다.
 
@@ -126,7 +126,7 @@
 
 ## 1.1 합격선 표: 세 줄의 숫자
 
-성능을 "좋다/나쁘다"로 말하는 순간 점검은 끝없는 논쟁이 됩니다. 그래서 첫 시간은 숫자를 고정하는 데 씁니다. 이 책이 쓰는 합격선은 Core Web Vitals의 공식 등급 경계입니다(사양: web.dev Core Web Vitals, 2026-12-18 확인).
+성능을 "좋다/나쁘다"로 말하는 순간 점검은 끝없는 논쟁이 됩니다. 그래서 첫 시간은 숫자를 고정하는 데 씁니다. 이 책이 쓰는 합격선은 Core Web Vitals의 공식 등급 경계입니다(사양: web.dev Core Web Vitals — https://web.dev/articles/vitals, 2026-12-18 확인).
 
 | 지표 | 좋음 (합격) | 개선 필요 | 나쁨 | 판정에 쓰는 값 |
 |---|---|---|---|---:|
@@ -141,13 +141,13 @@
 
 ## 1.2 왜 75백분위(p75)인가
 
-공식 판정은 **페이지 방문의 75번째 백분위**가 위 표의 "좋음" 경계 안에 있는지로 합니다(사양: Chrome UX Report 보고서의 페이지·출처별 평가). 방문 4번 중 1번보다 드문 느린 경험은 좋음 판정에서 허용된다는 뜻이기도 하고, 동시에 **방문 4번 중 1번 꼴로 느리면 불합격**이라는 뜻이기도 합니다.
+공식 판정은 **페이지 방문의 75번째 백분위**가 위 표의 "좋음" 경계 안에 있는지로 합니다(사양: Chrome UX Report 보고서의 페이지·출처별 평가 — https://developer.chrome.com/docs/crux/methodology, 2026-12-18 확인). 방문 4번 중 1번보다 드문 느린 경험은 좋음 판정에서 허용된다는 뜻이기도 하고, 동시에 **방문 4번 중 1번 꼴로 느리면 불합격**이라는 뜻이기도 합니다.
 
 랩 측정에는 방문자가 없으므로 분위수를 쓸 수 없습니다. 대신 **같은 조건에서 3회 이상 측정한 뒤 지표별 중앙값**을 씁니다. 2장에서 이 원칙을 정확히 세웁니다. 랩 중앙값은 "내 컴퓨터에서 이 페이지가 이 정도"라는 뜻이고, p75는 "실제 사용자들의 75%가 이 정도 이하의 경험을 했다"는 뜻입니다. 두 값을 같은 칸에 섞어 쓰지 않습니다.
 
 ## 1.3 성능 점수 하나로 판정할 수 없는 이유
 
-Lighthouse는 지표들을 하나의 숫자(0~100)로 합쳐 보여 줍니다. 편하지만 함정이 있습니다. Lighthouse 12의 성능 점수 가중치는 다음과 같습니다(사양: Lighthouse 성능 점수 문서).
+Lighthouse는 지표들을 하나의 숫자(0~100)로 합쳐 보여 줍니다. 편하지만 함정이 있습니다. Lighthouse 12의 성능 점수 가중치는 다음과 같습니다(사양: Lighthouse 성능 점수 문서 — https://developer.chrome.com/docs/lighthouse/performance/performance-scoring, 2026-12-18 확인).
 
 | 항목 | 가중치 |
 |---|---:|
@@ -166,7 +166,7 @@ TBT가 가장 큰 비중을 차지하므로, **TBT가 좋으면 LCP·CLS가 나�
 | 3 | 3,754ms | 72ms | 0.1385 | 618ms | **83** | LCP·CLS 실패 |
 | **중앙값** | **3,753ms** | **72ms** | **0.1385** | **667ms** | **83** | **LCP·CLS 실패** |
 
-86점~89점은 "양호(녹색)"로 보이지만, **지표 셋 중 둘이 합격선을 넘은 페이지**입니다. 반대로 점수 79여도 세 지표가 모두 좋음 경계 안이면 CWV는 통과입니다. 그래서 판정 규칙은 이렇게 고정합니다.
+83~84점은 주황(보통)으로 보이지만, **지표 셋 중 둘이 합격선을 넘은 페이지**입니다. 반대로 점수 79여도 세 지표가 모두 좋음 경계 안이면 CWV는 통과입니다. 그래서 판정 규칙은 이렇게 고정합니다.
 
 > **판정 규칙 3줄**
 > 1. LCP·INP·CLS를 **각각** 합격선과 비교해 통과/실패를 적는다.
@@ -195,7 +195,7 @@ CLS를 넷째 자리까지 적는 이유는, 작은 shift가 여럿 쌓여 합�
 2. **조건**: 예) 모바일 기본값(412×823 CSS px, DPR 1.75), 시뮬레이션 스로틀(RTT 150ms, 1,638.4kbps), CPU 4배 감속.
 3. **회차와 집계**: 예) 3회 측정, 지표별 중앙값.
 
-이 세 가지 중 하나라도 빠진 숫자는 이 책에서 인용하지 않습니다. 같은 이유로 1~7호나 다른 자료의 수치를 가져와 비교하지 않고, 8호 본문에 실린 수치는 전부 이 책의 측정으로 다시 얻은 값입니다.
+이 세 가지 중 하나라도 빠진 숫자는 이 책에서 인용하지 않습니다. 같은 이유로 1~7호나 다른 자료의 수치를 가져와 비교하지 않고, 8호 본문의 판정·비교용 핵심 수치는 자체 픽스처 실측으로 얻은 값입니다. 다만 3.7·4.6·5.6·6.5의 참고 사례는 공개 웹앱의 공개 페이지에서 관찰한 패턴을 범용으로 재구성한 별도 사례이며, 판정용 실측과 구분해 표기합니다.
 
 ## 1.6 페이지가 서빙되는 조건도 함께 적는다
 
@@ -223,7 +223,7 @@ CLS를 넷째 자리까지 적는 이유는, 작은 shift가 여럿 쌓여 합�
 
 - **가중치가 가장 큰 TBT가 좋음**이라, 나머지 둘이 둘 다 실패해도 점수는 80점대 안으로 버틴다.
 - 반대로, LCP을 1,202ms으로 고치고 CLS를 0으로 고치면(LCP·CLS 둘 다 좋음) 세 지표가 모두 좋음이고 점수는 100이 되었다.
-- 점수는 항목 점수의 가중 평균이고, 항목 점수는 로그 정규 곡선으로 매겨집니다(사양: Lighthouse 점수 계산 문서). 그래서 “LCP 3,753ms인데 점수가 83” 같은 조합이 얼마든지 나옵니다.
+- 점수는 항목 점수의 가중 평균이고, 항목 점수는 로그 정규 곡선으로 매겨집니다(사양: Lighthouse 점수 계산 문서 — https://developer.chrome.com/docs/lighthouse/performance/performance-scoring, 2026-12-18 확인). 그래서 “LCP 3,753ms인데 점수가 83” 같은 조합이 얼마든지 나옵니다.
 - 상대 비교에는 점수가 편하지만(100 → 84), **합격 여부**는 반드시 지표별 합격선으로 판정합니다.
 
 ## 1.8 이 장의 행동 3가지
@@ -416,6 +416,9 @@ const rows = files.map((f) => {
   const lcpEl = a['largest-contentful-paint-element']?.details?.items ?? [];
   const phases = {};
   for (const item of lcpEl.at(-1)?.items ?? []) phases[item.phase] = item.timing;
+  // 폴백(Lighthouse 12.8.1+/13): largest-contentful-paint-element가 없으면 lcp-breakdown-insight의 subpart/duration에서 읽는다
+  const subparts = { timeToFirstByte: 'TTFB', resourceLoadDelay: 'Load Delay', resourceLoadDuration: 'Load Time', elementRenderDelay: 'Render Delay' };
+  if (!Object.keys(phases).length) for (const it of (a['lcp-breakdown-insight']?.details?.items ?? []).flatMap((t) => t.items ?? [])) if (subparts[it.subpart]) phases[subparts[it.subpart]] = it.duration;
   const shifts = a['layout-shifts']?.details?.items ?? [];
   const summary = a['resource-summary']?.details?.items ?? [];
   const byType = Object.fromEntries(summary.map((s) => [s.resourceType, s.transferSize]));
@@ -457,7 +460,7 @@ console.log('\nCLS 원인 요소:', [...new Set(rows.flatMap((r) => r.shiftNodes
 console.log('리소스(중앙값 B):', JSON.stringify({ total: med.bytes, image: med.imageBytes, script: med.scriptBytes }));
 ```
 
-이 스크립트는 지표 중앙값과 함께 **LCP 4구간**(TTFB·Load Delay·Load Time·Render Delay)과 **CLS 원인 요소**, **리소스 유형별 전송량**까지 뽑습니다. 3장·4장·6장에서 바로 쓰는 값들입니다.
+이 스크립트는 지표 중앙값과 함께 **LCP 4구간**(TTFB·Load Delay·Load Time·Render Delay)과 **CLS 원인 요소**, **리소스 유형별 전송량**까지 뽑습니다. 3장·4장·6장에서 바로 쓰는 값들입니다. Lighthouse 12.8.1 이상·13에서는 옛 `largest-contentful-paint-element` 감사가 없어질 수 있어, 그 경우 `lcp-breakdown-insight`의 `subpart`/`duration` 키에서 4구간을 읽는 3줄 폴백을 넣었습니다(12.8.2의 두 감사가 모두 있는 환경에서는 기존 `largest-contentful-paint-element` 값을 먼저 씁니다).
 
 ## 2.7 이 책의 실측 결과 — 결함 판
 
@@ -469,6 +472,8 @@ console.log('리소스(중앙값 B):', JSON.stringify({ total: med.bytes, image:
 | run2 | 84 | 3,753 | 667 | 53 | 0.1385 | 451 | 1,214 | 146 | 1,941 | 607,972 |
 | run3 | 83 | 3,754 | 618 | 72 | 0.1385 | 452 | 1,318 | 193 | 1,791 | 607,972 |
 | **중앙값** | **83** | **3,753** | **667** | **72** | **0.1385** | 452 | 1,214 | 146 | 1,941 | 607,972 |
+
+> **각주 — 정수 표기의 합.** 각 구간을 정수로 반올림한 값의 합(452 + 802 + 136 + 2,364 = 3,754)이 LCP 칸(3,753)과 1ms 다른 것은 반올림 차이입니다. 소수 표기 합(run1: 451.7 + 802.1 + 135.5 + 2,364.1 = 3,753.4)을 반올림하면 3,753입니다(3.3 표).
 
 - CLS 원인 요소: `body > div#cards`
 - 리소스: total 607,972B, image 605,727B, script 0B
@@ -499,7 +504,7 @@ console.log('리소스(중앙값 B):', JSON.stringify({ total: med.bytes, image:
 
 - LCP와 CLS는 같은 픽스처에서 거의 고정값이 나옵니다. 시뮬레이션 스로틀과 결정적 레이아웃 덕분입니다.
 - TBT는 회차마다 흔들립니다. 고친 판은 4ms에서 49ms까지 12배 차이가 났습니다. **1회만 돌려 "TBT 4ms"라고 적으면 그 숫자는 우연**입니다. 반드시 3회 이상 돌리고 중앙값을 씁니다.
-- 3회가 아니라면 최소 3회는 돌리세요. 판정 경계 근처(TBT 150~300ms)라면 5회를 권합니다. 이 책의 3회 측정에서도 2장의 한 회차(고친 판 run1 TBT 4ms)가 다른 회차와 크게 달랐습니다.
+- 기본은 3회이고, 판정 경계 근처(TBT 150~300ms)라면 최소 5회는 돌리세요. 이 책의 3회 측정에서도 고친 판 run1의 TBT 4ms가 같은 판의 다른 회차(28·49ms)와 크게 달랐습니다.
 
 ## 2.10 측정 실패를 걸러내는 법
 
@@ -513,12 +518,12 @@ console.log('리소스(중앙값 B):', JSON.stringify({ total: med.bytes, image:
 
 ## 3.1 LCP가 재는 것
 
-LCP(Largest Contentful Paint)는 **뷰포트 안에서 가장 큰 콘텐츠가 화면에 그려진 시각**입니다(사양: W3C Largest Contentful Paint API, web.dev LCP 문서). 후보 요소는 다음과 같습니다.
+LCP(Largest Contentful Paint)는 **뷰포트 안에서 가장 큰 콘텐츠가 화면에 그려진 시각**입니다(사양: W3C Largest Contentful Paint API — https://w3c.github.io/largest-contentful-paint/, web.dev LCP 문서 — https://web.dev/articles/lcp, 2026-12-18 확인). 후보 요소는 다음과 같습니다.
 
 - `<img>` 이미지
 - SVG 안의 `<image>` 요소
 - `<video>`의 포스터 이미지
-- 텍스트 노드를 포함한 **블록 레벨 요소**(제목, 문단, 목록 등)
+- 텍스트 노드를 포함한 **`display: block` 계열 요소**(제목, 문단, 목록 등)
 - 배경 이미지 등은 브라우저 구현에 따라 후보가 되므로, 실제 후보는 Lighthouse의 LCP 요소 판별 결과로 확인합니다(이 책의 판별 결과가 바로 그 확인입니다).
 
 페이지가 로드되는 동안 더 큰 요소가 나타나면 후보가 바뀝니다. 사용자가 상호작용(탭·스크롤·키 입력)하면 그 순간의 후보로 LCP가 확정됩니다. 그래서 **LCP 요소는 "처음 보이는 것"이 아니라 "가장 크게 보이는 것"**입니다. 작은 로고가 먼저 떠도 LCP는 큰 대표 이미지를 기다립니다.
@@ -527,7 +532,7 @@ LCP를 한 줄로 줄이면 이렇게 됩니다.
 
 > **LCP = TTFB + Load Delay + Load Time + Render Delay**
 
-이 네 구간을 "LCP 4구간"이라 부릅니다. web.dev의 최적화 안내는 구간별 권장 비중을 **TTFB 약 40%, Load Delay 약 10%, Load Time 약 10%, Render Delay 약 40%**로 제시합니다(사양: web.dev Optimize LCP). 우리 실측에서 이 비중이 어긋나 있으면, 어긋난 구간이 곧 고칠 곳입니다.
+이 네 구간을 "LCP 4구간"이라 부릅니다. web.dev의 최적화 안내는 잘 최적화된 페이지의 구간별 권장 비중을 **TTFB 약 40%, Load Delay <10%, Load Time 약 40%, Render Delay <10%**로 제시합니다(사양: web.dev Optimize LCP, 2025-03-31 갱신 — https://web.dev/articles/optimize-lcp, 2026-12-18 확인). 이름에 "delay"가 붙은 두 구간(Load Delay·Render Delay)은 0에 가깝게 줄이는 것이 목표이고, 두 구간이 10%를 넘으면 먼저 확인합니다. 다만 원문도 이 비중은 엄격한 규칙이 아니라 가이드라인이며, LCP가 2.5초 안에 안정적으로 들어오면 비중 자체는 문제 삼지 않는다고 밝힙니다. 우리 실측에서 합격선을 넘길 때는 이 비중이 어긋난 구간부터, 합격선 안일 때는 절댓값이 남은 구간부터 봅니다.
 
 ## 3.2 LCP 요소를 찾는 법
 
@@ -556,7 +561,7 @@ new PerformanceObserver((list) => {
 }).observe({ type: 'largest-contentful-paint', buffered: true });
 ```
 
-`last.url`이 비어 있으면 텍스트 블록이 LCP 요소라는 뜻이고, `element`는 그 DOM 노드입니다. 이 값은 10장의 필드 수집 스니펫으로 이어집니다.
+`last.url`이 비어 있으면 텍스트 요소가 LCP 요소라는 뜻이고, `element`는 그 DOM 노드입니다. 이 값은 10장의 필드 수집 스니펫으로 이어집니다.
 
 ## 3.3 결함 판의 4구간 분해
 
@@ -569,11 +574,13 @@ new PerformanceObserver((list) => {
 | 3 | 452.1 (12%) | 1,317.6 (35%) | 193.1 (5%) | 1,791.5 (48%) | 3,754.2 |
 | **중앙값** | **451.7** | **1,214.1** | **146.4** | **1,940.7** | **3,753.4** |
 
+> **각주 — 4구간 숫자는 어느 단계의 값인가.** 이 표의 4구간은 Lighthouse 12.8.2 CLI를 시뮬레이션 스로틀(기본값)로 돌렸을 때 `largest-contentful-paint-element` 감사가 보고한 값입니다. 12.8.2는 4구간의 총합(LCP)에는 Lantern 시뮬레이션 값을 쓰지만, **구간을 나누는 방식**은 관측된 LCP 이미지 요청 시각에 '시뮬레이션 LCP ÷ 관측 LCP' 배율을 곱하는 것입니다. 예를 들어 run1은 로컬 `127.0.0.1`에서 `/hero.png`(605,727B)가 65.5→72.6ms(약 7.1ms)에 전송됐고, 배율 19.05(3,753.4 ÷ 197)를 곱한 135.5ms가 Load Time으로 보고됐습니다. 그래서 표의 Load Time 146.4ms는 6.1의 이론 처리량 204.8KB/s로 605,727B를 받는 시간(약 2.96초)이 아니라 **로컬 전송 시간에 배율을 곱한 시뮬레이션 분해값**입니다. 6.1·6.2의 처리량 표는 예산을 거꾸로 계산하기 위한 이론값이고, 이 표는 Lighthouse가 보고한 분해값이라 서로 다른 단계의 숫자입니다. 참고로 같은 실행의 스로틀 없는 관측값(`lcp-breakdown-insight`, run1)은 TTFB 19.1 · Load Delay 42.6 · Load Time 11.1 · Render Delay 123.8ms입니다.
+
 읽는 법은 세 가지입니다.
 
 1. **TTFB 452ms**는 로컬 정적 서버 + 시뮬레이션 RTT의 고정 몫입니다. 여기서 줄일 것은 없고, 운영이라면 서버·CDN·캐시로 줄일 몫입니다.
 2. **Load Delay가 802~1,318ms로 회차마다 다릅니다.** 원인은 스크립트 타이머입니다. 픽스처는 `<img src="/hero.png">`를 HTML에 두고, `setTimeout(…, 2500)`으로 2.5초 뒤에 `?late=1` 주소로 다시 요청합니다. 시뮬레이션 스로틀에서 2.5초 타이머가 풀리는 시점이 회차마다 달라 Load Delay가 흔들립니다. **"이미지가 HTML에 있어도 늦게 요청하면 LCP는 그만큼 밀린다"**는 것을 보여 주는 구간입니다.
-3. **Render Delay가 1,792~2,364ms로 가장 큽니다.** 이미지가 도착한 뒤에도 첫 페인트 전에 페이지의 자바스크립트(60개 카드 렌더·타이머)가 메인 스레드를 잡고 있어, 큰 요소가 화면에 자리를 잡기까지 추가로 기다립니다.
+3. **Render Delay가 1,792~2,364ms(48~63%)로 가장 크고, 사양 가이드라인(<10%)을 크게 넘습니다.** 이미지가 도착한 뒤에도 첫 페인트 전에 페이지의 자바스크립트(60개 카드 렌더·타이머)가 메인 스레드를 잡고 있어, 큰 요소가 화면에 자리를 잡기까지 추가로 기다립니다. Render Delay가 10%를 넘으면 확인 대상입니다(3.1).
 
 ## 3.4 고친 판의 4구간 분해
 
@@ -591,10 +598,12 @@ new PerformanceObserver((list) => {
 | TTFB | 451.7 | 450.9 | 0.8 | HTML 크기만 다름(변화 없음) |
 | Load Delay | 1,214.1 | 86.1 | **−1,128.0** | 2.5초 뒤 주소 교체 제거, `fetchpriority="high"`로 발견·우선순위 상향 |
 | Load Time | 146.4 | 20.8 | **−125.6** | 605,537B PNG → 101,372B PNG(**−83.3%**) |
-| Render Delay | 1,940.7 | 645.1 | **−1,295.6** | 첫 페인트 전 스크립트 작업 축소(카드 렌더를 뒤로, 클릭 핸들러 분리) |
+| Render Delay | 1,940.7 | 645.1 | **−1,295.6** | 이미지 표시 크기 고정·늦은 요청 제거·배너 자리 예약(레이아웃 시프트 차단)으로 첫 페인트 경합 감소(카드 렌더 스크립트는 유지, 다른 변경과 합산) |
 | **LCP** | **3,753.4** | **1,201.7** | **−2,551.7** | |
 
-이 표가 3장의 결론입니다. **LCP를 줄이는 일은 어느 구간이 큰지 재는 일에서 시작합니다.** 결함 판은 Load Delay(32%)와 Render Delay(52%)가 함께 컸고, 고친 판은 TTFB(38%)가 비중상 가장 커 보이지만 절댓값이 451ms에 불과해 합격선 안에서 문제가 되지 않습니다. 비중(%)이 큰 구간을 찾되, **절댓값이 합격선을 넘게 만드는 구간**부터 고칩니다.
+이 표가 3장의 결론입니다. **LCP를 줄이는 일은 어느 구간이 큰지 재는 일에서 시작합니다.** 사양의 권장 비중(TTFB 약 40%, Load Delay <10%, Load Time 약 40%, Render Delay <10%)과 견주면, 결함 판은 두 "delay" 구간이 모두 10%를 크게 넘습니다(Load Delay 32%, Render Delay 52%). 고친 판은 LCP가 합격선 안(1,202ms)이고 TTFB(38%)는 사양의 약 40%에 가깝지만, Render Delay는 645ms(54%)로 아직 10%를 넘습니다. 다만 사양도 이 비중은 절대 기준이 아니라 가이드라인이고 LCP가 2.5초 안에 안정적으로 들어오면 비중 자체는 문제 삼지 않는다고 밝힙니다. 합격선을 넘길 때는 비중이 큰 "delay" 구간부터, 합격선 안일 때는 **절댓값**이 남은 구간부터 봅니다.
+
+> **각주 — 4구간의 산출 단계.** 고친 판 4구간도 결함 판과 같은 방식(Lighthouse 12.8.2 `largest-contentful-paint-element`, 시뮬레이션 LCP를 관측 요청 시각의 배율로 나눈 분해값)입니다. `hero-fast.png` 101,562B의 Load Time 20.8ms도 로컬 전송 시간(관측 2.4~2.6ms)에 배율을 곱한 값이지, 204.8KB/s 이론 처리량(약 0.50초)이 아닙니다(3.3 각주).
 
 ## 3.5 원인별 처방 — 결함 판 `slow.html`
 
@@ -616,7 +625,7 @@ setTimeout(function () {
 | 1 | `setTimeout` 2.5초 뒤 `src` 교체 | HTML에 이미지가 있어도 브라우저는 교체된 주소를 2.5초 뒤에야 요청한다. Load Delay에 2.5초가 통째로 들어간다 | LCP 이미지는 **HTML에 최종 주소로 한 번에** 쓴다. 지연 로딩(`loading="lazy"`)·플레이스홀더 교체 금지 |
 | 2 | `fetchpriority` 없음 | 다른 자원과 같은 우선순위로 줄을 선다 | `<img … fetchpriority="high">`로 우선순위를 올린다 |
 | 3 | 605,537B 원본 PNG(1200×800) | 412px 폭 화면에 1200px 이미지를 받는다. Load Time이 길어진다 | 화면 크기에 맞게 리사이즈·압축. 이 픽스처는 600×400 PNG 101,372B로 **83.3% 감소** |
-| 4 | 첫 페인트 전에 카드 60개를 `innerHTML`로 렌더 | 스크립트 실행이 첫 페인트를 막아 Render Delay를 키운다 | 초기 화면에 필요한 것만 먼저 그린다. 나머지 목록은 `requestIdleCallback`·`content-visibility`·페이지네이션으로 미룬다 |
+| 4 | 첫 페인트 전에 카드 60개를 `innerHTML`로 렌더 | 스크립트 실행이 첫 페인트를 막아 Render Delay를 키운다 | 초기 화면에 필요한 것만 먼저 그린다. 나머지 목록은 `requestIdleCallback`·`content-visibility`·페이지네이션으로 미룬다(이 책의 고친 판은 비교 기준을 유지하려고 이 처방을 적용하지 않고 카드 렌더 스크립트를 그대로 두었다) |
 | 5 | 버튼 클릭 핸들러의 350ms 동기 루프 | 첫 페인트 전 스크립트 파싱·평가에 포함되지는 않지만 같은 메인 스레드를 공유한다 | 5장 참고. 핸들러는 클릭 때만 실행되므로 LCP보다는 INP에 직결 |
 
 ## 3.6 고친 판의 핵심 세 줄
@@ -650,7 +659,7 @@ setTimeout(function () {
 | B | 2,949ms | 467ms | 0.000 | 78 |
 | C | 3,515ms | 1,088ms | 0.041 | 61 |
 
-세 페이지 9회 전부에서 LCP 요소는 **상단 안내 문구(텍스트 블록)** 였고, 4구간은 이렇게 나왔습니다.
+세 페이지 9회 전부에서 LCP 요소는 **상단 안내 문구(텍스트 요소)** 였고, 4구간은 이렇게 나왔습니다.
 
 | 페이지 | TTFB | Load Delay | Load Time | Render Delay | Render Delay 비중 |
 |---|---:|---:|---:|---:|---:|
@@ -731,7 +740,7 @@ node lh-report.mjs results/prod-home
 
 ## 4.1 CLS가 재는 것
 
-CLS(Cumulative Layout Shift)는 **페이지가 살아 있는 동안 예상치 못하게 콘텐츠가 움직인 정도**를 0 이상의 점수로 누적한 값입니다(사양: web.dev CLS, Layout Instability API). 화면이 얼마나 많이, 얼마나 멀리 밀렸는지를 보지만, **사용자가 직접 상호작용한 직후 500ms 이내의 움직임은 "예상한 것"으로 보고 제외**합니다. 버튼을 눌러 펼친 메뉴가 아래를 밀면 CLS에 포함되지 않습니다. 그런데도 아무것도 누르지 않았는데 배너가 끼어들어 글이 밀리면 CLS에 들어갑니다.
+CLS(Cumulative Layout Shift)는 **페이지가 살아 있는 동안 예상치 못하게 콘텐츠가 움직인 정도**를 0 이상의 점수로 누적한 값입니다(사양: web.dev CLS — https://web.dev/articles/cls, Layout Instability API — https://wicg.github.io/layout-instability/, 2026-12-18 확인). 화면이 얼마나 많이, 얼마나 멀리 밀렸는지를 보지만, **사용자가 직접 상호작용한 직후 500ms 이내의 움직임은 "예상한 것"으로 보고 제외**합니다. 버튼을 눌러 펼친 메뉴가 아래를 밀면 CLS에 포함되지 않습니다. 그런데도 아무것도 누르지 않았는데 배너가 끼어들어 글이 밀리면 CLS에 들어갑니다.
 
 한 번의 shift 점수는 다음 두 비율의 곱입니다.
 
@@ -834,7 +843,7 @@ img.width = 600; img.height = 400;
 
 ## 4.5 실험 2 — 늦게 도착하는 웹폰트 (FOUT)
 
-`exp/font-swap.html`은 1,200ms 지연 응답하는 웹폰트(`display.woff2`, 148,444B)를 `font-display: swap`으로 붙이고, 56px 제목 블록을 대체 글꼴(serif)로 먼저 그린 뒤 폰트가 도착하면 바뀌게 했습니다.
+`exp/font-swap.html`은 1,200ms 지연 응답하는 웹폰트(`display.woff2`, 148,444B)를 `font-display: swap`으로 붙이고, 56px 제목 영역을 대체 글꼴(serif)로 먼저 그린 뒤 폰트가 도착하면 바뀌게 했습니다.
 
 | 픽스처 | 회차 | CLS | 원인 요소 | FCP(ms) | LCP(ms) | 점수 |
 |---|---:|---:|---|---:|---:|---:|
@@ -845,9 +854,9 @@ img.width = 600; img.height = 400;
 
 솔직하게 읽어야 할 숫자입니다.
 
-1. **글꼴 교체로 생긴 CLS는 0.0020으로 작았습니다.** 대체 글꼴(Liberation Serif 계열)과 웹폰트(Liberation Sans Bold 계열)의 세로 지표 차이가 크지 않아 제목 블록 높이가 조금만 바뀌었습니다. 원인 요소는 `div.headline`으로 정확히 잡혔고, 2회 모두 같은 값이었습니다. **글꼴 교체 하나만으로는 합격선 0.1을 넘기기 어렵고, 큰 제목이 여러 줄에 걸쳐 있거나 본문 전체가 바뀌면 점수가 커집니다.**
+1. **글꼴 교체로 생긴 CLS는 0.0020으로 작았습니다.** 대체 글꼴(Liberation Serif 계열)과 웹폰트(Liberation Sans Bold 계열)의 세로 지표 차이가 크지 않아 제목 영역 높이가 조금만 바뀌었습니다. 원인 요소는 `div.headline`으로 정확히 잡혔고, 2회 모두 같은 값이었습니다. **글꼴 교체 하나만으로는 합격선 0.1을 넘기기 어렵고, 큰 제목이 여러 줄에 걸쳐 있거나 본문 전체가 바뀌면 점수가 커집니다.**
 2. **첫 페인트는 612ms → 1,212ms로 600ms 밀렸습니다.** 폰트 지연 1,200ms와 시뮬레이션 스로틀에서, `swap`이라도 대체 글꼴로 그리기 전에 폰트 요청·CSS 처리가 첫 페인트를 늦췄습니다(FOIT에 가까운 지연). 고친 판은 `<link rel="preload" as="font">`로 미리 받아 FCP가 611~612ms로 돌아왔습니다.
-3. **고친 판의 LCP는 1,502ms로 더 높습니다.** `font-display: optional`은 폰트가 늦으면 대체 글꼴로 확정하므로, 제목 블록의 최종 렌더가 대체 글꼴 기준이 되어 LCP 측정 시점이 달라졌습니다(1,500ms 안팎). CLS 0.0000과 FCP 612ms는 얻었지만 LCP는 좋아지지 않았습니다. **한 지표를 좋게 하려고 다른 지표를 나쁘게 하면 안 되므로**, 이 경우는 "폰트를 미리 받아 빠르게 도착시키기(1순위) + 크기 보정(2순위)"이 답입니다.
+3. **고친 판의 LCP는 1,502ms로 더 높습니다.** `font-display: optional`은 폰트가 늦으면 대체 글꼴로 확정하므로, 제목 영역의 최종 렌더가 대체 글꼴 기준이 되어 LCP 측정 시점이 달라졌습니다(1,500ms 안팎). CLS 0.0000과 FCP 612ms는 얻었지만 LCP는 좋아지지 않았습니다. **한 지표를 좋게 하려고 다른 지표를 나쁘게 하면 안 되므로**, 이 경우는 "폰트를 미리 받아 빠르게 도착시키기(1순위) + 크기 보정(2순위)"이 답입니다.
 
 ### 웹폰트 CLS를 줄이는 처방
 
@@ -877,7 +886,7 @@ img.width = 600; img.height = 400;
 
 ## 4.6 다른 유형 — 늦게 채워지는 컨트롤 열
 
-운영 사이트에서 자주 보는 유형 하나. 3D 씬 뷰어 페이지 3곳 중 shift가 난 회차(부산 B 0.059, 제주 C 0.041·0.046)는 모두 **우측 버튼 열(`div#controls`)** 이 원인이었습니다. 초기에는 열이 비어 있다가 스크립트 실행 후 항목이 채워지며 높이·위치가 바뀐 것입니다. shift 구성 성분은 `0.0227 + 0.0180(+ 0.0055)`처럼 2~3조각이었습니다. 언뜻 작아 보이는 0.02~0.05도, 3회 중 한 번 나왔고, **p75 판정에서는 이 회차들이 그대로 통계에 들어갑니다.** 처방은 같습니다 — **초기 CSS에서 열의 높이·위치를 확정**하거나, 항목을 DOM에 미리 두고 `visibility`·`opacity`(레이아웃 불변)로만 토글합니다.
+운영 사이트에서 자주 보는 유형 하나. 3D 씬 뷰어 페이지 3곳 중 shift가 난 회차(B 0.059, C 0.041·0.046)는 모두 **우측 버튼 열(`div#controls`)** 이 원인이었습니다. 초기에는 열이 비어 있다가 스크립트 실행 후 항목이 채워지며 높이·위치가 바뀐 것입니다. shift 구성 성분은 `0.0227 + 0.0180(+ 0.0055)`처럼 2~3조각이었습니다. 언뜻 작아 보이는 0.02~0.05도, 3회 중 한 번 나왔고, **p75 판정에서는 이 회차들이 그대로 통계에 들어갑니다.** 처방은 같습니다 — **초기 CSS에서 열의 높이·위치를 확정**하거나, 항목을 DOM에 미리 두고 `visibility`·`opacity`(레이아웃 불변)로만 토글합니다.
 
 ## 4.7 CLS를 필드에서 재는 스니펫
 
@@ -958,7 +967,7 @@ new PerformanceObserver((list) => {
 
 ## 5.1 INP가 재는 것
 
-INP(Interaction to Next Paint)는 사용자가 페이지와 **상호작용한 뒤 화면이 다음 반응을 그리는 시각까지의 지연**입니다(사양: web.dev INP). 클릭·탭·키 입력 같은 상호작용이 대상이고, 페이지 수명 동안 일어난 거의 모든 상호작용 중 **가장 늦은 값**(아주 드문 이상치는 제외)을 INP로 봅니다.
+INP(Interaction to Next Paint)는 사용자가 페이지와 **상호작용한 뒤 화면이 다음 반응을 그리는 시각까지의 지연**입니다(사양: web.dev INP — https://web.dev/articles/inp, 2026-12-18 확인). 클릭·탭·키 입력 같은 상호작용이 대상이고, 페이지 수명 동안 일어난 거의 모든 상호작용 중 **가장 늦은 값**(아주 드문 이상치는 제외)을 INP로 봅니다.
 
 INP는 한 번의 상호작용을 세 구간으로 쪼갭니다.
 
@@ -1120,7 +1129,7 @@ new PerformanceObserver((list) => {
 
 - Script Evaluation이 가장 큼(페이지별 315~1,572ms)
 - Style & Layout 347~475ms, GC 597~843ms가 뒤를 이음
-- 흔한 최대 병목: **3D 라이브러리 번들 169KB가 렌더 차단 스크립트로 750~900ms**, 그 위에 페이지별 블록 데이터 스크립트 127KB가 750ms 더해짐
+- 흔한 최대 병목: **3D 라이브러리 번들 169KB가 렌더 차단 스크립트로 750~900ms**, 그 위에 페이지별 초기 데이터 스크립트 127KB가 750ms 더해짐
 - 미사용 JS: 116~148KB(번들 165KB 중 대부분이 이 화면에 필요 없음)
 
 **처방 순서** (TBT/INP 공통):
@@ -1128,7 +1137,7 @@ new PerformanceObserver((list) => {
 1. **번들 줄이기**: 이 화면에 필요한 모듈만 import한다. 쓰지 않는 코드가 번들의 70%면, 그 코드의 파싱·평가 시간이 그대로 TBT가 된다.
 2. **작업 쪼개기**: 한 번에 50ms 넘게 걸리는 초기화를 여러 덩어리로 나눠 `setTimeout`·`scheduler.yield()`·`requestIdleCallback` 사이에 숨을 준다.
 3. **필요할 때 로드**: 첫 화면에 꼭 필요한 것만 먼저 실행하고, 3D·차트·지연 영역은 보이거나 눌렀을 때 동적 `import()`.
-4. **DOM 크기 줄이기**: 이 픽스처도 카드 60개로 DOM 189개를 만들며 Style & Layout 230ms가 걸렸다. 화면 밖 목록은 페이지네이션·`content-visibility: auto`로 미룬다.
+4. **DOM 크기 줄이기**: 이 책의 `slow.html`도 카드 60개로 DOM 189개를 만들며 Style & Layout이 163~230ms(3회, 중앙값 166ms) 걸렸다. 화면 밖 목록은 페이지네이션·`content-visibility: auto`로 미룬다.
 
 ## 5.7 클릭 핸들러의 처방
 
@@ -1153,10 +1162,10 @@ buy.addEventListener('click', async () => {
 
 ## 5.8 필드에서 INP를 보는 법
 
-랩에는 사용자가 없으니, 진짜 INP는 필드(RUM)에서 봅니다. `web-vitals` 라이브러리의 `onINP`를 쓰면 INP 값과 원인(상호작용 대상·하위 구간)을 같이 수집할 수 있습니다(버전에 따라 attribution 빌드 사용).
+랩에는 사용자가 없으니, 진짜 INP는 필드(RUM)에서 봅니다. `web-vitals` 라이브러리의 `onINP`를 쓰면 INP 값과 원인(상호작용 대상·하위 구간)을 같이 수집할 수 있습니다(attribution은 `web-vitals/attribution` 빌드에서 제공).
 
 ```js
-import { onINP } from 'web-vitals';
+import { onINP } from 'web-vitals/attribution';
 
 function send(metric) {
   const body = JSON.stringify({
@@ -1362,7 +1371,7 @@ for (const t of totals) {
 | 중복·불필요 | **306.6KB (12.3%)** | **402.0KB (19.6%)** |
 | 서비스워커를 끈 순수 비용 | 211.5요청 / 2,041,058B | 106요청 / 1,560,368B |
 
-같은 페이지를 서비스워커를 끈 상태와 비교하면, 끈 쪽이 오히려 가볍습니다(앱 +30.8%, 개별 페이지 요청 수 ×2.0). 중복의 구체적인 내역은 이랬습니다.
+같은 페이지를 서비스워커를 끈 상태와 비교하면, 끈 쪽이 오히려 가볍습니다(앱 셸 2,487,657B ÷ 2,041,058B = +21.9%, 개별 페이지 요청 수 136 ÷ 106 = 1.28배). 중복의 구체적인 내역은 이랬습니다.
 
 - **3D·그래픽 라이브러리 번들이 2회** 받힘(338,873B와 338,997B). 같은 파일인데 경로·쿼리가 달라 별도 항목으로 받힘.
 - **앱 셸 HTML이 3회**(180,110B), **개별 페이지 HTML이 2회**(196,978B) 받힘.
@@ -1387,10 +1396,10 @@ for (const t of totals) {
 1. **CI 게이트**: 7장의 `lighthouserc.js` 단언으로 이미지·총 전송 크기를 검사합니다. 예:
    ```js
    'resource-summary:image:size': ['error', { maxNumericValue: 200000 }],
-   'resource-summary:total:size': ['warn', { maxNumericValue: 512000 }],
+   'resource-summary:total:size': ['warn', { maxNumericValue: 500000 }],
    'resource-summary:script:size': ['warn', { maxNumericValue: 170000 }],
    ```
-   (바이트 단위이므로 200KB = 200,000, 500KB = 512,000, 170KB = 170,000으로 적습니다. KiB 기준 500KiB = 512,000B입니다.)
+   (바이트 단위이므로 KB를 10진수로 보고 200KB = 200,000, 500KB = 500,000, 170KB = 170,000으로 적습니다. KiB 기준으로 적으면 500KiB = 512,000B입니다.)
 2. **빌드 경고**: 번들러의 자산 크기 경고 기준을 예산에 맞춥니다. 예: Vite `build.chunkSizeWarningLimit: 170`. (설정 이름은 도구 버전에 따라 확인 필요)
 3. **PR 체크리스트**: 이미지·폰트 추가 PR마다 표를 채웁니다(부록 C).
 
@@ -1612,13 +1621,13 @@ jobs:
 - INP — 랩에서 못 재므로(5장) 필드(RUM)나 별도 Playwright 시나리오(비교적 무거운 별도 잡)로 둡니다.
 - 모든 페이지 — 시간이 곱절이 됩니다. 9장의 5대 페이지 중 대표 1~3개부터 넣고 늘려 갑니다.
 
-## 7.9 게이트 운영 FAQ
+## 7.8 게이트 운영 FAQ
 
 | 질문 | 답 |
 |---|---|
 | 로컬 결함 판에서 실패하는데 CI에서 통과한다 | 대상 URL·루너 성능 차이. `TARGET_URL`과 `benchmarkIndex`를 비교하고, 경계에 붙은 값은 `numberOfRuns: 3`으로 올린다 |
-| CI가 로컬보다 항상 느리다 | 러너 CPU가 다르다. 절대값 문지턱을 CI 기준으로 조정하거나, “이전 기본값 대비 10% 이상 악화” 규칙을 쓰지 않고 같은 러너의 전후 비교로 본다 |
-| 스타일만 바꾼 PR을 매버 막힌다 | `paths` 필터를 잡고, 공통 수정·레이아웃 변경 PR에만 돌린다 |
+| CI가 로컬보다 항상 느리다 | 러너 CPU가 다르다. 절대값 문턱을 CI 기준으로 조정하거나, “이전 기본값 대비 10% 이상 악화” 규칙을 쓰지 않고 같은 러너의 전후 비교로 본다 |
+| 스타일만 바꾼 PR을 매번 막힌다 | `paths` 필터를 잡고, 공통 수정·레이아웃 변경 PR에만 돌린다 |
 | 게이트를 우회하고 병합했다 | 브랜치 보호의 “관리자도 규칙 적용”을 켜고, 우회 사유를 기록하게 한다 |
 | 보고서가 사외로 나가나 | `upload.target: 'filesystem'`이면 아티팩트만. 기본값(공개 임시 저장소)을 쓰지 않는다 |
 | INP를 게이트에 넣을 수 있나 | 랩 단언으로는 안 된다. 별도 잡에서 5장 `measure_inp.cjs`를 돌려 임계를 넘으면 실패하게 만들 수 있다(시간이 더 걸려 별도 워크플로 권장) |
@@ -1634,11 +1643,11 @@ jobs:
         found: 0.1385117129194232
 ```
 
-- `✘` 항목 이름이 지표다. `found`가 이번 실행의 값이고, `expected`가 단언 문지턱이다.
+- `✘` 항목 이름이 지표다. `found`가 이번 실행의 값이고, `expected`가 단언 문턱이다.
 - TBT처럼 통과한 단언은 ✘ 목록에 안 나온다. **실패가 3건이라도 나머지 1건이 통과했다고 통과하는 것이 아니다.** 하나라도 실패면 종료 코드 1이다.
 - `resource-summary.image.size`처럼 이름에 점이 찍히는 것은 설정 키 `resource-summary:image:size`가 바꿔 표시된 것이다.
 
-## 7.10 게이트 체크리스트
+## 7.9 게이트 체크리스트
 
 | # | 확인 | 통과 기준 |
 |---|---|---|
@@ -1698,7 +1707,7 @@ jobs:
 | PERF-02 | CLS | 0.1385 | 1.2초 뒤 자리 예약 없이 배너 120px 삽입 | 배너를 HTML에 두고 `.banner{height:120px}` | CLS **−0.1385 → 0** (실측) | 하 | 1순위 |
 | PERF-03 | 전송량·LCP | 이미지 605,727B, Load Time 146ms | 1200×800 원본 PNG(605,537B) | 600×400 리사이즈·압축(101,372B) + `width`/`height`/`aspect-ratio` | 이미지 **−504,165B(−83.3%)**, Load Time **−125.6ms** (실측) | 하 | 1순위 |
 | PERF-04 | INP(클릭) | 360ms(중앙값) | 클릭 핸들러 안 350ms 동기 루프 | 첫 피드백 먼저 그리고 계산은 양보·분리(5.7) | Processing −350ms 항목 제거(추정. `fast.html`은 핸들러 자체가 짧아 실측 대조군만 있음) | 중 | 1순위→2순위 |
-| PERF-05 | LCP(Render Delay) | Render Delay 1,941ms | 첫 페인트 전 카드 60개 `innerHTML` 렌더, Style & Layout 230ms | 첫 화면분만 먼저 렌더, 나머지 지연·`content-visibility: auto` | Render Delay **−1,296ms** (카드 렌더를 뒤로 옮긴 고친 판 실측, 다른 변경과 합산) | 중 | 2순위 |
+| PERF-05 | LCP(Render Delay) | Render Delay 1,941ms | 첫 페인트 전 카드 60개 `innerHTML` 렌더, Style & Layout 163~230ms(3회) | 첫 화면분만 먼저 렌더, 나머지 지연·`content-visibility: auto`(이 책의 고친 판은 비교 기준 유지로 미적용) | Render Delay **−1,296ms**는 이미지 크기 고정·늦은 요청 제거·배너 자리 예약을 합산한 고친 판 실측(카드 렌더 처방 단독 효과는 미측정) | 중 | 2순위 |
 | PERF-06 | LCP | Load Delay 86~1,214ms | `fetchpriority` 없음 | `<img fetchpriority="high" decoding="async">` | 고친 판 Load Delay 중앙값 86ms(실측, 다른 변경 포함) | 하 | 1순위 |
 | PERF-07 | CLS·LCP(폰트) (해당 시) | 폰트 교체 0.0020, FCP 1,212ms | 1.2초 지연 폰트, `swap`만 | `preload` + `font-display` + 크기 보정 | FCP **−600ms**, CLS **0.0020 → 0** (실측, 실험 픽스처) | 중 | 2순위 |
 | PERF-08 | 게이트 | — | CI 단언 없음 | 7장 `lighthouserc.js` + 워크플로 | 결함 판 종료 코드 1 확인(실측) | 중 | 2순위 |
@@ -1821,7 +1830,7 @@ jobs:
 | # | 지표 | 합격선 | 재는 법 | 실패 신호 | 처방 |
 |---|---|---|---|---|---|
 | A1 | LCP | ≤ 2,500ms | Lighthouse 3회 중앙값, LCP 요소 선택자 | 대표 이미지가 HTML에 없음 / `loading="lazy"` | 최종 `src` HTML에, `fetchpriority="high"` |
-| A2 | LCP 4구간 | TTFB가 40% 안팎 | `largest-contentful-paint-element` | Render Delay > 50% | 첫 페인트 전 스크립트 줄이기 |
+| A2 | LCP 4구간 | 사양 가이드라인: TTFB 약 40%, Load Delay <10%, Load Time 약 40%, Render Delay <10% | `largest-contentful-paint-element` 4구간 표 | Render Delay > 10%(확인 대상), Load Delay > 10% | 첫 페인트 전 스크립트 줄이기·늦은 요청 제거 |
 | A3 | CLS | ≤ 0.1 | 3회 중앙값, 원인 요소 | 배너·쿠키 안내·팝업 늦은 삽입 | 자리 예약 또는 `position: fixed` 오버레이 |
 | A4 | 전송량 | 총 ≤ 500KB, 이미지 ≤ 200KB | `resource-summary` | 이미지 1장이 600KB | 리사이즈·압축 |
 | A5 | INP(CTA) | ≤ 200ms | Playwright 클릭 | CTA 핸들러에 동기 작업 | 낙관적 UI·양보 |
@@ -1840,7 +1849,7 @@ jobs:
 | B5 | INP(필터·탭) | ≤ 200ms | Playwright 클릭 | 클릭마다 목록 전체 다시 그림 | 결과 먼저 표시·청크 분할 |
 | B6 | LCP | ≤ 2,500ms | 첫 카드 이미지·제목 | 첫 카드가 스크롤 영역 밖 | 첫 카드가 뷰포트 안에 오게 |
 
-이 책의 `slow.html`/`fast.html`도 상품 카드 60개를 렌더합니다(DOM 189/188요소). Style & Layout 230ms(결함) → 49ms(고친)로, 카드 렌더 시점을 옮기는 것만으로 달라졌습니다. 카드 수를 200~500개로 늘린 실측은 이 책에서 하지 않았습니다(`미측정`).
+이 책의 `slow.html`/`fast.html`도 상품 카드 60개를 렌더합니다(DOM 189/188요소). 두 판 모두 카드 렌더 스크립트는 그대로 두었으므로, 고친 판의 Render Delay 감소(−1,296ms)는 카드 렌더 시점을 옮긴 효과가 아니라 이미지 크기 고정·늦은 요청 제거·배너 자리 예약(레이아웃 시프트 차단)으로 첫 페인트 경합이 줄어든 합산 효과입니다(3.4). 메인 스레드의 Style & Layout 시간은 회차마다 흔들려(결함 판 163~230ms, 고친 판 49~166ms) 단독 원인으로 비교하지 않습니다. 카드 수를 200~500개로 늘린 실측은 이 책에서 하지 않았습니다(`미측정`).
 
 ### C. 상세 페이지 판정표
 
@@ -1849,7 +1858,7 @@ jobs:
 | C1 | LCP | ≤ 2,500ms | 상품 이미지·제목 | 플레이스홀더→실제 이미지 교체, 600KB 원본 | 최종 `src`·리사이즈·`fetchpriority="high"` |
 | C2 | CLS | ≤ 0.1 | 원인 요소 | 리뷰·추천·쿠폰 배너 늦은 삽입, 폰트 | 자리 예약·폰트 보정 |
 | C3 | 이미지 전송 | ≤ 200KB | `resource-summary:image:size` | 썸네일과 원본을 같은 파일로 씀 | 반응형 `srcset`·썸네일 분리 |
-| C4 | LCP 구간 | Load Delay ≤ 10% | 4구간 표 | `?late=1`류 주소 교체 | 타이머·교체 제거 |
+| C4 | LCP 구간 | Load Delay <10% · Render Delay <10% (사양) | 4구간 표 | `?late=1`류 주소 교체, Render Delay > 10% | 타이머·교체 제거 |
 | C5 | INP(장바구니) | ≤ 200ms | Playwright 클릭 | 옵션 계산·재고 조회 동기 | 먼저 표시, 계산은 뒤 |
 | C6 | 전송량 | 총 ≤ 500KB | `resource-summary` | 폰트·아이콘·스크립트 합산 초과 | 예산 대조 |
 
@@ -1935,7 +1944,7 @@ jobs:
 
 ## 10.1 필드 데이터가 답하는 질문
 
-3~7장의 모든 수치는 **랩(Lighthouse)** 값입니다. 랩은 같은 조건에서 비교하기 좋지만, 실제 사용자를 대표하지는 않습니다. 필드 데이터(real-user monitoring)는 실제 사용자가 겪은 값을 모읍니다. 공식 필드 데이터의 원천은 **Chrome UX Report(CrUX)** 입니다(사양: Chrome UX Report 개요, 2026-12-18 확인).
+3~7장의 모든 수치는 **랩(Lighthouse)** 값입니다. 랩은 같은 조건에서 비교하기 좋지만, 실제 사용자를 대표하지는 않습니다. 필드 데이터(real-user monitoring)는 실제 사용자가 겪은 값을 모읍니다. 공식 필드 데이터의 원천은 **Chrome UX Report(CrUX)** 입니다(사양: Chrome UX Report 개요 — https://developer.chrome.com/docs/crux, 2026-12-18 확인).
 
 | 항목 | 내용 |
 |---|---|
@@ -1946,7 +1955,7 @@ jobs:
 | 값 | 구간별 분포(good/needs improvement/poor 백분율)와 **p75** |
 | 보는 곳 | PageSpeed Insights, CrUX Dashboard, CrUX API, CrUX BigQuery 데이터셋 |
 
-"CrUX에서 좋음" 판정은 **모바일과 데스크톱 각각의 p75가 세 지표 모두 좋음 경계 안**일 때입니다(사양: web.dev Core Web Vitals 평가). 출처는 통과인데 특정 페이지가 미달일 수 있고, 그 반대일 수도 있습니다. 그래서 판정은 **URL 단위**로 적습니다.
+"CrUX에서 좋음" 판정은 **모바일과 데스크톱 각각의 p75가 세 지표 모두 좋음 경계 안**일 때입니다(사양: web.dev Core Web Vitals 평가 — https://web.dev/articles/vitals, 2026-12-18 확인). 출처는 통과인데 특정 페이지가 미달일 수 있고, 그 반대일 수도 있습니다. 그래서 판정은 **URL 단위**로 적습니다.
 
 ## 10.2 p75를 읽는 세 가지 방법
 
@@ -1971,7 +1980,7 @@ curl -sS "https://chromeuxreport.googleapis.com/v1/records:queryRecord?key=${CRU
 - `formFactor` 값은 `PHONE`, `TABLET`, `DESKTOP`입니다. 빼면 전체 기기 합산입니다.
 - 응답 `record.metrics.largest_contentful_paint` 안에 `percentiles.p75`와 `histogram`(구간별 밀도)이 있습니다.
 - **CLS 백분위는 문자열로 반환**됩니다(부동소수 정밀도 보존). 숫자로 보고 싶으면 변환하되, 원문을 함께 보관합니다.
-- 기간별 추이를 보려면 `queryHistoryRecord`를 씁니다(최대 25개월 권장).
+- 기간별 추이를 보려면 `queryHistoryRecord`를 씁니다. 기본 25주를 반환하고, `collectionPeriodCount`로 최대 40주(약 10개월)까지 늘릴 수 있습니다(사양: CrUX History API — https://developer.chrome.com/docs/crux/history-api, 2026-12-18 확인).
 - 주의: 구간 경계는 응답의 `histogram[].start`로 확인합니다(CLS 히스토그램은 문자열).
 
 ### 방법 3 — CrUX BigQuery (대량·추이)
@@ -2043,7 +2052,7 @@ CrUX에 들어갈 만큼 트래픽이 없거나 더 빠른 피드백이 필요�
 ```js
 // rum-vitals.mjs — web-vitals 라이브러리로 LCP·INP·CLS를 수집해 집계 엔드포인트로 보낸다.
 // npm i web-vitals
-import { onLCP, onINP, onCLS } from 'web-vitals';
+import { onLCP, onINP, onCLS } from 'web-vitals/attribution';
 
 function send(metric) {
   const body = JSON.stringify({
@@ -2052,7 +2061,7 @@ function send(metric) {
     rating: metric.rating,      // good | needs-improvement | poor
     id: metric.id,
     navigationType: metric.navigationType,
-    attribution: metric.attribution || null, // target, subpart 등 (attribution 빌드)
+    attribution: metric.attribution || null, // target, subpart 등 (attribution 빌드: web-vitals/attribution)
   });
   navigator.sendBeacon('/rum/vitals', new Blob([body], { type: 'application/json' }));
 }
@@ -2261,7 +2270,7 @@ module.exports = {
 
 **단언을 더 넣고 싶을 때** (선택):
 - `'resource-summary:script:size': ['warn', { maxNumericValue: 170000 }]`
-- `'resource-summary:total:size': ['warn', { maxNumericValue: 512000 }]`
+- `'resource-summary:total:size': ['warn', { maxNumericValue: 500000 }]`
 - `'first-contentful-paint': ['warn', { maxNumericValue: 1800 }]`
 
 `warn`은 로그에만 남기고 종료 코드를 1로 만들지 않습니다. 게이트를 닫으려면 `error`를 씁니다. 흔들림이 큰 환경에서는 `numberOfRuns: 3`으로 올리고, LHCI 기본 집계(중앙값)를 씁니다.
@@ -2406,7 +2415,7 @@ cards.innerHTML = html;
 </html>
 ```
 
-### 결함 3가지 요약
+### 결함 4가지 요약
 
 | # | 위치 | 결함 | 겨냥 지표 | 실측에서 드러난 곳 |
 |---|---|---|---|---|
@@ -2468,9 +2477,9 @@ cards.innerHTML = html;
 | 이미지 표시 | `width`/`height`만 | `width`·`height`+`aspect-ratio:3/2` | CLS 유지 0 |
 | 배너 | 1.2초 뒤 삽입 | HTML에 처음부터, `.banner{height:120px}` | CLS 0.1385 → 0.0000 |
 | 클릭 핸들러 | 350ms 동기 루프 | 즉시 표시 | 클릭 360ms → 16ms 미만 |
-| 카드 렌더 | 첫 페인트 전 60개 | 같은 스크립트(고친 판 비교 기준 유지) | Render Delay 1,941 → 645ms |
+| 카드 렌더 | 첫 페인트 전 60개 | 같은 스크립트(고친 판 비교 기준 유지) | Render Delay 1,941 → 645ms (다른 처방과 합산) |
 
-> **비교의 공정성 메모** — 고친 판에서도 카드 60개 렌더 스크립트는 남겨 두었습니다. 그래야 차이가 "이미지·배너·핸들러" 처방에서 오는지 확인할 수 있기 때문입니다. Render Delay 감소에는 이미지 도착 시점 변화와 렌더 순서 변화가 함께 들어 있습니다.
+> **비교의 공정성 메모** — 고친 판에서도 카드 60개 렌더 스크립트는 남겨 두었습니다. 그래야 차이가 "이미지·배너·핸들러" 처방에서 오는지 확인할 수 있기 때문입니다. Render Delay 감소(−1,296ms)에는 이미지 크기·도착 시점 변화와 배너 자리 예약(레이아웃 시프트 차단)이 함께 들어 있습니다(카드 렌더 스크립트는 두 판이 같습니다).
 
 ## B.3 두 픽스처를 3회 측정한 중앙값 (2026-12-18)
 
@@ -2602,6 +2611,8 @@ cards.innerHTML = html;
 
 # 부록 E — 도구 비교표: Lighthouse CLI vs PageSpeed Insights vs WebPageTest vs CrUX
 
+## E.1 네 도구 한눈에 비교
+
 | 항목 | Lighthouse CLI 12.8.2 | PageSpeed Insights (PSI) | WebPageTest | CrUX (API·BigQuery·PSI 필드) |
 |---|---|---|---|---|
 | **재는 것** | 랩: LCP·CLS·TBT·FCP·SI·종합 점수 | 랩(Lighthouse) + **필드(CrUX)** | 랩: 다중 조건·다중 위치·필름스트립 | 필드: LCP·INP·CLS·FCP·TTFB의 분포·p75 |
@@ -2614,7 +2625,7 @@ cards.innerHTML = html;
 | **지연** | 즉시 | 수십 초 | 테스트 큐에 따라 수 분 | 28일 창(수일 지연) |
 | **한계** | 표본 1회의 합성 측정. INP 못 잼 | 랩 조건 고정, 필드는 트래픽 적으면 URL 단위 부족 | 설정 복잡, 장시간 테스트 | 상호작용 맥락(어느 버튼) 없음, 저트래픽 페이지 미제공 |
 | **이 책에서의 쓰임** | 2·3·4·5·7장 주 실측, CI 게이트 | 10장 필드 확인(Pagespeed 웹) | 비교표 소개만(미사용) | 10장 읽기·원리 |
-| **이 책 실측 여부** | ✔ 22회 실행 | ✘(미호출) | ✘(미사용) | ✘(미호출) |
+| **이 책 실측 여부** | ✔ 주 실측 22회 + 참고 사례 11회(3D 씬 뷰어 9회·네트워크 2회) | ✘(미호출) | ✘(미사용) | ✘(미호출) |
 
 ### 어떤 상황에 무엇을 쓰나
 
@@ -2656,7 +2667,7 @@ curl -sS "https://chromeuxreport.googleapis.com/v1/records:queryRecord?key=${CRU
 - 4)·5)의 API 키는 저장소·문서·스크린샷에 넣지 않고 환경변수로만 전달합니다. 이 책은 4)·5)를 실행하지 않았습니다(`미측정`).
 - WebPageTest는 웹 화면에서 URL·지역·회선을 골라 실행하며, 이 책에서는 사용하지 않았습니다(`미측정`). 자동화가 필요하면 공식 API·CLI 문서를 따른다.
 
-### E.3 같은 질문을 네 도구에 던지면
+## E.3 같은 질문을 네 도구에 던지면
 
 | 질문 | Lighthouse CLI | PSI | WebPageTest | CrUX |
 |---|---|---|---|---|
