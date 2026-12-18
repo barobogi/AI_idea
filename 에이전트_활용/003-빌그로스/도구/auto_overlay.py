@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""런117 — 오버레이 자동화 파이프라인 v1 (원형 부품)
+"""런117/118 — 오버레이 자동화 파이프라인 (원형 + 사각 부품)
 parse_part(소스) → 뷰좌표_역산.view_scale_ortho(뷰 스케일·중심) → 표준 주석 자동 생성.
-수작업 오버레이(런111 a6)와 기하 비교로 검증. 사각 부품(t12) 경로는 런118 확장 과제.
+수작업 오버레이(런111 a6, 런115 t12)와 기하 비교로 검증. 런118: 사각 부품(t12형) 일반화 경로 추가.
 """
 import importlib.util, math, re, sys, json, os
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -24,9 +24,10 @@ def classify(part):
     return {'D': 2*rad, 'H': h, 'bore': 2*bore[0]['params'][0] if bore else None,
             'bolt_n': n, 'bolt_d': e, 'pcd': 2*R, 'holes': [h_ for b in bolts for h_ in b['holes']]}
 
-def leader(px, py, tx, ty, text):
+def leader(px, py, tx, ty, text, font=None):
+    f = font or MONO
     return (f'<line x1="{px:.1f}" y1="{py:.1f}" x2="{tx:.1f}" y2="{ty:.1f}" stroke="{RED}" stroke-width="0.8"/>'
-            f'<text x="{tx+4:.1f}" y="{ty+4:.1f}" font-family="{MONO}" font-size="11" fill="{RED}">{text}</text>')
+            f'<text x="{tx+4:.1f}" y="{ty+4:.1f}" font-family="{f}" font-size="11" fill="{RED}">{text}</text>')
 
 def annotate(part, S_top, cT, S_front, cF, W_mm=None):
     g = classify(part)
@@ -59,6 +60,76 @@ def annotate(part, S_top, cT, S_front, cF, W_mm=None):
     # 런114 이후 원칙(원도면 치수 유지, 없는 피처만 추가)에 맞춘다.
     return el, rec
 
+
+def annotate_rect(part, views):
+    """런118 — 사각 부품(박스 조합) 일반화: 부재 실루엣 리더 + 오프셋 리더 자동 생성.
+    규칙(부품별 하드코딩 없음, mm 라벨은 scale 반영):
+      1) 각 뷰에서 bbox를 가득 채우지 않는 pos 아이템 = 가시 피처.
+         - 한 축만 못 채우면(바): 못 채운 축 치수 '부재n 두께 W'.
+         - 두 축 다 못 채우면(컴팩트): '부재n 폭 W x 두께 T'.
+      2) 포함 규칙: 어떤 피처의 실루엣이 다른 피처 실루엣에 완전히 들어가면,
+         몸체(idx 0)가 포함된 경우가 아니면 포함하는 쪽만 라벨링(중복 제거).
+      3) 오프셋 리더: 피처 중심과 bbox 중심의 차이를 뷰 축 2개에 대해 계산,
+         0이 아닌 성분만 라벨('오프셋 X+23'), 키가 같은 피처는 1본으로 병합,
+         성분이 전부 0 이하(바닥 슬래브, 외형 치수가 이미 커버)면 생략.
+    앵커는 피처 실루엣 중심(컴팩트) 또는 실루엣 중심(바), 뷰 중심 대비 바깥 45도."""
+    sc = part['scale'] or 1.0
+    bb = part['bb']; ax3 = 'XYZ'
+    bb0 = [bb[0], bb[2], bb[4]]; bb1 = [bb[1], bb[3], bb[5]]
+    items = part['pos']
+    def rng(i, a):
+        p = items[i]['pos'][a]; d = items[i]['params'][a]
+        return p - d/2, p + d/2
+    def spans(i, a):
+        l, h = rng(i, a)
+        return abs(l-bb0[a]) < 1e-9 and abs(h-bb1[a]) < 1e-9
+    el = []; rec = {'features': []}
+    for vname, (S, cx, cy, ua, va) in views.items():
+        iu, iv = ax3.index(ua), ax3.index(va)
+        feats = [i for i in range(len(items)) if not (spans(i,iu) and spans(i,iv))]
+        # 포함 규칙: j의 실루엣이 i의 실루엣에 완전히 들어가면 j를 i로 커버
+        drop = set()
+        for i in feats:
+            for j in feats:
+                if i == j: continue
+                li, hi_ = rng(j, iu); lj, hj = rng(j, iv)
+                Li, Hi = rng(i, iu); Lj, Hj = rng(i, iv)
+                if Li-1e-9 <= li and hi_ <= Hi+1e-9 and Lj-1e-9 <= lj and hj <= Hj+1e-9:
+                    drop.add(j if j != 0 else i)
+        bc = [(bb0[a]+bb1[a])/2 for a in range(3)]
+        seen_off = set()
+        for i in feats:
+            if i in drop: continue
+            um, vm = sum(rng(i,iu))/2 - bc[iu], sum(rng(i,iv))/2 - bc[iv]
+            px, py = cx + um*S, cy - vm*S
+            du = 1 if um > 0 else -1
+            dv = 1 if vm > 0 else -1
+            su, sv = spans(i, iu), spans(i, iv)
+            if su and not sv:     # 가로 슬래브: 못 채운 축(v)이 두께
+                label = f"부재{i+1} 두께 {items[i]['params'][iv]*sc:g}"
+                rec['features'].append((vname.upper(), i+1, 'thickness', items[i]['params'][iv]*sc))
+            elif sv and not su:   # 세로 스트립: 못 채운 축(u)이 폭
+                label = f"부재{i+1} 폭 {items[i]['params'][iu]*sc:g}"
+                rec['features'].append((vname.upper(), i+1, 'width', items[i]['params'][iu]*sc))
+            else:                 # 컴팩트: 두 축 다 못 채움
+                label = f"부재{i+1} {items[i]['params'][iu]*sc:g} x {items[i]['params'][iv]*sc:g}"
+                rec['features'].append((vname.upper(), i+1, 'footprint', (items[i]['params'][iu]*sc, items[i]['params'][iv]*sc)))
+            el.append(leader(px, py, px+du*70, py+dv*55, label, font='Noto Sans KR'))
+            # 오프셋 리더
+            offs = []
+            for a, lbl in ((iu, ua), (iv, va)):
+                d = items[i]['pos'][a] - bc[a]
+                if abs(d) > 1e-9:
+                    offs.append((lbl, d))
+            if not offs: continue
+            if all(d <= 0 for _, d in offs): continue  # 바닥 슬래브: 외형 치수가 커버
+            key = '+'.join(f"{l}{'+' if d > 0 else '-'}{abs(d)*sc:g}" for l, d in offs)
+            if key in seen_off: continue
+            seen_off.add(key)
+            el.append(leader(px, py, px+du*70, py+dv*55+22, f"오프셋 {key}", font='Noto Sans KR'))
+            rec['features'].append((vname.upper(), i+1, 'offset', key))
+    return el, rec
+
 def run(src_path, blueprint_path, out_path, view_extra=None):
     part = d2.parse_part(open(src_path).read())
     bb = part['bb']
@@ -71,10 +142,21 @@ def run(src_path, blueprint_path, out_path, view_extra=None):
         D_mm = max(bb[1]-bb[0], bb[3]-bb[2]); S_top = rT['scale']
     cT, cF = rT['center'], rF['center']
     S_front = rF['scale_x'] if rF.get('method') == 'mirror_pairs' else rF['scale_x']
-    el, rec = annotate(part, S_top, cT, S_front, cF, W_mm=(None if D_mm else W_mm))
+    g = classify(part)
+    if g:
+        el, rec = annotate(part, S_top, cT, S_front, cF, W_mm=(None if D_mm else W_mm))
+    else:
+        rR = vc.view_scale_ortho(blueprint_path, 'right', W_mm=W_mm, H_mm=H_mm)
+        S_right = rR['scale_x']
+        cR = rR['center']
+        views = {'front': (S_front, cF[0], cF[1], 'X', 'Z'),
+                 'top': (S_top, cT[0], cT[1], 'X', 'Y'),
+                 'right': (S_right, cR[0], cR[1], 'Y', 'Z')}
+        el, rec = annotate_rect(part, views)
+        rec['S_right'] = round(S_right, 4); rec['cR'] = cR
     svg = open(blueprint_path).read()
     ins = svg.rindex('</svg>')
-    open(out_path, 'w').write(svg[:ins] + '\n<!-- auto_overlay v1 -->\n' + '\n'.join(el) + '\n' + svg[ins:])
+    open(out_path, 'w').write(svg[:ins] + '\n<!-- auto_overlay v2 (circle+rect) -->\n' + '\n'.join(el) + '\n' + svg[ins:])
     return {'S_top': round(S_top, 4), 'S_front': round(S_front, 4), 'cT': cT, 'cF': cF, 'rec': rec,
             'rT_method': rT.get('method'), 'n_elements': len(el)}
 
