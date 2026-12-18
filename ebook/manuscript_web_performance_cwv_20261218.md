@@ -2844,7 +2844,7 @@ A.2의 설정(3회 수집 + `aggregationMethod: 'median'`)으로 돌린 결과�
 
 원본 바이너리 에셋은 공개 저장소에 싣지 않았으므로, 독자는 프로젝트 루트(`package.json`이 있는 곳)에서 아래 명령으로 같은 크기·용도의 합성 에셋을 만듭니다. 그림은 Python 표준 라이브러리만으로 만든 결정적 그라데이션 PNG입니다.
 
-글꼴은 **한글 글리프를 가진 SIL OFL 글꼴**을 씁니다. 4.5의 FOUT 실험은 제목의 한글 글자가 웹폰트 글리프로 **실제로 바뀌어야** 성립하기 때문입니다. 원본 픽스처에 쓴 Liberation Sans Bold는 라틴 전용이라 B.3 제목의 한글 31자를 하나도 그리지 못합니다(1.07.4·2.1.5 두 판본 모두 0자 — 2026-12-18 직접 확인). 아래 스크립트는 후보 글꼴 face마다 ① OpenType `name` 표 13·14번(라이선스 설명·주소) 문자열에 `SIL Open Font License` 또는 `OFL`이 있는지와 ② B.3 제목의 한글 31자를 모두 그릴 수 있는지를 함께 검사해, **둘 다 확인된 글꼴만 고르고 SIL OFL을 확인하지 못한 글꼴은 자동 선택에서 제외**합니다. 컬렉션(`.ttc`·`.otc`)은 face마다 검사해 조건을 만족하는 face 번호를 고르고, 그 번호를 후보 확인과 변환(`subset.Options.font_number`) 양쪽에 똑같이 넘깁니다(컬렉션을 face 번호 없이 열면 `TTLibFileIsCollectionError`가 납니다). 탐색 순서는 사용자가 지정한 `FONT_TTF`, `fc-match 'Noto Sans CJK KR'` 결과, 표준 글꼴 폴더입니다. 이 책의 확인 환경에서는 **Noto Sans CJK KR 2.004판(Adobe, SIL Open Font License 1.1, © 2014-2021 Adobe, Reserved Font Name 'Source') 단일 TTF**를 썼습니다. 없으면 `FONT_TTF`로 다른 한글 SIL OFL 글꼴(예: Google Fonts의 Noto Sans KR — SIL OFL 1.1, 공식 배포 단일 OTF)을 지정합니다.
+글꼴은 **한글 글리프를 가진 SIL OFL 글꼴**을 씁니다. 4.5의 FOUT 실험은 제목의 한글 글자가 웹폰트 글리프로 **실제로 바뀌어야** 성립하기 때문입니다. 원본 픽스처에 쓴 Liberation Sans Bold는 라틴 전용이라 B.3 제목의 한글 31자를 하나도 그리지 못합니다(1.07.4·2.1.5 두 판본 모두 0자 — 2026-12-18 직접 확인). 아래 스크립트는 라이선스 문자열 부분일치로 임의의 시스템 글꼴을 고르지 않습니다. 대신 공식 SIL OFL 1.1 배포본으로 확인해 **고정 allowlist**에 올린 글꼴·face만 자동 선택합니다 — 파일 이름·face 번호·Family(name ID 1)·PostScriptName(name ID 6)·파일 SHA-256·라이선스 ID 13/14 전문(표준 OFL 1.1 문구, `http(s)://scripts.sil.org/OFL` URL, 부정문 없음)이 **모두 정확히 일치**해야 통과하고, 그 밖의 시스템 글꼴·임의의 `.ttf`/`.ttc`는 face마다 자동 선택에서 제외합니다. 통과한 글꼴은 B.3 제목의 한글 31자를 모두 그릴 수 있는지(`getBestCmap`)를 확인합니다. 컬렉션(`.ttc`·`.otc`)은 face마다 allowlist와 대조해 통과한 face 번호를 고르고, 그 번호를 후보 확인(`TTFont(path, fontNumber=face)`)과 변환(`subset.Options.font_number`) 양쪽에 똑같이 넘깁니다(컬렉션을 face 번호 없이 열면 `TTLibFileIsCollectionError`가 납니다). allowlist에는 이 책의 확인 환경에서 공식 배포본으로 확인한 Noto Sans CJK KR 2.004판(Adobe, SIL Open Font License 1.1, © 2014-2021 Adobe, Reserved Font Name 'Source') `NotoSansCJKkr-Regular.ttf`와 같은 배포본의 `NotoSansMonoCJKkr-Regular.ttf`·`NotoSerifCJKkr-Regular.ttf` 3건만 올라 있습니다. allowlist 밖 글꼴(예: Google Fonts의 Noto Sans KR)을 쓰려면 이용 조건을 사용자가 직접 확인한 뒤 `FONT_PATH=<경로>`(컬렉션이면 `FONT_FACE=<번호>`도)와 `FONT_LICENSE_VERIFIED=1`을 함께 지정합니다. `FONT_PATH`를 지정했는데 `FONT_LICENSE_VERIFIED=1`이 없으면 안내와 함께 즉시 중단합니다.
 
 ```bash
 # 부록 B.0 — 합성 대체 에셋 준비 (프로젝트 루트에서 실행)
@@ -2873,16 +2873,35 @@ png("site/hero.png", 1200, 800)
 png("site/hero-fast.png", 600, 400)
 PY
 
-# display.woff2 — 한글 글리프를 가진 SIL OFL 글꼴을 WOFF2로 변환 (fonttools·brotli 필요)
+# display.woff2 — 공식 SIL OFL 배포본으로 확인된 글꼴만 자동 선택해 WOFF2로 변환 (fonttools·brotli 필요)
 python3 -m pip install -q fonttools brotli
-FONT_TTF="${FONT_TTF:-$(fc-match -f '%{file}\n' 'Noto Sans CJK KR' 2>/dev/null | head -n1)}"
-FONT_TTF="$FONT_TTF" python3 - <<'PY'
-import glob, os, sys
+python3 - <<'PY'
+import glob, hashlib, os, sys
 from fontTools import subset
 from fontTools.ttLib import TTFont, TTCollection
 
 HEAD = "겨울 시즌 한정 판매 오늘 시작됩니다 새로운 상품을 만나 보세요 지금 바로 확인하세요"
 OUT = "site/fonts/display.woff2"
+
+# ① 자동 선택 고정 allowlist — 공식 SIL OFL 1.1 배포본으로 확인한 글꼴·face 만 등록한다.
+#    파일 이름·face·Family·PostScriptName·SHA-256·라이선스 ID 13/14 전문이 모두 일치해야 통과한다.
+#    여기 없는 시스템 글꼴과 임의의 .ttf/.ttc 는 자동 선택하지 않는다.
+OFL13 = ("This Font Software is licensed under the SIL Open Font License, Version 1.1. "
+         "This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR "
+         "CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License "
+         "for the specific language, permissions and limitations governing your use of this Font Software.")
+OFL14 = {"http://scripts.sil.org/OFL", "https://scripts.sil.org/OFL"}
+NEGATIONS = ("not licensed", "not under", "not covered", "unlicensed", "proprietary",
+             "all rights reserved", "라이선스되지", "라이센스되지", "아님", "않음")
+ALLOW = [
+    # (파일 이름, face, Family(name ID 1), PostScriptName(name ID 6), 파일 SHA-256)
+    ("NotoSansCJKkr-Regular.ttf", 0, "Noto Sans CJK KR", "NotoSansCJKKR-Regular",
+     "d647a4085dfcad33750b052f2dcc1a218981bcfabfce8017ab270937d02e3639"),
+    ("NotoSansMonoCJKkr-Regular.ttf", 0, "Noto Sans Mono CJK KR", "NotoSansMonoCJKKR-Regular",
+     "61b5d68b0d2ccefbed48c199b9b3cff93870092345bca9e47464cec039ea19ae"),
+    ("NotoSerifCJKkr-Regular.ttf", 0, "Noto Serif CJK KR", "NotoSerifCJKKR-Regular",
+     "e4b715f2a135f4634578ada5de419904ebcc609b747b3f335bfd20d0c16d8447"),
+]
 
 def faces(path):
     """글꼴 파일의 face 번호 목록. 컬렉션(.ttc/.otc)이면 모든 face, 아니면 [0]."""
@@ -2893,55 +2912,110 @@ def faces(path):
         return []
     return [0]
 
-def inspect(path, i):
-    """후보 face 하나를 (1) SIL OFL 라이선스 (2) B.3 제목 한글 지원 두 조건으로 검사한다."""
+def korean_ok(f):
+    cmap = f.getBestCmap() or {}
+    return all(ord(c) in cmap for c in HEAD if ord(c) >= 0x1100)
+
+def auto_check(path, i, sha):
+    """자동 선택 후보 face 하나가 공식 배포본 allowlist와 정확히 일치하는지 검사한다. None 이면 통과."""
+    entry = next((e for e in ALLOW if e[0] == os.path.basename(path) and e[1] == i), None)
+    if entry is None:
+        return "자동 선택 allowlist에 없는 글꼴"
     try:
         f = TTFont(path, fontNumber=i, lazy=True)
         name = f["name"]
-        lic = ((name.getDebugName(13) or "") + " " + (name.getDebugName(14) or "")).lower()
-        cmap = f.getBestCmap() or {}
+        fam = (name.getDebugName(1) or "").strip()
+        ps = (name.getDebugName(6) or "").strip()
+        lic13 = (name.getDebugName(13) or "").strip()
+        lic14 = (name.getDebugName(14) or "").strip()
+        covers = korean_ok(f)
     except Exception:
-        return None
-    return {"ofl": ("sil open font license" in lic) or ("ofl" in lic),
-            "covers": all(ord(c) in cmap for c in HEAD if ord(c) >= 0x1100)}
+        return "열기 실패"
+    if sha != entry[4]:
+        return "SHA-256 불일치(공식 배포본과 다름)"
+    if fam != entry[2] or ps != entry[3]:
+        return "Family/PostScriptName 불일치"
+    if any(w in (lic13 + " " + lic14).lower() for w in NEGATIONS):
+        return "라이선스 부정문 포함"
+    if lic13 != OFL13 or lic14 not in OFL14:
+        return "라이선스 ID 13·14 불일치(표준 SIL OFL 1.1 전문·URL 아님)"
+    if not covers:
+        return "B.3 제목 한글 글리프 누락"
+    return None
 
-# 후보: FONT_TTF(fc-match 포함) → 표준 글꼴 폴더의 단일 OTF/TTF 와 컬렉션(.ttc/.otc)
-roots = ["/usr/share/fonts", "/usr/local/share/fonts",
-         os.path.expanduser("~/.fonts"), os.path.expanduser("~/.local/share/fonts")]
-found = sorted({p for r in roots
-                for pat in ("/**/*.otf", "/**/*.ttf", "/**/*.ttc", "/**/*.otc")
-                for p in glob.glob(r + pat, recursive=True)},
-               key=lambda p: (0 if "NotoSans" in os.path.basename(p) else 1, p))
-given = os.environ.get("FONT_TTF", "").strip()
-cands = list(dict.fromkeys(p for p in [given] + found if p and os.path.isfile(p)))
+# ② 사용자 지정 입력 — 자동 allowlist 밖 글꼴은 이용 조건을 사용자가 직접 확인한 뒤 지정한다.
+#    FONT_PATH 만 있고 FONT_LICENSE_VERIFIED=1 이 없으면 즉시 중단한다(컬렉션이면 FONT_FACE 도 필요).
+given = os.environ.get("FONT_PATH", "").strip()
+if given:
+    if os.environ.get("FONT_LICENSE_VERIFIED", "").strip() != "1":
+        sys.exit("FONT_PATH를 지정했습니다. 글꼴의 이용 조건을 확인한 뒤 `FONT_LICENSE_VERIFIED=1`을 함께 지정하세요.\n"
+                 "예: FONT_PATH=/path/to/font.ttf FONT_FACE=0 FONT_LICENSE_VERIFIED=1")
+    if not os.path.isfile(given):
+        sys.exit("FONT_PATH 파일을 찾지 못했습니다: " + given)
+    flist = faces(given)
+    if not flist:
+        sys.exit("글꼴 파일을 열지 못했습니다: " + given)
+    fenv = os.environ.get("FONT_FACE", "").strip()
+    if fenv == "":
+        if len(flist) > 1:
+            sys.exit("컬렉션 글꼴(.ttc/.otc, face %d개)입니다. FONT_FACE=0..%d 중 하나를 함께 지정하세요."
+                     % (len(flist), len(flist) - 1))
+        face = 0
+    else:
+        try:
+            face = int(fenv)
+        except ValueError:
+            sys.exit("FONT_FACE는 0 이상의 정수여야 합니다: " + fenv)
+        if face not in flist:
+            sys.exit("FONT_FACE=%d 이 범위를 벗어났습니다(0..%d)." % (face, len(flist) - 1))
+    path = given
+    how = "사용자 확인 지정(FONT_LICENSE_VERIFIED=1)"
 
-chosen = None
-for p in cands:
-    for i in faces(p):
-        info = inspect(p, i)
-        if info and info["ofl"] and info["covers"]:
-            chosen = (p, i)
+# ③ 자동 선택 — 표준 글꼴 폴더에서 allowlist 항목과 정확히 일치하는 글꼴·face 만 고른다.
+else:
+    roots = [os.path.expanduser("~/.fonts"), os.path.expanduser("~/.local/share/fonts"),
+             "/usr/local/share/fonts", "/usr/share/fonts"]
+    prio = {e[0]: n for n, e in enumerate(ALLOW)}
+    found = []
+    for r in roots:
+        paths = sorted({p for pat in ("/**/*.otf", "/**/*.ttf", "/**/*.ttc", "/**/*.otc")
+                        for p in glob.glob(r + pat, recursive=True)},
+                       key=lambda p: (prio.get(os.path.basename(p), 99), p))
+        found += [p for p in paths if p not in found and os.path.isfile(p)]
+    chosen = None
+    for p in found:
+        base = os.path.basename(p)
+        sha = hashlib.sha256(open(p, "rb").read()).hexdigest() if any(e[0] == base for e in ALLOW) else ""
+        for i in faces(p):
+            why = auto_check(p, i, sha)
+            if why is None:
+                chosen = (p, i)
+                break
+            print("제외:", p, "face %d — %s" % (i, why))
+        if chosen:
             break
-        why = ("열기 실패" if not info else
-               "SIL OFL 라이선스 미확인" if not info["ofl"] else "B.3 제목 한글 글리프 누락")
-        print("제외:", p, "face %d — %s" % (i, why))
-    if chosen:
-        break
-if not chosen:
-    sys.exit("한글 글리프가 있는 SIL OFL 글꼴을 찾지 못했습니다. FONT_TTF=<TTF 경로>로 지정하세요.\n"
-             "예: Google Fonts 의 Noto Sans KR(SIL OFL 1.1) — https://fonts.google.com/noto/specimen/Noto+Sans+KR")
+    if not chosen:
+        sys.exit("자동 선택 allowlist에서 공식 SIL OFL 배포본을 찾지 못했습니다. 공식 배포본을 설치하거나,\n"
+                 "이용 조건을 확인한 글꼴을 FONT_PATH=<경로> FONT_FACE=<face> FONT_LICENSE_VERIFIED=1 로 지정하세요.\n"
+                 "공식 배포본 예: Google Fonts Noto Sans KR(SIL OFL 1.1) — https://fonts.google.com/noto/specimen/Noto+Sans+KR")
+    path, face = chosen
+    how = "자동 선택(공식 배포본 allowlist)"
 
-path, face = chosen
-
-# 어떤 글꼴·판본·라이선스인지 파일 자신의 이름표에서 먼저 확인해 둔다.
+# 고른 글꼴·face 를 파일 이름표에서 확인하고, 한글 31자 커버리지(getBestCmap)를 검사한다.
 f = TTFont(path, fontNumber=face)
 name = f["name"]
 def field(i):
     return (name.getDebugName(i) or "").strip().replace("\n", " ")
+cmap = f.getBestCmap() or {}
+uniq = {ord(c) for c in HEAD if ord(c) >= 0x1100}
+have = sum(1 for u in uniq if u in cmap)
 print("쓴 글꼴:", path, "| face:", face)
+print(" 선택 경로:", how)
 print(" family:", field(1), "| version:", field(5), "| weight:", f["OS/2"].usWeightClass)
 print(" license:", field(13)[:110], "|", field(14))
-print(" SIL OFL 확인(name ID 13/14): 예 | B.3 제목 한글 지원: 확인(누락 0자)")
+if have != len(uniq):
+    sys.exit("B.3 제목의 한글 글리프가 부족합니다(%d/%d). 다른 글꼴이나 face 를 지정하세요." % (have, len(uniq)))
+print(" B.3 제목 한글 글리프: %d/%d | face 전달: TTFont(fontNumber=face) · subset.Options.font_number=face" % (have, len(uniq)))
 
 # 실습이 쓰는 글자(기본 라틴 + 한글 음절 전체 + 호환 자모)만 남겨 크기를 줄인다.
 opts = subset.Options()
@@ -2957,9 +3031,9 @@ print(OUT, os.path.getsize(OUT), "bytes")
 PY
 ```
 
-이 명령을 그대로 실행하면 `site/hero.png` 463,027B, `site/hero-fast.png` 243,800B가 나오고, 글꼴은 쓰는 글꼴·판본에 따라 크기가 달라집니다(이 책의 확인 환경: Noto Sans CJK KR 2.004 부분집합 `display.woff2` 551,784B, 원본 605,537B·101,372B·148,444B와 다름). 스크립트는 변환 전에 **SIL OFL 라이선스(name 표 13·14번)와 B.3 제목의 한글 31자 지원을 함께 확인하고, 고른 글꼴의 패밀리·판본·라이선스를 출력**합니다. 그 출력으로 실제 배포본과 이용 조건을 확인하세요. 그림 대신 다른 이미지로 바꿔도 됩니다 — HTML·CSS는 크기(1200×800·600×400)만 맞으면 그대로 동작합니다. 다만 **그 결과 수치는 본문과 달라지므로** 본문 측정값과 섞지 않습니다(2.2·2.3·4.4·4.5).
+이 명령을 그대로 실행하면 `site/hero.png` 463,027B, `site/hero-fast.png` 243,800B가 나오고, 글꼴은 쓰는 글꼴·판본에 따라 크기가 달라집니다(이 책의 확인 환경: Noto Sans CJK KR 2.004 부분집합 `display.woff2` 551,784B, 원본 605,537B·101,372B·148,444B와 다름). 스크립트는 변환 전에 **자동 선택 allowlist(SHA-256·Family/PostScriptName·라이선스 ID 13/14 전문) 또는 사용자 확인 지정(`FONT_LICENSE_VERIFIED=1`)과 B.3 제목의 한글 31자 지원(`getBestCmap`)을 확인하고, 고른 글꼴의 선택 경로·패밀리·판본·라이선스를 출력**합니다. 그 출력으로 실제 배포본과 이용 조건을 확인하세요. 그림 대신 다른 이미지로 바꿔도 됩니다 — HTML·CSS는 크기(1200×800·600×400)만 맞으면 그대로 동작합니다. 다만 **그 결과 수치는 본문과 달라지므로** 본문 측정값과 섞지 않습니다(2.2·2.3·4.4·4.5).
 
-> **B.0 스크립트 확인 범위(2026-12-18, 새 환경)** — 이 명령을 그대로 실행해 ① SIL OFL이 확인된 Noto Sans CJK KR 2.004 단일 TTF로 `display.woff2` 551,784B를 만들어 B.3의 `font-swap.html`·`font-opt.html`을 Chromium 159(headless, 412×823)에서 구동했습니다. ② 같은 글꼴과 라틴 전용 글꼴을 합친 시험용 TTC(face 2개)에서는 face 0이 한글 글리프 누락으로 제외되고 face 1(Noto)이 선택됐으며, face 번호를 후보 검사와 변환에 함께 넘겨 오류 없이 `display.woff2`가 생성됐습니다(TTC를 face 번호 없이 열면 나는 `TTLibFileIsCollectionError`도 재현). ③ 라이선스 문자열을 지운 비-OFL 사본과 GPL2 글꼴(`wqy-zenhei.ttc`, 한글 31자 31/31 지원)은 후보에서 자동 제외됐습니다. 이 확인은 **대체 자산 변환과 B.3 실습 구동 범위**이며, 원본 148,444B `display.woff2`의 글리프와 본문 4.4·4.5의 측정값은 이 확인의 대상이 아닙니다.
+> **B.0 스크립트 확인 범위(2026-12-18, 새 환경)** — 이 명령을 그대로 실행해 ① 공식 배포본 allowlist에 오른 `NotoSansCJKkr-Regular.ttf`(Noto Sans CJK KR 2.004, face 0)이 자동 선택되어 `display.woff2` 551,784B가 생성되고 한글 31/31을 통과했습니다. ② face 0에 'SIL OFL로 라이선스되지 않음' 부정문, face 1에 공식 OFL이 적힌 시험용 2-face TTC를 `~/.fonts`에 두고 자동 실행했을 때 두 face 모두 `제외: … 자동 선택 allowlist에 없는 글꼴`로 차단됐고, 같은 TTC를 allowlist 파일 이름으로 바꿔 둔 경우에도 `SHA-256 불일치(공식 배포본과 다름)`로 제외되어 정상 Noto가 선택됐습니다. ③ 시험용 TTC를 `FONT_PATH=… FONT_FACE=1`만으로 실행하면 `FONT_LICENSE_VERIFIED=1`을 함께 지정하라는 안내와 함께 즉시 중단됐고, `FONT_LICENSE_VERIFIED=1`을 함께 주면 face 1(공식 OFL)이 후보 확인과 변환에 일관되게 전달되어 오류 없이 `display.woff2` 551,216B가 생성되고 한글 31/31을 통과했습니다. ④ ①의 `display.woff2`(SHA-256 `4af115f7033ab0ab320b6e39b578d8f2fad6cbd24eb405b642920431af20008e`, 이전 확인과 동일)를 쓴 B.3의 `font-swap.html`·`font-opt.html` 구동 결과는 앞선 확인(B.3.5)과 같습니다. 이 확인은 **대체 자산 변환과 B.3 실습 구동 범위**이며, 원본 148,444B `display.woff2`의 글리프와 본문 4.4·4.5의 측정값은 이 확인의 대상이 아닙니다.
 
 그다음 로컬 서버를 띄웁니다(2.3).
 
