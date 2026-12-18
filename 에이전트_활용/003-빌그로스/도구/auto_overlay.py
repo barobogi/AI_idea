@@ -17,6 +17,11 @@ def classify(part):
     if not body: return None
     body = max(body, key=lambda it: it['params'][0])
     rad, h = body['params']
+    bb_ = part['bb']  # 런119: 원통 몸체가 bbox x·y를 채우지 못하면 혼합 부품 → 사각 경로
+    for a in (0, 1):
+        l_, h_ = body['pos'][a] - rad, body['pos'][a] + rad
+        if abs(l_-bb_[2*a]) > 1e-6 + 1e-3*abs(bb_[2*a]) or abs(h_-bb_[2*a+1]) > 1e-6 + 1e-3*abs(bb_[2*a+1]):
+            return None
     bore = [it for it in part['neg'] if it['kind'] == 'cyl' and math.hypot(it['pos'][0], it['pos'][1]) < 1e-9 and not it.get('bolt_group')]
     bolts = [it for it in part['neg'] if it.get('bolt_group')]
     n, R = bolts[0]['bolt_group'] if bolts else (0, 0.0)
@@ -78,8 +83,12 @@ def annotate_rect(part, views):
     bb0 = [bb[0], bb[2], bb[4]]; bb1 = [bb[1], bb[3], bb[5]]
     items = part['pos']
     def rng(i, a):
-        p = items[i]['pos'][a]; d = items[i]['params'][a]
-        return p - d/2, p + d/2
+        it = items[i]; p = it['pos'][a]
+        if it['kind'] == 'cyl':   # 런119: 원통은 x/y 축이 반경, z축이 높이(절반)
+            half = it['params'][0] if a < 2 else it['params'][1]/2
+        else:
+            half = it['params'][a]/2
+        return p - half, p + half
     def spans(i, a):
         l, h = rng(i, a)
         return abs(l-bb0[a]) < 1e-9 and abs(h-bb1[a]) < 1e-9
@@ -95,7 +104,8 @@ def annotate_rect(part, views):
                 li, hi_ = rng(j, iu); lj, hj = rng(j, iv)
                 Li, Hi = rng(i, iu); Lj, Hj = rng(i, iv)
                 if Li-1e-9 <= li and hi_ <= Hi+1e-9 and Lj-1e-9 <= lj and hj <= Hj+1e-9:
-                    drop.add(j if j != 0 else i)
+                    if not (items[j]['kind'] == 'cyl' and (ua, va) == ('X', 'Y')):  # 런119
+                        drop.add(j if j != 0 else i)
         bc = [(bb0[a]+bb1[a])/2 for a in range(3)]
         seen_off = set()
         for i in feats:
@@ -103,8 +113,20 @@ def annotate_rect(part, views):
             um, vm = sum(rng(i,iu))/2 - bc[iu], sum(rng(i,iv))/2 - bc[iv]
             px, py = cx + um*S, cy - vm*S
             du = 1 if um > 0 else -1
-            dv = 1 if vm > 0 else -1
+            dv = -1 if vm > 0 else 1  # 런119: SVG y축 하향 — 위쪽 앵커는 위로, 아래쪽은 아래로(중심 수렴 겹침 방지)
             su, sv = spans(i, iu), spans(i, iv)
+            is_cyl = items[i]['kind'] == 'cyl'
+            if is_cyl and ua == 'X' and va == 'Y':   # TOP 뷰 원통: 원 오버레이 + Ø 리더
+                dia = 2*items[i]['params'][0]*sc
+                el.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{items[i]["params"][0]*sc*S:.1f}" fill="none" stroke="{RED}" stroke-width="1.2"/>')
+                el.append(leader(px, py, px+du*70, py+dv*55, f"부재{i+1} Ø{dia:g}", font='Noto Sans KR'))
+                rec['features'].append((vname.upper(), i+1, 'dia', dia))
+                continue
+            if is_cyl and not (ua == 'X' and va == 'Y'):
+                label = f"부재{i+1} Ø{2*items[i]['params'][0]*sc:g} x {items[i]['params'][1]*sc:g}"
+                rec['features'].append((vname.upper(), i+1, 'cyl_front', (2*items[i]['params'][0]*sc, items[i]['params'][1]*sc)))
+                el.append(leader(px, py, px+du*70, py+dv*55, label, font='Noto Sans KR'))
+                continue
             if su and not sv:     # 가로 슬래브: 못 채운 축(v)이 두께
                 label = f"부재{i+1} 두께 {items[i]['params'][iv]*sc:g}"
                 rec['features'].append((vname.upper(), i+1, 'thickness', items[i]['params'][iv]*sc))

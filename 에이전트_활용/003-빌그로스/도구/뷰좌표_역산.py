@@ -39,6 +39,7 @@ def ransac_circles(eps, iters=4000, tol=1.6, seed=7):
     random.seed(seed)
     out = []
     n = len(eps)
+    if n < 3: return []  # 런119: 원 후보 부족 시 크래시 대신 빈 결과(폴백 체인 유지)
     for _ in range(iters):
         p = random.sample(eps, 3)
         (ax, ay), (bx, by), (cx, cy) = p
