@@ -91,3 +91,36 @@ def verify(svg_path, expect):
 if __name__ == '__main__':
     r = verify(sys.argv[1], json.loads(sys.argv[2]))
     print(json.dumps(r, ensure_ascii=False, indent=1))
+
+def view_scale_ortho(svg_path, view='front', W_mm=None, H_mm=None, anchor_x=286.8, anchor_y=226.4):
+    """직교 뷰(FRONT/RIGHT) 스케일 자동 산출: 뷰 사분면 세그먼트에서
+    앵커(x=286.8/y=226.4, 부품 무관 동일) 기준 좌우·상하 대칭 쌍(미러 페어)인
+    세로선/가로선만 남기고, 최외곽 페어 = 부품 외곽 윤곽으로 삼아 스케산출.
+    치수선·연장선은 대칭 쌍이 아니어서 자동 제외된다."""
+    segs, texts = load(svg_path)
+    q = quadrants(texts)
+    box = q['front'] if view == 'front' else q['right']
+    ax_ = anchor_x if view == 'front' else 866.8
+    sub = [s_ for s_ in segs if box[0]+8 < s_[0] and s_[2] < box[1]-8 and box[2]+8 < s_[1] and s_[3] < box[3]-8]
+    vert = [s_ for s_ in sub if abs(s_[0]-s_[2]) < 0.5]
+    horz = [s_ for s_ in sub if abs(s_[1]-s_[3]) < 0.5]
+    vx = sorted(set(round(s_[0], 1) for s_ in vert))
+    hy = sorted(set(round(s_[1], 1) for s_ in horz))
+    def mirror_pairs(vals, anchor):
+        out = []
+        for v in vals:
+            m = round(2*anchor - v, 1)
+            if any(abs(o - m) < 1.2 for o in vals if abs(o - v) > 1.0):
+                out.append(v)
+        return sorted(set(out))
+    mvx = mirror_pairs(vx, ax_)
+    mhy = mirror_pairs(hy, anchor_y)
+    if not mvx or not mhy:
+        return {'error': 'no mirror pairs'}
+    wpx = mvx[-1] - mvx[0]; hpx = mhy[-1] - mhy[0]
+    r = {'view': view, 'width_px': round(wpx,1), 'height_px': round(hpx,1),
+         'outline_x': (mvx[0], mvx[-1]), 'outline_y': (mhy[0], mhy[-1])}
+    if W_mm: r['scale_x'] = round(wpx / W_mm, 4)
+    if H_mm: r['scale_y'] = round(hpx / H_mm, 4)
+    if W_mm and H_mm: r['isotropic'] = abs(r['scale_x'] - r['scale_y']) < 0.05
+    return r
