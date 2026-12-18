@@ -396,12 +396,31 @@ if [ "$#" -lt 2 ]; then
 fi
 LABEL="$1"; URL="$2"; N="${3:-3}"
 case "$LABEL" in ""|*/*|.|..) echo "invalid label: $LABEL" >&2; exit 2 ;; esac
+# 회차 수는 1 이상의 정수만 받는다. 0·-1·abc 를 그대로 두면 측정 루프가 조용히
+# 0회만 돌고도 "실패 0건"으로 끝나, 재지 않은 것을 성공으로 보고한다.
+case "$N" in
+  ''|*[!0-9]*) echo "invalid runs: $N (1 이상의 정수)" >&2; exit 2 ;;
+esac
+if [ "$N" -lt 1 ]; then
+  echo "invalid runs: $N (1 이상의 정수)" >&2; exit 2
+fi
 HERE="$(cd "$(dirname "$0")" && pwd)"
-OUTDIR="$HERE/results/$LABEL"
+OUTROOT="$HERE/results"
+OUTDIR="$OUTROOT/$LABEL"
 
 # 이전 회차 파일을 새 결과로 오인하지 않는다: 실행 전에 이 라벨의 출력만 비운다.
-rm -rf -- "$OUTDIR"
-mkdir -p "$OUTDIR"
+# 지우기·만들기 중 하나라도 실패하면 측정을 시작하지 않는다. 삭제가 실패해 옛
+# runN.json 이 남은 채 npx 가 0으로 끝나면, 그 옛 파일을 새 결과로 읽게 된다.
+mkdir -p -- "$OUTROOT" || { echo "출력 상위 폴더 생성 실패: $OUTROOT" >&2; exit 1; }
+if [ -e "$OUTDIR" ] && ! rm -rf -- "$OUTDIR"; then
+  echo "출력 폴더 정리 실패: $OUTDIR — 이전 회차 파일이 남아 있어 중단합니다." >&2
+  exit 1
+fi
+mkdir -p -- "$OUTDIR" || { echo "출력 폴더 생성 실패: $OUTDIR" >&2; exit 1; }
+if [ -n "$(ls -A -- "$OUTDIR" 2>/dev/null)" ]; then
+  echo "출력 폴더가 비어 있지 않습니다: $OUTDIR — 이전 파일과 섞이므로 중단합니다." >&2
+  exit 1
+fi
 
 failed=()
 for i in $(seq 1 "$N"); do
@@ -457,15 +476,22 @@ echo "$LABEL: $N runs -> $OUTDIR (실행 코드 0 · JSON 유효 · runtimeError
 # fast: 3 runs -> /…/results/fast (실행 코드 0 · JSON 유효 · runtimeError 0건)
 ```
 
-**실패를 숨기지 않는 네 가지 검사.** 회차마다 ① `npx lighthouse` 종료 코드 0 ② 기대한 `runN.json` 파일이 비어 있지 않게 존재 ③ JSON 파싱 성공 ④ `runtimeError` 없음 — 을 확인합니다. 하나라도 어긋나면 실패한 회차와 사유를 stderr에 적고 전체를 종료 코드 1로 끝냅니다. 스크립트는 시작할 때 `results/<라벨>/` 디렉터리를 지우므로 이전 회차 파일이 새 결과로 오인되지 않습니다. 이 네 가지 검사는 이 책에서 `npx lighthouse` 자리에 시험용 대역 명령을 두고 이 스크립트를 그대로 실행해 확인했습니다.
+**실패를 숨기지 않는 일곱 가지 검사.** 시작할 때 ① 출력 상위 폴더 생성 ② 이전 `results/<라벨>/` 삭제 성공 ③ 새 폴더가 비어 있음 — 중 하나라도 실패하면 측정을 시작하지 않고 종료 코드 1로 끝냅니다. 삭제가 실패해 옛 `runN.json`이 남은 채 도구가 종료 코드 0을 내면, 옛 파일을 새 결과로 읽게 되기 때문입니다. 회차마다는 ④ `npx lighthouse` 종료 코드 0 ⑤ 기대한 `runN.json` 파일이 비어 있지 않게 존재 ⑥ JSON 파싱 성공 ⑦ `runtimeError` 없음 — 을 확인합니다. 하나라도 어긋나면 실패한 회차와 사유를 stderr에 적고 전체를 종료 코드 1로 끝냅니다. 회차 수는 1 이상의 정수(`^[1-9][0-9]*$`)만 받고, `0`·`-1`·`abc`는 측정 전에 사용법 오류(종료 코드 2)로 거절합니다.
+
+이 검사들은 이 책에서 `npx lighthouse` 자리에 시험용 대역 명령을 두고 스크립트를 그대로 실행해 확인했습니다(2026-12-18, bash).
 
 | 시험한 경우 | 심은 상황 | 실제 결과 |
 |---|---|---|
-| 정상 | 유효 JSON 3개, 종료 코드 0 | exit 0 — `(실행 코드 0 · JSON 유효 · runtimeError 0건)` |
-| 실행 실패 | `npx` 종료 코드 127 | exit 1 — `run1: 실행 실패 (종료 코드 127)`, `slow: 3/3 실패 — …` |
-| 파일 누락·손상 | 파일 없음 / JSON 깨짐 | exit 1 — `run1: 결과 파일 없음` / `run1: invalid JSON` |
-| 측정 오류 | `runtimeError`가 든 JSON | exit 1 — `run1: runtimeError: …` |
+| 정상 | 유효 JSON 3개, 종료 코드 0 | exit 0 — `slow: 3 runs -> …/results/slow (실행 코드 0 · JSON 유효 · runtimeError 0건)` |
+| 실행 실패 | `npx` 종료 코드 127 | exit 1 — `run1: 실행 실패 (종료 코드 127)` 3회, `slow: 3/3 실패 — run1(exit=127) run2(exit=127) run3(exit=127)` |
+| 파일 누락 | 종료 코드 0인데 파일 없음 | exit 1 — `run1: 결과 파일 없음 (…)` |
+| JSON 손상 | 깨진 JSON | exit 1 — `run1: invalid JSON` |
+| 측정 오류 | `runtimeError`가 든 JSON | exit 1 — `run1: runtimeError: NO_FCP` |
 | 이전 회차 파일 방지 | 지난 `run1.json`을 남긴 채 `npx` 실패(127) | exit 1 — 시작할 때 디렉터리를 비워 이전 파일을 새 결과로 쓰지 않음 |
+| 정리 실패 | `results/`를 쓰기 금지로 두어 삭제 실패 | exit 1 — `출력 폴더 정리 실패: …/results/slow — 이전 회차 파일이 남아 있어 중단합니다.` (측정 0회 실행) |
+| 잘못된 회차 수 | `0` · `-1` · `abc` | exit 2 — `invalid runs: 0 (1 이상의 정수)` 등 3건 모두 거절 |
+
+> **정리 실패가 왜 치명적인가(실측).** 수정 전 판본은 `results/`가 쓰기 금지된 상태에서 삭제가 실패해도 `mkdir -p`가 성공해 그대로 진행했고, 도구가 새 파일 없이 종료 코드 0을 내자 **남아 있던 옛 `run1.json`을 읽고 `slow: 1 runs -> … (실행 코드 0 · JSON 유효 · runtimeError 0건)`로 exit 0**을 냈습니다. 같은 조건에서 지금 판본은 exit 1로 멈춥니다. 회차 수도 마찬가지로, 수정 전 판본은 `0`·`-1`·`abc`에서 모두 `slow: 0 runs …`로 exit 0이었습니다.
 
 **회차마다 새 프로세스인지 확인하라.** `run_lh.sh`는 매 회차 `npx lighthouse`를 새로 실행합니다. `@lhci/cli`의 `numberOfRuns`도 회차마다 새 탐색을 하지만, 수동 반복은 브라우저 프로세스 자체를 새로 띄우므로 캐시·메모리 상태가 더 깨끗합니다. 반대로 같은 브라우저에서 새로고침만 반복하면 두 번째 회차부터 캐시 적중으로 LCP가 좋아 보이는 함정이 생깁니다.
 
@@ -709,8 +735,10 @@ new PerformanceObserver((list) => {
 | TTFB | 451.7 | 450.9 | 0.8 | HTML 크기만 다름(변화 없음) |
 | Load Delay | 1,214.1 | 86.1 | **−1,128.0** | 이미지 크기 감소(파일 605,537B→101,372B)로 배율(시뮬레이션 LCP ÷ 관측 LCP)이 낮아진 몫. 관측 이미지 요청 시각은 두 판이 사실상 같음 |
 | Load Time | 146.4 | 20.8 | **−125.6** | 605,537B PNG → 101,372B PNG(**−83.3%**) |
-| Render Delay | 1,940.7 | 645.1 | **−1,295.6** | 이미지 표시 크기 고정·늦은 요청 제거·배너 자리 예약(레이아웃 시프트 차단)으로 첫 페인트 경합 감소(카드 렌더 스크립트는 유지, 다른 변경과 합산) |
+| Render Delay | 1,940.7 | 645.1 | **−1,295.6** | 이미지 표시 크기 고정·배너 자리 예약(레이아웃 시프트 차단)으로 첫 페인트 경합 감소(카드 렌더 스크립트는 유지, 다른 변경과 합산). 2.5초 뒤 교체 제거는 첫 페인트 **전**의 요청이 아니므로 이 감소의 원인이 아니다(3.5 결함 1) |
 | **LCP** | **3,753.4** | **1,201.7** | **−2,551.7** | |
+
+**'2.5초 뒤 교체'를 없앤 효과는 어디에 나타나는가.** 이 처방은 첫 페인트 **전**의 요청을 바꾸지 않습니다. 사라지는 것은 첫 LCP가 확정된 뒤(2.5초) 발생하던 두 번째 이미지 요청과, 그 순간 첫 화면이 통째로 바뀌는 UX 결함입니다. 그래서 위 표의 Render Delay 감소에는 ① 이미지 표시 크기 고정·배너 자리 예약으로 첫 페인트 경합이 줄어든 몫과 ② 시뮬레이션 배율이 바뀌어 생긴 분해값 차이가 섞여 있고(3.3 각주), 2.5초 교체 제거는 그 원인에 넣지 않습니다. 분해값은 같은 사이트에서도 배율에 따라 달라지므로, "Render Delay가 1,296ms 줄었다"를 다른 사이트의 기대 개선폭으로 읽지 않습니다.
 
 > **일반 독자를 위한 한 줄** — 여기 보이는 개선폭(LCP −2,551.7ms, Load Delay −1,128.0ms, 이미지 −83.3%)은 이 로컬 픽스처를 시뮬레이션 스로틀 조건에서 잰 값이며, **다른 사이트에 그대로 적용되는 개선폭이 아닙니다.** 실제 사이트는 이미지·회선·캐시·다른 자원 경합이 달라 개선폭이 훨씬 작을 수 있습니다. 또 여기의 `Load Delay` 감소는 이미지 용량 변화에 따른 시뮬레이션 배율 차이로 보고된 분해값이지, 일반적으로 'Load Delay의 원인은 이미지 용량'이라는 단정이 아닙니다(3.3 각주). 그래서 처방을 적용한 뒤에는 내 사이트에서 다시 재서 확인합니다.
 
@@ -960,7 +988,7 @@ img.width = 600; img.height = 400;
 
 ## 4.5 실험 2 — 늦게 도착하는 웹폰트 (FOUT)
 
-`exp/font-swap.html`은 1,200ms 지연 응답하는 웹폰트(`display.woff2`, 148,444B)를 `font-display: swap`으로 붙이고(`?delay=1200` 지연 요청, preload 없음), 56px 제목 영역을 대체 글꼴(serif)로 먼저 그린 뒤 폰트가 도착하면 바뀌게 했습니다. `exp/font-opt.html`은 **여러 설정을 한꺼번에 바꾼 판**입니다 — `font-display: optional`, `preload`, 크기 보정(`size-adjust`·`ascent-override`·`descent-override`·`line-gap-override`), 그리고 지연 요청 제거(`?delay=1200` 없음)입니다. **두 픽스처는 한 변수만 다른 비교가 아닙니다.** 전체 파일은 부록 B.3, 에셋 준비는 부록 B.0에 있습니다. 대체 에셋을 쓰면 아래 FCP·LCP·CLS 수치는 본문과 달라집니다.
+`exp/font-swap.html`은 1,200ms 지연 응답하는 웹폰트(`display.woff2`, 148,444B)를 `font-display: swap`으로 붙이고(`?delay=1200` 지연 요청, preload 없음), 56px 제목 영역을 대체 글꼴(serif)로 먼저 그린 뒤 폰트가 도착하면 바뀌게 했습니다. `exp/font-opt.html`은 **여러 설정을 한꺼번에 바꾼 판**입니다 — `font-display: optional`, `preload`, 크기 보정(`size-adjust`·`ascent-override`·`descent-override`·`line-gap-override`), 그리고 지연 요청 제거(`?delay=1200` 없음)입니다. **두 픽스처는 한 변수만 다른 비교가 아닙니다.** 전체 파일은 부록 B.3, 에셋 준비는 부록 B.0에 있습니다. 대체 에셋을 쓰면 아래 FCP·LCP·CLS 수치는 본문과 달라지며, B.0의 새 기본값(한글 글리프가 있는 SIL OFL 글꼴)을 쓰면 제목 글자의 글꼴 모양도 원본과 달라집니다.
 
 | 픽스처 | 회차 | CLS | 원인 요소 | FCP(ms) | LCP(ms) | 점수 |
 |---|---:|---:|---|---:|---:|---:|
@@ -973,7 +1001,7 @@ img.width = 600; img.height = 400;
 
 솔직하게 읽어야 할 숫자입니다.
 
-1. **글꼴 교체로 생긴 CLS는 0.0020으로 작았습니다.** 대체 글꼴(Liberation Serif 계열)과 웹폰트(Liberation Sans Bold 계열)의 세로 지표 차이가 크지 않아 제목 영역 높이가 조금만 바뀌었습니다. 원인 요소는 `div.headline`으로 정확히 잡혔고, 2회 모두 같은 값이었습니다. **글꼴 교체 하나만으로는 합격선 0.1을 넘기기 어렵고, 큰 제목이 여러 줄에 걸쳐 있거나 본문 전체가 바뀌면 점수가 커집니다.**
+1. **관측: swap 판의 CLS는 0.0020, 고친 판은 0.0000이었습니다.** 원인 요소는 `div.headline`으로 잡혔고 2회 모두 같은 값이었습니다. **다만 이 값을 '글꼴 교체의 효과'로 단정하지 않습니다.** 두 픽스처는 네 설정을 함께 바꾸었고, 원인 요소가 제목이라는 사실만으로 교체가 원인이라고 확정할 수 없습니다. 그리고 원본 `display.woff2`(Liberation Sans Bold의 WOFF2 변환본)의 **내부 글리프는 확인하지 못했으므로**, 원본 픽스처에서 제목 글자가 웹폰트 글리프로 바뀌었는지도 확인된 사실이 아닙니다. 라틴 전용 글꼴로는 한글 제목을 그릴 수 없다는 점은 부록 B.0에서 확인해 기본값을 바꾸었습니다. 일반적으로 **글꼴 교체 하나만으로는 합격선 0.1을 넘기기 어렵고, 큰 제목이 여러 줄에 걸쳐 있거나 본문 전체가 바뀌면 점수가 커집니다**(이 문장은 처방의 경향이고 이 표의 측정값이 아닙니다).
 2. **첫 페인트는 612ms → 1,212ms로 600ms 밀렸습니다. 원인은 가설입니다.** 두 픽스처가 `font-display`·preload·지연 요청·크기 보정을 함께 바꿨으므로, '폰트 요청·CSS 때문에 600ms 지연됐다'거나 'preload로 FCP가 회복됐다'고 인과를 단정할 수 없습니다. 가능한 설명은 지연 응답하는 폰트 요청이 첫 페인트 경로에 끼어 있었고, preload·`optional`이 그 대기를 줄였을 수 있다는 것입니다. 확인하려면 **같은 픽스처에서 한 변수씩 바꾼 추적 측정**(지연만/지연 없음, preload만, `font-display`만, 크기 보정만)으로 FCP·LCP·CLS를 다시 재야 합니다. 이 책에서는 그 단변수 추적을 하지 않았으므로 가설로 둡니다.
 3. **고친 판의 LCP는 1,502ms로 더 높습니다**(swap 판 1,246ms → 1,502ms, +256ms). **이 악화도 가설입니다.** 여러 설정이 함께 바뀌었기 때문에 특정 처방 하나의 효과로 단정할 수 없습니다. `font-display: optional`이면 늦은 폰트를 쓰지 않고 대체 글꼴로 확정하므로 제목 영역의 최종 렌더 시점이 달라졌을 수 있다는 설명은 가능하지만, 지연 요청 제거·preload·크기 보정과 구분하려면 한 변수씩 비교한 추적이 필요합니다. **한 지표를 좋게 하려고 다른 지표를 나쁘게 하면 안 되므로**, 처방을 적용할 때는 FCP·CLS 개선과 LCP 악화를 함께 기록하고 같은 픽스처에서 단변수로 확인합니다. 이 예시에서 권장되는 순서는 '폰트를 미리 받아 도착을 앞당기기 + 크기 보정'이며, 적용 뒤에는 반드시 다시 재야 합니다(가설 검증).
 
@@ -1319,13 +1347,13 @@ new PerformanceObserver((list) => {
 buy.addEventListener('click', async () => {
   const d = document.createElement('div');
   d.textContent = '담았습니다.';
-  buy.after(d);                       // DOM에 반영 — 화면 페인트는 다음 프레임에 일어난다
+  buy.after(d);                       // DOM에 반영 — 언제 페인트될지는 보장되지 않는다(보통 다음 프레임)
   await new Promise((r) => setTimeout(r, 0));  // 브라우저가 다른 작업을 처리하고 페인트할 기회를 준다
   await updateCartInBackground();      // 무거운 계산·동기화는 뒤 작업으로 분리
 });
 ```
 
-**`setTimeout(r, 0)`은 "페인트가 먼저 끝났다"는 보장이 아닙니다.** DOM 삽입과 화면 페인트는 다른 단계이고, 0ms 타이머는 브라우저에 **페인트할 기회를 제공**할 뿐입니다. 같은 태스크에 다른 작업이 밀려 있으면 콜백이 페인트 전에 먼저 실행될 수도 있습니다. 프레임 경계를 기준으로 분리하려면 `requestAnimationFrame`으로 한 프레임 뒤에 무거운 작업을 시작합니다.
+**`setTimeout(r, 0)`은 "페인트가 먼저 끝났다"는 보장이 아닙니다.** DOM 삽입과 화면 페인트는 다른 단계이고, 0ms 타이머는 브라우저에 **페인트할 기회를 제공**할 뿐입니다. 같은 태스크에 다른 작업이 밀려 있으면 콜백이 페인트 전에 먼저 실행될 수도 있습니다. `requestAnimationFrame`도 같습니다 — 콜백이 불리는 시점은 '다음 프레임을 그리기 직전'이고, 그 프레임의 페인트가 끝나고 나서 다음 rAF가 불린다는 보장은 없습니다. 다만 스타일·레이아웃 계산이 끝난 뒤에 시작하는 편이 낫기 때문에, 프레임 경계를 기준으로 분리할 때는 rAF를 씁니다. 어느 쪽도 "실제 페인트가 끝났다"를 확정해 주지 않습니다.
 
 ```js
 // 프레임 경계 기준 분리: 다음 프레임 뒤에 무거운 작업을 시작한다
@@ -1334,7 +1362,7 @@ buy.addEventListener('click', () => {
   d.textContent = '담았습니다.';
   buy.after(d);
   requestAnimationFrame(() => {
-    // 실제 페인트 뒤를 기준으로 삼으려면 두 번째 rAF(또는 rAF 뒤 setTimeout(0))에서 시작한다
+    // 두 번째 rAF는 '그 다음 프레임 직전'을 뜻할 뿐, 실제 페인트가 끝났다는 보장은 아니다
     requestAnimationFrame(() => updateCartInBackground());
   });
 });
@@ -1356,10 +1384,25 @@ const ROUTES = [
   [/^\/$/, 'home'],
   [/^\/items\/[^/]+\/?$/, 'item_detail'],
   [/^\/cart\/?$/, 'cart'],
+  [/^\/checkout\/?$/, 'checkout'],
 ];
 const routeGroup = (pathname) => (ROUTES.find(([re]) => re.test(pathname)) || [null, 'other'])[1];
 const deviceClass = () => (matchMedia('(pointer: coarse)').matches ? 'touch' : 'desktop');
 const loadState = () => document.readyState;   // 'loading' | 'interactive' | 'complete'
+
+// 같은 출처로만 보낸다. 쿠키(Cookie 헤더)와 리퍼러(Referer 헤더)를 싣지 않는다.
+function post(body) {
+  return fetch('/rum/vitals', {
+    method: 'POST',
+    body,
+    keepalive: true,                  // 페이지가 숨겨진 뒤에도 전송을 마칠 수 있게 한다
+    credentials: 'omit',              // Cookie 헤더를 붙이지 않는다(세션 값 차단)
+    referrerPolicy: 'no-referrer',    // Referer 헤더를 붙이지 않는다(원시 경로·쿼리 차단)
+    mode: 'same-origin',
+    cache: 'no-store',
+    headers: { 'Content-Type': 'application/json' },
+  }).catch(() => {});
+}
 
 // 같은 방문·같은 지표(name+id)의 같은 값은 다시 보내지 않는다(중복 보고 방지).
 const lastSent = new Map();
@@ -1381,14 +1424,22 @@ function send(metric) {
     deviceClass: deviceClass(),       // 'touch' | 'desktop'
     loadState: loadState(),           // 'loading' | 'interactive' | 'complete'
   });
-  const blob = new Blob([body], { type: 'application/json' });
-  if (!navigator.sendBeacon || !navigator.sendBeacon('/rum/vitals', blob)) {
-    fetch('/rum/vitals', { body, method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' } });
-  }
+  post(body);
 }
 
 onINP(send);
 ```
+
+**전송 헤더도 개인정보입니다 — `sendBeacon`을 쓰지 않는 이유.** 본문을 허용목록으로 줄여도, 브라우저는 같은 출처로 보내는 요청에 `Referer`(현재 페이지의 원시 경로·쿼리)와 `Cookie`(세션 값)를 스스로 붙입니다. 이 책은 로컬 HTTP 서버와 Chromium을 띄워 `/items/999?token=secret_abc`·`session=secret_sess_123` 상태에서 두 방식을 실제로 실행해 확인했습니다.
+
+| 전송 방식 | 본문(9개 필드) | `Referer` 헤더 | `Cookie` 헤더 |
+|---|---|---|---|
+| `navigator.sendBeacon('/rum/vitals', blob)` | 식별 값 0건 | `http://127.0.0.1:8899/items/999?token=secret_abc&snip=…` — **원시 경로·쿼리 그대로** | `session=secret_sess_123` — **세션 값 그대로** |
+| `fetch(…, {credentials:'omit', referrerPolicy:'no-referrer', keepalive:true})` | 식별 값 0건 | 없음 | 없음 |
+
+`sendBeacon`은 요청 헤더를 바꿀 수 없어 이 문제를 고칠 수 없습니다. 그래서 위 `post()`처럼 `fetch`로 보내고 **`credentials: 'omit'`으로 쿠키를, `referrerPolicy: 'no-referrer'`로 리퍼러를 끕니다.** 같은 조건에서 새 방식은 `Referer`·`Cookie`가 모두 사라졌고, 본문은 9개 필드 그대로였습니다(로컬 서버 수신 기록). `Origin` 헤더는 `http://127.0.0.1:8899`처럼 출처(스킴·호스트·포트)만 실립니다. `keepalive: true`는 페이지가 숨겨진 뒤에도 전송을 마치게 하며, 이 옵션의 본문 상한은 64KB입니다(9개 필드라 넉넉합니다).
+
+> **확인 범위** — 확인한 것은 전송 경로(본문·헤더)이고, INP 콜백 자체는 이 확인 환경의 headless Chromium이 보고하지 않아 `send()`에 같은 형태의 metric 객체를 넘겨 실행했습니다(전송 코드는 위 스니펫 그대로). LCP·CLS 스니펫(10.5)은 실제 `web-vitals` 4.2.4 콜백으로 끝까지 돌려 같은 결과를 얻었습니다.
 
 **전송 본문 필드 표(§5.8·§10.5 공통 허용목록 — 코드의 `send()`가 보내는 필드와 정확히 같습니다)**
 
@@ -1400,7 +1451,7 @@ onINP(send);
 | `rating` | `'good'`·`'needs-improvement'`·`'poor'` | 등급 |
 | `id` | 라이브러리가 만든 방문 묶음 키(무작위) | 집계 키(비식별) |
 | `navigationType` | `'navigate'`·`'reload'`·`'back-forward'` 등 | 비식별 분류 |
-| `routeGroup` | 사전에 정한 라우트 이름(`home`·`item_detail`·`cart`·`other`) | 비식별 분류 |
+| `routeGroup` | 사전에 정한 라우트 이름(`home`·`item_detail`·`cart`·`checkout`·`other`) | 비식별 분류 |
 | `deviceClass` | `'touch'`·`'desktop'` | 비식별 분류 |
 | `loadState` | `document.readyState` 값 | 비식별 분류 |
 
@@ -1999,9 +2050,9 @@ jobs:
 | PERF-02 | CLS | 0.1385 | 1.2초 뒤 자리 예약 없이 배너 120px 삽입 | 배너를 HTML에 두고 `.banner{height:120px}` | CLS **−0.1385 → 0** (실측) | 하 | 1순위 |
 | PERF-03 | 전송량·LCP | 이미지 605,727B, Load Time 146ms | 1200×800 원본 PNG(605,537B) | 600×400 리사이즈·압축(101,372B) + `width`/`height`/`aspect-ratio` | 이미지 **−504,165B(−83.3%)**, Load Time **−125.6ms** (실측) | 하 | 1순위 |
 | PERF-04 | INP(클릭) | 360ms(중앙값) | 클릭 핸들러 안 350ms 동기 루프 | 첫 피드백 먼저 그리고 계산은 양보·분리(5.7) | Processing −350ms 항목 제거(추정. `fast.html`은 핸들러 자체가 짧아 실측 대조군만 있음) | 중 | 1순위→2순위 |
-| PERF-05 | LCP(Render Delay) | Render Delay 1,941ms | 첫 페인트 전 카드 60개 `innerHTML` 렌더, Style & Layout 163~230ms(3회) | 첫 화면분만 먼저 렌더, 나머지 지연·`content-visibility: auto`(이 책의 고친 판은 비교 기준 유지로 미적용) | Render Delay **−1,296ms**는 이미지 크기 고정·늦은 요청 제거·배너 자리 예약을 합산한 고친 판 실측(카드 렌더 처방 단독 효과는 미측정) | 중 | 2순위 |
+| PERF-05 | LCP(Render Delay) | Render Delay 1,941ms | 첫 페인트 전 카드 60개 `innerHTML` 렌더, Style & Layout 163~230ms(3회) | 첫 화면분만 먼저 렌더, 나머지 지연·`content-visibility: auto`(이 책의 고친 판은 비교 기준 유지로 미적용) | Render Delay **−1,296ms**는 이미지 크기 고정·배너 자리 예약을 합산한 고친 판 실측(카드 렌더 처방 단독 효과는 미측정). 2.5초 뒤 교체 제거는 첫 LCP·첫 페인트에 영향이 없으므로(3.5 결함 1) 이 감소의 원인에 넣지 않는다 | 중 | 2순위 |
 | PERF-06 | LCP | Load Delay 86~1,214ms | `fetchpriority` 없음 | `<img fetchpriority="high" decoding="async">` | 고친 판 Load Delay 중앙값 86ms(실측, 이미지 크기·배율 변화 포함) | 하 | 1순위 |
-| PERF-07 | CLS·LCP(폰트) (해당 시) | 폰트 교체 0.0020, FCP 1,212ms, LCP 1,246ms | 1.2초 지연 폰트, `swap`만 | `preload` + `font-display` + 크기 보정 | FCP **−600ms**, CLS **0.0020 → 0**, **LCP 악화 1,246→1,502ms** (실측, 실험 픽스처 두 설정 묶음 비교 — 단독 처방 효과는 가설·미확인) | 중 | 2순위 |
+| PERF-07 | CLS·LCP(폰트) (해당 시) | 폰트 실험 관측값: CLS 0.0020, FCP 1,212ms, LCP 1,246ms | 1.2초 지연 폰트, `swap`만 | `preload` + `font-display` + 크기 보정 | FCP **−600ms**, CLS **관측 0.0020 → 0**, **LCP 악화 1,246→1,502ms** (모두 두 설정 묶음 비교의 실측 — CLS 변화가 글꼴 교체 때문이라는 설명은 가설·단독 처방 효과 미확인) | 중 | 2순위 |
 | PERF-08 | 게이트 | — | CI 단언 없음 | 7장 `lighthouserc.js` + 워크플로 | 결함 판 종료 코드 1 확인(실측) | 중 | 2순위 |
 
 **표 읽는 법**: PERF-01·02·03·06은 전부 마크업·CSS·이미지 파일 수준의 변경(난이도 하)인데, 합격선 초과의 거의 전부를 차지합니다. 실무에서는 이런 "1순위 네 개"를 먼저 닫는 것이 성능 개선의 대부분을 차지하는 경우가 많습니다 — 다만 이는 경험칙이며, 이 책에서 비율로 측정한 값은 아닙니다. PERF-05·08은 코드 구조와 CI가 바뀌므로 중간 난이도이고, 계획해서 진행합니다.
@@ -2122,13 +2173,13 @@ jobs:
 | # | 지표 | 합격선 | 재는 법 | 실패 신호 | 처방 |
 |---|---|---|---|---|---|
 | A1 | LCP | ≤ 2,500ms | Lighthouse 3회 중앙값, LCP 요소 선택자 | 대표 이미지가 HTML에 없음 / `loading="lazy"` | 최종 `src` HTML에, `fetchpriority="high"` |
-| A2 | LCP 4구간 | 사양 가이드라인: TTFB 약 40%, Load Delay <10%, Load Time 약 40%, Render Delay <10% | `largest-contentful-paint-element` 4구간 표 | Render Delay > 10%(확인 대상), Load Delay > 10% | 첫 페인트 전 스크립트 줄이기·늦은 요청 제거 |
+| A2 | LCP 4구간 | 사양 가이드라인: TTFB 약 40%, Load Delay <10%, Load Time 약 40%, Render Delay <10% | `largest-contentful-paint-element` 4구간 표 | Render Delay > 10%(확인 대상), Load Delay > 10% | 첫 페인트 전 스크립트 줄이기·LCP 이미지 주소를 HTML에 한 번에(2.5초 뒤 교체는 첫 LCP에 영향 없음 — 3.5 결함 1) |
 | A3 | CLS | ≤ 0.1 | 3회 중앙값, 원인 요소 | 배너·쿠키 안내·팝업 늦은 삽입 | 자리 예약 또는 `position: fixed` 오버레이 |
 | A4 | 전송량 | 총 ≤ 500KB, 이미지 ≤ 200KB | `resource-summary` | 이미지 1장이 600KB | 리사이즈·압축 |
 | A5 | INP(CTA) | ≤ 200ms | Playwright 클릭 | CTA 핸들러에 동기 작업 | 낙관적 UI·양보 |
 | A6 | 폰트 | FCP 지연 0 | 폰트 픽스처 비교 | FCP가 폰트 지연만큼 밀림 | preload, `font-display` |
 
-**실측 대조(이 책의 픽스처 = 랜딩·상품 형태)**: 결함 판은 A1(3,753ms)·A3(0.1385)·A4(605,727B)·A5(360ms) 실패, 고친 판은 전부 통과(LCP 1,202ms, CLS 0.0000, 이미지 101,562B, 클릭 16ms 기록 1회·계측 미기록 2회, TBT 28ms).
+**실측 대조(이 책의 픽스처 = 랜딩·상품 형태)**: 결함 판은 A1(3,753ms)·A3(0.1385)·A4(605,727B)·A5(360ms) 실패. 고친 판은 **A1(1,202ms)·A3(0.0000)·A4(101,562B) 통과**. **A5는 판정 보류**입니다 — 클릭 3회 중 **16ms로 기록된 1회**만 합격선(≤200ms) 안이고, **나머지 2회는 계측 미기록**(이벤트 타이밍 값이 잡히지 않음)입니다. 그래서 "고친 판은 전부 통과"로 읽지 않고, A5는 재측정이 필요합니다. (참고로 TBT는 28ms로 합격선 안입니다.)
 
 ### B. 목록 페이지 판정표
 
@@ -2141,7 +2192,7 @@ jobs:
 | B5 | INP(필터·탭) | ≤ 200ms | Playwright 클릭 | 클릭마다 목록 전체 다시 그림 | 결과 먼저 표시·청크 분할 |
 | B6 | LCP | ≤ 2,500ms | 첫 카드 이미지·제목 | 첫 카드가 스크롤 영역 밖 | 첫 카드가 뷰포트 안에 오게 |
 
-이 책의 `slow.html`/`fast.html`도 상품 카드 60개를 렌더합니다(DOM 189/188요소). 두 판 모두 카드 렌더 스크립트는 그대로 두었으므로, 고친 판의 Render Delay 감소(−1,296ms)는 카드 렌더 시점을 옮긴 효과가 아니라 이미지 크기 고정·늦은 요청 제거·배너 자리 예약(레이아웃 시프트 차단)으로 첫 페인트 경합이 줄어든 합산 효과입니다(3.4). 메인 스레드의 Style & Layout 시간은 회차마다 흔들려(결함 판 163~230ms, 고친 판 49~166ms) 단독 원인으로 비교하지 않습니다. 카드 수를 200~500개로 늘린 실측은 이 책에서 하지 않았습니다(`미측정`).
+이 책의 `slow.html`/`fast.html`도 상품 카드 60개를 렌더합니다(DOM 189/188요소). 두 판 모두 카드 렌더 스크립트는 그대로 두었으므로, 고친 판의 Render Delay 감소(−1,296ms)는 카드 렌더 시점을 옮긴 효과가 아니라 이미지 표시 크기 고정·배너 자리 예약(레이아웃 시프트 차단)으로 첫 페인트 경합이 줄어든 합산 효과입니다(3.4). **2.5초 뒤 이미지 교체를 없앤 것은 첫 페인트 뒤의 일이라 첫 LCP와 Render Delay에 영향이 없고**(3.5 결함 1), 그 효과는 UX(첫 화면이 2.5초 뒤 통째로 바뀌지 않음)와 대역폭(같은 이미지를 두 번 받지 않음)입니다. 메인 스레드의 Style & Layout 시간은 회차마다 흔들려(결함 판 163~230ms, 고친 판 49~166ms) 단독 원인으로 비교하지 않습니다. 카드 수를 200~500개로 늘린 실측은 이 책에서 하지 않았습니다(`미측정`).
 
 ### C. 상세 페이지 판정표
 
@@ -2384,6 +2435,20 @@ const routeGroup = (pathname) => (ROUTES.find(([re]) => re.test(pathname)) || [n
 const deviceClass = () => (matchMedia('(pointer: coarse)').matches ? 'touch' : 'desktop');
 const loadState = () => document.readyState;   // 'loading' | 'interactive' | 'complete'
 
+// 같은 출처로만 보낸다. 쿠키(Cookie 헤더)와 리퍼러(Referer 헤더)를 싣지 않는다(5.8).
+function post(body) {
+  return fetch('/rum/vitals', {
+    method: 'POST',
+    body,
+    keepalive: true,
+    credentials: 'omit',              // Cookie 헤더를 붙이지 않는다(세션 값 차단)
+    referrerPolicy: 'no-referrer',    // Referer 헤더를 붙이지 않는다(원시 경로·쿼리 차단)
+    mode: 'same-origin',
+    cache: 'no-store',
+    headers: { 'Content-Type': 'application/json' },
+  }).catch(() => {});
+}
+
 // 같은 방문·같은 지표(name+id)의 같은 값은 다시 보내지 않는다(중복 보고 방지).
 const lastSent = new Map();
 
@@ -2405,11 +2470,7 @@ function send(metric) {
     deviceClass: deviceClass(),        // 'touch' | 'desktop'
     loadState: loadState(),            // 'loading' | 'interactive' | 'complete'
   });
-  const blob = new Blob([body], { type: 'application/json' });
-  // sendBeacon이 없거나 거절하면 fetch(keepalive)로 보낸다
-  if (!navigator.sendBeacon || !navigator.sendBeacon('/rum/vitals', blob)) {
-    fetch('/rum/vitals', { body, method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' } });
-  }
+  post(body);
 }
 
 onLCP(send);
@@ -2473,7 +2534,7 @@ onCLS((m) => console.debug('[로컬 CLS]', {
 
 | 원칙 | 내용 |
 |---|---|
-| 개인정보 | 허용목록의 지표명·값·등급·비식별 분류(`routeGroup`·`deviceClass`·`loadState`·`navigationType`)만. 원시 경로·쿼리·선택자·요소·자원 주소·이메일·전화·이름·쿠키·세션 값 **0건** |
+| 개인정보 | 허용목록의 지표명·값·등급·비식별 분류(`routeGroup`·`deviceClass`·`loadState`·`navigationType`)만. 원시 경로·쿼리·선택자·요소·자원 주소·이메일·전화·이름·쿠키·세션 값 **0건**. 요청 **본문**뿐 아니라 **헤더**도 같다 — `credentials: 'omit'`으로 `Cookie`, `referrerPolicy: 'no-referrer'`로 `Referer`(원시 경로·쿼리)를 싣지 않는다(5.8 실측) |
 | 라우트 분류 | 페이지 구분이 필요하면 `/items/:id` 같은 원시 경로 대신 사전에 정한 비식별 라우트 이름(`routeGroup`)만 쓴다. 목록에 없는 경로는 `other` |
 | 중복 집계 | 같은 `name`+`id`의 반복 보고는 마지막 `value` 1건만 집계한다. `delta`는 다시 더하지 않는다 |
 | 표본 | 페이지별로 충분한 표본(예: 주 100건 이상)이 쌓인 뒤 판정 |
@@ -2481,7 +2542,7 @@ onCLS((m) => console.debug('[로컬 CLS]', {
 | 보관 | 원시 이벤트 보관 기간을 정하고(예: 30일) 그 뒤 집계만 남긴다 |
 | 인증 | 엔드포인트는 남용 방지를 위한 최소한의 보호(요청 수 제한)만 두고, 개인 식별자를 수집하지 않는다 |
 
-이 책에서 자체 RUM 서버를 세워 실측하지는 않았습니다(`미측정`). 스니펫은 문법 검증만 했습니다.
+이 책에서 자체 RUM 서버를 세워 지표를 집계·판정하지는 않았습니다(`미측정`). 다만 두 스니펫의 **전송부는 로컬 HTTP 서버와 Chromium으로 실제 실행해** 본문 9개 필드와 요청 헤더(`Referer`·`Cookie` 없음)를 확인했습니다(5.8 표).
 
 ## 10.6 PageSpeed Insights 화면을 읽는 순서
 
@@ -2775,13 +2836,15 @@ A.2의 설정(3회 수집 + `aggregationMethod: 'median'`)으로 돌린 결과�
 |---|---|---|---:|
 | `site/hero.png` | 1200×800 RGB PNG, 압축 안 한 대표 이미지 | 605,537B | `69325f0673210a3df52dafc301e057431cdd0f262d736c965e398787dbd63bd4` |
 | `site/hero-fast.png` | 600×400 RGB PNG, 줄인 대표 이미지 | 101,372B | `fb34915d9c94d5e173f607bd597bca35845c48ef2d373fc4bc588de25287ac80` |
-| `site/fonts/display.woff2` | Liberation Sans Bold 굵은 글꼴의 WOFF2 변환 | 148,444B | `715374a1dae4f7512d840ef78d024f529a6afa03af2a6cc01cc82a49b0a50d1a` |
+| `site/fonts/display.woff2` | 원본 픽스처의 글꼴 — Liberation Sans Bold 2.1.5의 WOFF2 변환(라틴 전용, B.3 제목 한글 31자 중 지원 0자). 내부 글리프는 확인하지 못함 | 148,444B | `715374a1dae4f7512d840ef78d024f529a6afa03af2a6cc01cc82a49b0a50d1a` |
 
 > **대체 에셋 경고** — B.0의 생성 명령으로 만든 합성 대체 에셋은 원본과 바이트 크기·글꼴 데이터가 다릅니다. **대체 에셋을 쓰면 바이트 수·LCP·FCP·CLS 수치가 본문의 측정값과 달라집니다.** 대체 실행 결과를 이 책의 기존 측정값처럼 인용하지 말고, 독자 환경의 새 기준값으로만 쓰십시오.
 
 ## B.0 재현 자료 — 합성 대체 에셋 만들기
 
-원본 바이너리 에셋은 공개 저장소에 싣지 않았으므로, 독자는 프로젝트 루트(`package.json`이 있는 곳)에서 아래 명령으로 같은 크기·용도의 합성 에셋을 만듭니다. 그림은 Python 표준 라이브러리만으로 만든 결정적 그라데이션 PNG이고, 글꼴은 시스템의 오픈 라이선스 굵은 TTF(Liberation Sans Bold, SIL OFL)를 fontTools로 WOFF2 변환합니다.
+원본 바이너리 에셋은 공개 저장소에 싣지 않았으므로, 독자는 프로젝트 루트(`package.json`이 있는 곳)에서 아래 명령으로 같은 크기·용도의 합성 에셋을 만듭니다. 그림은 Python 표준 라이브러리만으로 만든 결정적 그라데이션 PNG입니다.
+
+글꼴은 **한글 글리프를 가진 SIL OFL 글꼴**을 씁니다. 4.5의 FOUT 실험은 제목의 한글 글자가 웹폰트 글리프로 **실제로 바뀌어야** 성립하기 때문입니다. 원본 픽스처에 쓴 Liberation Sans Bold는 라틴 전용이라 B.3 제목의 한글 31자를 하나도 그리지 못합니다(1.07.4·2.1.5 두 판본 모두 0자 — 2026-12-18 직접 확인). 기본값은 시스템에서 찾은 **Noto Sans CJK KR**이고, 이 책의 확인 환경에서는 **2.004판(Adobe, SIL Open Font License 1.1, © 2014-2021 Adobe, Reserved Font Name 'Source')** 을 썼습니다. 없으면 `FONT_TTF`로 다른 한글 SIL OFL 글꼴(예: Google Fonts의 Noto Sans KR — SIL OFL 1.1)을 지정합니다.
 
 ```bash
 # 부록 B.0 — 합성 대체 에셋 준비 (프로젝트 루트에서 실행)
@@ -2810,21 +2873,61 @@ png("site/hero.png", 1200, 800)
 png("site/hero-fast.png", 600, 400)
 PY
 
-# display.woff2 — 굵은 TTF를 WOFF2로 변환 (fonttools·brotli 필요)
+# display.woff2 — 한글 글리프를 가진 SIL OFL 글꼴을 WOFF2로 변환 (fonttools·brotli 필요)
 python3 -m pip install -q fonttools brotli
-FONT_TTF="${FONT_TTF:-/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf}"
-[ -f "$FONT_TTF" ] || { echo "글꼴 TTF를 찾지 못했습니다. FONT_TTF=<굵은 TTF 경로>로 지정하세요." >&2; exit 1; }
+FONT_TTF="${FONT_TTF:-$(fc-match -f '%{file}\n' 'Noto Sans CJK KR' 2>/dev/null | head -n1)}"
 FONT_TTF="$FONT_TTF" python3 - <<'PY'
-import os
+import glob, os, sys
+from fontTools import subset
 from fontTools.ttLib import TTFont
-f = TTFont(os.environ["FONT_TTF"])
-f.flavor = "woff2"
-f.save("site/fonts/display.woff2")
-print("site/fonts/display.woff2", os.path.getsize("site/fonts/display.woff2"), "bytes")
+
+HEAD = "겨울 시즌 한정 판매 오늘 시작됩니다 새로운 상품을 만나 보세요 지금 바로 확인하세요"
+OUT = "site/fonts/display.woff2"
+
+def covers(path):
+    """이 파일이 B.3 제목의 한글을 빠짐없이 그릴 수 있는가."""
+    try:
+        cmap = TTFont(path, fontNumber=0, lazy=True).getBestCmap()
+    except Exception:
+        return False
+    return all(ord(c) in cmap for c in HEAD if ord(c) >= 0x1100)
+
+path = os.environ.get("FONT_TTF", "").strip()
+if not (path and os.path.isfile(path) and covers(path)):
+    # fontconfig 가 없거나 비어 있는 환경이면 표준 글꼴 폴더에서 한글 글꼴을 찾는다.
+    roots = ["/usr/share/fonts", "/usr/local/share/fonts",
+             os.path.expanduser("~/.fonts"), os.path.expanduser("~/.local/share/fonts")]
+    cands = sorted({p for r in roots for p in glob.glob(r + "/**/*.[ot]tf", recursive=True)},
+                   key=lambda p: (0 if "NotoSans" in os.path.basename(p) else 1, p))
+    path = next((p for p in cands if covers(p)), "")
+if not path:
+    sys.exit("한글 글리프가 있는 SIL OFL 글꼴을 찾지 못했습니다. FONT_TTF=<TTF 경로>로 지정하세요.\n"
+             "예: Google Fonts 의 Noto Sans KR(SIL OFL 1.1) — https://fonts.google.com/noto/specimen/Noto+Sans+KR")
+
+# 어떤 글꼴·판본·라이선스인지 파일 자신의 이름표에서 먼저 확인해 둔다.
+f = TTFont(path, fontNumber=0)
+name = f["name"]
+def field(i):
+    return (name.getDebugName(i) or "").strip().replace("\n", " ")
+print("쓴 글꼴:", path)
+print(" family:", field(1), "| version:", field(5), "| weight:", f["OS/2"].usWeightClass)
+print(" license:", field(13)[:110], "|", field(14))
+print(" B.3 제목 한글 지원: 확인(누락 0자)")
+
+# 실습이 쓰는 글자(기본 라틴 + 한글 음절 전체 + 호환 자모)만 남겨 크기를 줄인다.
+opts = subset.Options()
+opts.flavor = "woff2"
+opts.layout_features = ["*"]
+font = subset.load_font(path, opts)
+sub = subset.Subsetter(options=opts)
+sub.populate(unicodes=set(range(0x20, 0x7F)) | set(range(0xAC00, 0xD7A4)) | set(range(0x3131, 0x318F)))
+sub.subset(font)
+subset.save_font(font, OUT, opts)
+print(OUT, os.path.getsize(OUT), "bytes")
 PY
 ```
 
-이 명령을 그대로 실행하면 `site/hero.png` 약 463,027B, `site/hero-fast.png` 약 243,800B, `site/fonts/display.woff2` 약 148,600B 안팎이 나옵니다(원본 605,537B·101,372B·148,444B와 다름). 환경에 따라 글꼴 파일 크기는 조금 달라질 수 있습니다. 그림 대신 다른 이미지로 바꿔도 됩니다 — HTML·CSS는 크기(1200×800·600×400)만 맞으면 그대로 동작합니다. 다만 **그 결과 수치는 본문과 달라지므로** 본문 측정값과 섞지 않습니다(2.2·2.3·4.4·4.5).
+이 명령을 그대로 실행하면 `site/hero.png` 463,027B, `site/hero-fast.png` 243,800B가 나오고, 글꼴은 쓰는 글꼴·판본에 따라 크기가 달라집니다(이 책의 확인 환경: Noto Sans CJK KR 2.004 부분집합 `display.woff2` 551,784B, 원본 605,537B·101,372B·148,444B와 다름). 스크립트는 변환 전에 **B.3 제목의 한글 31자를 모두 그릴 수 있는지 확인하고, 고른 글꼴의 패밀리·판본·라이선스를 출력**합니다. 그 출력으로 실제 배포본과 이용 조건을 확인하세요. 그림 대신 다른 이미지로 바꿔도 됩니다 — HTML·CSS는 크기(1200×800·600×400)만 맞으면 그대로 동작합니다. 다만 **그 결과 수치는 본문과 달라지므로** 본문 측정값과 섞지 않습니다(2.2·2.3·4.4·4.5).
 
 그다음 로컬 서버를 띄웁니다(2.3).
 
@@ -2963,11 +3066,11 @@ cards.innerHTML = html;
 | 클릭 핸들러 | 350ms 동기 루프 | 즉시 표시 | 클릭 360ms → 16ms 기록 1회·계측 미기록 2회 |
 | 카드 렌더 | 첫 페인트 전 60개 | 같은 스크립트(고친 판 비교 기준 유지) | Render Delay 1,941 → 645ms (다른 처방과 합산) |
 
-> **비교의 공정성 메모** — 고친 판에서도 카드 60개 렌더 스크립트는 남겨 두었습니다. 그래야 차이가 "이미지·배너·핸들러" 처방에서 오는지 확인할 수 있기 때문입니다. Render Delay 감소(−1,296ms)에는 이미지 크기·도착 시점 변화와 배너 자리 예약(레이아웃 시프트 차단)이 함께 들어 있습니다(카드 렌더 스크립트는 두 판이 같습니다).
+> **비교의 공정성 메모** — 고친 판에서도 카드 60개 렌더 스크립트는 남겨 두었습니다. 그래야 차이가 "이미지·배너·핸들러" 처방에서 오는지 확인할 수 있기 때문입니다. Render Delay 감소(−1,296ms)에는 이미지 표시 크기 고정과 배너 자리 예약(레이아웃 시프트 차단), 그리고 배율 차이로 생긴 분해값 변동이 함께 들어 있습니다(카드 렌더 스크립트는 두 판이 같습니다). 2.5초 뒤 교체 제거는 첫 페인트 뒤의 일이라 이 감소의 원인이 아닙니다.
 
 ## B.3 4장 실험 픽스처 4벌 (전문)
 
-4.4·4.5에서 쓰는 실험 픽스처 4벌의 전체 파일입니다. `site/exp/` 아래에 그대로 저장합니다. 이 파일들은 부록 B.0의 에셋(`site/hero-fast.png`, `site/fonts/display.woff2`)과 2.3의 `serve.py`(지연 응답)를 씁니다. 다시 말하지만 대체 에셋을 쓰면 본문의 실험 수치(CLS 0.1783 → 0.0000, 0.0020 → 0.0000, FCP 1,212 → 611ms)는 달라집니다.
+4.4·4.5에서 쓰는 실험 픽스처 4벌의 전체 파일입니다. `site/exp/` 아래에 그대로 저장합니다. 이 파일들은 부록 B.0의 에셋(`site/hero-fast.png`, `site/fonts/display.woff2`)과 2.3의 `serve.py`(지연 응답)를 씁니다. 다시 말하지만 대체 에셋을 쓰면 본문의 실험 수치(CLS 0.1783 → 0.0000, 0.0020 → 0.0000, FCP 1,212 → 611ms)는 달라집니다. 특히 **B.0의 새 기본값은 한글 글리프가 있는 글꼴이라, 4.5의 제목 글자는 원본과 다른 글꼴 모양으로 바뀝니다**(원본은 라틴 전용 Liberation Sans Bold 변환본이었습니다).
 
 ### B.3.1 `site/exp/cls-image.html` — 크기 미지정 이미지 늦은 삽입 (결함)
 
@@ -3155,6 +3258,22 @@ setTimeout(function () {
 </html>
 ```
 
+### B.3.5 확인 환경에서의 구동 결과 (2026-12-18)
+
+B.0의 명령으로 만든 자산(Noto Sans CJK KR 2.004 부분집합 `display.woff2` 551,784B, `hero-fast.png` 243,800B)을 쓰고, 2.3의 `serve.py`로 서버를 띄워 위 네 파일을 실제 Chromium(159, headless, 412×823)에서 열었습니다.
+
+| 확인 항목 | 결과 |
+|---|---|
+| 배포 자산의 글리프 | `display.woff2`에 글리프 11,736개, **B.3 두 제목의 한글 31자 지원 31/31** |
+| `font-swap.html?delay=1200` | 요청 4xx·실패 0건, 페이지 오류 0건, `LateDisplay` 상태 `loaded`, `document.fonts.check(…,'겨울 시즌 한정 판매')` true, **CLS 0.0030** |
+| 글리프 교체 확인 | 배포 자산 `cmap`이 제목 한글 31자를 모두 가지고 있어 웹폰트 글리프로 그려질 수 있고, 캔버스 `measureText` 폭이 서체 대비 −35px(455 vs 490)로 **웹폰트 지표가 실제로 적용**됨. 폰트를 차단한 화면과는 다른 픽셀 35.8% |
+| `font-opt.html` | 요청 4xx·오류 0건, 폰트 로드 확인, **CLS 0.0000** |
+| `cls-image.html` / `cls-image-fixed.html` | 4xx 0건, **CLS 0.1783 / 0.0000** (본문 0.1783과 같은 값) |
+
+- **`document.fonts.check()`를 글리프 지원 확인으로 쓰지 마세요.** 라틴 전용 Liberation Sans Bold(2.1.5)로 같은 실험을 돌리면, 한글 31자 지원이 0자인데도 `fonts.check(…, '겨울 시즌 한정 판매')`가 true를 돌려줍니다(글꼴이 '로드됐는지'만 보기 때문입니다).
+- **폰트 차단 화면과의 픽셀 비교만으로도 부족합니다.** 같은 실험에서 Liberation 판도 차단 화면과 22.4% 달랐는데, 이는 웹폰트 글리프가 아니라 **시스템 한글 대체 글꼴로 그려지면서 서체가 바뀐 것**입니다. 그 판의 캔버스 폭 차이는 서체 대비 +6px에 그쳤습니다(새 자산은 −35px). 그래서 글리프 교체는 ① 배포 자산 `cmap`의 지원 여부와 ② 폰트 적용·미적용 시 글자 폭 차이를 함께 보아 확인합니다.
+- 그래서 **CLS 0.0030은 이 확인 환경·이 글꼴에서의 값**입니다. 본문 4.5의 0.0020과 다른 값이며, 대체 에셋을 쓴 독자 환경의 값도 달라집니다.
+
 ## B.4 두 픽스처를 3회 측정한 중앙값 (2026-12-18)
 
 | 지표 | 결함 판 | 고친 판 | 합격선 |
@@ -3276,7 +3395,7 @@ setTimeout(function () {
 
 1. **권한 범위**: 이 책의 측정은 내가 만들었거나 점검 권한을 받은 사이트(로컬·스테이징·내 계정의 운영 사이트)에서만 합니다. 권한 없는 사이트에 반복 요청·부하를 보내지 않습니다.
 2. **읽기만**: 실측은 페이지 열기(읽기)만 합니다. 서버 설정·코드·데이터를 바꾸지 않으며, 자동화 스크립트가 쓰기 요청을 보내지 않습니다.
-3. **개인정보 최소화**: 필드 데이터(RUM·CrUX)는 익명 집계만 다룹니다. 이름·이메일·전화번호·쿠키·세션 값 등 개인을 식별할 수 있는 값은 수집·전송·기록하지 않으며, 원시 페이지 주소·쿼리·요소 선택자·자원 주소도 보내지 않습니다. 페이지 구분이 필요하면 사전에 정한 비식별 라우트 이름(`routeGroup`)만 쓰고, 상세 진단(`attribution`·`interactionTarget`)은 외부 전송 없는 로컬 확인에만 씁니다.
+3. **개인정보 최소화**: 필드 데이터(RUM·CrUX)는 익명 집계만 다룹니다. 이름·이메일·전화번호·쿠키·세션 값 등 개인을 식별할 수 있는 값은 수집·전송·기록하지 않으며, 원시 페이지 주소·쿼리·요소 선택자·자원 주소도 보내지 않습니다. **본문뿐 아니라 요청 헤더도 같습니다** — 같은 출처로 보내는 요청에 브라우저가 자동으로 붙이는 `Referer`(원시 경로·쿼리)와 `Cookie`(세션 값)를 막으려고 `sendBeacon` 대신 `fetch`에 `credentials: 'omit'`·`referrerPolicy: 'no-referrer'`를 씁니다(5.8). 페이지 구분이 필요하면 사전에 정한 비식별 라우트 이름(`routeGroup`)만 쓰고, 상세 진단(`attribution`·`interactionTarget`)은 외부 전송 없는 로컬 확인에만 씁니다.
 4. **조건과 함께 인용**: 수치는 도구·버전·조건·회차·집계(중앙값/p75)를 함께 적었을 때만 의미가 있습니다. 조건 없는 점수는 인용하지 않습니다.
 
 이 책의 모든 예시는 가상이며 예시 도메인은 `example.com`, 측정 주소는 로컬 `127.0.0.1`만 씁니다.
