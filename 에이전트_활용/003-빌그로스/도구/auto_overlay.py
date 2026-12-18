@@ -38,15 +38,16 @@ def annotate(part, S_top, cT, S_front, cF, W_mm=None):
     g = classify(part)
     if not g: return [], {}
     cx, cy = cT; el = []; rec = {}
+    sc = part['scale'] or 1.0  # 런120: 라벨은 mm 표기(m 부품은 ×1000, rect 경로와 동일)
     d = g['D']/2*S_top
     # 외경 리더(45° 우상단)
     p = (cx + d*0.7071, cy - d*0.7071); t = (cx + d*0.7071 + 60, cy - d*0.7071 - 40)
-    el.append(leader(*p, *t, f"D{g['D']:g}")); rec['outer'] = p
+    el.append(leader(*p, *t, f"D{g['D']*sc:g}")); rec['outer'] = p
     if g['bore']:
         r = g['bore']/2*S_top
         el.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}" fill="none" stroke="{RED}" stroke-width="0.8"/>')
         p = (cx - r*0.7071, cy - r*0.7071); t = (cx - r*0.7071 - 70, cy - r*0.7071 - 40)
-        el.append(leader(*p, *t, f"bore {g['bore']:g}")); rec['bore'] = (cx, cy, r)
+        el.append(leader(*p, *t, f"bore {g['bore']*sc:g}")); rec['bore'] = (cx, cy, r)
     if g['bolt_n']:
         R = g['pcd']/2*S_top
         el.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{R:.1f}" fill="none" stroke="{RED}" stroke-width="0.8" stroke-dasharray="7,4"/>')
@@ -57,16 +58,16 @@ def annotate(part, S_top, cT, S_front, cF, W_mm=None):
         u, v = g['holes'][0]
         p = (cx + u*S_top + er*0.7071, cy - v*S_top - er*0.7071)
         t = (p[0] + 50, p[1] - 30)
-        el.append(leader(*p, *t, f"{g['bolt_n']}x d{g['bolt_d']:g}")); rec['bolt0'] = (cx + u*S_top, cy - v*S_top, er)
+        el.append(leader(*p, *t, f"{g['bolt_n']}x d{g['bolt_d']*sc:g}")); rec['bolt0'] = (cx + u*S_top, cy - v*S_top, er)
         u, v = g['holes'][3] if len(g['holes']) > 3 else g['holes'][-1]
         p = (cx + u*S_top - R*0.5, cy - v*S_top + R*0.6)
-        el.append(leader(*p, *t2 if False else (p[0] + 40, p[1] + 40), f"PCD{g['pcd']:g}")); rec['pcd_label_from'] = p
+        el.append(leader(*p, *t2 if False else (p[0] + 40, p[1] + 40), f"PCD{g['pcd']*sc:g}")); rec['pcd_label_from'] = p
     # FRONT 높이 치선은 기본 생략: 원도면이 외형 치수(W·H)를 이미 가지고 있어
     # 런114 이후 원칙(원도면 치수 유지, 없는 피처만 추가)에 맞춘다.
     return el, rec
 
 
-def annotate_rect(part, views):
+def annotate_rect(part, views, only_idx=None):
     """런118 — 사각 부품(박스 조합) 일반화: 부재 실루엣 리더 + 오프셋 리더 자동 생성.
     규칙(부품별 하드코딩 없음, mm 라벨은 scale 반영):
       1) 각 뷰에서 bbox를 가득 채우지 않는 pos 아이템 = 가시 피처.
@@ -95,7 +96,7 @@ def annotate_rect(part, views):
     el = []; rec = {'features': []}
     for vname, (S, cx, cy, ua, va) in views.items():
         iu, iv = ax3.index(ua), ax3.index(va)
-        feats = [i for i in range(len(items)) if not (spans(i,iu) and spans(i,iv))]
+        feats = [i for i in range(len(items)) if (only_idx is None or i in only_idx) and not (spans(i,iu) and spans(i,iv))]
         # 포함 규칙: j의 실루엣이 i의 실루엣에 완전히 들어가면 j를 i로 커버
         drop = set()
         for i in feats:
@@ -156,17 +157,29 @@ def run(src_path, blueprint_path, out_path, view_extra=None):
     part = d2.parse_part(open(src_path).read())
     bb = part['bb']
     W_mm = bb[1]-bb[0]; H_mm = bb[5]-bb[4]; D_mm = None
-    rT = vc.view_scale_ortho(blueprint_path, 'top', W_mm=W_mm, H_mm=H_mm)
+    g = classify(part)  # 런120: 분류를 스케일 산출 전에 — 원형이면 TOP을 D_mm(RANSAC)로 재산출
+    rT = vc.view_scale_ortho(blueprint_path, 'top', W_mm=W_mm, H_mm=H_mm,
+                             **({'D_mm': g['D']} if g else {}))
     rF = vc.view_scale_ortho(blueprint_path, 'front', W_mm=W_mm, H_mm=H_mm)
     if rT.get('method') == 'mirror_pairs':
         S_top = rT['scale_x']
     else:
-        D_mm = max(bb[1]-bb[0], bb[3]-bb[2]); S_top = rT['scale']
+        D_mm = g['D'] if g else max(bb[1]-bb[0], bb[3]-bb[2]); S_top = rT['scale']
     cT, cF = rT['center'], rF['center']
     S_front = rF['scale_x'] if rF.get('method') == 'mirror_pairs' else rF['scale_x']
-    g = classify(part)
     if g:
         el, rec = annotate(part, S_top, cT, S_front, cF, W_mm=(None if D_mm else W_mm))
+        # 런120: 원통 몸체 부품의 비원통 pos 피처(박스 등)는 원형 경로가 라벨링하지 않는다 → 박스 패스 추가
+        box_idx = [i for i, it in enumerate(part['pos']) if it['kind'] != 'cyl']
+        if box_idx:
+            rR = vc.view_scale_ortho(blueprint_path, 'right', W_mm=W_mm, H_mm=H_mm)
+            views = {'front': (S_front, cF[0], cF[1], 'X', 'Z'),
+                     'top': (S_top, cT[0], cT[1], 'X', 'Y'),
+                     'right': (rR['scale_x'], rR['center'][0], rR['center'][1], 'Y', 'Z')}
+            el2, rec2 = annotate_rect(part, views, only_idx=box_idx)
+            el += el2
+            rec['box_features'] = rec2['features']
+            rec['S_right'] = round(rR['scale_x'], 4); rec['cR'] = rR['center']
     else:
         rR = vc.view_scale_ortho(blueprint_path, 'right', W_mm=W_mm, H_mm=H_mm)
         S_right = rR['scale_x']
