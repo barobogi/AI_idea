@@ -1,6 +1,8 @@
-# 바이브코딩 사이트 성능 검증: LCP·INP·CLS
+# 바이브코딩 사이트, 느린 곳을 찾아 고치기
 
-## 완성 원고(v1.0) — 서문 + 10장 + 결론 + 부록 A~E
+## 화면이 늦게 뜨고, 클릭이 굼뜨고, 글과 버튼이 밀릴 때
+
+완성 원고(v1.0) — 서문 + 10장 + 결론 + 부록 A~E
 
 | 항목 | 내용 |
 |---|---|
@@ -12,7 +14,8 @@
 | 실측 도구 | Lighthouse 12.8.2 CLI · `@lhci/cli` 0.14.0 · Chrome for Testing 159.0.8154.6(headless) · Playwright 1.65.2(클릭 지연 실측) |
 | 실측 규모 | 주 픽스처 2벌 × 3회 = 6회 + 원인별 실험 픽스처 4벌 × 2회 = 8회 + 클릭 상호작용 2벌 × 3회 = 6회 + CI 게이트(1회 실행 2회 + 3회 중앙값 3회×2벌 = 8회) = **주 실측 28회** (참고 사례 3.7·4.6·5.6·6.5는 실측이 아닌 공개 출간용 일반화 합성 예시라 회차에 넣지 않음) |
 | 대상 독자 | AI 코딩 도구로 사이트를 만든 비전공 실무자·1인 개발자·작은 팀의 기획자 |
-| 작업 제목(가제) | 바이브코딩 사이트 성능 검증: LCP·INP·CLS — 제목 최종 결정 전까지 임시 표기 |
+| 제목 | 바이브코딩 사이트, 느린 곳을 찾아 고치기 |
+| 부제 | 화면이 늦게 뜨고, 클릭이 굼뜨고, 글과 버튼이 밀릴 때 |
 
 ---
 
@@ -31,6 +34,8 @@
 
 ## 목차
 
+**바이브코딩 사이트, 느린 곳을 찾아 고치기** — 화면이 늦게 뜨고, 클릭이 굼뜨고, 글과 버튼이 밀릴 때
+
 | 위치 | 제목 | 이 장이 재는 것 |
 |---|---|---|
 | 서문 | 로딩이 끝났는데 왜 느리다고 하지 | 3지표 합격선·75백분위, 왜 Core Web Vitals인가 |
@@ -46,7 +51,7 @@
 | 10장 | CrUX p75 필드 데이터 읽기 | 75백분위, 랩-필드 괴리 해석 |
 | 결론 | 30일 성능 유지 루틴 | 주간·월간 점검 주기와 담당 |
 | 부록 A | `lighthouserc.js` + GitHub Actions YAML 전문 | CI 게이트 그대로 붙여넣기 |
-| 부록 B | 결함/개선 픽스처 2벌 전문 | `slow.html` · `fast.html` 전체 코드 |
+| 부록 B | 결함/개선 픽스처 2벌 + 4장 실험 4벌 전문 | `slow.html` · `fast.html` · 4장 실험 픽스처 전체 코드와 합성 에셋 생성 명령 |
 | 부록 C | 판정표·측정 기록 양식 | 인쇄해서 손으로 채우는 표 |
 | 부록 D | 안전 고지 4줄 | 범위·권한·개인정보·면책 |
 | 부록 E | 도구 비교표 | Lighthouse CLI vs PageSpeed Insights vs WebPageTest vs CrUX |
@@ -98,8 +103,8 @@
 | 지표 | 결함 판 `slow.html` | 고친 판 `fast.html` | 합격선 | 판정(결함 판) |
 |---|---:|---:|---:|---|
 | LCP (중앙값) | **3,753ms** | **1,202ms** | ≤ 2,500ms | 초과 — 개선 필요 |
-| 랩 클릭 응답 지연(Event Timing, Playwright 중앙값) | **360ms** | 16ms 기록 1회, 2회는 16ms 미만 | ≤ 200ms | 초과 |
-| 랩 대리: TBT (중앙값) | **72ms** | **28ms** | ≤ 200ms | 통과(하지만 INP는 아님) |
+| 랩 클릭 응답 지연(Event Timing, Playwright 3회) | **360ms**(3회 중앙값) | 16ms 기록 1회, **계측 미기록** 2회 | ≤ 200ms | 초과 |
+| 랩 대리: TBT (3회 중앙값, 편차 큼) | **72ms** | **28ms** | ≤ 200ms | 통과(하지만 INP는 아님) |
 | CLS (중앙값) | **0.1385** | **0.0000** | ≤ 0.1 | 초과 |
 | 성능 점수(참고) | 83 / 84 / 83 | 100 | — | 점수만으로는 부족 |
 | 전송량 | 607,972B | 103,174B | ≤ 500KB(예산 예시) | 초과 |
@@ -107,7 +112,7 @@
 여기서 두 가지가 눈에 띕니다.
 
 1. **성능 점수 83점인데 세 지표 중 둘이 합격선을 넘습니다.** 점수 하나로 "83점이니까 괜찮다"고 판정하면 안 되는 이유입니다. 1장에서 이 함정을 숫자로 다룹니다.
-2. **TBT 72ms는 통과인데 같은 페이지의 클릭 지연은 360ms입니다.** Lighthouse는 버튼을 누르지 않으므로 클릭 핸들러의 비용을 재지 못합니다. 5장에서 이 간극을 직접 측정으로 보여 줍니다.
+2. **TBT 72ms(3회 중앙값, 편차 큼)는 통과인데 같은 페이지의 클릭 지연은 360ms입니다.** Lighthouse는 버튼을 누르지 않으므로 클릭 핸들러의 비용을 재지 못합니다. 5장에서 이 간극을 직접 측정으로 보여 줍니다.
 
 ## S5. 이 책의 진행 순서
 
@@ -131,7 +136,7 @@
 | 지표 | 좋음 (합격) | 개선 필요 | 나쁨 | 필드 판정값(방문 기록) | 랩 확인값(같은 조건 반복) |
 |---|---|---|---|---|---|
 | LCP | **≤ 2,500ms** | 2,500ms 초과 ~ 4,000ms 이하 | > 4,000ms | CrUX·RUM **p75** | 3회 이상 **중앙값** |
-| INP | **≤ 200ms** | 200ms 초과 ~ 500ms 이하 | > 500ms | CrUX·RUM **p75** | 대리 지표: TBT **중앙값**(합격 200ms), 랩 클릭 응답 지연(Event Timing) **중앙값** |
+| INP | **≤ 200ms** | 200ms 초과 ~ 500ms 이하 | > 500ms | CrUX·RUM **p75** | 대리 지표: TBT **3회 중앙값, 편차 큼**(합격 200ms), 랩 클릭 응답 지연(Event Timing) **중앙값** |
 | CLS | **≤ 0.1** | 0.1 초과 ~ 0.25 이하 | > 0.25 | CrUX·RUM **p75** | 3회 이상 **중앙값** |
 
 세 줄을 외웁니다: **2.5초, 200밀리초, 0.1**. 이 숫자는 "권장 목표"가 아니라 판정 경계입니다. 그래서 이 책의 모든 표는 합격선 칸을 항상 같이 적고, 판정은 세 지표를 하나씩 따로 내립니다.
@@ -142,6 +147,7 @@
 - **랩 확인값(중앙값)**: 같은 조건에서 3회 이상 돌린 실행값의 중앙값. 방문자가 아니라 실행이 표본이므로 **분위수(p75)를 쓸 수 없습니다**. "내 환경에서 이 페이지가 이 정도"라는 뜻입니다.
 - LCP와 CLS는 화면에 그려지는 값이라 랩(Lighthouse)에서도 직접 잽니다. 다만 랩 값은 필드 p75가 아닙니다.
 - INP는 **사용자가 실제로 상호작용해야** 측정됩니다. 랩 도구는 클릭을 하지 않으므로, 랩에서는 TBT(Total Blocking Time)와 실제 클릭 한 번의 응답 지연(Event Timing)을 **대리 지표**로만 씁니다. 이 둘은 필드 INP가 아니며, 필드 INP는 CrUX나 자체 RUM의 p75로만 판정합니다.
+- **TBT는 3회 중앙값, 편차 큼**을 함께 적습니다. 같은 픽스처에서도 회차 값이 20ms 안팎(고친 판은 45ms) 흔들리므로(2.9), 한 회차 값이나 작은 차이로 우열을 판정하지 않습니다.
 
 ## 1.2 왜 75백분위(p75)인가
 
@@ -237,7 +243,7 @@ CLS를 넷째 자리까지 적는 이유는, 작은 shift가 여럿 쌓여 합�
 - **가중치가 가장 큰 TBT가 좋음**이라, 나머지 둘이 둘 다 실패해도 점수는 80점대 안으로 버틴다.
 - 반대로, LCP를 1,202ms로 고치고 CLS를 0으로 고치면(LCP·CLS 둘 다 좋음) 세 지표가 모두 좋음이고 점수는 100이 되었다.
 - 점수는 항목 점수의 가중 평균이고, 항목 점수는 로그 정규 곡선으로 매겨집니다(사양: Lighthouse 점수 계산 문서 — https://developer.chrome.com/docs/lighthouse/performance/performance-scoring, 2026-12-18 확인). 그래서 “LCP 3,753ms인데 점수가 83” 같은 조합이 얼마든지 나옵니다.
-- 상대 비교에는 점수가 편하지만(100 → 84), **합격 여부**는 반드시 지표별 합격선으로 판정합니다.
+- 상대 비교에는 점수가 편하지만(100 → 83), **합격 여부**는 반드시 지표별 합격선으로 판정합니다.
 
 ## 1.8 이 장의 행동 3가지
 
@@ -301,6 +307,8 @@ perf-lab/
 
 `results/`를 커밋하는 이유는, 나중에 수치가 바뀌었을 때 "어느 회차에서 바뀌었나"를 원자료로 확인하기 위해서입니다. JSON 한 개가 200KB 안팎이라 6회면 1.2MB 정도로 감당할 만합니다. 오래된 원자료는 압축하거나 요약 표만 남겨도 됩니다.
 
+**바이너리 에셋은 이 원고 저장소에 없습니다.** `site/hero.png`·`site/hero-fast.png`·`site/fonts/display.woff2`는 원고에 첨부하지 않았으므로, 독자는 **부록 B.0의 합성 대체 에셋 생성 명령**으로 같은 크기(1200×800·600×400 PNG, 로컬 글꼴 WOFF2)의 파일을 새로 만들어 씁니다. **다른 대체 에셋을 쓰면 바이트 수와 LCP·FCP 수치가 본문 측정값과 달라지며, 그 대체 실행 결과를 본문 수치처럼 인용하지 않습니다.**
+
 ## 2.3 로컬 서버 띄우기
 
 Lighthouse는 `file://`보다 `http://` 대상에서 안정적으로 동작합니다. 픽스처 폴더에서 정적 서버를 띄웁니다.
@@ -316,6 +324,8 @@ python3 -m http.server 8765 --bind 127.0.0.1 --directory site
 curl -s -o /dev/null -w "%{http_code} %{size_download}B\n" http://127.0.0.1:8765/slow.html
 # 200 2057B
 ```
+
+`2057B`는 부록 B.1의 `slow.html` 전문 그대로일 때의 크기입니다. 이미지·폰트 에셋은 부록 B.0에서 만들며, **다른 대체 이미지(다른 바이트 크기)를 쓰면 2.7·3.3·3.4의 전송량·LCP 수치는 재현되지 않습니다.**
 
 4장의 웹폰트 실험처럼 **응답 지연**을 흉내 내야 할 때는 `?delay=밀리초`를 처리하는 작은 서버를 씁니다.
 
@@ -378,31 +388,64 @@ npx lighthouse http://127.0.0.1:8765/slow.html \
 #!/usr/bin/env bash
 # run_lh.sh — Lighthouse 12.8.2 CLI 로 한 URL 을 N회 측정한다.
 # 사용법: ./run_lh.sh <라벨> <URL> [회차수]
-set -euo pipefail
+set -u
 
+if [ "$#" -lt 2 ]; then
+  echo "usage: ./run_lh.sh <label> <url> [runs]" >&2
+  exit 2
+fi
 LABEL="$1"; URL="$2"; N="${3:-3}"
+case "$LABEL" in ""|*/*|.|..) echo "invalid label: $LABEL" >&2; exit 2 ;; esac
 HERE="$(cd "$(dirname "$0")" && pwd)"
 OUTDIR="$HERE/results/$LABEL"
+
+# 이전 회차 파일을 새 결과로 오인하지 않는다: 실행 전에 이 라벨의 출력만 비운다.
+rm -rf -- "$OUTDIR"
 mkdir -p "$OUTDIR"
 
+failed=()
 for i in $(seq 1 "$N"); do
+  out="$OUTDIR/run$i.json"
+  # 실행 종료 코드를 버리지 않는다(|| true 금지): 실패를 성공처럼 보고하지 않는다.
   npx lighthouse "$URL" \
     --only-categories=performance \
-    --output=json --output-path="$OUTDIR/run$i.json" \
+    --output=json --output-path="$out" \
     --chrome-flags="--headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage" \
-    --quiet >/dev/null 2>&1 || true
+    --quiet >/dev/null 2>&1
+  code=$?
+
+  if [ "$code" -ne 0 ]; then
+    echo "run$i: 실행 실패 (종료 코드 $code)" >&2
+    failed+=("run$i(exit=$code)")
+    continue
+  fi
+  if [ ! -s "$out" ]; then
+    echo "run$i: 결과 파일 없음 ($out)" >&2
+    failed+=("run$i(파일 없음)")
+    continue
+  fi
+  # 결과 파일이 JSON 으로 읽히는지, runtimeError 가 없는지 함께 검사한다.
+  check="$(node -e '
+    const fs = require("node:fs");
+    try {
+      const d = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
+      if (!d || typeof d !== "object") { console.log("invalid JSON"); process.exit(0); }
+      if (d.runtimeError) { console.log("runtimeError: " + (d.runtimeError.code || d.runtimeError.message || "unknown")); process.exit(0); }
+      console.log("ok");
+    } catch (e) { console.log("invalid JSON"); }
+  ' "$out" 2>/dev/null)"
+  if [ "$check" != "ok" ]; then
+    echo "run$i: $check" >&2
+    failed+=("run$i($check)")
+  fi
 done
 
-# || true 로 넘긴 실패를 숨기지 않는다: runtimeError 가 있는 회차를 세어 알린다
-fails=0
-for f in "$OUTDIR"/run*.json; do
-  grep -q '"runtimeError"' "$f" 2>/dev/null && fails=$((fails + 1))
-done
-echo "$LABEL: $N runs -> $OUTDIR (runtimeError ${fails}건)"
-if [ "$fails" -gt 0 ]; then
+if [ "${#failed[@]}" -gt 0 ]; then
+  echo "$LABEL: ${#failed[@]}/$N 실패 — ${failed[*]}" >&2
   echo "경고: 실패 회차가 있습니다. 2.10의 runtimeError 확인 순서를 보세요." >&2
   exit 1
 fi
+echo "$LABEL: $N runs -> $OUTDIR (실행 코드 0 · JSON 유효 · runtimeError 0건)"
 ```
 
 실행은 두 번입니다.
@@ -410,9 +453,19 @@ fi
 ```bash
 ./run_lh.sh slow http://127.0.0.1:8765/slow.html 3
 ./run_lh.sh fast http://127.0.0.1:8765/fast.html 3
-# slow: 3 runs -> /…/results/slow (runtimeError 0건)
-# fast: 3 runs -> /…/results/fast (runtimeError 0건)
+# slow: 3 runs -> /…/results/slow (실행 코드 0 · JSON 유효 · runtimeError 0건)
+# fast: 3 runs -> /…/results/fast (실행 코드 0 · JSON 유효 · runtimeError 0건)
 ```
+
+**실패를 숨기지 않는 네 가지 검사.** 회차마다 ① `npx lighthouse` 종료 코드 0 ② 기대한 `runN.json` 파일이 비어 있지 않게 존재 ③ JSON 파싱 성공 ④ `runtimeError` 없음 — 을 확인합니다. 하나라도 어긋나면 실패한 회차와 사유를 stderr에 적고 전체를 종료 코드 1로 끝냅니다. 스크립트는 시작할 때 `results/<라벨>/` 디렉터리를 지우므로 이전 회차 파일이 새 결과로 오인되지 않습니다. 이 네 가지 검사는 이 책에서 `npx lighthouse` 자리에 시험용 대역 명령을 두고 이 스크립트를 그대로 실행해 확인했습니다.
+
+| 시험한 경우 | 심은 상황 | 실제 결과 |
+|---|---|---|
+| 정상 | 유효 JSON 3개, 종료 코드 0 | exit 0 — `(실행 코드 0 · JSON 유효 · runtimeError 0건)` |
+| 실행 실패 | `npx` 종료 코드 127 | exit 1 — `run1: 실행 실패 (종료 코드 127)`, `slow: 3/3 실패 — …` |
+| 파일 누락·손상 | 파일 없음 / JSON 깨짐 | exit 1 — `run1: 결과 파일 없음` / `run1: invalid JSON` |
+| 측정 오류 | `runtimeError`가 든 JSON | exit 1 — `run1: runtimeError: …` |
+| 이전 회차 파일 방지 | 지난 `run1.json`을 남긴 채 `npx` 실패(127) | exit 1 — 시작할 때 디렉터리를 비워 이전 파일을 새 결과로 쓰지 않음 |
 
 **회차마다 새 프로세스인지 확인하라.** `run_lh.sh`는 매 회차 `npx lighthouse`를 새로 실행합니다. `@lhci/cli`의 `numberOfRuns`도 회차마다 새 탐색을 하지만, 수동 반복은 브라우저 프로세스 자체를 새로 띄우므로 캐시·메모리 상태가 더 깨끗합니다. 반대로 같은 브라우저에서 새로고침만 반복하면 두 번째 회차부터 캐시 적중으로 LCP가 좋아 보이는 함정이 생깁니다.
 
@@ -521,7 +574,7 @@ process.exitCode = failedRows.length ? 1 : 0;
 
 ## 2.7 이 책의 실측 결과 — 결함 판
 
-`node lh-report.mjs results/slow`의 출력입니다(2026-12-18, 로컬).
+`node lh-report.mjs results/slow`의 출력입니다(2026-12-18, 로컬). 이 표의 TBT 열은 **3회 중앙값, 편차 큼**(run1~3: 73·53·72ms)이라는 점을 함께 읽습니다.
 
 | 회차 | 점수 | LCP(ms) | FCP(ms) | TBT(ms) | CLS | TTFB | Load Delay | Load Time | Render Delay | 전송(B) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -534,6 +587,7 @@ process.exitCode = failedRows.length ? 1 : 0;
 
 - CLS 원인 요소: `body > div#cards`
 - 리소스: total 607,972B, image 605,727B, script 0B
+- TBT는 **3회 중앙값, 편차 큼**: run1~3이 73·53·72ms(중앙값 72ms)로 20ms 차이가 났고, 고친 판도 4·28·49ms로 45ms 차이가 났습니다(2.8·2.9).
 
 ## 2.8 이 책의 실측 결과 — 고친 판
 
@@ -658,6 +712,8 @@ new PerformanceObserver((list) => {
 | Render Delay | 1,940.7 | 645.1 | **−1,295.6** | 이미지 표시 크기 고정·늦은 요청 제거·배너 자리 예약(레이아웃 시프트 차단)으로 첫 페인트 경합 감소(카드 렌더 스크립트는 유지, 다른 변경과 합산) |
 | **LCP** | **3,753.4** | **1,201.7** | **−2,551.7** | |
 
+> **일반 독자를 위한 한 줄** — 여기 보이는 개선폭(LCP −2,551.7ms, Load Delay −1,128.0ms, 이미지 −83.3%)은 이 로컬 픽스처를 시뮬레이션 스로틀 조건에서 잰 값이며, **다른 사이트에 그대로 적용되는 개선폭이 아닙니다.** 실제 사이트는 이미지·회선·캐시·다른 자원 경합이 달라 개선폭이 훨씬 작을 수 있습니다. 또 여기의 `Load Delay` 감소는 이미지 용량 변화에 따른 시뮬레이션 배율 차이로 보고된 분해값이지, 일반적으로 'Load Delay의 원인은 이미지 용량'이라는 단정이 아닙니다(3.3 각주). 그래서 처방을 적용한 뒤에는 내 사이트에서 다시 재서 확인합니다.
+
 이 표가 3장의 결론입니다. **LCP를 줄이는 일은 어느 구간이 큰지 재는 일에서 시작합니다.** 사양의 권장 비중(TTFB 약 40%, Load Delay <10%, Load Time 약 40%, Render Delay <10%)과 견주면, 결함 판은 두 "delay" 구간이 모두 10%를 크게 넘습니다(Load Delay 32%, Render Delay 52%). 고친 판은 LCP가 합격선 안(1,202ms)이고 TTFB(38%)는 사양의 약 40%에 가깝지만, Render Delay는 645ms(54%)로 아직 10%를 넘습니다. 다만 사양도 이 비중은 절대 기준이 아니라 가이드라인이고 LCP가 2.5초 안에 안정적으로 들어오면 비중 자체는 문제 삼지 않는다고 밝힙니다. 합격선을 넘길 때는 비중이 큰 "delay" 구간부터, 합격선 안일 때는 **절댓값**이 남은 구간부터 봅니다.
 
 > **각주 — 4구간의 산출 단계.** 고친 판 4구간도 결함 판과 같은 방식(Lighthouse 12.8.2 `largest-contentful-paint-element`, 시뮬레이션 LCP를 관측 요청 시각의 배율로 나눈 분해값)입니다. `hero-fast.png`의 **전송량** 101,562B(파일 101,372B + 응답 헤더 190B)의 Load Time 20.8ms도 로컬 전송 시간(관측 2.4~2.6ms)에 배율을 곱한 값이지, 204.8KB/s 이론 처리량(약 0.50초)이 아닙니다(3.3 각주). 이 장에서 605,727B·101,562B는 **전송량**(응답 헤더 포함), 605,537B·101,372B는 **파일 크기**입니다.
@@ -715,6 +771,8 @@ setTimeout(function () {
 | 가벼운 화면 | 2,412ms | 58ms | 0.000 | 93 |
 | 보통 화면 | 2,876ms | 386ms | 0.004 | 79 |
 | 무거운 화면 | 3,418ms | 892ms | 0.038 | 63 |
+
+> TBT 값은 **3회 중앙값, 편차 큼**을 전제로 읽습니다. 이 합성 예시에서도 무거운 화면의 TBT는 회차별로 748ms → 892ms → 1,041ms로 흔들렸습니다(5.6).
 
 세 화면 모두 LCP 요소는 **상단 안내 문구(텍스트 요소)** 이고, 4구간을 나누면 이렇게 됩니다.
 
@@ -797,7 +855,7 @@ node lh-report.mjs results/prod-home
 
 ## 4.1 CLS가 재는 것
 
-CLS(Cumulative Layout Shift)는 **페이지가 살아 있는 동안 예상치 못하게 콘텐츠가 움직인 정도**를 0 이상의 점수로 누적한 값입니다(사양: web.dev CLS — https://web.dev/articles/cls, Layout Instability API — https://wicg.github.io/layout-instability/, 2026-12-18 확인). 화면이 얼마나 많이, 얼마나 멀리 밀렸는지를 보지만, **사용자가 직접 상호작용한 직후 500ms 이내의 움직임은 "예상한 것"으로 보고 제외**합니다. 버튼을 눌러 펼친 메뉴가 아래를 밀면 CLS에 포함되지 않습니다. 그런데도 아무것도 누르지 않았는데 배너가 끼어들어 글이 밀리면 CLS에 들어갑니다.
+CLS(Cumulative Layout Shift)는 **페이지가 살아 있는 동안 예상치 못하게 콘텐츠가 움직인 정도**를 0 이상의 점수로 누적한 값입니다(사양: web.dev CLS — https://web.dev/articles/cls, Layout Instability API — https://wicg.github.io/layout-instability/, 2026-12-18 확인). 화면이 얼마나 많이, 얼마나 멀리 밀렸는지를 보지만, **적격 입력(클릭·탭·키 입력) 직후 500ms 이내에 발생한 움직임은 "예상한 것"으로 보고 제외**합니다. 버튼을 눌러 펼친 메뉴가 아래를 밀어도, 그 시프트가 **적격 입력 후 500ms 이내**에 일어났다면 CLS에 포함되지 않습니다. 반대로 클릭으로 펼친 메뉴라도 시프트가 **500ms를 넘겨** 발생하면 CLS에 포함될 수 있습니다. 그런데도 아무것도 누르지 않았는데 배너가 끼어들어 글이 밀리면 CLS에 들어갑니다.
 
 한 번의 shift 점수는 다음 두 비율의 곱입니다.
 
@@ -871,7 +929,7 @@ Lighthouse 실측 결과는 3회 모두 같았습니다.
 
 ## 4.4 실험 1 — 크기 미지정 이미지의 늦은 삽입 (0.1783 → 0.0000)
 
-> **재현 범위 — 먼저 밝혀 둡니다.** 4.4·4.5에서 쓰는 실험 픽스처 4벌(`exp/cls-image.html`·`exp/cls-image-fixed.html`·`exp/font-swap.html`·`exp/font-opt.html`)은 **부록 B에 전문을 싣지 않았습니다**(부록 B는 주 픽스처 2벌만 수록). 대신 각 절에 바꿈 부분의 핵심 코드를 실었으므로, 같은 구성(빈 슬롯·지연 삽입·지연 응답 폰트)으로 파일을 다시 만들 수 있습니다. 독자가 이 스니펫으로 같은 구성을 만들 수 있고, 이 책이 잰 픽스처도 그 구성입니다.
+> **재현 범위 — 먼저 밝혀 둡니다.** 4.4·4.5의 실험 픽스처 4벌(`exp/cls-image.html`·`exp/cls-image-fixed.html`·`exp/font-swap.html`·`exp/font-opt.html`)은 전문을 **부록 B.3**에 실었습니다. 다만 바이너리 에셋(`hero.png`·`hero-fast.png`·`display.woff2`)은 원고 저장소에 없으므로 **부록 B.0의 합성 대체 에셋 생성 명령**으로 준비합니다. 대체 에셋은 이 책이 쓴 원본과 바이트 크기·글꼴 파일이 달라 **CLS·LCP·FCP 수치가 본문 표와 달라집니다.** 대체 실행 결과를 이 책의 기존 측정값처럼 쓰지 말고, 독자 환경의 새 기준값으로만 쓰십시오.
 
 본문 맨 위 빈 슬롯에 0.6초 뒤 이미지를 끼워 넣되, `width`/`height`도 `aspect-ratio`도 주지 않은 픽스처입니다(이미지 파일은 고친 판과 같은 101,372B `hero-fast.png`).
 
@@ -902,20 +960,22 @@ img.width = 600; img.height = 400;
 
 ## 4.5 실험 2 — 늦게 도착하는 웹폰트 (FOUT)
 
-`exp/font-swap.html`은 1,200ms 지연 응답하는 웹폰트(`display.woff2`, 148,444B)를 `font-display: swap`으로 붙이고, 56px 제목 영역을 대체 글꼴(serif)로 먼저 그린 뒤 폰트가 도착하면 바뀌게 했습니다. 이 픽스처의 재현 범위는 4.4의 설명과 같습니다(전체 파일 대신 아래 처방 스니펫이 기준).
+`exp/font-swap.html`은 1,200ms 지연 응답하는 웹폰트(`display.woff2`, 148,444B)를 `font-display: swap`으로 붙이고(`?delay=1200` 지연 요청, preload 없음), 56px 제목 영역을 대체 글꼴(serif)로 먼저 그린 뒤 폰트가 도착하면 바뀌게 했습니다. `exp/font-opt.html`은 **여러 설정을 한꺼번에 바꾼 판**입니다 — `font-display: optional`, `preload`, 크기 보정(`size-adjust`·`ascent-override`·`descent-override`·`line-gap-override`), 그리고 지연 요청 제거(`?delay=1200` 없음)입니다. **두 픽스처는 한 변수만 다른 비교가 아닙니다.** 전체 파일은 부록 B.3, 에셋 준비는 부록 B.0에 있습니다. 대체 에셋을 쓰면 아래 FCP·LCP·CLS 수치는 본문과 달라집니다.
 
 | 픽스처 | 회차 | CLS | 원인 요소 | FCP(ms) | LCP(ms) | 점수 |
 |---|---:|---:|---|---:|---:|---:|
-| `exp/font-swap.html` (`swap`, 지연 1,200ms) | 1 | **0.0020** | `body > main > div.headline` | 1,212 | 1,246 | 100 |
+| `exp/font-swap.html` (`swap`, 지연 1,200ms, preload 없음) | 1 | **0.0020** | `body > main > div.headline` | 1,212 | 1,246 | 100 |
 | | 2 | **0.0020** | `body > main > div.headline` | 1,212 | 1,245 | 100 |
-| `exp/font-opt.html` (preload + `optional` + 크기 보정) | 1 | **0.0000** | 없음 | 611 | 1,502 | 99 |
+| `exp/font-opt.html` (`optional` + preload + 크기 보정, 지연 없음) | 1 | **0.0000** | 없음 | 611 | 1,502 | 99 |
 | | 2 | **0.0000** | 없음 | 612 | 1,503 | 99 |
+
+> **비교 조건 메모** — 두 픽스처는 `font-display`(`swap`↔`optional`), preload 유무, 지연 요청(`?delay=1200`), 크기 보정의 **네 가지가 함께** 다릅니다. 따라서 이 표는 특정 처방 하나의 단독 효과가 아니라 **두 설정 묶음의 차이**로만 읽습니다.
 
 솔직하게 읽어야 할 숫자입니다.
 
 1. **글꼴 교체로 생긴 CLS는 0.0020으로 작았습니다.** 대체 글꼴(Liberation Serif 계열)과 웹폰트(Liberation Sans Bold 계열)의 세로 지표 차이가 크지 않아 제목 영역 높이가 조금만 바뀌었습니다. 원인 요소는 `div.headline`으로 정확히 잡혔고, 2회 모두 같은 값이었습니다. **글꼴 교체 하나만으로는 합격선 0.1을 넘기기 어렵고, 큰 제목이 여러 줄에 걸쳐 있거나 본문 전체가 바뀌면 점수가 커집니다.**
-2. **첫 페인트는 612ms → 1,212ms로 600ms 밀렸습니다.** 폰트 지연 1,200ms와 시뮬레이션 스로틀에서, `swap`이라도 대체 글꼴로 그리기 전에 폰트 요청·CSS 처리가 첫 페인트를 늦췄습니다(FOIT에 가까운 지연). 고친 판은 `<link rel="preload" as="font">`로 미리 받아 FCP가 611~612ms로 돌아왔습니다.
-3. **고친 판의 LCP는 1,502ms로 더 높습니다.** `font-display: optional`은 폰트가 늦으면 대체 글꼴로 확정하므로, 제목 영역의 최종 렌더가 대체 글꼴 기준이 되어 LCP 측정 시점이 달라졌습니다(1,500ms 안팎). CLS 0.0000과 FCP 612ms는 얻었지만 LCP는 좋아지지 않았습니다. **한 지표를 좋게 하려고 다른 지표를 나쁘게 하면 안 되므로**, 이 경우는 "폰트를 미리 받아 빠르게 도착시키기(1순위) + 크기 보정(2순위)"이 답입니다.
+2. **첫 페인트는 612ms → 1,212ms로 600ms 밀렸습니다. 원인은 가설입니다.** 두 픽스처가 `font-display`·preload·지연 요청·크기 보정을 함께 바꿨으므로, '폰트 요청·CSS 때문에 600ms 지연됐다'거나 'preload로 FCP가 회복됐다'고 인과를 단정할 수 없습니다. 가능한 설명은 지연 응답하는 폰트 요청이 첫 페인트 경로에 끼어 있었고, preload·`optional`이 그 대기를 줄였을 수 있다는 것입니다. 확인하려면 **같은 픽스처에서 한 변수씩 바꾼 추적 측정**(지연만/지연 없음, preload만, `font-display`만, 크기 보정만)으로 FCP·LCP·CLS를 다시 재야 합니다. 이 책에서는 그 단변수 추적을 하지 않았으므로 가설로 둡니다.
+3. **고친 판의 LCP는 1,502ms로 더 높습니다**(swap 판 1,246ms → 1,502ms, +256ms). **이 악화도 가설입니다.** 여러 설정이 함께 바뀌었기 때문에 특정 처방 하나의 효과로 단정할 수 없습니다. `font-display: optional`이면 늦은 폰트를 쓰지 않고 대체 글꼴로 확정하므로 제목 영역의 최종 렌더 시점이 달라졌을 수 있다는 설명은 가능하지만, 지연 요청 제거·preload·크기 보정과 구분하려면 한 변수씩 비교한 추적이 필요합니다. **한 지표를 좋게 하려고 다른 지표를 나쁘게 하면 안 되므로**, 처방을 적용할 때는 FCP·CLS 개선과 LCP 악화를 함께 기록하고 같은 픽스처에서 단변수로 확인합니다. 이 예시에서 권장되는 순서는 '폰트를 미리 받아 도착을 앞당기기 + 크기 보정'이며, 적용 뒤에는 반드시 다시 재야 합니다(가설 검증).
 
 ### 웹폰트 CLS를 줄이는 처방
 
@@ -979,10 +1039,10 @@ new PerformanceObserver((list) => {
     if (sessionValue > cls) cls = sessionValue; // 최대 창만 남긴다
   }
 }).observe({ type: 'layout-shift', buffered: true });
-// 페이지 숨김 시점(navigator.sendBeacon)에 cls, 그리고 가장 큰 shift의 source를 보낸다
+// 페이지 숨김 시점에 cls 값만 집계 엔드포인트로 보낸다(원인 요소 진단은 로컬 확인 전용, 전송 금지)
 ```
 
-`e.sources`에 원인 요소가 들어 있습니다. 세션 창 계산과 별개로, 원인을 찾으려면 **가장 큰 shift 하나**의 시각·대상·점수를 함께 보내야 합니다. 10장에서 이 값을 `web-vitals/attribution`의 `onCLS`로 보낸다면 `largestShiftTarget`·`largestShiftTime`·`largestShiftValue`가 그 역할을 합니다.
+`e.sources`에 원인 요소가 들어 있습니다. 원인을 찾으려면 **가장 큰 shift 하나**의 시각·대상·점수를 로컬 콘솔에서 확인합니다(서버로는 보내지 않습니다). 10장의 `web-vitals/attribution` `onCLS`에서는 `largestShiftTarget`·`largestShiftTime`·`largestShiftValue`가 같은 역할을 하며, 이 값들도 외부 전송 없는 로컬 진단 예제에서만 씁니다(10.5).
 
 ## 4.8 CLS 디버깅 10분 순서
 
@@ -1097,7 +1157,7 @@ buy.addEventListener('click', function () {
 });
 ```
 
-Lighthouse(2장)에서 이 페이지의 TBT는 **73 · 53 · 72ms(중앙값 72ms)** 로 "좋음"이었습니다. 그런데 같은 페이지를 Playwright로 실제 클릭(CPU 4배 감속, 412×823)해 Event Timing으로 재면 이렇습니다.
+Lighthouse(2장)에서 이 페이지의 TBT는 **73 · 53 · 72ms(3회 중앙값 72ms, 편차 큼)** 로 "좋음"이었습니다. 그런데 같은 페이지를 Playwright로 실제 클릭(CPU 4배 감속, 412×823)해 Event Timing으로 재면 이렇습니다.
 
 | 픽스처 | 회차 | 클릭 → 다음 페인트 (Event Timing duration) | 클릭 때 롱태스크 | 로딩 중 롱태스크 | Lighthouse TBT |
 |---|---:|---:|---:|---:|---:|
@@ -1106,10 +1166,10 @@ Lighthouse(2장)에서 이 페이지의 TBT는 **73 · 53 · 72ms(중앙값 72ms
 | | 3 | **360ms** | 355ms | 0건 | 72ms |
 | | **중앙값** | **360ms** | | | **72ms** |
 | `fast.html` | 1 | **16ms** | 0건 | 0건 | 4ms |
-| | 2 | 보고 없음 → 16ms 미만 | 0건 | 0건 | 28ms |
-| | 3 | 보고 없음 → 16ms 미만 | 0건 | 0건 | 49ms |
+| | 2 | **계측 미기록** | 0건 | 0건 | 28ms |
+| | 3 | **계측 미기록** | 0건 | 0건 | 49ms |
 
-> 표의 `로딩 중 롱태스크`는 클릭 직전에 센 값(`measure_inp.cjs`의 `loadLongTasks`)입니다. 기계·회차에 따라 로딩 구간에 롱태스크가 1건 이상 잡힐 수 있으므로, 결함 판의 0건은 이 책 회차의 값으로 읽습니다. `클릭 때 롱태스크`는 클릭 전후 배열에서 클릭 시각에 잡힌 값입니다.
+> 표의 `로딩 중 롱태스크`는 클릭 직전에 센 값(`measure_inp.cjs`의 `loadLongTasks`)입니다. 기계·회차에 따라 로딩 구간에 롱태스크가 1건 이상 잡힐 수 있으므로, 결함 판의 0건은 이 책 회차의 값으로 읽습니다. `클릭 때 롱태스크`는 클릭 전후 배열에서 클릭 시각에 잡힌 값입니다. 고친 판 run2·run3의 **계측 미기록**은 Event Timing 항목이 보고되지 않았다는 뜻입니다. 그 회차의 대상 도달·가시성·관찰기 설치 시점 같은 계측 조건 확인 근거가 보존되지 않았으므로 **16ms 미만으로 단정하지 않고 값·중앙값·합격 판단에도 넣지 않습니다.**
 
 - **결함 판: 랩 TBT 72ms(통과) vs 랩 클릭 응답 지연 360ms.** 같은 페이지인데 두 숫자가 정반대 방향입니다. 360ms는 필드 INP 합격선(200ms)과 같은 경계에 놓고 보면 "개선 필요" 구간에 해당하지만, **필드 INP p75가 아니라 랩에서 클릭 한 번을 잰 값**입니다.
 - **기록이 없다고 바로 "정상"이라 쓰지 않습니다.** Event Timing 항목이 비어 있을 때는 먼저 **계측 조건**을 하나씩 확인합니다.
@@ -1117,8 +1177,8 @@ Lighthouse(2장)에서 이 페이지의 TBT는 **73 · 53 · 72ms(중앙값 72ms
   2. **상호작용이 실제로 발생했는지**: 버튼이 다른 요소에 가려졌거나 `pointer-events: none`이면 클릭 이벤트가 대상에 도달하지 않습니다. `page.click('#buy')`이 성공했는지, 좌표의 실제 대상이 `#buy`인지 확인합니다.
   3. **페이지가 보이는 상태였는지**: 백그라운드 탭·비활성 문서에서는 이벤트 항목이 전달되지 않을 수 있습니다. 클릭은 foreground에서 보냅니다.
   4. **`buffered`의 한계**: `buffered: true`는 **과거 항목을 기본 104ms 기준으로만** 돌려줍니다. 옵저버를 늦게 붙였거나 클릭 뒤 페이지를 이동했다면 항목을 놓칩니다.
-  5. 위 네 가지를 확인한 뒤에도 기록이 없으면, 그때 **"16ms 미만(프레임 1~2회)"** 으로 해석합니다. 고친 판의 run2·run3이 이 경우입니다.
-- 클릭 때 잡힌 롱태스크 355~384ms는 핸들러의 350ms 루프와 거의 일치합니다. CPU 4배 감속이면 350ms 루프는 더 길어져야 하지만, 루프가 `performance.now()` 기반이라 벽시계 350ms에서 멈춥니다. 그래도 브라우저가 다음 프레임을 못 그려 360~392ms가 됩니다.
+  5. 위 네 가지를 확인하고 그 근거(대상 도달, 페이지 가시성, 관찰기 설정·설치 시점)를 함께 남긴 회차에서만 기록 없음을 **"16ms 미만"** 으로 해석할 수 있습니다. 이 책의 고친 판 run2·run3은 그 확인 근거가 보존되지 않았으므로, 기록이 없었다는 사실만 남기고 **"계측 미기록"** 으로 적습니다. 계측 미기록 회차는 값·중앙값·합격 판단에 넣지 않습니다.
+- 클릭 때 잡힌 롱태스크 355~384ms는 핸들러의 350ms 루프와 거의 일치합니다. `performance.now()`는 벽시계 시각이므로 CPU 4배 감속이어도 루프는 벽시계 350ms에서 멈춥니다(고정 벽시계 작업은 CPU 감속으로 길어지지 않습니다). 클릭 응답 360~392ms는 이 350ms에 처리·다음 프레임 페인트 대기가 더해진 값입니다. CPU 감속은 이 루프 자체가 아니라 주변 스크립트 실행·페인트 시간에 영향을 줍니다.
 
 ## 5.4 실제 클릭을 재는 스크립트
 
@@ -1208,8 +1268,8 @@ const median = (xs) => {
 
 1. **클릭 전에 로딩 롱태스크가 끝나기를 기다립니다**(`wait: 3200`). 로딩 중에 누르면 Input Delay가 섞여 값이 과대해집니다. 로딩 후 반응성을 재려면 충분히 기다린 뒤 클릭합니다.
 2. **이벤트 항목의 `duration`은 입력 시각부터 다음 페인트까지**입니다. INP를 이루는 한 상호작용과 같은 구간 정의를 씁니다. 다만 필드 INP는 방문마다 가장 늦은 상호작용을 골라 모은 **p75**이고, 여기서 재는 값은 클릭 1회입니다. 상호작용이 많은 페이지에서는 여러 버튼·입력을 시나리오로 클릭해 봐야 합니다.
-3. **CPU 4배 감속**은 Lighthouse 모바일과 맞추기 위함입니다(`Emulation.setCPUThrottlingRate`). 감속 없이 재면 350ms 루프도 더 짧게 보일 수 있습니다.
-4. **기록이 없을 때는 계측 조건부터 봅니다**(`durationThreshold` 16ms 명시, 클릭이 대상에 도달했는지, 페이지가 보이는 상태였는지, `buffered`로 과거 항목을 놓치지 않았는지). 조건이 정상인데도 기록이 없으면 그때 "16ms 미만"으로 해석합니다. 기록 없음을 곧바로 "통과"로 쓰지 않습니다.
+3. **CPU 4배 감속**은 Lighthouse 모바일과 맞추기 위함입니다(`Emulation.setCPUThrottlingRate`). 다만 `performance.now()` 기반 벽시계 루프는 감속 여부와 관계없이 350ms에서 멈추므로(5.3), 감속을 풀어도 이 루프 자체는 짧아지지 않습니다. 감속은 루프 주변의 스크립트 처리·페인트 시간에 영향을 줍니다.
+4. **기록이 없을 때는 계측 조건부터 봅니다**(`durationThreshold` 16ms 명시, 클릭이 대상에 도달했는지, 페이지가 보이는 상태였는지, `buffered`로 과거 항목을 놓치지 않았는지). 조건을 확인한 근거를 남긴 회차에서만 기록 없음을 "16ms 미만"으로 해석할 수 있습니다. 이 책의 고친 판 run2·run3은 확인 근거가 보존되지 않아 **"계측 미기록"** 으로 적으며, 기록 없음을 곧바로 "통과"로 쓰지 않습니다.
 5. **롱태스크는 클릭 전후를 나눠 셉니다.** 위 코드는 클릭 직전에 `before.ltCount`를 찍어 로딩 구간 롱태스크를 따로 남깁니다(5.3 표의 `로딩 중 롱태스크` 열). 로딩 중 롱태스크는 기계·회차에 따라 0건이거나 1건 잡힐 수 있으므로, 결함 판의 "0건"은 이 책 회차의 값으로 읽습니다.
 
 ## 5.5 롱태스크를 직접 관찰하기
@@ -1255,38 +1315,74 @@ new PerformanceObserver((list) => {
 | 이벤트 위임 대신 수십 개 리스너 | 리스너마다 처리 비용 | 컨테이너 한 곳에 위임 |
 
 ```js
-// 고친 판: 무거운 일은 첫 프레임(반응) 뒤로 미룬다
+// 고친 판: 작은 반응(DOM 변경)을 먼저 넣고, 무거운 일은 다음 작업으로 미룬다
 buy.addEventListener('click', async () => {
   const d = document.createElement('div');
   d.textContent = '담았습니다.';
-  buy.after(d);                       // 먼저 반응을 그린다(작은 DOM 변경)
-  await new Promise((r) => setTimeout(r, 0));  // 브라우저가 페인트할 틈을 준다
-  await updateCartInBackground();      // 무거운 계산·동기화는 뒤에서
+  buy.after(d);                       // DOM에 반영 — 화면 페인트는 다음 프레임에 일어난다
+  await new Promise((r) => setTimeout(r, 0));  // 브라우저가 다른 작업을 처리하고 페인트할 기회를 준다
+  await updateCartInBackground();      // 무거운 계산·동기화는 뒤 작업으로 분리
 });
 ```
 
-## 5.8 필드에서 INP를 보는 법
-
-랩에는 사용자가 없으니, 진짜 INP는 필드(RUM)에서 봅니다. 판정에 쓰는 값은 방문별 INP를 모은 **p75**입니다. `web-vitals` 라이브러리의 `onINP`를 쓰면 INP 값과 원인(상호작용 대상·하위 구간)을 같이 수집할 수 있습니다(attribution은 `web-vitals/attribution` 빌드에서 제공).
+**`setTimeout(r, 0)`은 "페인트가 먼저 끝났다"는 보장이 아닙니다.** DOM 삽입과 화면 페인트는 다른 단계이고, 0ms 타이머는 브라우저에 **페인트할 기회를 제공**할 뿐입니다. 같은 태스크에 다른 작업이 밀려 있으면 콜백이 페인트 전에 먼저 실행될 수도 있습니다. 프레임 경계를 기준으로 분리하려면 `requestAnimationFrame`으로 한 프레임 뒤에 무거운 작업을 시작합니다.
 
 ```js
+// 프레임 경계 기준 분리: 다음 프레임 뒤에 무거운 작업을 시작한다
+buy.addEventListener('click', () => {
+  const d = document.createElement('div');
+  d.textContent = '담았습니다.';
+  buy.after(d);
+  requestAnimationFrame(() => {
+    // 실제 페인트 뒤를 기준으로 삼으려면 두 번째 rAF(또는 rAF 뒤 setTimeout(0))에서 시작한다
+    requestAnimationFrame(() => updateCartInBackground());
+  });
+});
+```
+
+**실제로 화면이 먼저 그려졌는지 확인하는 방법**: 개발자 도구 Performance 패널에서 클릭 이벤트 종료 시각과 다음 Paint/Frame 시각을 비교하거나, Event Timing(`event` 항목)으로 응답 지연을 측정합니다(5.4). `requestAnimationFrame` 콜백 안에서 `performance.now()`를 기록해 페인트 전후 프레임 시각을 비교할 수도 있지만, **주장하려면 그 측정 결과를 함께 남겨야 합니다.** 이 책에서는 `setTimeout(0)`·rAF 분리 패턴의 프레임 순서를 실제로 계측하지 않았으므로, "페인트할 기회를 제공한다"는 표현까지만 씁니다.
+
+## 5.8 필드에서 INP를 보는 법
+
+랩에는 사용자가 없으니, 진짜 INP는 필드(RUM)에서 봅니다. 판정에 쓰는 값은 방문별 INP를 모은 **p75**입니다. `web-vitals` 라이브러리의 `onINP`로 INP 값을 모으되, **서버로 보내는 값은 아래 허용목록의 지표 값과 사전에 정한 비식별 분류만**으로 제한합니다. 원시 경로·쿼리·요소 선택자(`interactionTarget`)·요소·자원 주소·`attribution` 전체는 보내지 않습니다.
+
+```js
+// inp-rum.mjs — INP 값을 허용목록 필드만 골라 집계 엔드포인트로 보낸다.
+// npm i web-vitals@4.2.4
 import { onINP } from 'web-vitals/attribution';
 
+// 사전에 정한 비식별 라우트 이름만 쓴다. 원시 경로·쿼리·ID는 보내지 않는다.
+const ROUTES = [
+  [/^\/$/, 'home'],
+  [/^\/items\/[^/]+\/?$/, 'item_detail'],
+  [/^\/cart\/?$/, 'cart'],
+];
+const routeGroup = (pathname) => (ROUTES.find(([re]) => re.test(pathname)) || [null, 'other'])[1];
+const deviceClass = () => (matchMedia('(pointer: coarse)').matches ? 'touch' : 'desktop');
+const loadState = () => document.readyState;   // 'loading' | 'interactive' | 'complete'
+
+// 같은 방문·같은 지표(name+id)의 같은 값은 다시 보내지 않는다(중복 보고 방지).
+const lastSent = new Map();
+
 function send(metric) {
-  const a = metric.attribution || {};
+  const key = `${metric.name}:${metric.id}`;
+  if (lastSent.get(key) === metric.value) return;
+  lastSent.set(key, metric.value);
+
+  // 허용목록만 본문에 넣는다. metric.attribution 은 통째로 넣지 않는다.
   const body = JSON.stringify({
-    name: metric.name,            // 'INP'
-    value: metric.value,          // ms
-    delta: metric.delta,          // 같은 id의 이전 보고 대비 증가분
-    rating: metric.rating,        // 'good' | 'needs-improvement' | 'poor'
-    id: metric.id,                // 한 방문 안의 같은 지표를 묶는 키
-    target: a.interactionTarget,   // 상호작용한 요소 선택자
-    type: a.interactionType,       // 'pointer' | 'keyboard'
-    inputDelay: a.inputDelay,      // 입력 → 핸들러 시작
-    processing: a.processingDuration,   // 핸들러 실행
-    presentation: a.presentationDelay,  // 핸들러 종료 → 다음 프레임
+    name: metric.name,                // 'INP'
+    value: metric.value,              // ms
+    delta: metric.delta,              // 같은 id의 이전 보고 대비 증가분
+    rating: metric.rating,            // 'good' | 'needs-improvement' | 'poor'
+    id: metric.id,                    // 한 방문 안의 같은 지표를 묶는 비식별 키
+    navigationType: metric.navigationType, // 'navigate' | 'reload' | 'back-forward' | 'prerender'
+    routeGroup: routeGroup(location.pathname), // 사전에 정한 비식별 라우트 이름
+    deviceClass: deviceClass(),       // 'touch' | 'desktop'
+    loadState: loadState(),           // 'loading' | 'interactive' | 'complete'
   });
-  if (!navigator.sendBeacon || !navigator.sendBeacon('/rum/vitals', new Blob([body], { type: 'application/json' }))) {
+  const blob = new Blob([body], { type: 'application/json' });
+  if (!navigator.sendBeacon || !navigator.sendBeacon('/rum/vitals', blob)) {
     fetch('/rum/vitals', { body, method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' } });
   }
 }
@@ -1294,7 +1390,42 @@ function send(metric) {
 onINP(send);
 ```
 
-`attribution`에는 `interactionTarget`·`interactionType`·`inputDelay`·`processingDuration`·`presentationDelay`가 들어 있어 "어느 버튼이, 어느 구간에서 느린지"를 찾는 데 쓰입니다(필드 이름은 web-vitals 4.2.4 문서 기준). 필드 수집을 할 때는 **개인을 식별할 수 있는 값을 보내지 않습니다**(10장 안전 규칙). 상호작용이 한 번도 없는 방문은 INP가 보고되지 않으므로, 수집 건수 0을 "INP 좋음"으로 읽지 않습니다.
+**전송 본문 필드 표(§5.8·§10.5 공통 허용목록 — 코드의 `send()`가 보내는 필드와 정확히 같습니다)**
+
+| 필드 | 내용 | 성격 |
+|---|---|---|
+| `name` | `'LCP'`·`'INP'`·`'CLS'` | 지표 이름 |
+| `value` | 지표 값(LCP·INP는 ms, CLS는 무단위) | 수치 |
+| `delta` | 같은 `id`의 이전 보고 대비 증가분 | 수치 |
+| `rating` | `'good'`·`'needs-improvement'`·`'poor'` | 등급 |
+| `id` | 라이브러리가 만든 방문 묶음 키(무작위) | 집계 키(비식별) |
+| `navigationType` | `'navigate'`·`'reload'`·`'back-forward'` 등 | 비식별 분류 |
+| `routeGroup` | 사전에 정한 라우트 이름(`home`·`item_detail`·`cart`·`other`) | 비식별 분류 |
+| `deviceClass` | `'touch'`·`'desktop'` | 비식별 분류 |
+| `loadState` | `document.readyState` 값 | 비식별 분류 |
+
+**같은 `id`의 반복 보고 처리** — 같은 방문·같은 `name`+`id`로 보고가 여러 번 올 수 있습니다(예: hidden → 다시 보임, bfcache 복원). 클라이언트는 같은 `name`+`id`의 같은 `value`를 다시 보내지 않고(위 `lastSent`), 서버는 **`name`+`id`별 마지막 `value` 1건**만 그 방문의 값으로 집계합니다. `delta`는 변경 흐름 확인용이며 `value`에 다시 더하지 않습니다.
+
+**상세 진단(`attribution`)은 로컬 확인 전용 — 외부 전송 금지.** `interactionTarget`(요소 선택자 문자열)에는 ID·속성처럼 식별 문자열이 들어갈 수 있고, `attribution` 전체에는 요소 객체·자원 주소가 들어 있습니다. "어느 버튼이, 어느 구간에서 느린지"를 찾는 진단은 아래처럼 콘솔에서만 보고 서버로 보내지 않습니다(로컬 디버깅 전용).
+
+```js
+// 로컬 진단 예제 — console.debug 로만 확인한다. 어떤 값도 외부로 보내지 않는다.
+import { onINP } from 'web-vitals/attribution';
+onINP((metric) => {
+  const a = metric.attribution || {};
+  console.debug('[INP 로컬 진단]', {
+    value: metric.value,
+    target: a.interactionTarget,            // 선택자 — 로컬 확인 전용, 서버 전송 금지
+    type: a.interactionType,                // 'pointer' | 'keyboard'
+    inputDelay: a.inputDelay,
+    processingDuration: a.processingDuration,
+    presentationDelay: a.presentationDelay,
+    loadState: a.loadState,
+  });
+});
+```
+
+상호작용이 한 번도 없는 방문은 INP가 보고되지 않으므로, 수집 건수 0을 "INP 좋음"으로 읽지 않습니다.
 
 ## 5.9 메인 스레드를 비우는 기법 — 양보와 스케줄링
 
@@ -1860,7 +1991,7 @@ jobs:
 
 ## 8.3 결함 판 `slow.html`의 고칠 목록 — 실측 근거로
 
-2~5장에서 잰 값으로 만든 목록입니다. 예상 효과 칸은 실측으로 확인한 차이만 적고, 추정은 "추정"으로 표시했습니다.
+2~5장에서 잰 값으로 만든 목록입니다. 예상 효과 칸은 실측으로 확인한 차이만 적고, 추정은 "추정"으로, 여러 변수를 함께 바꾼 비교에서 나온 단독 처방 효과는 "가설"로 표시했습니다.
 
 | ID | 지표 | 현재값 | 원인 | 처방 | 예상 효과(근거) | 난이도 | 칸 |
 |---|---|---|---|---|---|---|---|
@@ -1870,10 +2001,10 @@ jobs:
 | PERF-04 | INP(클릭) | 360ms(중앙값) | 클릭 핸들러 안 350ms 동기 루프 | 첫 피드백 먼저 그리고 계산은 양보·분리(5.7) | Processing −350ms 항목 제거(추정. `fast.html`은 핸들러 자체가 짧아 실측 대조군만 있음) | 중 | 1순위→2순위 |
 | PERF-05 | LCP(Render Delay) | Render Delay 1,941ms | 첫 페인트 전 카드 60개 `innerHTML` 렌더, Style & Layout 163~230ms(3회) | 첫 화면분만 먼저 렌더, 나머지 지연·`content-visibility: auto`(이 책의 고친 판은 비교 기준 유지로 미적용) | Render Delay **−1,296ms**는 이미지 크기 고정·늦은 요청 제거·배너 자리 예약을 합산한 고친 판 실측(카드 렌더 처방 단독 효과는 미측정) | 중 | 2순위 |
 | PERF-06 | LCP | Load Delay 86~1,214ms | `fetchpriority` 없음 | `<img fetchpriority="high" decoding="async">` | 고친 판 Load Delay 중앙값 86ms(실측, 이미지 크기·배율 변화 포함) | 하 | 1순위 |
-| PERF-07 | CLS·LCP(폰트) (해당 시) | 폰트 교체 0.0020, FCP 1,212ms | 1.2초 지연 폰트, `swap`만 | `preload` + `font-display` + 크기 보정 | FCP **−600ms**, CLS **0.0020 → 0** (실측, 실험 픽스처) | 중 | 2순위 |
+| PERF-07 | CLS·LCP(폰트) (해당 시) | 폰트 교체 0.0020, FCP 1,212ms, LCP 1,246ms | 1.2초 지연 폰트, `swap`만 | `preload` + `font-display` + 크기 보정 | FCP **−600ms**, CLS **0.0020 → 0**, **LCP 악화 1,246→1,502ms** (실측, 실험 픽스처 두 설정 묶음 비교 — 단독 처방 효과는 가설·미확인) | 중 | 2순위 |
 | PERF-08 | 게이트 | — | CI 단언 없음 | 7장 `lighthouserc.js` + 워크플로 | 결함 판 종료 코드 1 확인(실측) | 중 | 2순위 |
 
-**표 읽는 법**: PERF-01·02·03·06은 전부 마크업·CSS·이미지 파일 수준의 변경(난이도 하)인데, 합격선 초과의 거의 전부를 차지합니다. 실무에서 성능 개선의 80%는 이런 "1순위 네 개"에서 나옵니다. PERF-05·08은 코드 구조와 CI가 바뀌므로 중간 난이도이고, 계획해서 진행합니다.
+**표 읽는 법**: PERF-01·02·03·06은 전부 마크업·CSS·이미지 파일 수준의 변경(난이도 하)인데, 합격선 초과의 거의 전부를 차지합니다. 실무에서는 이런 "1순위 네 개"를 먼저 닫는 것이 성능 개선의 대부분을 차지하는 경우가 많습니다 — 다만 이는 경험칙이며, 이 책에서 비율로 측정한 값은 아닙니다. PERF-05·08은 코드 구조와 CI가 바뀌므로 중간 난이도이고, 계획해서 진행합니다.
 
 ## 8.4 예상 효과를 숫자로 쓰는 법
 
@@ -1997,7 +2128,7 @@ jobs:
 | A5 | INP(CTA) | ≤ 200ms | Playwright 클릭 | CTA 핸들러에 동기 작업 | 낙관적 UI·양보 |
 | A6 | 폰트 | FCP 지연 0 | 폰트 픽스처 비교 | FCP가 폰트 지연만큼 밀림 | preload, `font-display` |
 
-**실측 대조(이 책의 픽스처 = 랜딩·상품 형태)**: 결함 판은 A1(3,753ms)·A3(0.1385)·A4(605,727B)·A5(360ms) 실패, 고친 판은 전부 통과(LCP 1,202ms, CLS 0.0000, 이미지 101,562B, 클릭 16ms 미만, TBT 28ms).
+**실측 대조(이 책의 픽스처 = 랜딩·상품 형태)**: 결함 판은 A1(3,753ms)·A3(0.1385)·A4(605,727B)·A5(360ms) 실패, 고친 판은 전부 통과(LCP 1,202ms, CLS 0.0000, 이미지 101,562B, 클릭 16ms 기록 1회·계측 미기록 2회, TBT 28ms).
 
 ### B. 목록 페이지 판정표
 
@@ -2032,7 +2163,7 @@ jobs:
 | D3 | CLS | ≤ 0.1 | 원인 요소 | 오류 문구·단계 표시가 위 콘텐츠 삽입 | 오류 자리 예약 |
 | D4 | TBT | ≤ 200ms | 3회 중앙값 | 결제 SDK가 첫 화면에서 실행 | 결제 단계 진입 시 지연 로드 |
 | D5 | LCP | ≤ 2,500ms | 폼 제목·로고 | 제3자 SDK가 렌더 차단 | `defer`·동적 로드 |
-| D6 | INP(필드) | p75 ≤ 200ms | RUM | 특정 결제 수단에서만 느림 | 구간별 attribution으로 분리 |
+| D6 | INP(필드) | p75 ≤ 200ms | RUM | 특정 결제 수단에서만 느림 | 로컬 진단 attribution으로 구간별 분리(전송 금지) |
 
 **주의**: 결제/폼 페이지의 INP는 네트워크 대기(서버 응답)가 아니라 **화면이 먼저 반응하는지**를 봅니다. 서버가 느리면 "처리 중" 같은 즉시 피드백을 먼저 그려 INP를 지키고, 별도로 요청 시간을 줄입니다.
 
@@ -2060,7 +2191,7 @@ jobs:
 | 3 | LCP 4구간 | 같은 감사 항목 | 가장 큰 구간과 원인 기록 |
 | 4 | CLS 합격선 | 3회 중앙값 | ≤ 0.1 |
 | 5 | CLS 원인 요소 | `layout-shifts` 또는 실험 | 원인 0건 또는 처방 완료 |
-| 6 | INP(대표 클릭) | Playwright 클릭 3회 | 중앙값 ≤ 200ms (16ms 미만 포함) |
+| 6 | INP(대표 클릭) | Playwright 클릭 3회 | 중앙값 ≤ 200ms (계측 미기록 회차는 값에 넣지 않고 별도 표기) |
 | 7 | TBT | Lighthouse 3회 중앙값 | ≤ 200ms |
 | 8 | 롱태스크 | PerformanceObserver 또는 감사 | 50ms 초과 원인 스크립트 0건(또는 목록화) |
 | 9 | 총 전송량 | `resource-summary` total | ≤ 500KB |
@@ -2150,8 +2281,10 @@ BigQuery에는 두 종류의 테이블이 있습니다. **월별 원본 테이�
 
 요약 테이블이 가장 빠릅니다. 한 출처의 월별 p75와 등급 비율을 한 번에 읽습니다. 컬럼 이름은 공식 문서의 `[fast|avg|slow]_<metric>`·`[small|medium|large]_cls`·`p75_<metric>` 규칙을 그대로 씁니다(공식 예제: https://github.com/GoogleChrome/CrUX/blob/master/sql/core-web-vitals.sql).
 
+> **문법 예시·실행 미검증(미실행)** — 아래 두 SQL 블록은 공식 문서의 테이블·컬럼 규칙을 옮겨 쓴 문법 예시입니다. 이 책에서 BigQuery로 실행해 결과를 검증하지 않았습니다(스키마·컬럼 존재 여부 미확인).
+
 ```sql
--- 예시: 한 출처의 월별 CWV p75와 등급 비율 (CrUX 요약 테이블)
+-- [문법 예시·실행 미검증] 한 출처의 월별 CWV p75와 등급 비율 (CrUX 요약 테이블)
 SELECT
   yyyymm,
   p75_lcp, fast_lcp AS good_lcp, avg_lcp AS ni_lcp, slow_lcp AS poor_lcp,
@@ -2166,7 +2299,7 @@ ORDER BY yyyymm DESC;
 분포를 직접 계산해야 하면 원본 월별 테이블의 히스토그램을 펼칩니다. `form_factor.name`으로 기기를 나누고, 구간 경계는 1장 합격선(LCP 2,500·4,000ms)을 그대로 씁니다.
 
 ```sql
--- 예시: 한 출처·휴대폰의 LCP 등급 비율 (원본 월별 테이블, 히스토그램)
+-- [문법 예시·실행 미검증] 한 출처·휴대폰의 LCP 등급 비율 (원본 월별 테이블, 히스토그램)
 SELECT
   SUM(IF(bin.start < 2500, bin.density, 0)) AS good_lcp,
   SUM(IF(bin.start >= 2500 AND bin.start < 4000, bin.density, 0)) AS ni_lcp,
@@ -2179,7 +2312,7 @@ WHERE origin = 'https://www.example.com'
 
 - **BigQuery는 출처(origin) 단위만 제공합니다.** 10.1에서 말한 URL(페이지) 단위 값은 CrUX API·PSI에서만 나오고, BigQuery에는 경로별 행이 없습니다. 페이지 단위가 필요하면 자체 RUM(10.5)으로 모읍니다.
 - 요약 테이블의 p75는 **구간 히스토그램에서 해석한 근사값**입니다(히스토그램 구간 폭에 맞춰 값이 떨어짐). 정밀한 값이 아니라 판정용 근사치로 읽습니다.
-- 비용이 붙으므로 `WHERE origin = …`처럼 스캔을 줄여 쓰고, 먼저 dry run으로 읽는 양을 확인합니다. 이 책은 BigQuery 쿼리를 실행하지 않았고 문법 예시로만 적습니다(`미측정`).
+- 비용이 붙으므로 `WHERE origin = …`처럼 스캔을 줄여 쓰고, 먼저 dry run으로 읽는 양을 확인합니다. 이 책은 BigQuery 쿼리를 실행하지 않았고 문법 예시로만 적습니다(`미측정` — 문법 예시·실행 미검증).
 
 ## 10.3 응답을 판정으로 바꾸는 예 — 가상 예시
 
@@ -2197,7 +2330,7 @@ WHERE origin = 'https://www.example.com'
   2. **나쁨 비율이 25%를 넘으면, p75는 반드시 나쁨 구간**입니다. 나쁨이 4분의 1을 넘으면 75번째 백분위 자체가 나쁨 구간에 들어갑니다.
   3. **좋음이 75% 미만이고 나쁨이 25% 이하이면, p75는 개선 필요 구간**(좋음 상한 초과~나쁨 하한 이하)입니다. LCP와 INP가 여기에 해당합니다.
 - **INP 검산**: 좋음 61% < 75%, 나쁨 13% ≤ 25%이므로 p75는 200~500ms여야 합니다. 240ms는 맞습니다. 참고로 **좋음이 88%인 분포에 p75 240ms를 붙이면 모순입니다** — 좋음이 88%면 p75는 200ms 이하여야 합니다. 분포와 p75는 같은 분포에서 나온 값이어야 합니다.
-- 판정: **CWV 미달** — LCP·INP가 "개선 필요" 구간이고, p75라서 합격선 초과. 이럴 때 랩에서 LCP 4구간과 TBT를 보고, 5장의 랩 클릭 측정으로 INP 원인 후보를 좁힙니다(필드 INP의 원인은 RUM attribution으로 확인).
+- 판정: **CWV 미달** — LCP·INP가 "개선 필요" 구간이고, p75라서 합격선 초과. 이럴 때 랩에서 LCP 4구간과 TBT를 보고, 5장의 랩 클릭 측정으로 INP 원인 후보를 좁힙니다(필드 INP의 원인은 로컬 진단 attribution으로 확인 — 외부 전송 금지).
 - 개선 우선순위: LCP 3.4s(가장 큰 격차) → INP 240ms. CLS는 통과지만 0.07은 0.1에 가깝지 않으므로 참고.
 
 ## 10.4 랩-필드 괴리: 같은 사이트인데 숫자가 다르다
@@ -2219,8 +2352,8 @@ WHERE origin = 'https://www.example.com'
 | 관찰 | 가능한 원인 | 다음 확인 |
 |---|---|---|
 | 랩 LCP 좋음(1.2s) · 필드 LCP 나쁨(3.4s) | 실제 사용자 회선·기기가 느림, 캐시 없는 첫 방문, 지연이 큰 서드파티, 특정 지역 | CrUX 기기별 분리, TTFB p75, 지역/서드파티 로그, 실제 4G 기기 테스트 |
-| 랩 CLS 0.0000 · 필드 CLS 0.12 | 랩은 한 번의 로드만 본다. 실제로는 늦은 배너·쿠키 배너·세션 중 shift가 흔함 | 필드 `onCLS` attribution으로 shift 대상·시각 수집(4.7) |
-| 랩 TBT 72ms(좋음) · 랩 클릭 응답 360ms(개선 필요) · 필드 INP p75 240ms(개선 필요) | **랩은 로딩 구간만 재고, 클릭도 한 번뿐**(5.2·5.3) — 필드 INP는 방문 전체 상호작용의 p75 | RUM `onINP` attribution으로 대상·구간 분리(10.5), 5장 Playwright로 재현 |
+| 랩 CLS 0.0000 · 필드 CLS 0.12 | 랩은 한 번의 로드만 본다. 실제로는 늦은 배너·쿠키 배너·세션 중 shift가 흔함 | 로컬에서 `onCLS` attribution으로 shift 대상·시각 확인(전송 금지, 4.7·10.5) |
+| 랩 TBT 72ms(좋음) · 랩 클릭 응답 360ms(개선 필요) · 필드 INP p75 240ms(개선 필요) | **랩은 로딩 구간만 재고, 클릭도 한 번뿐**(5.2·5.3) — 필드 INP는 방문 전체 상호작용의 p75 | 로컬에서 `onINP` attribution으로 대상·구간 확인(전송 금지, 10.5), 5장 Playwright로 재현 |
 | 랩 LCP 나쁨(3.7s) · 필드 LCP 좋음(2.0s) | 랩 스로틀이 실제보다 가혹, 또는 필드가 캐시 적중·고속 기기 비중이 큼 | 분포 좋음 비율·네트워크 유형, 랩을 데스크톱 프리셋으로도 비교 |
 | 필드 데이터가 아예 없음 | 트래픽이 CrUX 최소 표본 미만, 또는 URL 단위 미제공(출처만) | 출처 데이터라도 읽고, 자체 RUM으로 URL 단위 수집 |
 
@@ -2233,24 +2366,44 @@ WHERE origin = 'https://www.example.com'
 
 ## 10.5 자체 RUM으로 필드 데이터를 모은다
 
-CrUX에 들어갈 만큼 트래픽이 없거나 더 빠른 피드백이 필요하면, 자체 RUM을 붙입니다. `web-vitals` 라이브러리(4.2.4 기준)의 `onLCP`·`onINP`·`onCLS`로 세 지표를 모아 집계 엔드포인트로 보냅니다. 표준 빌드와 attribution 빌드는 함수 사용법이 같고, attribution 빌드에서만 `metric.attribution`이 붙습니다(사양: web-vitals README — https://github.com/GoogleChrome/web-vitals, 2026-12-18 확인).
+CrUX에 들어갈 만큼 트래픽이 없거나 더 빠른 피드백이 필요하면, 자체 RUM을 붙입니다. `web-vitals` 라이브러리(4.2.4 기준)의 `onLCP`·`onINP`·`onCLS`로 세 지표를 모아 집계 엔드포인트로 보냅니다. 표준 빌드와 attribution 빌드는 함수 사용법이 같고, attribution 빌드에서만 `metric.attribution`이 붙습니다(사양: web-vitals README — https://github.com/GoogleChrome/web-vitals, 2026-12-18 확인). 다만 **서버로 보내는 것은 §5.8 허용목록의 지표 값과 비식별 분류뿐**이며, `metric.attribution` 전체와 원시 `location.pathname`은 보내지 않습니다.
 
 ```js
-// rum-vitals.mjs — web-vitals 4.2.4 attribution 빌드로 LCP·INP·CLS를 수집해 집계 엔드포인트로 보낸다.
+// rum-vitals.mjs — web-vitals 4.2.4 attribution 빌드로 LCP·INP·CLS 지표 값을 모아 집계 엔드포인트로 보낸다.
 // npm i web-vitals@4.2.4
 import { onLCP, onINP, onCLS } from 'web-vitals/attribution';
 
+// 페이지 분류는 사전에 정한 비식별 라우트 이름만 쓴다(원시 경로·쿼리·ID는 보내지 않는다).
+const ROUTES = [
+  [/^\/$/, 'home'],
+  [/^\/items\/[^/]+\/?$/, 'item_detail'],
+  [/^\/cart\/?$/, 'cart'],
+  [/^\/checkout\/?$/, 'checkout'],
+];
+const routeGroup = (pathname) => (ROUTES.find(([re]) => re.test(pathname)) || [null, 'other'])[1];
+const deviceClass = () => (matchMedia('(pointer: coarse)').matches ? 'touch' : 'desktop');
+const loadState = () => document.readyState;   // 'loading' | 'interactive' | 'complete'
+
+// 같은 방문·같은 지표(name+id)의 같은 값은 다시 보내지 않는다(중복 보고 방지).
+const lastSent = new Map();
+
 function send(metric) {
-  // metric: { name, value, delta, rating, id, navigationType, entries, attribution }
+  const key = `${metric.name}:${metric.id}`;
+  if (lastSent.get(key) === metric.value) return;
+  lastSent.set(key, metric.value);
+
+  // 허용목록(§5.8 필드 표와 같은 9개 필드)만 보낸다.
+  // metric.attribution 전체, location.pathname 원문, 요소 선택자·자원 주소는 넣지 않는다.
   const body = JSON.stringify({
     name: metric.name,                 // 'LCP' | 'INP' | 'CLS'
     value: metric.value,               // LCP·INP는 ms, CLS는 무단위
     delta: metric.delta,               // 같은 id의 이전 보고 대비 증가분
     rating: metric.rating,             // 'good' | 'needs-improvement' | 'poor'
-    id: metric.id,                     // 한 방문 안에서 같은 지표를 묶는 키
+    id: metric.id,                     // 한 방문 안에서 같은 지표를 묶는 비식별 키
     navigationType: metric.navigationType,
-    page: location.pathname,           // 쿼리 문자열은 보내지 않는다
-    attribution: metric.attribution,   // 지표별 진단 필드(아래 표)
+    routeGroup: routeGroup(location.pathname),  // 사전에 정한 비식별 라우트 이름
+    deviceClass: deviceClass(),        // 'touch' | 'desktop'
+    loadState: loadState(),            // 'loading' | 'interactive' | 'complete'
   });
   const blob = new Blob([body], { type: 'application/json' });
   // sendBeacon이 없거나 거절하면 fetch(keepalive)로 보낸다
@@ -2264,7 +2417,40 @@ onINP(send);
 onCLS(send);
 ```
 
-**`attribution`에 실제로 들어오는 필드**(web-vitals 4.2.4 문서 기준):
+**전송 본문 필드(§5.8 허용목록 표와 동일)** — `send()`가 보내는 필드는 `name`·`value`·`delta`·`rating`·`id`·`navigationType`·`routeGroup`·`deviceClass`·`loadState` 9개뿐입니다. 원시 경로·쿼리·선택자·요소·자원 주소는 이 목록에 없습니다.
+
+**상세 진단 — 외부 전송 없는 로컬 확인 예제**(아래는 콘솔에서만 보고 서버로 보내지 않습니다):
+
+```js
+// 로컬 진단 예제 — console.debug 로만 확인한다. 어떤 값도 외부로 보내지 않는다.
+import { onLCP, onINP, onCLS } from 'web-vitals/attribution';
+
+onLCP((m) => console.debug('[로컬 LCP]', {
+  value: m.value,
+  element: m.attribution?.element?.tagName,   // 로컬 확인 전용
+  url: m.attribution?.url,                    // 로컬 확인 전용 — 서버 전송 금지
+  timeToFirstByte: m.attribution?.timeToFirstByte,
+  resourceLoadDelay: m.attribution?.resourceLoadDelay,
+  resourceLoadDuration: m.attribution?.resourceLoadDuration,
+  elementRenderDelay: m.attribution?.elementRenderDelay,
+}));
+onINP((m) => console.debug('[로컬 INP]', {
+  value: m.value,
+  target: m.attribution?.interactionTarget,   // 선택자 — 로컬 확인 전용, 서버 전송 금지
+  interactionType: m.attribution?.interactionType,
+  inputDelay: m.attribution?.inputDelay,
+  processingDuration: m.attribution?.processingDuration,
+  presentationDelay: m.attribution?.presentationDelay,
+}));
+onCLS((m) => console.debug('[로컬 CLS]', {
+  value: m.value,
+  largestShiftTarget: m.attribution?.largestShiftTarget,  // 선택자 — 로컬 확인 전용
+  largestShiftTime: m.attribution?.largestShiftTime,
+  largestShiftValue: m.attribution?.largestShiftValue,
+}));
+```
+
+**`attribution`에 실제로 들어오는 상세 진단 필드**(web-vitals 4.2.4 문서 기준) — **로컬 확인 전용, 서버 전송 금지**: 
 
 | 지표 | 필드 |
 |---|---|
@@ -2282,12 +2468,14 @@ onCLS(send);
 | CLS·FCP·LCP | 페이지가 백그라운드에서 로드되면 보고되지 않습니다. |
 | bfcache 복원 | 새 `id`로 다시 보고됩니다. 한 방문으로 합치지 않습니다. |
 
-- **같은 `id`로 여러 번 올 수 있습니다**(예: hidden → 다시 보임). 서버는 `id`별 마지막 `value`(또는 `delta` 합)로 정리해 한 방문 1건으로 만듭니다.
+- **같은 `id`의 반복 보고 처리** — 같은 방문·같은 `name`+`id`로 보고가 여러 번 올 수 있습니다(예: hidden → 다시 보임, bfcache 복원). 클라이언트는 같은 `name`+`id`의 같은 `value`를 다시 보내지 않고(위 `lastSent`), 서버는 **`name`+`id`별 마지막 `value` 1건**만 그 방문의 값으로 집계합니다. `delta`는 흐름 확인용이며 `value`에 다시 더하지 않습니다.
 - `reportAllChanges`는 디버깅용입니다. 값이 바뀔 때마다 콜백이 불리므로, 운영 수집에는 쓰지 않는 것이 문서의 권고입니다. 5.8의 짧은 스니펫도 같은 이유로 쓰지 않습니다.
 
 | 원칙 | 내용 |
 |---|---|
-| 개인정보 | 값·지표명·페이지 경로(쿼리 문자열 제거)만. 이메일·전화·이름·쿠키·세션 값 **0건** |
+| 개인정보 | 허용목록의 지표명·값·등급·비식별 분류(`routeGroup`·`deviceClass`·`loadState`·`navigationType`)만. 원시 경로·쿼리·선택자·요소·자원 주소·이메일·전화·이름·쿠키·세션 값 **0건** |
+| 라우트 분류 | 페이지 구분이 필요하면 `/items/:id` 같은 원시 경로 대신 사전에 정한 비식별 라우트 이름(`routeGroup`)만 쓴다. 목록에 없는 경로는 `other` |
+| 중복 집계 | 같은 `name`+`id`의 반복 보고는 마지막 `value` 1건만 집계한다. `delta`는 다시 더하지 않는다 |
 | 표본 | 페이지별로 충분한 표본(예: 주 100건 이상)이 쌓인 뒤 판정 |
 | 집계 | 페이지×기기별 **p75** 를 계산해 1장 합격선과 비교 |
 | 보관 | 원시 이벤트 보관 기간을 정하고(예: 30일) 그 뒤 집계만 남긴다 |
@@ -2579,9 +2767,76 @@ A.2의 설정(3회 수집 + `aggregationMethod: 'median'`)으로 돌린 결과�
 
 ---
 
-# 부록 B — 결함/개선 픽스처 2벌 전문
+# 부록 B — 결함/개선 픽스처 2벌 + 4장 실험 4벌 전문
 
-이 책의 모든 주 실측 수치는 아래 두 파일(`site/slow.html`, `site/fast.html`)과 이미지 두 장(`site/hero.png` 605,537B, `site/hero-fast.png` 101,372B)에서 나왔습니다. 두 파일 모두 외부 라이브러리 없이 단독으로 열립니다. 이미지 파일은 공개 도메인의 예시 그림을 PNG로 만든 것이며, `hero.png`는 1200×800, `hero-fast.png`는 600×400입니다.
+이 책의 모든 주 실측 수치는 아래 두 HTML 파일(`site/slow.html`, `site/fast.html`)과 이미지 두 장(`site/hero.png` 605,537B, `site/hero-fast.png` 101,372B), 글꼴 한 개(`site/fonts/display.woff2` 148,444B)에서 나왔습니다. HTML 픽스처는 외부 라이브러리 없이 단독으로 열립니다. 이 책이 쓴 원본 에셋의 참고 정보는 다음과 같습니다(바이너리 파일 자체는 이 원고 저장소에 싣지 않았습니다).
+
+| 에셋 | 용도 | 크기(바이트) | SHA-256(원본) |
+|---|---|---|---:|
+| `site/hero.png` | 1200×800 RGB PNG, 압축 안 한 대표 이미지 | 605,537B | `69325f0673210a3df52dafc301e057431cdd0f262d736c965e398787dbd63bd4` |
+| `site/hero-fast.png` | 600×400 RGB PNG, 줄인 대표 이미지 | 101,372B | `fb34915d9c94d5e173f607bd597bca35845c48ef2d373fc4bc588de25287ac80` |
+| `site/fonts/display.woff2` | Liberation Sans Bold 굵은 글꼴의 WOFF2 변환 | 148,444B | `715374a1dae4f7512d840ef78d024f529a6afa03af2a6cc01cc82a49b0a50d1a` |
+
+> **대체 에셋 경고** — B.0의 생성 명령으로 만든 합성 대체 에셋은 원본과 바이트 크기·글꼴 데이터가 다릅니다. **대체 에셋을 쓰면 바이트 수·LCP·FCP·CLS 수치가 본문의 측정값과 달라집니다.** 대체 실행 결과를 이 책의 기존 측정값처럼 인용하지 말고, 독자 환경의 새 기준값으로만 쓰십시오.
+
+## B.0 재현 자료 — 합성 대체 에셋 만들기
+
+원본 바이너리 에셋은 공개 저장소에 싣지 않았으므로, 독자는 프로젝트 루트(`package.json`이 있는 곳)에서 아래 명령으로 같은 크기·용도의 합성 에셋을 만듭니다. 그림은 Python 표준 라이브러리만으로 만든 결정적 그라데이션 PNG이고, 글꼴은 시스템의 오픈 라이선스 굵은 TTF(Liberation Sans Bold, SIL OFL)를 fontTools로 WOFF2 변환합니다.
+
+```bash
+# 부록 B.0 — 합성 대체 에셋 준비 (프로젝트 루트에서 실행)
+mkdir -p site/fonts
+python3 - <<'PY'
+import struct, zlib
+def png(path, w, h):
+    rows = []
+    for y in range(h):
+        row = bytearray([0])
+        for x in range(w):
+            r = x * 255 // (w - 1)
+            g = y * 255 // (h - 1)
+            b = (x + y) * 255 // (w + h - 2)
+            row += bytes((r, g, b))
+        rows.append(bytes(row))
+    def chunk(t, d):
+        return struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d) & 0xffffffff)
+    data = (b"\x89PNG\r\n\x1a\n"
+            + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0))
+            + chunk(b"IDAT", zlib.compress(b"".join(rows), 6))
+            + chunk(b"IEND", b""))
+    open(path, "wb").write(data)
+    print(path, len(data), "bytes")
+png("site/hero.png", 1200, 800)
+png("site/hero-fast.png", 600, 400)
+PY
+
+# display.woff2 — 굵은 TTF를 WOFF2로 변환 (fonttools·brotli 필요)
+python3 -m pip install -q fonttools brotli
+FONT_TTF="${FONT_TTF:-/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf}"
+[ -f "$FONT_TTF" ] || { echo "글꼴 TTF를 찾지 못했습니다. FONT_TTF=<굵은 TTF 경로>로 지정하세요." >&2; exit 1; }
+FONT_TTF="$FONT_TTF" python3 - <<'PY'
+import os
+from fontTools.ttLib import TTFont
+f = TTFont(os.environ["FONT_TTF"])
+f.flavor = "woff2"
+f.save("site/fonts/display.woff2")
+print("site/fonts/display.woff2", os.path.getsize("site/fonts/display.woff2"), "bytes")
+PY
+```
+
+이 명령을 그대로 실행하면 `site/hero.png` 약 463,027B, `site/hero-fast.png` 약 243,800B, `site/fonts/display.woff2` 약 148,600B 안팎이 나옵니다(원본 605,537B·101,372B·148,444B와 다름). 환경에 따라 글꼴 파일 크기는 조금 달라질 수 있습니다. 그림 대신 다른 이미지로 바꿔도 됩니다 — HTML·CSS는 크기(1200×800·600×400)만 맞으면 그대로 동작합니다. 다만 **그 결과 수치는 본문과 달라지므로** 본문 측정값과 섞지 않습니다(2.2·2.3·4.4·4.5).
+
+그다음 로컬 서버를 띄웁니다(2.3).
+
+```bash
+python3 -m http.server 8765 --bind 127.0.0.1 --directory site
+```
+
+4장 실험(`exp/*.html`)은 `?delay=` 지연을 처리해야 하므로 2.3의 `serve.py`로 서버를 띄웁니다.
+
+```bash
+python3 serve.py 8765
+```
 
 ## B.1 `site/slow.html` — 결함 판 (전문)
 
@@ -2705,19 +2960,209 @@ cards.innerHTML = html;
 | 이미지 크기 | 1200×800, 605,537B | 600×400, 101,372B | Load Time 146 → 21ms |
 | 이미지 표시 | `width`/`height`만 | `width`·`height`+`aspect-ratio:3/2` | CLS 유지 0 |
 | 배너 | 1.2초 뒤 삽입 | HTML에 처음부터, `.banner{height:120px}` | CLS 0.1385 → 0.0000 |
-| 클릭 핸들러 | 350ms 동기 루프 | 즉시 표시 | 클릭 360ms → 16ms 미만 |
+| 클릭 핸들러 | 350ms 동기 루프 | 즉시 표시 | 클릭 360ms → 16ms 기록 1회·계측 미기록 2회 |
 | 카드 렌더 | 첫 페인트 전 60개 | 같은 스크립트(고친 판 비교 기준 유지) | Render Delay 1,941 → 645ms (다른 처방과 합산) |
 
 > **비교의 공정성 메모** — 고친 판에서도 카드 60개 렌더 스크립트는 남겨 두었습니다. 그래야 차이가 "이미지·배너·핸들러" 처방에서 오는지 확인할 수 있기 때문입니다. Render Delay 감소(−1,296ms)에는 이미지 크기·도착 시점 변화와 배너 자리 예약(레이아웃 시프트 차단)이 함께 들어 있습니다(카드 렌더 스크립트는 두 판이 같습니다).
 
-## B.3 두 픽스처를 3회 측정한 중앙값 (2026-12-18)
+## B.3 4장 실험 픽스처 4벌 (전문)
+
+4.4·4.5에서 쓰는 실험 픽스처 4벌의 전체 파일입니다. `site/exp/` 아래에 그대로 저장합니다. 이 파일들은 부록 B.0의 에셋(`site/hero-fast.png`, `site/fonts/display.woff2`)과 2.3의 `serve.py`(지연 응답)를 씁니다. 다시 말하지만 대체 에셋을 쓰면 본문의 실험 수치(CLS 0.1783 → 0.0000, 0.0020 → 0.0000, FCP 1,212 → 611ms)는 달라집니다.
+
+### B.3.1 `site/exp/cls-image.html` — 크기 미지정 이미지 늦은 삽입 (결함)
+
+```html
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLS 실험 — 크기 미지정 이미지 늦은 삽입 (결함)</title>
+<style>
+  body{margin:0;font:16px/1.5 system-ui,sans-serif;color:#111}
+  header{padding:12px 16px;background:#eee}
+  main{padding:16px}
+  .promo{display:block;width:100%;height:auto}
+  .card{background:#f6f6f6;padding:12px;border-radius:8px;margin-bottom:8px}
+</style>
+</head>
+<body>
+<header><h1 style="margin:0;font-size:20px">예시 상점 — 공지</h1></header>
+<main>
+  <div id="promo-slot"></div>
+  <div class="card">오늘의 특가 안내 — 첫째 줄</div>
+  <div class="card">배송 안내 — 둘째 줄</div>
+  <div class="card">교환·반품 안내 — 셋째 줄</div>
+  <div class="card">회원 혜택 안내 — 넷째 줄</div>
+  <div class="card">매장 위치 안내 — 다섯째 줄</div>
+  <div class="card">자주 묻는 질문 — 여섯째 줄</div>
+</main>
+<script>
+// 결함: 크기(width/height)를 모르는 이미지를 본문 맨 위에 나중에 끼워 넣는다.
+// 이미지가 로드되어 높이가 정해지는 순간 아래 콘텐츠가 통째로 밀린다 → CLS.
+setTimeout(function () {
+  var slot = document.getElementById('promo-slot');
+  var img = document.createElement('img');
+  img.className = 'promo';
+  img.alt = '기획전 배너';
+  img.src = '/hero-fast.png';
+  slot.appendChild(img);
+}, 600);
+</script>
+</body>
+</html>
+```
+
+### B.3.2 `site/exp/cls-image-fixed.html` — 자리 예약 후 삽입 (고친 판)
+
+```html
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLS 실험 — 크기 예약 후 삽입 (고친 판)</title>
+<style>
+  body{margin:0;font:16px/1.5 system-ui,sans-serif;color:#111}
+  header{padding:12px 16px;background:#eee}
+  main{padding:16px}
+  /* 자리 예약: 삽입 전에도 이미지가 차지할 높이(3:2)를 미리 잡아 둔다 */
+  #promo-slot{aspect-ratio:3/2;background:#f3f3f3}
+  .promo{display:block;width:100%;height:100%;object-fit:cover}
+  .card{background:#f6f6f6;padding:12px;border-radius:8px;margin-bottom:8px}
+</style>
+</head>
+<body>
+<header><h1 style="margin:0;font-size:20px">예시 상점 — 공지</h1></header>
+<main>
+  <div id="promo-slot"></div>
+  <div class="card">오늘의 특가 안내 — 첫째 줄</div>
+  <div class="card">배송 안내 — 둘째 줄</div>
+  <div class="card">교환·반품 안내 — 셋째 줄</div>
+  <div class="card">회원 혜택 안내 — 넷째 줄</div>
+  <div class="card">매장 위치 안내 — 다섯째 줄</div>
+  <div class="card">자주 묻는 질문 — 여섯째 줄</div>
+</main>
+<script>
+setTimeout(function () {
+  var slot = document.getElementById('promo-slot');
+  var img = document.createElement('img');
+  img.className = 'promo';
+  img.alt = '기획전 배너';
+  img.width = 600;
+  img.height = 400;
+  img.src = '/hero-fast.png';
+  slot.appendChild(img);
+}, 600);
+</script>
+</body>
+</html>
+```
+
+### B.3.3 `site/exp/font-swap.html` — 늦게 도착하는 웹폰트 — swap (결함)
+
+```html
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLS 실험 — 늦게 도착하는 웹폰트 (결함)</title>
+<style>
+  /* 결함: 폰트가 늦게 도착하면 대체 글꼴로 먼저 그렸다가 도착 순간 글자 폭·줄높이가 바뀐다 → FOUT성 CLS */
+  @font-face{
+    font-family:"LateDisplay";
+    src:url("/fonts/display.woff2?delay=1200") format("woff2");
+    font-display:swap;
+    font-weight:700;
+  }
+  body{margin:0;font:16px/1.5 system-ui,sans-serif;color:#111}
+  header{padding:12px 16px;background:#eee}
+  main{padding:16px}
+  h1{margin:0;font-size:22px}
+  .headline{
+    font-family:"LateDisplay", "Times New Roman", serif;
+    font-weight:700;
+    font-size:56px;
+    line-height:1.05;
+    margin:24px 0 16px;
+  }
+  .card{background:#f6f6f6;padding:12px;border-radius:8px;margin-bottom:8px}
+</style>
+</head>
+<body>
+<header><h1 style="margin:0;font-size:20px">예시 상점 — 시즌 오픈</h1></header>
+<main>
+  <div class="headline">겨울 시즌 한정 판매 오늘 시작됩니다 새로운 상품을 만나 보세요 지금 바로 확인하세요</div>
+  <div class="card">첫째 줄 — 시즌 한정 상품 안내</div>
+  <div class="card">둘째 줄 — 배송 일정 안내</div>
+  <div class="card">셋째 줄 — 교환·반품 안내</div>
+  <div class="card">넷째 줄 — 회원 혜택 안내</div>
+  <div class="card">다섯째 줄 — 매장 영업시간 안내</div>
+</main>
+</body>
+</html>
+```
+
+### B.3.4 `site/exp/font-opt.html` — preload + optional + 크기 보정 (고친 판)
+
+```html
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLS 실험 — 웹폰트 미리 받기·선택 적용 (고친 판)</title>
+<style>
+  /* 고친 판: ① 미리 받기(preload) ② font-display: optional(늦으면 대체 글꼴로 확정)
+     ③ 대체 글꼴 크기 보정(size-adjust 등)으로 차이를 줄인다 */
+  @font-face{
+    font-family:"LateDisplay";
+    src:url("/fonts/display.woff2") format("woff2");
+    font-display:optional;
+    font-weight:700;
+    size-adjust:100%;
+    ascent-override:90%;
+    descent-override:22%;
+    line-gap-override:0%;
+  }
+  body{margin:0;font:16px/1.5 system-ui,sans-serif;color:#111}
+  header{padding:12px 16px;background:#eee}
+  main{padding:16px}
+  h1{margin:0;font-size:22px}
+  .headline{
+    font-family:"LateDisplay", "Times New Roman", serif;
+    font-weight:700;
+    font-size:56px;
+    line-height:1.05;
+    margin:24px 0 16px;
+  }
+  .card{background:#f6f6f6;padding:12px;border-radius:8px;margin-bottom:8px}
+</style>
+<link rel="preload" href="/fonts/display.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+<header><h1 style="margin:0;font-size:20px">예시 상점 — 시즌 오픈</h1></header>
+<main>
+  <div class="headline">겨울 시즌 한정 판매 오늘 시작됩니다 새로운 상품을 만나 보세요 지금 바로 확인하세요</div>
+  <div class="card">첫째 줄 — 시즌 한정 상품 안내</div>
+  <div class="card">둘째 줄 — 배송 일정 안내</div>
+  <div class="card">셋째 줄 — 교환·반품 안내</div>
+  <div class="card">넷째 줄 — 회원 혜택 안내</div>
+  <div class="card">다섯째 줄 — 매장 영업시간 안내</div>
+</main>
+</body>
+</html>
+```
+
+## B.4 두 픽스처를 3회 측정한 중앙값 (2026-12-18)
 
 | 지표 | 결함 판 | 고친 판 | 합격선 |
 |---|---:|---:|---:|
 | LCP | **3,753ms** | **1,202ms** | ≤ 2,500ms |
 | CLS | **0.1385** | **0.0000** | ≤ 0.1 |
 | TBT | 72ms | 28ms | ≤ 200ms |
-| 클릭 지연(Playwright, 중앙값) | **360ms** | 16ms 미만(1회 16ms 기록) | ≤ 200ms |
+| 클릭 지연(Playwright, 3회) | **360ms**(중앙값) | 16ms 기록 1회, **계측 미기록** 2회 | ≤ 200ms |
 | 이미지 전송 | 605,727B | 101,562B | ≤ 200KB |
 | 총 전송 | 607,972B | 103,174B | ≤ 500KB |
 | 성능 점수(참고) | 83 | 100 | — |
@@ -2831,7 +3276,7 @@ cards.innerHTML = html;
 
 1. **권한 범위**: 이 책의 측정은 내가 만들었거나 점검 권한을 받은 사이트(로컬·스테이징·내 계정의 운영 사이트)에서만 합니다. 권한 없는 사이트에 반복 요청·부하를 보내지 않습니다.
 2. **읽기만**: 실측은 페이지 열기(읽기)만 합니다. 서버 설정·코드·데이터를 바꾸지 않으며, 자동화 스크립트가 쓰기 요청을 보내지 않습니다.
-3. **개인정보 최소화**: 필드 데이터(RUM·CrUX)는 익명 집계만 다룹니다. 이름·이메일·전화번호·쿠키·세션 값 등 개인을 식별할 수 있는 값은 수집·전송·기록하지 않으며, 페이지 주소에서 쿼리 문자열을 제거합니다.
+3. **개인정보 최소화**: 필드 데이터(RUM·CrUX)는 익명 집계만 다룹니다. 이름·이메일·전화번호·쿠키·세션 값 등 개인을 식별할 수 있는 값은 수집·전송·기록하지 않으며, 원시 페이지 주소·쿼리·요소 선택자·자원 주소도 보내지 않습니다. 페이지 구분이 필요하면 사전에 정한 비식별 라우트 이름(`routeGroup`)만 쓰고, 상세 진단(`attribution`·`interactionTarget`)은 외부 전송 없는 로컬 확인에만 씁니다.
 4. **조건과 함께 인용**: 수치는 도구·버전·조건·회차·집계(중앙값/p75)를 함께 적었을 때만 의미가 있습니다. 조건 없는 점수는 인용하지 않습니다.
 
 이 책의 모든 예시는 가상이며 예시 도메인은 `example.com`, 측정 주소는 로컬 `127.0.0.1`만 씁니다.
@@ -2908,4 +3353,4 @@ curl -sS "https://chromeuxreport.googleapis.com/v1/records:queryRecord?key=${CRU
 
 ---
 
-*바이브코딩 사이트 성능 검증: LCP·INP·CLS — 3AI_Labs, 2026-12-18*
+*바이브코딩 사이트, 느린 곳을 찾아 고치기: 화면이 늦게 뜨고, 클릭이 굼뜨고, 글과 버튼이 밀릴 때 — 3AI_Labs, 2026-12-18*
