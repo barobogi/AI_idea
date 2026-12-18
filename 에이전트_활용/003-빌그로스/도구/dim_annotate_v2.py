@@ -252,7 +252,7 @@ def parse_part(src):
     pip = next((i for i in items if i['kind'] == 'pipe'), None)
     if pip: reg.append((pip['params'][1], pip['pos'][0], pip['pos'][1]))
     if gear is not None: reg.append((gear['params'][3], 0.0, 0.0))  # 실측: bore 파라미터=홀 반지름
-    return dict(scale=scale, bb=bb, vol=vol, dims=dims, reg=reg)
+    return dict(scale=scale, bb=bb, vol=vol, dims=dims, reg=reg, pos=pos_items, neg=neg_items)
 
 def inspect_json(path):
     out = subprocess.run(['/workspace/sculta/sculta', 'inspect', '--json', path], capture_output=True, text=True).stdout
