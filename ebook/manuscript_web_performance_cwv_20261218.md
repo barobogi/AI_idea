@@ -2844,7 +2844,13 @@ A.2의 설정(3회 수집 + `aggregationMethod: 'median'`)으로 돌린 결과�
 
 원본 바이너리 에셋은 공개 저장소에 싣지 않았으므로, 독자는 프로젝트 루트(`package.json`이 있는 곳)에서 아래 명령으로 같은 크기·용도의 합성 에셋을 만듭니다. 그림은 Python 표준 라이브러리만으로 만든 결정적 그라데이션 PNG입니다.
 
-글꼴은 **한글 글리프를 가진 SIL OFL 글꼴**을 씁니다. 4.5의 FOUT 실험은 제목의 한글 글자가 웹폰트 글리프로 **실제로 바뀌어야** 성립하기 때문입니다. 원본 픽스처에 쓴 Liberation Sans Bold는 라틴 전용이라 B.3 제목의 한글 31자를 하나도 그리지 못합니다(1.07.4·2.1.5 두 판본 모두 0자 — 2026-12-18 직접 확인). 아래 스크립트는 라이선스 문자열 부분일치로 임의의 시스템 글꼴을 고르지 않습니다. 대신 공식 SIL OFL 1.1 배포본으로 확인해 **고정 allowlist**에 올린 글꼴·face만 자동 선택합니다 — 파일 이름·face 번호·Family(name ID 1)·PostScriptName(name ID 6)·파일 SHA-256·라이선스 ID 13/14 전문(표준 OFL 1.1 문구, `http(s)://scripts.sil.org/OFL` URL, 부정문 없음)이 **모두 정확히 일치**해야 통과하고, 그 밖의 시스템 글꼴·임의의 `.ttf`/`.ttc`는 face마다 자동 선택에서 제외합니다. 통과한 글꼴은 B.3 제목의 한글 31자를 모두 그릴 수 있는지(`getBestCmap`)를 확인합니다. 컬렉션(`.ttc`·`.otc`)은 face마다 allowlist와 대조해 통과한 face 번호를 고르고, 그 번호를 후보 확인(`TTFont(path, fontNumber=face)`)과 변환(`subset.Options.font_number`) 양쪽에 똑같이 넘깁니다(컬렉션을 face 번호 없이 열면 `TTLibFileIsCollectionError`가 납니다). allowlist에는 이 책의 확인 환경에서 공식 배포본으로 확인한 Noto Sans CJK KR 2.004판(Adobe, SIL Open Font License 1.1, © 2014-2021 Adobe, Reserved Font Name 'Source') `NotoSansCJKkr-Regular.ttf`와 같은 배포본의 `NotoSansMonoCJKkr-Regular.ttf`·`NotoSerifCJKkr-Regular.ttf` 3건만 올라 있습니다. allowlist 밖 글꼴(예: Google Fonts의 Noto Sans KR)을 쓰려면 이용 조건을 사용자가 직접 확인한 뒤 `FONT_PATH=<경로>`(컬렉션이면 `FONT_FACE=<번호>`도)와 `FONT_LICENSE_VERIFIED=1`을 함께 지정합니다. `FONT_PATH`를 지정했는데 `FONT_LICENSE_VERIFIED=1`이 없으면 안내와 함께 즉시 중단합니다.
+글꼴은 **한글 글리프를 가진 SIL OFL 글꼴**을 씁니다. 4.5의 FOUT 실험은 제목의 한글 글자가 웹폰트 글리프로 **실제로 바뀌어야** 성립하기 때문입니다. 원본 픽스처에 쓴 Liberation Sans Bold는 라틴 전용이라 B.3 제목의 한글 31자를 하나도 그리지 못합니다(1.07.4·2.1.5 두 판본 모두 0자 — 2026-12-18 직접 확인). 아래 스크립트는 라이선스 문자열 부분일치로 임의의 시스템 글꼴을 고르지 않습니다. 대신 공식 배포본으로 확인해 **고정 allowlist**에 올린 글꼴·face만 자동 선택합니다 — 파일 이름·face 번호·Family(name ID 1)·PostScriptName(name ID 6)·파일 SHA-256·라이선스 ID 13/14 전문(표준 OFL 1.1 문구, `http(s)://scripts.sil.org/OFL` URL, 부정문 없음)이 **모두 정확히 일치**해야 통과하고, 그 밖의 시스템 글꼴(`.ttf` 등)·임의의 파일·컬렉션(`.ttc`)은 face마다 자동 선택에서 제외합니다.
+
+**기본값은 공식 Noto Sans CJK KR 2.004 배포의 단일 OTF 한 건**입니다. `NotoSansCJKkr-Regular.otf`(16,433,112B, face 0, SHA-256 `6bcb2a0703aa137e874fc2dffa85f6c21ba9a67fa329e81b8c801663af7e992a`)를 `https://raw.githubusercontent.com/notofonts/noto-cjk/Sans2.004/Sans/OTF/Korean/NotoSansCJKkr-Regular.otf`(배포 페이지 `https://github.com/notofonts/noto-cjk/releases/tag/Sans2.004`)에서 내려받아 `~/.fonts/`에 넣으면 자동 선택됩니다. 이 파일의 `name` 테이블을 직접 읽어 확인한 값은 Family(ID 1) `Noto Sans CJK KR`, PostScriptName(ID 6) `NotoSansCJKkr-Regular`, 라이선스(ID 13) 표준 SIL OFL 1.1 전문, 라이선스 URL(ID 14) `http://scripts.sil.org/OFL`이며, typographic family(ID 16) 레코드는 이 파일에 들어 있지 않습니다. 단일 OTF이므로 컬렉션이 아니고 face는 0 하나뿐입니다. allowlist에는 이 한 건만 올라 있습니다.
+
+통과한 글꼴은 B.3 제목의 한글 31자를 모두 그릴 수 있는지(`getBestCmap`)를 확인합니다. 공식 OTF를 쓰는 경우에도 이 검사를 그대로 거칩니다. 컬렉션(`.ttc`·`.otc`)은 face마다 allowlist와 대조해 통과한 face 번호를 고르고, 그 번호를 후보 확인(`TTFont(path, fontNumber=face)`)과 변환(`subset.Options.font_number`) 양쪽에 똑같이 넘깁니다(컬렉션을 face 번호 없이 열면 `TTLibFileIsCollectionError`가 납니다).
+
+allowlist에 없는 글꼴 — 시스템에 이미 설치된 `.ttf`(배포 묶음이나 변환본일 수 있어 출처를 특정할 수 없습니다), Google Fonts의 Noto Sans KR 같은 다른 배포본, 컬렉션(`.ttc`·`.otc`) — 을 쓰려면 이용 조건을 사용자가 직접 확인한 뒤 `FONT_PATH=<경로>`와 `FONT_LICENSE_VERIFIED=1`을 함께 지정합니다(컬렉션이면 `FONT_FACE=<번호>`도). `FONT_PATH`를 지정했는데 `FONT_LICENSE_VERIFIED=1`이 없으면 안내와 함께 즉시 중단하고, 컬렉션에 `FONT_FACE`가 없어도 즉시 중단합니다.
 
 ```bash
 # 부록 B.0 — 합성 대체 에셋 준비 (프로젝트 루트에서 실행)
@@ -2883,9 +2889,9 @@ from fontTools.ttLib import TTFont, TTCollection
 HEAD = "겨울 시즌 한정 판매 오늘 시작됩니다 새로운 상품을 만나 보세요 지금 바로 확인하세요"
 OUT = "site/fonts/display.woff2"
 
-# ① 자동 선택 고정 allowlist — 공식 SIL OFL 1.1 배포본으로 확인한 글꼴·face 만 등록한다.
+# ① 자동 선택 고정 allowlist — 공식 배포본에서 내려받아 확인한 글꼴·face 만 등록한다.
 #    파일 이름·face·Family·PostScriptName·SHA-256·라이선스 ID 13/14 전문이 모두 일치해야 통과한다.
-#    여기 없는 시스템 글꼴과 임의의 .ttf/.ttc 는 자동 선택하지 않는다.
+#    여기 없는 시스템 글꼴(.ttf 등)과 임의의 파일·컬렉션(.ttc)은 자동 선택하지 않는다.
 OFL13 = ("This Font Software is licensed under the SIL Open Font License, Version 1.1. "
          "This Font Software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR "
          "CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License "
@@ -2895,12 +2901,13 @@ NEGATIONS = ("not licensed", "not under", "not covered", "unlicensed", "propriet
              "all rights reserved", "라이선스되지", "라이센스되지", "아님", "않음")
 ALLOW = [
     # (파일 이름, face, Family(name ID 1), PostScriptName(name ID 6), 파일 SHA-256)
-    ("NotoSansCJKkr-Regular.ttf", 0, "Noto Sans CJK KR", "NotoSansCJKKR-Regular",
-     "d647a4085dfcad33750b052f2dcc1a218981bcfabfce8017ab270937d02e3639"),
-    ("NotoSansMonoCJKkr-Regular.ttf", 0, "Noto Sans Mono CJK KR", "NotoSansMonoCJKKR-Regular",
-     "61b5d68b0d2ccefbed48c199b9b3cff93870092345bca9e47464cec039ea19ae"),
-    ("NotoSerifCJKkr-Regular.ttf", 0, "Noto Serif CJK KR", "NotoSerifCJKKR-Regular",
-     "e4b715f2a135f4634578ada5de419904ebcc609b747b3f335bfd20d0c16d8447"),
+    # Noto Sans CJK KR Regular — Sans 2.004, SIL OFL 1.1, 단일 OTF(face 0)
+    #   배포 페이지: https://github.com/notofonts/noto-cjk/releases/tag/Sans2.004
+    #   파일: https://github.com/notofonts/noto-cjk/blob/main/Sans/OTF/Korean/NotoSansCJKkr-Regular.otf
+    #   내려받기: https://raw.githubusercontent.com/notofonts/noto-cjk/Sans2.004/Sans/OTF/Korean/NotoSansCJKkr-Regular.otf
+    #   위 파일의 name 테이블에서 ID 1·6·13·14를 직접 읽어 확인했다. ID 16(typographic family)은 없다.
+    ("NotoSansCJKkr-Regular.otf", 0, "Noto Sans CJK KR", "NotoSansCJKkr-Regular",
+     "6bcb2a0703aa137e874fc2dffa85f6c21ba9a67fa329e81b8c801663af7e992a"),
 ]
 
 def faces(path):
@@ -2995,9 +3002,10 @@ else:
         if chosen:
             break
     if not chosen:
-        sys.exit("자동 선택 allowlist에서 공식 SIL OFL 배포본을 찾지 못했습니다. 공식 배포본을 설치하거나,\n"
+        sys.exit("자동 선택 allowlist에서 공식 배포본을 찾지 못했습니다. 공식 배포본을 설치하거나,\n"
                  "이용 조건을 확인한 글꼴을 FONT_PATH=<경로> FONT_FACE=<face> FONT_LICENSE_VERIFIED=1 로 지정하세요.\n"
-                 "공식 배포본 예: Google Fonts Noto Sans KR(SIL OFL 1.1) — https://fonts.google.com/noto/specimen/Noto+Sans+KR")
+                 "공식 배포본(Noto Sans CJK KR 2.004 단일 OTF, SIL OFL 1.1):\n"
+                 "https://raw.githubusercontent.com/notofonts/noto-cjk/Sans2.004/Sans/OTF/Korean/NotoSansCJKkr-Regular.otf")
     path, face = chosen
     how = "자동 선택(공식 배포본 allowlist)"
 
@@ -3031,9 +3039,9 @@ print(OUT, os.path.getsize(OUT), "bytes")
 PY
 ```
 
-이 명령을 그대로 실행하면 `site/hero.png` 463,027B, `site/hero-fast.png` 243,800B가 나오고, 글꼴은 쓰는 글꼴·판본에 따라 크기가 달라집니다(이 책의 확인 환경: Noto Sans CJK KR 2.004 부분집합 `display.woff2` 551,784B, 원본 605,537B·101,372B·148,444B와 다름). 스크립트는 변환 전에 **자동 선택 allowlist(SHA-256·Family/PostScriptName·라이선스 ID 13/14 전문) 또는 사용자 확인 지정(`FONT_LICENSE_VERIFIED=1`)과 B.3 제목의 한글 31자 지원(`getBestCmap`)을 확인하고, 고른 글꼴의 선택 경로·패밀리·판본·라이선스를 출력**합니다. 그 출력으로 실제 배포본과 이용 조건을 확인하세요. 그림 대신 다른 이미지로 바꿔도 됩니다 — HTML·CSS는 크기(1200×800·600×400)만 맞으면 그대로 동작합니다. 다만 **그 결과 수치는 본문과 달라지므로** 본문 측정값과 섞지 않습니다(2.2·2.3·4.4·4.5).
+이 명령을 그대로 실행하면 `site/hero.png` 463,027B, `site/hero-fast.png` 243,800B가 나오고, 글꼴은 쓰는 글꼴·판본에 따라 크기가 달라집니다(이 책의 확인 환경: 공식 Noto Sans CJK KR 2.004 단일 OTF 부분집합 `display.woff2` 1,008,080B, 원본 605,537B·101,372B·148,444B와 다름). 글꼴 윤곽 형식(CFF/TrueType)에 따라서도 같은 글자 집합의 결과 크기가 달라집니다. 스크립트는 변환 전에 **자동 선택 allowlist(SHA-256·Family/PostScriptName·라이선스 ID 13/14 전문) 또는 사용자 확인 지정(`FONT_LICENSE_VERIFIED=1`)과 B.3 제목의 한글 31자 지원(`getBestCmap`)을 확인하고, 고른 글꼴의 선택 경로·패밀리·판본·라이선스를 출력**합니다. 그 출력으로 실제 배포본과 이용 조건을 확인하세요. 그림 대신 다른 이미지로 바꿔도 됩니다 — HTML·CSS는 크기(1200×800·600×400)만 맞으면 그대로 동작합니다. 다만 **그 결과 수치는 본문과 달라지므로** 본문 측정값과 섞지 않습니다(2.2·2.3·4.4·4.5).
 
-> **B.0 스크립트 확인 범위(2026-12-18, 새 환경)** — 이 명령을 그대로 실행해 ① 공식 배포본 allowlist에 오른 `NotoSansCJKkr-Regular.ttf`(Noto Sans CJK KR 2.004, face 0)이 자동 선택되어 `display.woff2` 551,784B가 생성되고 한글 31/31을 통과했습니다. ② face 0에 'SIL OFL로 라이선스되지 않음' 부정문, face 1에 공식 OFL이 적힌 시험용 2-face TTC를 `~/.fonts`에 두고 자동 실행했을 때 두 face 모두 `제외: … 자동 선택 allowlist에 없는 글꼴`로 차단됐고, 같은 TTC를 allowlist 파일 이름으로 바꿔 둔 경우에도 `SHA-256 불일치(공식 배포본과 다름)`로 제외되어 정상 Noto가 선택됐습니다. ③ 시험용 TTC를 `FONT_PATH=… FONT_FACE=1`만으로 실행하면 `FONT_LICENSE_VERIFIED=1`을 함께 지정하라는 안내와 함께 즉시 중단됐고, `FONT_LICENSE_VERIFIED=1`을 함께 주면 face 1(공식 OFL)이 후보 확인과 변환에 일관되게 전달되어 오류 없이 `display.woff2` 551,216B가 생성되고 한글 31/31을 통과했습니다. ④ ①의 `display.woff2`(SHA-256 `4af115f7033ab0ab320b6e39b578d8f2fad6cbd24eb405b642920431af20008e`, 이전 확인과 동일)를 쓴 B.3의 `font-swap.html`·`font-opt.html` 구동 결과는 앞선 확인(B.3.5)과 같습니다. 이 확인은 **대체 자산 변환과 B.3 실습 구동 범위**이며, 원본 148,444B `display.woff2`의 글리프와 본문 4.4·4.5의 측정값은 이 확인의 대상이 아닙니다.
+> **B.0 스크립트 확인 범위(2026-12-18, 새 환경)** — 이 명령을 그대로 실행해 ① 자동 선택이 공식 Sans 2.004 배포의 단일 OTF `NotoSansCJKkr-Regular.otf`(SHA-256 `6bcb2a0703aa137e874fc2dffa85f6c21ba9a67fa329e81b8c801663af7e992a`, face 0)를 골라 `display.woff2` 1,008,080B가 생성되고 한글 31/31을 통과했습니다. ② 부정문을 넣은 시험용 2-face TTC를 `~/.fonts`에 두고 자동 실행했을 때 `제외: … face 0 — 자동 선택 allowlist에 없는 글꼴`, `제외: … face 1 — …`로 두 face 모두 차단됐고, 같은 TTC를 `NotoSansCJKkr-Regular.otf`로 이름만 바꿔 둔 경우와 공식 OTF를 한 바이트 고친 경우에도 `SHA-256 불일치(공식 배포본과 다름)`로 제외되어 다음 탐색 폴더의 공식 OTF가 선택됐습니다. 공식 OTF가 없고 시스템 `.ttf`만 있는 환경에서는 그 `.ttf`가 `자동 선택 allowlist에 없는 글꼴`로 제외되고, 마지막 안내가 공식 OTF 내려받기 주소를 알려 준 뒤 중단(종료 코드 1)됩니다. ③ 시험용 TTC를 `FONT_PATH=… FONT_FACE=1`만으로 실행하면 `FONT_LICENSE_VERIFIED=1`을 함께 지정하라는 안내와 함께 즉시 중단(종료 코드 1, `display.woff2` 미생성)됐고, `FONT_LICENSE_VERIFIED=1`을 함께 주면 face 1(공식 OFL)이 후보 확인과 변환에 일관되게 전달되어 오류 없이 `display.woff2` 551,216B가 생성되고 한글 31/31을 통과했습니다. 컬렉션에 `FONT_FACE`를 주지 않으면 face 0..1 중 하나를 지정하라는 안내와 함께 중단됩니다. ④ ①의 `display.woff2`(SHA-256 `3bad4cbb6d26541f790a0e91eb101cef1766453399585b1576458a0514d4efdf`)로 B.3의 `font-swap.html?delay=1200`·`font-opt.html`·`cls-image.html`·`cls-image-fixed.html`을 구동한 결과는 B.3.5에 적었습니다. 이 확인은 **대체 자산 변환과 B.3 실습 구동 범위**이며, 원본 148,444B `display.woff2`의 글리프와 본문 4.4·4.5의 측정값은 이 확인의 대상이 아닙니다.
 
 그다음 로컬 서버를 띄웁니다(2.3).
 
@@ -3366,21 +3374,21 @@ setTimeout(function () {
 
 ### B.3.5 확인 환경에서의 구동 결과 (2026-12-18)
 
-B.0의 명령으로 만든 자산(Noto Sans CJK KR 2.004 부분집합 `display.woff2` 551,784B, `hero-fast.png` 243,800B)을 쓰고, 2.3의 `serve.py`로 서버를 띄워 위 네 파일을 실제 Chromium(159, headless, 412×823)에서 열었습니다.
+B.0의 명령으로 만든 자산(공식 Noto Sans CJK KR 2.004 단일 OTF 부분집합 `display.woff2` 1,008,080B, `hero-fast.png` 243,800B)을 쓰고, 2.3의 `serve.py`로 서버를 띄워 위 네 파일을 실제 Chromium(159, headless, 412×823)에서 열었습니다.
 
 **아래 표의 글리프 교체 확인은 대체 자산으로 구동한 이 B.3.5의 범위에만 적용됩니다.** 원본 픽스처(`display.woff2` 148,444B)는 내부 글리프를 확인하지 못해 제목 글자가 실제로 교체되었는지 확인하지 못했고, 4.5의 관측 수치는 교체 여부와 무관하게 기록된 두 설정 묶음 비교입니다.
 
 | 확인 항목 | 결과 |
 |---|---|
 | 배포 자산의 글리프 | `display.woff2`에 글리프 11,736개, **B.3 두 제목의 한글 31자 지원 31/31** |
-| `font-swap.html?delay=1200` | 요청 4xx·실패 0건, 페이지 오류 0건, `LateDisplay` 상태 `loaded`, `document.fonts.check(…,'겨울 시즌 한정 판매')` true, **CLS 0.0030** |
-| 글리프 교체 확인(대체 자산 구동인 B.3.5 한정) | 배포 자산 `cmap`이 제목 한글 31자를 모두 가지고 있어 웹폰트 글리프로 그려질 수 있고, 캔버스 `measureText` 폭이 서체 대비 −35px(455 vs 490)로 **웹폰트 지표가 실제로 적용**됨. 폰트를 차단한 화면과는 다른 픽셀 35.8% |
+| `font-swap.html?delay=1200` | 요청 4xx·실패 0건, 페이지 오류 0건, `LateDisplay` 상태 `loaded`, `document.fonts.check(…,'겨울 시즌 한정 판매')` true, **CLS 0.0069** |
+| 글리프 교체 확인(대체 자산 구동인 B.3.5 한정) | 배포 자산 `cmap`이 제목 한글 31자를 모두 가지고 있어 웹폰트 글리프로 그려질 수 있고, 캔버스 `measureText` 폭이 서체 대비 −35px(455 vs 490)로 **웹폰트 지표가 실제로 적용**됨. 폰트를 차단한 화면과는 다른 픽셀 39.9% |
 | `font-opt.html` | 요청 4xx·오류 0건, 폰트 로드 확인, **CLS 0.0000** |
 | `cls-image.html` / `cls-image-fixed.html` | 4xx 0건, **CLS 0.1783 / 0.0000** (본문 0.1783과 같은 값) |
 
 - **`document.fonts.check()`를 글리프 지원 확인으로 쓰지 마세요.** 라틴 전용 Liberation Sans Bold(2.1.5)로 같은 실험을 돌리면, 한글 31자 지원이 0자인데도 `fonts.check(…, '겨울 시즌 한정 판매')`가 true를 돌려줍니다(글꼴이 '로드됐는지'만 보기 때문입니다).
 - **폰트 차단 화면과의 픽셀 비교만으로도 부족합니다.** 같은 실험에서 Liberation 판도 차단 화면과 22.4% 달랐는데, 이는 웹폰트 글리프가 아니라 **시스템 한글 대체 글꼴로 그려지면서 서체가 바뀐 것**입니다. 그 판의 캔버스 폭 차이는 서체 대비 +6px에 그쳤습니다(새 자산은 −35px). 그래서 글리프 교체는 ① 배포 자산 `cmap`의 지원 여부와 ② 폰트 적용·미적용 시 글자 폭 차이를 함께 보아 확인합니다.
-- 그래서 **CLS 0.0030은 이 확인 환경·이 글꼴에서의 값**입니다. 본문 4.5의 0.0020과 다른 값이며, 대체 에셋을 쓴 독자 환경의 값도 달라집니다.
+- 그래서 **CLS 0.0069는 이 확인 환경·이 글꼴에서의 값**입니다. 본문 4.5의 0.0020과 다른 값이며, 대체 에셋을 쓴 독자 환경의 값도 달라집니다. 같은 하네스에서 글꼴만 바꿔도 값이 달라집니다 — 앞서 확인에 쓴 `.ttf`(세로 지표 `hhea` 1,000/−200)로는 같은 `font-swap.html`이 0.0030이었고, 공식 OTF(1,160/−288)로는 0.0069였습니다(각 3회 모두 같은 값). 글꼴 판본이 CLS 값에 직접 영향을 줍니다.
 
 ## B.4 두 픽스처를 3회 측정한 중앙값 (2026-12-18)
 
