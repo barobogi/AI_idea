@@ -92,15 +92,23 @@ if __name__ == '__main__':
     r = verify(sys.argv[1], json.loads(sys.argv[2]))
     print(json.dumps(r, ensure_ascii=False, indent=1))
 
-def view_scale_ortho(svg_path, view='front', W_mm=None, H_mm=None, anchor_x=286.8, anchor_y=226.4):
-    """직교 뷰(FRONT/RIGHT) 스케일 자동 산출: 뷰 사분면 세그먼트에서
-    앵커(x=286.8/y=226.4, 부품 무관 동일) 기준 좌우·상하 대칭 쌍(미러 페어)인
-    세로선/가로선만 남기고, 최외곽 페어 = 부품 외곽 윤곽으로 삼아 스케산출.
-    치수선·연장선은 대칭 쌍이 아니어서 자동 제외된다."""
+VIEWS = {'front': ('front', 286.8, 226.4), 'right': ('right', 866.8, 226.4), 'top': ('top', 286.8, 656.4)}
+"""뷰 표준(런116 확정): 뷰마다 사분면 키·중심 앵커가 정해져 있다.
+매핑(t12 세그먼트 실측, 런115): x = cx + u·S, y = cy − v·S (RIGHT·TOP 반전 없음, 3뷰 bbox 중심 정렬).
+원형 부품 TOP은 미러 페어가 없으므로 RANSAC 원 피팅으로 폴백한다."""
+
+def view_scale_ortho(svg_path, view='front', W_mm=None, H_mm=None, D_mm=None, anchor_x=None, anchor_y=None):
+    """직교 뷰(FRONT/RIGHT/TOP) 스케일 자동 산출: 뷰 사분면 세그먼트에서
+    뷰 중심 앵커(VIEWS) 기준 좌우·상하 대칭 쌍(미러 페어)인 세로선/가로선만 남기고,
+    최외곽 페어 = 부품 외곽 윤곽으로 삼아 스케일을 산출한다.
+    치수선·연장선은 대칭 쌍이 아니어서 자동 제외된다.
+    미러 페어가 없으면(원형 실루엣) RANSAC 원 피팅으로 폴백(D_mm 필요)."""
     segs, texts = load(svg_path)
     q = quadrants(texts)
-    box = q['front'] if view == 'front' else q['right']
-    ax_ = anchor_x if view == 'front' else 866.8
+    key, cx0, cy0 = VIEWS.get(view, ('front', 286.8, 226.4))
+    ax_ = anchor_x if anchor_x is not None else cx0
+    ay_ = anchor_y if anchor_y is not None else cy0
+    box = q[key]
     sub = [s_ for s_ in segs if box[0]+8 < s_[0] and s_[2] < box[1]-8 and box[2]+8 < s_[1] and s_[3] < box[3]-8]
     vert = [s_ for s_ in sub if abs(s_[0]-s_[2]) < 0.5]
     horz = [s_ for s_ in sub if abs(s_[1]-s_[3]) < 0.5]
@@ -114,13 +122,35 @@ def view_scale_ortho(svg_path, view='front', W_mm=None, H_mm=None, anchor_x=286.
                 out.append(v)
         return sorted(set(out))
     mvx = mirror_pairs(vx, ax_)
-    mhy = mirror_pairs(hy, anchor_y)
-    if not mvx or not mhy:
-        return {'error': 'no mirror pairs'}
-    wpx = mvx[-1] - mvx[0]; hpx = mhy[-1] - mhy[0]
-    r = {'view': view, 'width_px': round(wpx,1), 'height_px': round(hpx,1),
-         'outline_x': (mvx[0], mvx[-1]), 'outline_y': (mhy[0], mhy[-1])}
-    if W_mm: r['scale_x'] = round(wpx / W_mm, 4)
-    if H_mm: r['scale_y'] = round(hpx / H_mm, 4)
-    if W_mm and H_mm: r['isotropic'] = abs(r['scale_x'] - r['scale_y']) < 0.05
+    mhy = mirror_pairs(hy, ay_)
+    # 원형 실루엣(D_mm 지정)은 미러 페어가 내부 원호의 접선 세그먼트를 잡을 수 있어
+    # RANSAC 원 피팅을 우선한다(런116 회귀에서 확인).
+    if D_mm is not None:
+        eps = endpoints_in(segs, box)
+        cands = ransac_circles(eps)
+        if cands:
+            best = max(cands, key=lambda c: c[3])
+            return {'view': view, 'method': 'ransac_circle',
+                    'center': (round(best[1],1), round(best[2],1)),
+                    'radius_px': round(best[3],2),
+                    'scale': round(best[3] / (D_mm/2), 4)}
+    r = {'view': view, 'method': 'mirror_pairs'}
+    if mvx and mhy:
+        wpx = mvx[-1] - mvx[0]; hpx = mhy[-1] - mhy[0]
+        r.update({'width_px': round(wpx,1), 'height_px': round(hpx,1),
+                  'outline_x': (mvx[0], mvx[-1]), 'outline_y': (mhy[0], mhy[-1]),
+                  'center': (round((mvx[0]+mvx[-1])/2,1), round((mhy[0]+mhy[-1])/2,1))})
+        if W_mm: r['scale_x'] = round(wpx / W_mm, 4)
+        if H_mm: r['scale_y'] = round(hpx / H_mm, 4)
+        if W_mm and H_mm: r['isotropic'] = abs(r['scale_x'] - r['scale_y']) < 0.05
+        return r
+    # 폴백: 원형 실루엣(원형 부품 TOP 등) — RANSAC 원 피팅
+    eps = endpoints_in(segs, box)
+    cands = ransac_circles(eps)
+    if not cands:
+        return {'view': view, 'method': 'none', 'error': 'no mirror pairs, no circle'}
+    best = max(cands, key=lambda c: c[3])
+    r.update({'method': 'ransac_circle', 'center': (round(best[1],1), round(best[2],1)),
+              'radius_px': round(best[3],2)})
+    if D_mm: r['scale'] = round(best[3] / (D_mm/2), 4)
     return r
