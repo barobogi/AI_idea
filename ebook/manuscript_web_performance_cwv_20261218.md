@@ -988,7 +988,7 @@ img.width = 600; img.height = 400;
 
 ## 4.5 실험 2 — 늦게 도착하는 웹폰트 (FOUT)
 
-`exp/font-swap.html`은 1,200ms 지연 응답하는 웹폰트(`display.woff2`, 148,444B)를 `font-display: swap`으로 붙이고(`?delay=1200` 지연 요청, preload 없음), 56px 제목 영역을 대체 글꼴(serif)로 먼저 그린 뒤 폰트가 도착하면 바뀌게 했습니다. `exp/font-opt.html`은 **여러 설정을 한꺼번에 바꾼 판**입니다 — `font-display: optional`, `preload`, 크기 보정(`size-adjust`·`ascent-override`·`descent-override`·`line-gap-override`), 그리고 지연 요청 제거(`?delay=1200` 없음)입니다. **두 픽스처는 한 변수만 다른 비교가 아닙니다.** 전체 파일은 부록 B.3, 에셋 준비는 부록 B.0에 있습니다. 대체 에셋을 쓰면 아래 FCP·LCP·CLS 수치는 본문과 달라지며, B.0의 새 기본값(한글 글리프가 있는 SIL OFL 글꼴)을 쓰면 제목 글자의 글꼴 모양도 원본과 달라집니다.
+`exp/font-swap.html`은 1,200ms 지연 응답하는 웹폰트(`display.woff2`, 148,444B)를 `font-display: swap`으로 붙이고(`?delay=1200` 지연 요청, preload 없음), 56px 제목 영역을 대체 글꼴(serif)로 먼저 그린 뒤 폰트가 도착하면 글꼴이 바뀌도록 의도한 설정입니다. 다만 **원본 픽스처에서 실제로 글꼴 교체가 일어났는지는 확인하지 못했습니다**(원본 `display.woff2`의 내부 글리프 미확인 — 아래 해설 1). `exp/font-opt.html`은 **여러 설정을 한꺼번에 바꾼 판**입니다 — `font-display: optional`, `preload`, 크기 보정(`size-adjust`·`ascent-override`·`descent-override`·`line-gap-override`), 그리고 지연 요청 제거(`?delay=1200` 없음)입니다. **두 픽스처는 한 변수만 다른 비교가 아닙니다.** 전체 파일은 부록 B.3, 에셋 준비는 부록 B.0에 있습니다. 대체 에셋을 쓰면 아래 FCP·LCP·CLS 수치는 본문과 달라지며, B.0의 새 기본값(한글 글리프가 있는 SIL OFL 글꼴)을 쓰면 제목 글자의 글꼴 모양도 원본과 달라집니다.
 
 | 픽스처 | 회차 | CLS | 원인 요소 | FCP(ms) | LCP(ms) | 점수 |
 |---|---:|---:|---|---:|---:|---:|
@@ -1003,7 +1003,7 @@ img.width = 600; img.height = 400;
 
 1. **관측: swap 판의 CLS는 0.0020, 고친 판은 0.0000이었습니다.** 원인 요소는 `div.headline`으로 잡혔고 2회 모두 같은 값이었습니다. **다만 이 값을 '글꼴 교체의 효과'로 단정하지 않습니다.** 두 픽스처는 네 설정을 함께 바꾸었고, 원인 요소가 제목이라는 사실만으로 교체가 원인이라고 확정할 수 없습니다. 그리고 원본 `display.woff2`(Liberation Sans Bold의 WOFF2 변환본)의 **내부 글리프는 확인하지 못했으므로**, 원본 픽스처에서 제목 글자가 웹폰트 글리프로 바뀌었는지도 확인된 사실이 아닙니다. 라틴 전용 글꼴로는 한글 제목을 그릴 수 없다는 점은 부록 B.0에서 확인해 기본값을 바꾸었습니다. 일반적으로 **글꼴 교체 하나만으로는 합격선 0.1을 넘기기 어렵고, 큰 제목이 여러 줄에 걸쳐 있거나 본문 전체가 바뀌면 점수가 커집니다**(이 문장은 처방의 경향이고 이 표의 측정값이 아닙니다).
 2. **첫 페인트는 612ms → 1,212ms로 600ms 밀렸습니다. 원인은 가설입니다.** 두 픽스처가 `font-display`·preload·지연 요청·크기 보정을 함께 바꿨으므로, '폰트 요청·CSS 때문에 600ms 지연됐다'거나 'preload로 FCP가 회복됐다'고 인과를 단정할 수 없습니다. 가능한 설명은 지연 응답하는 폰트 요청이 첫 페인트 경로에 끼어 있었고, preload·`optional`이 그 대기를 줄였을 수 있다는 것입니다. 확인하려면 **같은 픽스처에서 한 변수씩 바꾼 추적 측정**(지연만/지연 없음, preload만, `font-display`만, 크기 보정만)으로 FCP·LCP·CLS를 다시 재야 합니다. 이 책에서는 그 단변수 추적을 하지 않았으므로 가설로 둡니다.
-3. **고친 판의 LCP는 1,502ms로 더 높습니다**(swap 판 1,246ms → 1,502ms, +256ms). **이 악화도 가설입니다.** 여러 설정이 함께 바뀌었기 때문에 특정 처방 하나의 효과로 단정할 수 없습니다. `font-display: optional`이면 늦은 폰트를 쓰지 않고 대체 글꼴로 확정하므로 제목 영역의 최종 렌더 시점이 달라졌을 수 있다는 설명은 가능하지만, 지연 요청 제거·preload·크기 보정과 구분하려면 한 변수씩 비교한 추적이 필요합니다. **한 지표를 좋게 하려고 다른 지표를 나쁘게 하면 안 되므로**, 처방을 적용할 때는 FCP·CLS 개선과 LCP 악화를 함께 기록하고 같은 픽스처에서 단변수로 확인합니다. 이 예시에서 권장되는 순서는 '폰트를 미리 받아 도착을 앞당기기 + 크기 보정'이며, 적용 뒤에는 반드시 다시 재야 합니다(가설 검증).
+3. **고친 판의 LCP는 1,502ms로 더 높습니다**(swap 판 1,246ms → 1,502ms, +256ms). **LCP 상승(1,246→1,502ms)은 관측값이고, 그 원인이 가설입니다.** 여러 설정이 함께 바뀌었기 때문에 특정 처방 하나의 효과로 단정할 수 없습니다. `font-display: optional`이면 늦은 폰트를 쓰지 않고 대체 글꼴로 확정하므로 제목 영역의 최종 렌더 시점이 달라졌을 수 있다는 설명은 가능하지만, 지연 요청 제거·preload·크기 보정과 구분하려면 한 변수씩 비교한 추적이 필요합니다. **한 지표를 좋게 하려고 다른 지표를 나쁘게 하면 안 되므로**, 처방을 적용할 때는 FCP·CLS 개선과 LCP 악화를 함께 기록하고 같은 픽스처에서 단변수로 확인합니다. 이 예시에서 권장되는 순서는 '폰트를 미리 받아 도착을 앞당기기 + 크기 보정'이며, 적용 뒤에는 반드시 다시 재야 합니다(가설 검증).
 
 ### 웹폰트 CLS를 줄이는 처방
 
@@ -2844,7 +2844,7 @@ A.2의 설정(3회 수집 + `aggregationMethod: 'median'`)으로 돌린 결과�
 
 원본 바이너리 에셋은 공개 저장소에 싣지 않았으므로, 독자는 프로젝트 루트(`package.json`이 있는 곳)에서 아래 명령으로 같은 크기·용도의 합성 에셋을 만듭니다. 그림은 Python 표준 라이브러리만으로 만든 결정적 그라데이션 PNG입니다.
 
-글꼴은 **한글 글리프를 가진 SIL OFL 글꼴**을 씁니다. 4.5의 FOUT 실험은 제목의 한글 글자가 웹폰트 글리프로 **실제로 바뀌어야** 성립하기 때문입니다. 원본 픽스처에 쓴 Liberation Sans Bold는 라틴 전용이라 B.3 제목의 한글 31자를 하나도 그리지 못합니다(1.07.4·2.1.5 두 판본 모두 0자 — 2026-12-18 직접 확인). 기본값은 시스템에서 찾은 **Noto Sans CJK KR**이고, 이 책의 확인 환경에서는 **2.004판(Adobe, SIL Open Font License 1.1, © 2014-2021 Adobe, Reserved Font Name 'Source')** 을 썼습니다. 없으면 `FONT_TTF`로 다른 한글 SIL OFL 글꼴(예: Google Fonts의 Noto Sans KR — SIL OFL 1.1)을 지정합니다.
+글꼴은 **한글 글리프를 가진 SIL OFL 글꼴**을 씁니다. 4.5의 FOUT 실험은 제목의 한글 글자가 웹폰트 글리프로 **실제로 바뀌어야** 성립하기 때문입니다. 원본 픽스처에 쓴 Liberation Sans Bold는 라틴 전용이라 B.3 제목의 한글 31자를 하나도 그리지 못합니다(1.07.4·2.1.5 두 판본 모두 0자 — 2026-12-18 직접 확인). 아래 스크립트는 후보 글꼴 face마다 ① OpenType `name` 표 13·14번(라이선스 설명·주소) 문자열에 `SIL Open Font License` 또는 `OFL`이 있는지와 ② B.3 제목의 한글 31자를 모두 그릴 수 있는지를 함께 검사해, **둘 다 확인된 글꼴만 고르고 SIL OFL을 확인하지 못한 글꼴은 자동 선택에서 제외**합니다. 컬렉션(`.ttc`·`.otc`)은 face마다 검사해 조건을 만족하는 face 번호를 고르고, 그 번호를 후보 확인과 변환(`subset.Options.font_number`) 양쪽에 똑같이 넘깁니다(컬렉션을 face 번호 없이 열면 `TTLibFileIsCollectionError`가 납니다). 탐색 순서는 사용자가 지정한 `FONT_TTF`, `fc-match 'Noto Sans CJK KR'` 결과, 표준 글꼴 폴더입니다. 이 책의 확인 환경에서는 **Noto Sans CJK KR 2.004판(Adobe, SIL Open Font License 1.1, © 2014-2021 Adobe, Reserved Font Name 'Source') 단일 TTF**를 썼습니다. 없으면 `FONT_TTF`로 다른 한글 SIL OFL 글꼴(예: Google Fonts의 Noto Sans KR — SIL OFL 1.1, 공식 배포 단일 OTF)을 지정합니다.
 
 ```bash
 # 부록 B.0 — 합성 대체 에셋 준비 (프로젝트 루트에서 실행)
@@ -2879,44 +2879,74 @@ FONT_TTF="${FONT_TTF:-$(fc-match -f '%{file}\n' 'Noto Sans CJK KR' 2>/dev/null |
 FONT_TTF="$FONT_TTF" python3 - <<'PY'
 import glob, os, sys
 from fontTools import subset
-from fontTools.ttLib import TTFont
+from fontTools.ttLib import TTFont, TTCollection
 
 HEAD = "겨울 시즌 한정 판매 오늘 시작됩니다 새로운 상품을 만나 보세요 지금 바로 확인하세요"
 OUT = "site/fonts/display.woff2"
 
-def covers(path):
-    """이 파일이 B.3 제목의 한글을 빠짐없이 그릴 수 있는가."""
+def faces(path):
+    """글꼴 파일의 face 번호 목록. 컬렉션(.ttc/.otc)이면 모든 face, 아니면 [0]."""
     try:
-        cmap = TTFont(path, fontNumber=0, lazy=True).getBestCmap()
+        if path.lower().endswith((".ttc", ".otc")):
+            return list(range(len(TTCollection(path, lazy=True).fonts)))
     except Exception:
-        return False
-    return all(ord(c) in cmap for c in HEAD if ord(c) >= 0x1100)
+        return []
+    return [0]
 
-path = os.environ.get("FONT_TTF", "").strip()
-if not (path and os.path.isfile(path) and covers(path)):
-    # fontconfig 가 없거나 비어 있는 환경이면 표준 글꼴 폴더에서 한글 글꼴을 찾는다.
-    roots = ["/usr/share/fonts", "/usr/local/share/fonts",
-             os.path.expanduser("~/.fonts"), os.path.expanduser("~/.local/share/fonts")]
-    cands = sorted({p for r in roots for p in glob.glob(r + "/**/*.[ot]tf", recursive=True)},
-                   key=lambda p: (0 if "NotoSans" in os.path.basename(p) else 1, p))
-    path = next((p for p in cands if covers(p)), "")
-if not path:
+def inspect(path, i):
+    """후보 face 하나를 (1) SIL OFL 라이선스 (2) B.3 제목 한글 지원 두 조건으로 검사한다."""
+    try:
+        f = TTFont(path, fontNumber=i, lazy=True)
+        name = f["name"]
+        lic = ((name.getDebugName(13) or "") + " " + (name.getDebugName(14) or "")).lower()
+        cmap = f.getBestCmap() or {}
+    except Exception:
+        return None
+    return {"ofl": ("sil open font license" in lic) or ("ofl" in lic),
+            "covers": all(ord(c) in cmap for c in HEAD if ord(c) >= 0x1100)}
+
+# 후보: FONT_TTF(fc-match 포함) → 표준 글꼴 폴더의 단일 OTF/TTF 와 컬렉션(.ttc/.otc)
+roots = ["/usr/share/fonts", "/usr/local/share/fonts",
+         os.path.expanduser("~/.fonts"), os.path.expanduser("~/.local/share/fonts")]
+found = sorted({p for r in roots
+                for pat in ("/**/*.otf", "/**/*.ttf", "/**/*.ttc", "/**/*.otc")
+                for p in glob.glob(r + pat, recursive=True)},
+               key=lambda p: (0 if "NotoSans" in os.path.basename(p) else 1, p))
+given = os.environ.get("FONT_TTF", "").strip()
+cands = list(dict.fromkeys(p for p in [given] + found if p and os.path.isfile(p)))
+
+chosen = None
+for p in cands:
+    for i in faces(p):
+        info = inspect(p, i)
+        if info and info["ofl"] and info["covers"]:
+            chosen = (p, i)
+            break
+        why = ("열기 실패" if not info else
+               "SIL OFL 라이선스 미확인" if not info["ofl"] else "B.3 제목 한글 글리프 누락")
+        print("제외:", p, "face %d — %s" % (i, why))
+    if chosen:
+        break
+if not chosen:
     sys.exit("한글 글리프가 있는 SIL OFL 글꼴을 찾지 못했습니다. FONT_TTF=<TTF 경로>로 지정하세요.\n"
              "예: Google Fonts 의 Noto Sans KR(SIL OFL 1.1) — https://fonts.google.com/noto/specimen/Noto+Sans+KR")
 
+path, face = chosen
+
 # 어떤 글꼴·판본·라이선스인지 파일 자신의 이름표에서 먼저 확인해 둔다.
-f = TTFont(path, fontNumber=0)
+f = TTFont(path, fontNumber=face)
 name = f["name"]
 def field(i):
     return (name.getDebugName(i) or "").strip().replace("\n", " ")
-print("쓴 글꼴:", path)
+print("쓴 글꼴:", path, "| face:", face)
 print(" family:", field(1), "| version:", field(5), "| weight:", f["OS/2"].usWeightClass)
 print(" license:", field(13)[:110], "|", field(14))
-print(" B.3 제목 한글 지원: 확인(누락 0자)")
+print(" SIL OFL 확인(name ID 13/14): 예 | B.3 제목 한글 지원: 확인(누락 0자)")
 
 # 실습이 쓰는 글자(기본 라틴 + 한글 음절 전체 + 호환 자모)만 남겨 크기를 줄인다.
 opts = subset.Options()
 opts.flavor = "woff2"
+opts.font_number = face   # 후보 검사와 같은 face 를 변환에도 넘긴다
 opts.layout_features = ["*"]
 font = subset.load_font(path, opts)
 sub = subset.Subsetter(options=opts)
@@ -2927,7 +2957,9 @@ print(OUT, os.path.getsize(OUT), "bytes")
 PY
 ```
 
-이 명령을 그대로 실행하면 `site/hero.png` 463,027B, `site/hero-fast.png` 243,800B가 나오고, 글꼴은 쓰는 글꼴·판본에 따라 크기가 달라집니다(이 책의 확인 환경: Noto Sans CJK KR 2.004 부분집합 `display.woff2` 551,784B, 원본 605,537B·101,372B·148,444B와 다름). 스크립트는 변환 전에 **B.3 제목의 한글 31자를 모두 그릴 수 있는지 확인하고, 고른 글꼴의 패밀리·판본·라이선스를 출력**합니다. 그 출력으로 실제 배포본과 이용 조건을 확인하세요. 그림 대신 다른 이미지로 바꿔도 됩니다 — HTML·CSS는 크기(1200×800·600×400)만 맞으면 그대로 동작합니다. 다만 **그 결과 수치는 본문과 달라지므로** 본문 측정값과 섞지 않습니다(2.2·2.3·4.4·4.5).
+이 명령을 그대로 실행하면 `site/hero.png` 463,027B, `site/hero-fast.png` 243,800B가 나오고, 글꼴은 쓰는 글꼴·판본에 따라 크기가 달라집니다(이 책의 확인 환경: Noto Sans CJK KR 2.004 부분집합 `display.woff2` 551,784B, 원본 605,537B·101,372B·148,444B와 다름). 스크립트는 변환 전에 **SIL OFL 라이선스(name 표 13·14번)와 B.3 제목의 한글 31자 지원을 함께 확인하고, 고른 글꼴의 패밀리·판본·라이선스를 출력**합니다. 그 출력으로 실제 배포본과 이용 조건을 확인하세요. 그림 대신 다른 이미지로 바꿔도 됩니다 — HTML·CSS는 크기(1200×800·600×400)만 맞으면 그대로 동작합니다. 다만 **그 결과 수치는 본문과 달라지므로** 본문 측정값과 섞지 않습니다(2.2·2.3·4.4·4.5).
+
+> **B.0 스크립트 확인 범위(2026-12-18, 새 환경)** — 이 명령을 그대로 실행해 ① SIL OFL이 확인된 Noto Sans CJK KR 2.004 단일 TTF로 `display.woff2` 551,784B를 만들어 B.3의 `font-swap.html`·`font-opt.html`을 Chromium 159(headless, 412×823)에서 구동했습니다. ② 같은 글꼴과 라틴 전용 글꼴을 합친 시험용 TTC(face 2개)에서는 face 0이 한글 글리프 누락으로 제외되고 face 1(Noto)이 선택됐으며, face 번호를 후보 검사와 변환에 함께 넘겨 오류 없이 `display.woff2`가 생성됐습니다(TTC를 face 번호 없이 열면 나는 `TTLibFileIsCollectionError`도 재현). ③ 라이선스 문자열을 지운 비-OFL 사본과 GPL2 글꼴(`wqy-zenhei.ttc`, 한글 31자 31/31 지원)은 후보에서 자동 제외됐습니다. 이 확인은 **대체 자산 변환과 B.3 실습 구동 범위**이며, 원본 148,444B `display.woff2`의 글리프와 본문 4.4·4.5의 측정값은 이 확인의 대상이 아닙니다.
 
 그다음 로컬 서버를 띄웁니다(2.3).
 
@@ -3172,7 +3204,7 @@ setTimeout(function () {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CLS 실험 — 늦게 도착하는 웹폰트 (결함)</title>
 <style>
-  /* 결함: 폰트가 늦게 도착하면 대체 글꼴로 먼저 그렸다가 도착 순간 글자 폭·줄높이가 바뀐다 → FOUT성 CLS */
+  /* 결함: 폰트를 늦게 붙인 swap 설정 — 글꼴 교체를 의도한 설정이며, 원본에서 실제 교체는 확인하지 못했다(교체 확인은 B.3.5 대체 자산 구동 범위) */
   @font-face{
     font-family:"LateDisplay";
     src:url("/fonts/display.woff2?delay=1200") format("woff2");
@@ -3262,11 +3294,13 @@ setTimeout(function () {
 
 B.0의 명령으로 만든 자산(Noto Sans CJK KR 2.004 부분집합 `display.woff2` 551,784B, `hero-fast.png` 243,800B)을 쓰고, 2.3의 `serve.py`로 서버를 띄워 위 네 파일을 실제 Chromium(159, headless, 412×823)에서 열었습니다.
 
+**아래 표의 글리프 교체 확인은 대체 자산으로 구동한 이 B.3.5의 범위에만 적용됩니다.** 원본 픽스처(`display.woff2` 148,444B)는 내부 글리프를 확인하지 못해 제목 글자가 실제로 교체되었는지 확인하지 못했고, 4.5의 관측 수치는 교체 여부와 무관하게 기록된 두 설정 묶음 비교입니다.
+
 | 확인 항목 | 결과 |
 |---|---|
 | 배포 자산의 글리프 | `display.woff2`에 글리프 11,736개, **B.3 두 제목의 한글 31자 지원 31/31** |
 | `font-swap.html?delay=1200` | 요청 4xx·실패 0건, 페이지 오류 0건, `LateDisplay` 상태 `loaded`, `document.fonts.check(…,'겨울 시즌 한정 판매')` true, **CLS 0.0030** |
-| 글리프 교체 확인 | 배포 자산 `cmap`이 제목 한글 31자를 모두 가지고 있어 웹폰트 글리프로 그려질 수 있고, 캔버스 `measureText` 폭이 서체 대비 −35px(455 vs 490)로 **웹폰트 지표가 실제로 적용**됨. 폰트를 차단한 화면과는 다른 픽셀 35.8% |
+| 글리프 교체 확인(대체 자산 구동인 B.3.5 한정) | 배포 자산 `cmap`이 제목 한글 31자를 모두 가지고 있어 웹폰트 글리프로 그려질 수 있고, 캔버스 `measureText` 폭이 서체 대비 −35px(455 vs 490)로 **웹폰트 지표가 실제로 적용**됨. 폰트를 차단한 화면과는 다른 픽셀 35.8% |
 | `font-opt.html` | 요청 4xx·오류 0건, 폰트 로드 확인, **CLS 0.0000** |
 | `cls-image.html` / `cls-image-fixed.html` | 4xx 0건, **CLS 0.1783 / 0.0000** (본문 0.1783과 같은 값) |
 
