@@ -19,24 +19,24 @@ def collect(name, path):
         p, pos = it['params'], it['pos']
         if it['kind'] == 'box':
             w, d, h = p
-            prim += [('top', 'rect', (pos[0]-w/2, pos[1]-d/2, w, d)),
-                     ('front', 'rect', (pos[0]-w/2, pos[2]-h/2, w, h))]
+            prim += [('top', 'rect', (pos[0], pos[1], w, d)),
+                     ('front', 'rect', (pos[0], pos[2], w, h))]
         elif it['kind'] == 'pipe':
             ro, ri, h = p
             z0 = pos[2] if it.get('anchor', 'base') == 'base' else pos[2]-h/2
             prim += [('top', 'circle', (pos[0], pos[1], ro)), ('top', 'circle', (pos[0], pos[1], ri)),
-                     ('front', 'rect', (pos[0]-ro, z0+h/2, 2*ro, h))]
+                     ('front', 'rect', (pos[0], z0+h/2, 2*ro, h))]
         elif it['kind'] == 'cyl':
             rad, h = p
             z0 = pos[2] if it.get('anchor') == 'base' else pos[2]-h/2
             prim += [('top', 'circle', (pos[0], pos[1], rad)),
-                     ('front', 'rect', (pos[0]-rad, z0+h/2, 2*rad, h))]
+                     ('front', 'rect', (pos[0], z0+h/2, 2*rad, h))]
         elif it['kind'] == 'gear':
             Z, m, h, bo = p
             ra = (Z/2+1)*m
             z0 = pos[2] if it.get('anchor', 'base') == 'base' else pos[2]-h/2
             prim += [('top', 'circle', (pos[0], pos[1], ra)), ('top', 'circle', (pos[0], pos[1], (Z/2)*m)),
-                     ('front', 'rect', (pos[0]-ra, z0+h/2, 2*ra, h))]
+                     ('front', 'rect', (pos[0], z0+h/2, 2*ra, h))]
         elif it['kind'] == 'extr2d':   # 런128: 2D 다각형 압출 — top은 폴리곤 변(line), front는 외접 rect
             pts_, ez0, ez1 = p
             zz0, zz1 = pos[2]+ez0, pos[2]+ez1
