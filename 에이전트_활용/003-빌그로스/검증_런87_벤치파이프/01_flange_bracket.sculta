@@ -1,0 +1,7 @@
+units("mm")
+plate = box(60,40,6)
+boss = cyl(r=10,h=25) | move(0,0,15.5)
+part = plate | add(boss)
+hole = cyl(r=5,h=30) | move(0,0,15)
+part = part | cut(hole)
+features(part)

@@ -1,0 +1,7 @@
+units("mm")
+flange = cyl(r=45,h=6)
+house = pipe(ro=30,ri=21,h=20) | move(0,0,10)
+part = flange | add(house)
+bolts = [cyl(r=3.5,h=12) | move(38*cos(i*pi/2),38*sin(i*pi/2),0) for i in range(4)]
+part = part | cut(bolts)
+features(part)

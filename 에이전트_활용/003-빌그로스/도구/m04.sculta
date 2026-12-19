@@ -1,0 +1,2 @@
+units("mm")
+p = cyl(3, 10) | align_z0(0) | add(cyl(4, 15), at=(0,0,10)) | add(cyl(5, 10), at=(0,0,25))

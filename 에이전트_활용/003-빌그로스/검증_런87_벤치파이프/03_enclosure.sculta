@@ -1,0 +1,6 @@
+units("mm")
+body = box(80,60,30) | shell(t=2,open_top=true)
+vents = [box(3,4,10) | move(-15+i*10, 29, 12) for i in range(4)]
+port = box(10,4,6) | move(38,0,5)
+part = body | cut(vents) | cut(port)
+features(part)
