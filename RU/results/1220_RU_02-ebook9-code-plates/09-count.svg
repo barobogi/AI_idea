@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="480" viewBox="0 0 720 480" role="img" aria-labelledby="title description" xml:lang="ko">
+<title id="title">횟수로 중복과 누락 구분</title>
+<desc id="description">기준 표에 한 번씩 있는 가상 ID의 비교표 출현 수: A 2회는 중복 후보, B 0회는 누락 후보, C 1회는 존재 확인입니다.</desc>
+<rect x="0" y="0" width="720" height="480" rx="0" fill="#fcfaf7" stroke="none" stroke-width="1"/>
+<text x="36" y="65" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="42" font-weight="700" fill="#232c2c" text-anchor="start">횟수로 중복·누락 찾기</text>
+<rect x="36" y="107" width="648" height="288" rx="16" fill="white" stroke="#cbdad4" stroke-width="2"/>
+<rect x="46" y="117" width="628" height="55" rx="10" fill="#e4f0ec" stroke="none" stroke-width="1"/>
+<text x="66" y="153" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="28" font-weight="700" fill="#14564d" text-anchor="start">기준 ID</text>
+<text x="247" y="153" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="28" font-weight="700" fill="#14564d" text-anchor="start">비교표 횟수</text>
+<text x="465" y="153" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="28" font-weight="700" fill="#14564d" text-anchor="start">해석</text>
+<text x="66" y="216" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="33" font-weight="700" fill="#232c2c" text-anchor="start">A</text>
+<text x="263" y="216" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="33" font-weight="600" fill="#232c2c" text-anchor="start">2회</text>
+<text x="465" y="216" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="29" font-weight="700" fill="#8d382c" text-anchor="start">중복 후보</text>
+<path d="M59 234L656 234" stroke="#cbdad4" stroke-width="2" stroke-linecap="round"/>
+<text x="66" y="282" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="33" font-weight="700" fill="#232c2c" text-anchor="start">B</text>
+<text x="263" y="282" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="33" font-weight="600" fill="#232c2c" text-anchor="start">0회</text>
+<text x="465" y="282" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="29" font-weight="700" fill="#8d382c" text-anchor="start">누락 후보</text>
+<path d="M59 300L656 300" stroke="#cbdad4" stroke-width="2" stroke-linecap="round"/>
+<text x="66" y="348" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="33" font-weight="700" fill="#232c2c" text-anchor="start">C</text>
+<text x="263" y="348" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="33" font-weight="600" fill="#232c2c" text-anchor="start">1회</text>
+<text x="465" y="348" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="29" font-weight="700" fill="#14564d" text-anchor="start">존재 확인</text>
+<path d="M59 366L656 366" stroke="#cbdad4" stroke-width="2" stroke-linecap="round"/>
+<text x="36" y="451" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="29" font-weight="600" fill="#475655" text-anchor="start">이상 행은 지우기 전에 원자료 확인</text>
+</svg>
