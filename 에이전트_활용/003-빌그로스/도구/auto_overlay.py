@@ -13,21 +13,25 @@ vc, d2 = _mod('뷰좌표_역산'), _mod('dim_annotate_v2')
 RED = '#dc2626'; MONO = 'ui-monospace, Menlo, monospace'
 
 def classify(part):
-    body = [it for it in part['pos'] if it['kind'] == 'cyl']
-    if not body: return None
-    body = max(body, key=lambda it: it['params'][0])
+    cyls = [it for it in part['pos'] if it['kind'] == 'cyl']
+    if not cyls: return None
+    # 런121: 몸체 원통 = 부피(r²·h) 최대. 기존 최대 반경 기준은 축+칼라에서 칼라를 몸체로 오판(bench2 구 t12: {'D':8,'H':5})
+    body = max(cyls, key=lambda it: it['params'][0]**2 * it['params'][1])
     rad, h = body['params']
-    bb_ = part['bb']  # 런119: 원통 몸체가 bbox x·y를 채우지 못하면 혼합 부품 → 사각 경로
-    for a in (0, 1):
-        l_, h_ = body['pos'][a] - rad, body['pos'][a] + rad
-        if abs(l_-bb_[2*a]) > 1e-6 + 1e-3*abs(bb_[2*a]) or abs(h_-bb_[2*a+1]) > 1e-6 + 1e-3*abs(bb_[2*a+1]):
-            return None
+    bb_ = part['bb']  # 런119: 혼합(박스 포함)은 몸체 원통이 bbox x·y를 채워야 원형 경로
+    if len(cyls) != len(part['pos']):
+        for a in (0, 1):
+            l_, h_ = body['pos'][a] - rad, body['pos'][a] + rad
+            if abs(l_-bb_[2*a]) > 1e-6 + 1e-3*abs(bb_[2*a]) or abs(h_-bb_[2*a+1]) > 1e-6 + 1e-3*abs(bb_[2*a+1]):
+                return None
     bore = [it for it in part['neg'] if it['kind'] == 'cyl' and math.hypot(it['pos'][0], it['pos'][1]) < 1e-9 and not it.get('bolt_group')]
     bolts = [it for it in part['neg'] if it.get('bolt_group')]
     n, R = bolts[0]['bolt_group'] if bolts else (0, 0.0)
     e = bolts[0]['params'][0] if bolts else 0.0
     return {'D': 2*rad, 'H': h, 'bore': 2*bore[0]['params'][0] if bore else None,
-            'bolt_n': n, 'bolt_d': e, 'pcd': 2*R, 'holes': [h_ for b in bolts for h_ in b['holes']]}
+            'bolt_n': n, 'bolt_d': e, 'pcd': 2*R, 'holes': [h_ for b in bolts for h_ in b['holes']],
+            # 런121: D_out = pos 원통 중 최대 직경(TOP 외곽 실루엣 소유자가 몸체가 아닐 수 있음: 축+칼라)
+            'D_out': 2*max(it['params'][0] for it in cyls), 'body_idx': part['pos'].index(body)}
 
 def leader(px, py, tx, ty, text, font=None):
     f = font or MONO
@@ -123,12 +127,13 @@ def annotate_rect(part, views, only_idx=None):
                 el.append(leader(px, py, px+du*70, py+dv*55, f"부재{i+1} Ø{dia:g}", font='Noto Sans KR'))
                 rec['features'].append((vname.upper(), i+1, 'dia', dia))
                 continue
+            cyl_front_done = False
             if is_cyl and not (ua == 'X' and va == 'Y'):
                 label = f"부재{i+1} Ø{2*items[i]['params'][0]*sc:g} x {items[i]['params'][1]*sc:g}"
                 rec['features'].append((vname.upper(), i+1, 'cyl_front', (2*items[i]['params'][0]*sc, items[i]['params'][1]*sc)))
-                el.append(leader(px, py, px+du*70, py+dv*55, label, font='Noto Sans KR'))
-                continue
-            if su and not sv:     # 가로 슬래브: 못 채운 축(v)이 두께
+                cyl_front_done = True  # 런121: leader 출력은 공유 append가 담당(이중 출력 방지)
+            if cyl_front_done: pass  # 런121: Ø 라벨 후에도 오프셋 리더 진행(축+칼라: 오프셋 Z+12.5)
+            elif su and not sv:     # 가로 슬래브: 못 채운 축(v)이 두께
                 label = f"부재{i+1} 두께 {items[i]['params'][iv]*sc:g}"
                 rec['features'].append((vname.upper(), i+1, 'thickness', items[i]['params'][iv]*sc))
             elif sv and not su:   # 세로 스트립: 못 채운 축(u)이 폭
@@ -159,7 +164,7 @@ def run(src_path, blueprint_path, out_path, view_extra=None):
     W_mm = bb[1]-bb[0]; H_mm = bb[5]-bb[4]; D_mm = None
     g = classify(part)  # 런120: 분류를 스케일 산출 전에 — 원형이면 TOP을 D_mm(RANSAC)로 재산출
     rT = vc.view_scale_ortho(blueprint_path, 'top', W_mm=W_mm, H_mm=H_mm,
-                             **({'D_mm': g['D']} if g else {}))
+                             **({'D_mm': g['D_out']} if g else {}))  # 런121: TOP 외곽 원 기준
     rF = vc.view_scale_ortho(blueprint_path, 'front', W_mm=W_mm, H_mm=H_mm)
     if rT.get('method') == 'mirror_pairs':
         S_top = rT['scale_x']
@@ -169,14 +174,14 @@ def run(src_path, blueprint_path, out_path, view_extra=None):
     S_front = rF['scale_x'] if rF.get('method') == 'mirror_pairs' else rF['scale_x']
     if g:
         el, rec = annotate(part, S_top, cT, S_front, cF, W_mm=(None if D_mm else W_mm))
-        # 런120: 원통 몸체 부품의 비원통 pos 피처(박스 등)는 원형 경로가 라벨링하지 않는다 → 박스 패스 추가
-        box_idx = [i for i, it in enumerate(part['pos']) if it['kind'] != 'cyl']
-        if box_idx:
+        # 런120/121: 몸체 외 pos 피처(박스·부 원통)를 사각 피처 규칙으로 라벨링
+        feat_idx = [i for i in range(len(part['pos'])) if i != g['body_idx']]
+        if feat_idx:
             rR = vc.view_scale_ortho(blueprint_path, 'right', W_mm=W_mm, H_mm=H_mm)
             views = {'front': (S_front, cF[0], cF[1], 'X', 'Z'),
                      'top': (S_top, cT[0], cT[1], 'X', 'Y'),
                      'right': (rR['scale_x'], rR['center'][0], rR['center'][1], 'Y', 'Z')}
-            el2, rec2 = annotate_rect(part, views, only_idx=box_idx)
+            el2, rec2 = annotate_rect(part, views, only_idx=feat_idx)
             el += el2
             rec['box_features'] = rec2['features']
             rec['S_right'] = round(rR['scale_x'], 4); rec['cR'] = rR['center']

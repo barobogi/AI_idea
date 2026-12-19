@@ -37,6 +37,12 @@ def endpoints_in(segs, box, inset=10):
 
 def ransac_circles(eps, iters=4000, tol=1.6, seed=7):
     random.seed(seed)
+    seen = set(); ueps = []  # 런121: 세그먼트 엔드포인트 중복 제거(공유 정점 2중 카운트·리더 1점 왜곡)
+    for (x, y) in eps:
+        k = (round(x, 1), round(y, 1))
+        if k not in seen:
+            seen.add(k); ueps.append((x, y))
+    eps = ueps
     out = []
     n = len(eps)
     if n < 3: return []  # 런119: 원 후보 부족 시 크래시 대신 빈 결과(폴백 체인 유지)
@@ -131,6 +137,12 @@ def view_scale_ortho(svg_path, view='front', W_mm=None, H_mm=None, D_mm=None, an
         cands = ransac_circles(eps)
         if cands:
             best = max(cands, key=lambda c: c[3])
+            # 런121: 3점 RANSAC 후보를 인라이어로 정밀화(중심=질심, 반경=평균거리 — 대칭 원에서 정확해)
+            inl = [(x, y) for (x, y) in eps if abs(math.hypot(x-best[1], y-best[2])-best[3]) < 1.6]
+            if len(inl) >= 3:
+                bx = sum(p[0] for p in inl)/len(inl); by = sum(p[1] for p in inl)/len(inl)
+                br = sum(math.hypot(p[0]-bx, p[1]-by) for p in inl)/len(inl)
+                best = (best[0], bx, by, br)
             return {'view': view, 'method': 'ransac_circle',
                     'center': (round(best[1],1), round(best[2],1)),
                     'radius_px': round(best[3],2),
