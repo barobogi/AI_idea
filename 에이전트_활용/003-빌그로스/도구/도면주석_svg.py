@@ -56,6 +56,13 @@ def collect(name, path):
         xs = [h[0] for h in (it['holes'] or [(it['pos'][0], it['pos'][1])])]
         for hx in xs:
             prim += [('front', 'holec', (hx, zs, z1, rad))]
+    for it in r['neg']:   # 런131: neg box cut 도면 표기 (top·front 점선)
+        if it['kind'] != 'box': continue
+        w, d, h = it['params']
+        p = it['pos']
+        z0 = p[2] if it.get('anchor', 'base') == 'base' else p[2]-h/2
+        prim += [('top', 'cutrect', (p[0], p[1], w, d)),
+                 ('front', 'cutrect', (p[0], z0+h/2, w, h))]
     pcd = set()
     for it in r['neg']:
         if it.get('bolt_group') or it.get('bolts'):
@@ -103,6 +110,9 @@ def render_svg(name, r, prim, holes_top, pcd, bb, out):
                 (x1, y1), (x2, y2) = a
                 px1, py1 = T2(x1, y1); px2, py2 = T2(x2, y2)
                 e.append(f'<line x1="{px1:.1f}" y1="{py1:.1f}" x2="{px2:.1f}" y2="{py2:.1f}" stroke="black" stroke-width="1.2"/>')
+            elif k == 'cutrect':   # 런131: neg box cut — 점선 (오버레이 파서 제외 색상)
+                x, y, w, d = a; px, py = T2(x, y)
+                e.append(f'<rect x="{px-w/2*s_top:.1f}" y="{py-d/2*s_top:.1f}" width="{w*s_top:.1f}" height="{d*s_top:.1f}" fill="none" stroke="#777" stroke-width="0.9" stroke-dasharray="4,2"/>')
         else:
             if k == 'rect':
                 x, z, w, h = a; px, py = TF(x, z)
@@ -113,6 +123,9 @@ def render_svg(name, r, prim, holes_top, pcd, bb, out):
                 e.append(f'<line x1="{px-rad*s_front:.1f}" y1="{py0:.1f}" x2="{px-rad*s_front:.1f}" y2="{py1:.1f}" stroke="#999" stroke-dasharray="3,2"/>')
                 e.append(f'<line x1="{px+rad*s_front:.1f}" y1="{py0:.1f}" x2="{px+rad*s_front:.1f}" y2="{py1:.1f}" stroke="#999" stroke-dasharray="3,2"/>')
                 e.append(f'<line x1="{px:.1f}" y1="{min(py0,py1)-6:.1f}" x2="{px:.1f}" y2="{max(py0,py1)+6:.1f}" stroke="#c33" stroke-dasharray="8,3,2,3" stroke-width="0.7"/>')
+            elif k == 'cutrect':   # 런131: neg box cut 정면 점선
+                x, z, w, h = a; px, py = TF(x, z)
+                e.append(f'<rect x="{px-w/2*s_front:.1f}" y="{py-h/2*s_front:.1f}" width="{w*s_front:.1f}" height="{h*s_front:.1f}" fill="none" stroke="#777" stroke-width="0.9" stroke-dasharray="4,2"/>')
     # PCD 점선원
     for (cx, cy, R) in pcd:
         if R > 0:
