@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="480" viewBox="0 0 720 480" role="img" aria-labelledby="title description" xml:lang="ko">
+<title id="title">합계가 같아도 거래는 다릅니다</title>
+<desc id="description">임의 단위의 가상 예입니다. 기준표의 A와 B는 4와 6, 비교표의 A와 C는 4와 6입니다. 양쪽 합계는 10이나 B가 빠지고 C가 추가됐습니다.</desc>
+<rect x="0" y="0" width="720" height="480" rx="0" fill="#fcfaf7" stroke="none" stroke-width="1"/>
+<text x="36" y="65" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="41" font-weight="700" fill="#232c2c" text-anchor="start">합계가 같아도 줄은 다름</text>
+<rect x="36" y="107" width="314" height="250" rx="18" fill="#fff" stroke="#cbdad4" stroke-width="2"/>
+<rect x="46" y="117" width="294" height="62" rx="12" fill="#e4f0ec" stroke="none" stroke-width="1"/>
+<text x="60" y="159" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="30" font-weight="700" fill="#14564d" text-anchor="start">기준 표</text>
+<rect x="370" y="107" width="314" height="250" rx="18" fill="#fff" stroke="#cbdad4" stroke-width="2"/>
+<rect x="380" y="117" width="294" height="62" rx="12" fill="#e4f0ec" stroke="none" stroke-width="1"/>
+<text x="394" y="159" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="30" font-weight="700" fill="#14564d" text-anchor="start">비교 표</text>
+<text x="63" y="221" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="30" font-weight="500" fill="#232c2c" text-anchor="start">A</text>
+<text x="288" y="221" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="32" font-weight="700" fill="#232c2c" text-anchor="end">4</text>
+<rect x="56" y="235" width="252" height="42" rx="8" fill="#f8ebe5" stroke="none" stroke-width="1"/>
+<text x="63" y="266" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="30" font-weight="700" fill="#8d382c" text-anchor="start">B</text>
+<text x="288" y="266" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="32" font-weight="700" fill="#8d382c" text-anchor="end">6</text>
+<path d="M56 290L308 290" stroke="#cbdad4" stroke-width="2" stroke-linecap="round"/>
+<text x="63" y="331" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="28" font-weight="700" fill="#14564d" text-anchor="start">합계</text>
+<text x="288" y="331" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="36" font-weight="700" fill="#14564d" text-anchor="end">10</text>
+<text x="397" y="221" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="30" font-weight="500" fill="#232c2c" text-anchor="start">A</text>
+<text x="622" y="221" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="32" font-weight="700" fill="#232c2c" text-anchor="end">4</text>
+<rect x="390" y="235" width="252" height="42" rx="8" fill="#f8ebe5" stroke="none" stroke-width="1"/>
+<text x="397" y="266" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="30" font-weight="700" fill="#8d382c" text-anchor="start">C</text>
+<text x="622" y="266" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="32" font-weight="700" fill="#8d382c" text-anchor="end">6</text>
+<path d="M390 290L642 290" stroke="#cbdad4" stroke-width="2" stroke-linecap="round"/>
+<text x="397" y="331" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="28" font-weight="700" fill="#14564d" text-anchor="start">합계</text>
+<text x="622" y="331" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="36" font-weight="700" fill="#14564d" text-anchor="end">10</text>
+<text x="36" y="409" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="29" font-weight="700" fill="#232c2c" text-anchor="start">합계 확인 후 ID와 금액을 다시 대조</text>
+<text x="36" y="451" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="27" font-weight="500" fill="#475655" text-anchor="start">가상 수치 · 임의 단위</text>
+</svg>
