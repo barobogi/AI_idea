@@ -186,6 +186,15 @@ def annotate_rect(part, views, only_idx=None, bp_texts=None):
             rec['features'].append((vname.upper(), i+1, 'offset', key))
     return el, rec
 
+
+def _right_view(bp_path, W_mm, H_mm):
+    """런126: RIGHT 뷰가 없는 2뷰 도면(TOP+FRONT만) 대응 — 없으면 None 반환."""
+    try:
+        r = vc.view_scale_ortho(bp_path, 'right', W_mm=W_mm, H_mm=H_mm)
+        return None if (r is None or r.get('absent')) else r
+    except Exception:
+        return None
+
 def run(src_path, blueprint_path, out_path, view_extra=None):
     part = d2.parse_part(open(src_path).read())
     bb = part['bb']
@@ -210,23 +219,29 @@ def run(src_path, blueprint_path, out_path, view_extra=None):
         # 런120/121: 몸체 외 pos 피처(박스·부 원통)를 사각 피처 규칙으로 라벨링
         feat_idx = [i for i in range(len(part['pos'])) if i != g['body_idx']]
         if feat_idx:
-            rR = vc.view_scale_ortho(blueprint_path, 'right', W_mm=W_mm, H_mm=H_mm)
+            rR = _right_view(blueprint_path, W_mm, H_mm)
             views = {'front': (S_front, cF[0], cF[1], 'X', 'Z'),
-                     'top': (S_top, cT[0], cT[1], 'X', 'Y'),
-                     'right': (rR['scale_x'], rR['center'][0], rR['center'][1], 'Y', 'Z')}
+                     'top': (S_top, cT[0], cT[1], 'X', 'Y')}
+            if rR:
+                views['right'] = (rR['scale_x'], rR['center'][0], rR['center'][1], 'Y', 'Z')
             el2, rec2 = annotate_rect(part, views, only_idx=feat_idx, bp_texts=bp_texts)
             el += el2
             rec['box_features'] = rec2['features']
-            rec['S_right'] = round(rR['scale_x'], 4); rec['cR'] = rR['center']
+            if rR:
+                rec['S_right'] = round(rR['scale_x'], 4); rec['cR'] = rR['center']
+            else:
+                rec['S_right'] = None; rec['right_view'] = 'absent(2-view blueprint)'
     else:
-        rR = vc.view_scale_ortho(blueprint_path, 'right', W_mm=W_mm, H_mm=H_mm)
-        S_right = rR['scale_x']
-        cR = rR['center']
+        rR = _right_view(blueprint_path, W_mm, H_mm)
         views = {'front': (S_front, cF[0], cF[1], 'X', 'Z'),
-                 'top': (S_top, cT[0], cT[1], 'X', 'Y'),
-                 'right': (S_right, cR[0], cR[1], 'Y', 'Z')}
+                 'top': (S_top, cT[0], cT[1], 'X', 'Y')}
+        if rR:
+            views['right'] = (rR['scale_x'], rR['center'][0], rR['center'][1], 'Y', 'Z')
         el, rec = annotate_rect(part, views, bp_texts=bp_texts)
-        rec['S_right'] = round(S_right, 4); rec['cR'] = cR
+        if rR:
+            rec['S_right'] = round(rR['scale_x'], 4); rec['cR'] = rR['center']
+        else:
+            rec['S_right'] = None; rec['right_view'] = 'absent(2-view blueprint)'
     svg = open(blueprint_path).read()
     ins = svg.rindex('</svg>')
     open(out_path, 'w').write(svg[:ins] + '\n<!-- auto_overlay v2 (circle+rect) -->\n' + '\n'.join(el) + '\n' + svg[ins:])

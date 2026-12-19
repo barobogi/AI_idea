@@ -11,6 +11,22 @@ def load(svg_path):
         g = dict(re.findall(r'(\w[\w-]*)="([^"]*)"', m.group(1)))
         try: segs.append((float(g['x1']), float(g['y1']), float(g['x2']), float(g['y2'])))
         except: pass
+    # 런126: rect/circle 요소 렌더러(런110 도면주석_svg) 지원 — stroke="black" 실루엣만.
+    for m in re.finditer(r'<rect\s+([^>]*?)/?>', s):
+        g = dict(re.findall(r'(\w[\w-]*)="([^"]*)"', m.group(1)))
+        if g.get('stroke') != 'black': continue
+        try:
+            x, y, w, h = float(g['x']), float(g['y']), float(g['width']), float(g['height'])
+        except: continue
+        segs += [(x, y, x+w, y), (x+w, y, x+w, y+h), (x, y+h, x+w, y+h), (x, y, x, y+h)]
+    for m in re.finditer(r'<circle\s+([^>]*?)/?>', s):
+        g = dict(re.findall(r'(\w[\w-]*)="([^"]*)"', m.group(1)))
+        if g.get('stroke') != 'black': continue
+        try: cx, cy, r = float(g['cx']), float(g['cy']), float(g['r'])
+        except: continue
+        n = 36
+        pts = [(cx + r*math.cos(2*math.pi*i/n), cy + r*math.sin(2*math.pi*i/n)) for i in range(n)]
+        segs += [(pts[i][0], pts[i][1], pts[(i+1) % n][0], pts[(i+1) % n][1]) for i in range(n)]
     texts = []
     for m in re.finditer(r'<text([^>]*)>([^<]*)</text>', s):
         a, t = m.groups()
@@ -18,14 +34,31 @@ def load(svg_path):
         texts.append((x, y, t.strip()))
     return segs, texts
 
+SEM_LABELS = {'FRONT (X-Z)': 'front', '정면도': 'front', 'RIGHT (Y-Z)': 'right',
+              'TOP (X-Y)': 'top', '평면도': 'top'}
+
 def quadrants(texts):
+    """런126 일반화: 영문 4라벨(FRONT/RIGHT/TOP/ISO)은 기존 4분할, 한글 2뷰(평면도·정면도)나
+    라벨 일부만 있는 도면은 라벨 좌표로 분할선을 추정하고 없는 뷰는 None을 돌려준다."""
     lab = {}
     for x, y, t in texts:
-        for k in ('FRONT (X-Z)', 'RIGHT (Y-Z)', 'TOP (X-Y)', 'ISOMETRIC 3/4'):
-            if t.startswith(k): lab[k] = (x, y)
-    rx = lab['RIGHT (Y-Z)'][0]; ty = lab['TOP (X-Y)'][1]
-    return {'front': (0, rx, 0, ty), 'right': (rx, 9999, 0, ty),
-            'top': (0, rx, ty, 9999), 'iso': (rx, 9999, ty, 9999)}
+        for k, v in SEM_LABELS.items():
+            if t.startswith(k) and v not in lab:
+                lab[v] = (x, y)
+    if 'front' in lab and 'right' in lab and 'top' in lab:
+        rx = lab['right'][0]; ty = lab['top'][1]
+        return {'front': (0, rx, 0, ty), 'right': (rx, 9999, 0, ty),
+                'top': (0, rx, ty, 9999), 'iso': (rx, 9999, ty, 9999)}
+    out = {'front': None, 'right': None, 'top': None, 'iso': None}
+    if 'front' in lab and 'top' in lab:
+        rx = lab['front'][0] - 30
+        out['front'] = (rx, 9999, 0, 9999)
+        out['top'] = (0, rx, 0, 9999)
+    elif 'top' in lab:
+        out['top'] = (0, 9999, 0, 9999)
+    elif 'front' in lab:
+        out['front'] = (0, 9999, 0, 9999)
+    return out
 
 def endpoints_in(segs, box, inset=10):
     x0, x1, y0, y1 = box
@@ -115,8 +148,29 @@ def view_scale_ortho(svg_path, view='front', W_mm=None, H_mm=None, D_mm=None, an
     key, cx0, cy0 = VIEWS.get(view, ('front', 286.8, 226.4))
     ax_ = anchor_x if anchor_x is not None else cx0
     ay_ = anchor_y if anchor_y is not None else cy0
-    box = q[key]
+    box = q.get(key)
+    if box is None:
+        return {'view': view, 'absent': True}
     sub = [s_ for s_ in segs if box[0]+8 < s_[0] and s_[2] < box[1]-8 and box[2]+8 < s_[1] and s_[3] < box[3]-8]
+    if not sub:
+        return {'view': view, 'absent': True, 'reason': 'no segments'}
+    if not any(t.strip().startswith('RIGHT (Y-Z)') for _, _, t in texts):
+        # 런126: 벤치2 4라벨 레이아웃이 아닌 도면 — 앵커를 미러 페어 수 최대 후보로 탐색
+        vx_all = sorted(set(round(s_[0], 1) for s_ in sub if abs(s_[0]-s_[2]) < 0.5))
+        hy_all = sorted(set(round(s_[1], 1) for s_ in sub if abs(s_[1]-s_[3]) < 0.5))
+        def _pc(vals, a):
+            return sum(1 for v in vals if any(abs(o-(2*a-v)) < 1.2 for o in vals if abs(o-v) > 1.0))
+        # 후보: 선 좌표 + 좌표 쌍의 중점(2선 실루엣 rect의 대칭축은 중점에 있음)
+        cx_ = sorted(set(vx_all) | {(a+b)/2 for i, a in enumerate(vx_all) for b in vx_all[i+1:]})
+        cy_ = sorted(set(hy_all) | {(a+b)/2 for i, a in enumerate(hy_all) for b in hy_all[i+1:]})
+        best = None
+        for ax in cx_:
+            for ay in cy_:
+                sc = _pc(vx_all, ax) + _pc(hy_all, ay)
+                if best is None or sc > best[0]:
+                    best = (sc, ax, ay)
+        if best:
+            ax_, ay_ = best[1], best[2]
     vert = [s_ for s_ in sub if abs(s_[0]-s_[2]) < 0.5]
     horz = [s_ for s_ in sub if abs(s_[1]-s_[3]) < 0.5]
     vx = sorted(set(round(s_[0], 1) for s_ in vert))
