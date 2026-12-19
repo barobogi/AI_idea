@@ -8,7 +8,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 def _mod(name):
     spec = importlib.util.spec_from_file_location(name, os.path.join(HERE, name + '.py'))
     m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m
-vc, d2 = _mod('뷰좌표_역산'), _mod('dim_annotate_v2')
+vc = _mod('뷰좌표_역산')
+sys.path.insert(0, '/workspace/bench2')
+from dim_v2 import parse_part as _pp128
+import types
+d2 = types.SimpleNamespace(parse_part=_pp128)  # 런128: bench2/dim_v2 최신판 직결(도구 내 구판 dim_annotate_v2 대체)
 
 RED = '#dc2626'; MONO = 'ui-monospace, Menlo, monospace'
 
@@ -120,6 +124,10 @@ def annotate_rect(part, views, only_idx=None, bp_texts=None):
         it = items[i]; p = it['pos'][a]
         if it['kind'] == 'cyl':   # 런119: 원통은 x/y 축이 반경, z축이 높이(절반)
             half = it['params'][0] if a < 2 else it['params'][1]/2
+        elif it['kind'] == 'extr2d':   # 런128: 폴리곤 압출 — 축별 외접 반폭
+            pts_, ez0, ez1 = it['params']
+            xs = [q[0] for q in pts_]; ys = [q[1] for q in pts_]
+            half = (max(xs)-min(xs))/2 if a == 0 else (max(ys)-min(ys))/2 if a == 1 else (ez1-ez0)/2
         else:
             half = it['params'][a]/2
         return p - half, p + half
@@ -171,15 +179,18 @@ def annotate_rect(part, views, only_idx=None, bp_texts=None):
                 rec['features'].append((vname.upper(), i+1, 'cyl_front', (2*items[i]['params'][0]*sc, items[i]['params'][1]*sc)))
                 cyl_front_done = True  # 런121: leader 출력은 공유 append가 담당(이중 출력 방지)
             if cyl_front_done: pass  # 런121: Ø 라벨 후에도 오프셋 리더 진행(축+칼라: 오프셋 Z+12.5)
-            elif su and not sv:     # 가로 슬래브: 못 채운 축(v)이 두께
-                label = f"부재{i+1} 두께 {items[i]['params'][iv]*sc:g}"
-                rec['features'].append((vname.upper(), i+1, 'thickness', items[i]['params'][iv]*sc))
+            elif su and not sv:     # 가로 슬래브: 못 채운 축(v)이 두께 (런128: rng 폭 사용 — extr2d params가 점목록인 경우 대응)
+                wv = (rng(i, iv)[1]-rng(i, iv)[0])*sc
+                label = f"부재{i+1} 두께 {wv:g}"
+                rec['features'].append((vname.upper(), i+1, 'thickness', wv))
             elif sv and not su:   # 세로 스트립: 못 채운 축(u)이 폭
-                label = f"부재{i+1} 폭 {items[i]['params'][iu]*sc:g}"
-                rec['features'].append((vname.upper(), i+1, 'width', items[i]['params'][iu]*sc))
+                wu = (rng(i, iu)[1]-rng(i, iu)[0])*sc
+                label = f"부재{i+1} 폭 {wu:g}"
+                rec['features'].append((vname.upper(), i+1, 'width', wu))
             else:                 # 컴팩트: 두 축 다 못 채움
-                label = f"부재{i+1} {items[i]['params'][iu]*sc:g} x {items[i]['params'][iv]*sc:g}"
-                rec['features'].append((vname.upper(), i+1, 'footprint', (items[i]['params'][iu]*sc, items[i]['params'][iv]*sc)))
+                wu, wv = (rng(i, iu)[1]-rng(i, iu)[0])*sc, (rng(i, iv)[1]-rng(i, iv)[0])*sc
+                label = f"부재{i+1} {wu:g} x {wv:g}"
+                rec['features'].append((vname.upper(), i+1, 'footprint', (wu, wv)))
             tx, ty = _pick_anchor(px, py, du, dv, placed, bp_boxes, label)
             el.append(leader(px, py, tx, ty, label, font='Noto Sans KR'))
             # 오프셋 리더

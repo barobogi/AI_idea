@@ -37,6 +37,14 @@ def collect(name, path):
             z0 = pos[2] if it.get('anchor', 'base') == 'base' else pos[2]-h/2
             prim += [('top', 'circle', (pos[0], pos[1], ra)), ('top', 'circle', (pos[0], pos[1], (Z/2)*m)),
                      ('front', 'rect', (pos[0]-ra, z0+h/2, 2*ra, h))]
+        elif it['kind'] == 'extr2d':   # 런128: 2D 다각형 압출 — top은 폴리곤 변(line), front는 외접 rect
+            pts_, ez0, ez1 = p
+            zz0, zz1 = pos[2]+ez0, pos[2]+ez1
+            for i2 in range(len(pts_)):
+                x1, y1 = pts_[i2]; x2, y2 = pts_[(i2+1) % len(pts_)]
+                prim.append(('top', 'polyline', ((x1, y1), (x2, y2))))
+            xs = [q[0] for q in pts_]
+            prim.append(('front', 'rect', ((min(xs)+max(xs))/2, (zz0+zz1)/2, max(xs)-min(xs), zz1-zz0)))
     for it in r['neg']:
         if it['kind'] != 'cyl': continue
         rad = it['params'][0]
@@ -91,6 +99,10 @@ def render_svg(name, r, prim, holes_top, pcd, bb, out):
             elif k == 'circle':
                 x, y, rad = a; px, py = T2(x, y)
                 e.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{rad*s_top:.1f}" fill="none" stroke="black" stroke-width="1.2"/>')
+            elif k == 'polyline':   # 런128: 폴리곤 변 — line 세그먼트(오버레이·충돌검사 파서 호환)
+                (x1, y1), (x2, y2) = a
+                px1, py1 = T2(x1, y1); px2, py2 = T2(x2, y2)
+                e.append(f'<line x1="{px1:.1f}" y1="{py1:.1f}" x2="{px2:.1f}" y2="{py2:.1f}" stroke="black" stroke-width="1.2"/>')
         else:
             if k == 'rect':
                 x, z, w, h = a; px, py = TF(x, z)
