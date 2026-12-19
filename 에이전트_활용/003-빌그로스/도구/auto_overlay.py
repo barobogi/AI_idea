@@ -13,11 +13,14 @@ vc, d2 = _mod('뷰좌표_역산'), _mod('dim_annotate_v2')
 RED = '#dc2626'; MONO = 'ui-monospace, Menlo, monospace'
 
 def classify(part):
-    cyls = [it for it in part['pos'] if it['kind'] == 'cyl']
+    # 런127: pipe(ro,ri,h)도 원통류로 취급(런110 벤치 bushing·hub·house)
+    cyls = [it for it in part['pos'] if it['kind'] in ('cyl', 'pipe')]
     if not cyls: return None
+    def _rh(it):
+        return (it['params'][0], it['params'][2]) if it['kind'] == 'pipe' else (it['params'][0], it['params'][1])
     # 런121: 몸체 원통 = 부피(r²·h) 최대. 기존 최대 반경 기준은 축+칼라에서 칼라를 몸체로 오판(bench2 구 t12: {'D':8,'H':5})
-    body = max(cyls, key=lambda it: it['params'][0]**2 * it['params'][1])
-    rad, h = body['params']
+    body = max(cyls, key=lambda it: _rh(it)[0]**2 * _rh(it)[1])
+    rad, h = _rh(body)
     bb_ = part['bb']  # 런119: 혼합(박스 포함)은 몸체 원통이 bbox x·y를 채워야 원형 경로
     if len(cyls) != len(part['pos']):
         for a in (0, 1):
@@ -28,10 +31,11 @@ def classify(part):
     bolts = [it for it in part['neg'] if it.get('bolt_group')]
     n, R = bolts[0]['bolt_group'] if bolts else (0, 0.0)
     e = bolts[0]['params'][0] if bolts else 0.0
-    return {'D': 2*rad, 'H': h, 'bore': 2*bore[0]['params'][0] if bore else None,
+    bore_d = 2*bore[0]['params'][0] if bore else (2*body['params'][1] if body['kind'] == 'pipe' and body['params'][1] > 0 else None)
+    return {'D': 2*rad, 'H': h, 'bore': bore_d,
             'bolt_n': n, 'bolt_d': e, 'pcd': 2*R, 'holes': [h_ for b in bolts for h_ in b['holes']],
             # 런121: D_out = pos 원통 중 최대 직경(TOP 외곽 실루엣 소유자가 몸체가 아닐 수 있음: 축+칼라)
-            'D_out': 2*max(it['params'][0] for it in cyls), 'body_idx': part['pos'].index(body)}
+            'D_out': 2*max(_rh(it)[0] for it in cyls), 'body_idx': part['pos'].index(body)}
 
 
 def _txt_box(tx, ty, text):
@@ -123,7 +127,11 @@ def annotate_rect(part, views, only_idx=None, bp_texts=None):
         l, h = rng(i, a)
         return abs(l-bb0[a]) < 1e-9 and abs(h-bb1[a]) < 1e-9
     el = []; rec = {'features': []}
-    for vname, (S, cx, cy, ua, va) in views.items():
+    for vname, ent in views.items():
+        if len(ent) == 6:
+            Sx, Sy, cx, cy, ua, va = ent   # 런127: 비등방 도면(런110 판본)용
+        else:
+            S, cx, cy, ua, va = ent; Sx = Sy = S
         iu, iv = ax3.index(ua), ax3.index(va)
         feats = [i for i in range(len(items)) if (only_idx is None or i in only_idx) and not (spans(i,iu) and spans(i,iv))]
         # 포함 규칙: j의 실루엣이 i의 실루엣에 완전히 들어가면 j를 i로 커버
@@ -141,14 +149,18 @@ def annotate_rect(part, views, only_idx=None, bp_texts=None):
         for i in feats:
             if i in drop: continue
             um, vm = sum(rng(i,iu))/2 - bc[iu], sum(rng(i,iv))/2 - bc[iv]
-            px, py = cx + um*S, cy - vm*S
+            px, py = cx + um*Sx, cy - vm*Sy   # 런127: x/y 축별 스케일
             du = 1 if um > 0 else -1
             dv = -1 if vm > 0 else 1  # 런119: SVG y축 하향 — 위쪽 앵커는 위로, 아래쪽은 아래로(중심 수렴 겹침 방지)
             su, sv = spans(i, iu), spans(i, iv)
             is_cyl = items[i]['kind'] == 'cyl'
             if is_cyl and ua == 'X' and va == 'Y':   # TOP 뷰 원통: 원 오버레이 + Ø 리더
                 dia = 2*items[i]['params'][0]*sc
-                el.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{items[i]["params"][0]*sc*S:.1f}" fill="none" stroke="{RED}" stroke-width="1.2"/>')
+                rpx, rpy = items[i]['params'][0]*sc*Sx, items[i]['params'][0]*sc*Sy
+                if abs(Sx - Sy) > 1e-9:
+                    el.append(f'<ellipse cx="{px:.1f}" cy="{py:.1f}" rx="{rpx:.1f}" ry="{rpy:.1f}" fill="none" stroke="{RED}" stroke-width="1.2"/>')
+                else:
+                    el.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{rpx:.1f}" fill="none" stroke="{RED}" stroke-width="1.2"/>')
                 tx, ty = _pick_anchor(px, py, du, dv, placed, bp_boxes, f"부재{i+1} Ø{dia:g}")
                 el.append(leader(px, py, tx, ty, f"부재{i+1} Ø{dia:g}", font='Noto Sans KR'))
                 rec['features'].append((vname.upper(), i+1, 'dia', dia))
@@ -187,6 +199,15 @@ def annotate_rect(part, views, only_idx=None, bp_texts=None):
     return el, rec
 
 
+
+def _entry(r, ua='X', va='Z'):
+    """런127: vc 결과 → 뷰 튜플. 6튜플(Sx,Sy) 플럼빙은 annotate_rect가 받지만,
+    실측 결과 vc scale_y 역산은 신뢰 불가(m01 top 7500 vs 실측 5000, 08 top 48 vs 실측 2.0,
+    01 런110판 5.0 vs 실측 3.333) — bench2·런110 판본 모두 뷰당 등방이므로 기본 5튜플 유지."""
+    sx = r.get('scale_x') or r.get('scale')
+    cx, cy = r['center']
+    return (sx, cx, cy, ua, va)
+
 def _right_view(bp_path, W_mm, H_mm):
     """런126: RIGHT 뷰가 없는 2뷰 도면(TOP+FRONT만) 대응 — 없으면 None 반환."""
     try:
@@ -195,20 +216,40 @@ def _right_view(bp_path, W_mm, H_mm):
     except Exception:
         return None
 
+def _run110_layout(bp_path):
+    """런127: 런110 도면주석_svg 판본 감지(평면도/정면도 프레임) → 정적 스케일·중심.
+    렌더러는 s_top=200/max(W,D), s_front=200/max(W,H), 중심 (220,240)/(560,240) 등방 스케일로 그린다.
+    vc 역산은 이 판본에서 오차를 낸다(01 top sx 5.0 vs 실측 3.333). 감지 실패 시 None."""
+    try:
+        t = open(bp_path).read()
+    except Exception:
+        return None
+    if '평면도' not in t or '정면도' not in t:
+        return None
+    return 'run110'
+
 def run(src_path, blueprint_path, out_path, view_extra=None):
     part = d2.parse_part(open(src_path).read())
     bb = part['bb']
     W_mm = bb[1]-bb[0]; H_mm = bb[5]-bb[4]; D_mm = None
     g = classify(part)  # 런120: 분류를 스케일 산출 전에 — 원형이면 TOP을 D_mm(RANSAC)로 재산출
-    rT = vc.view_scale_ortho(blueprint_path, 'top', W_mm=W_mm, H_mm=H_mm,
-                             **({'D_mm': g['D_out']} if g else {}))  # 런121: TOP 외곽 원 기준
-    rF = vc.view_scale_ortho(blueprint_path, 'front', W_mm=W_mm, H_mm=H_mm)
-    if rT.get('method') == 'mirror_pairs':
-        S_top = rT['scale_x']
+    D_bb = bb[3]-bb[2]
+    if _run110_layout(blueprint_path):
+        # 런127: 런110 판본 정적 스케일(렌더러 상수 그대로) — 역산 오차 제거
+        S_top, cT = 200.0/max(W_mm, D_bb), (220.0, 240.0)
+        S_front, cF = 200.0/max(W_mm, H_mm), (560.0, 240.0)
+        rT = {'method': 'run110_static', 'scale_x': S_top, 'center': cT}
+        rF = {'method': 'run110_static', 'scale_x': S_front, 'center': cF}
     else:
-        D_mm = g['D'] if g else max(bb[1]-bb[0], bb[3]-bb[2]); S_top = rT['scale']
-    cT, cF = rT['center'], rF['center']
-    S_front = rF['scale_x'] if rF.get('method') == 'mirror_pairs' else rF['scale_x']
+        rT = vc.view_scale_ortho(blueprint_path, 'top', W_mm=W_mm, H_mm=H_mm,
+                                 **({'D_mm': g['D_out']} if g else {}))  # 런121: TOP 외곽 원 기준
+        rF = vc.view_scale_ortho(blueprint_path, 'front', W_mm=W_mm, H_mm=H_mm)
+        if rT.get('method') == 'mirror_pairs':
+            S_top = rT['scale_x']
+        else:
+            D_mm = g['D'] if g else max(bb[1]-bb[0], bb[3]-bb[2]); S_top = rT['scale']
+        cT, cF = rT['center'], rF['center']
+        S_front = rF['scale_x'] if rF.get('method') == 'mirror_pairs' else rF['scale_x']
     import re as _re
     _bp = open(blueprint_path).read()
     bp_texts = [(float(a['x']), float(a['y']), _t) for a, _t in
@@ -220,10 +261,9 @@ def run(src_path, blueprint_path, out_path, view_extra=None):
         feat_idx = [i for i in range(len(part['pos'])) if i != g['body_idx']]
         if feat_idx:
             rR = _right_view(blueprint_path, W_mm, H_mm)
-            views = {'front': (S_front, cF[0], cF[1], 'X', 'Z'),
-                     'top': (S_top, cT[0], cT[1], 'X', 'Y')}
+            views = {'front': _entry(rF, ua='X', va='Z'), 'top': _entry(rT, ua='X', va='Y')}
             if rR:
-                views['right'] = (rR['scale_x'], rR['center'][0], rR['center'][1], 'Y', 'Z')
+                views['right'] = _entry(rR, ua='Y', va='Z')
             el2, rec2 = annotate_rect(part, views, only_idx=feat_idx, bp_texts=bp_texts)
             el += el2
             rec['box_features'] = rec2['features']
@@ -233,10 +273,9 @@ def run(src_path, blueprint_path, out_path, view_extra=None):
                 rec['S_right'] = None; rec['right_view'] = 'absent(2-view blueprint)'
     else:
         rR = _right_view(blueprint_path, W_mm, H_mm)
-        views = {'front': (S_front, cF[0], cF[1], 'X', 'Z'),
-                 'top': (S_top, cT[0], cT[1], 'X', 'Y')}
+        views = {'front': _entry(rF, ua='X', va='Z'), 'top': _entry(rT, ua='X', va='Y')}
         if rR:
-            views['right'] = (rR['scale_x'], rR['center'][0], rR['center'][1], 'Y', 'Z')
+            views['right'] = _entry(rR, ua='Y', va='Z')
         el, rec = annotate_rect(part, views, bp_texts=bp_texts)
         if rR:
             rec['S_right'] = round(rR['scale_x'], 4); rec['cR'] = rR['center']

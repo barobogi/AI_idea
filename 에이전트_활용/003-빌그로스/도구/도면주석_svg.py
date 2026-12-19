@@ -63,7 +63,9 @@ def render_svg(name, r, prim, holes_top, pcd, bb, out):
     X0, X1, Y0, Y1, Z0, Z1 = bb
     W3, D3, H3 = X1-X0, Y1-Y0, Z1-Z0
     scale = r['scale']; unit = 'mm' if scale == 1000 else 'mm'
-    def fmt(v): return f"{v*scale:.4g}".rstrip('0').rstrip('.')
+    def fmt(v):
+        s = f"{v*scale:.4g}"
+        return s.rstrip('0').rstrip('.') if '.' in s else s   # 런127: 정수 0 보존(60→6 망가짐 수정)
     CX, CY, CZ = (X0+X1)/2, (Y0+Y1)/2, (Z0+Z1)/2
     s_top = 200/max(W3, D3); s_front = 200/max(W3, H3)
     ox, oy = 220, 240          # top view center
