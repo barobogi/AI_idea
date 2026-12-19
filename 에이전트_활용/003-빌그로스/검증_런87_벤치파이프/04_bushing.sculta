@@ -1,0 +1,5 @@
+units("mm")
+body = pipe(ro=12,ri=6,h=20)
+groove = pipe(ro=13,ri=11,h=2) | move(0,0,5)
+part = body | cut(groove)
+features(part)

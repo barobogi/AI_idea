@@ -1,0 +1,7 @@
+units("mm")
+disc = cyl(r=40,h=8)
+hub = pipe(ro=15,ri=10,h=30)
+part = disc | add(hub)
+holes = [cyl(r=4,h=16) | move(32*cos(i*pi/2), 32*sin(i*pi/2), 0) for i in range(4)]
+part = part | cut(holes)
+features(part)

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="560" font-family="Menlo,monospace" font-size="11">
+<rect width="900" height="560" fill="white"/>
+<text x="24" y="30" font-size="14" font-weight="bold">치수 주석 도면 — m01</text>
+<text x="24" y="46" font-size="10" fill="#555">소스 파싱 자동 생성 (런110) · 단위 mm · 좌: 평면도(x-y) 우: 정면도(x-z)</text>
+<rect x="60" y="90" width="320" height="300" fill="none" stroke="#ddd"/>
+<rect x="400" y="90" width="320" height="300" fill="none" stroke="#ddd"/>
+<text x="70" y="384" fill="#888">평면도</text>
+<text x="410" y="384" fill="#888">정면도</text>
+<rect x="120.0" y="140.0" width="200.0" height="200.0" fill="none" stroke="black" stroke-width="1.2"/>
+<rect x="460.0" y="273.3" width="200.0" height="33.3" fill="none" stroke="black" stroke-width="1.2"/>
+<circle cx="220.0" cy="240.0" r="66.7" fill="none" stroke="black" stroke-width="1.2"/>
+<rect x="493.3" y="173.3" width="133.3" height="100.0" fill="none" stroke="black" stroke-width="1.2"/>
+<line x1="120.0" y1="122.0" x2="320.0" y2="122.0" stroke="black"/>
+<line x1="120.0" y1="118.0" x2="120.0" y2="126.0" stroke="black"/>
+<line x1="320.0" y1="118.0" x2="320.0" y2="126.0" stroke="black"/>
+<text x="220.0" y="117.0" text-anchor="middle">W=60</text>
+<line x1="102.0" y1="340.0" x2="102.0" y2="140.0" stroke="black"/>
+<line x1="98.0" y1="340.0" x2="106.0" y2="340.0" stroke="black"/>
+<line x1="98.0" y1="140.0" x2="106.0" y2="140.0" stroke="black"/>
+<text x="96.0" y="240.0" text-anchor="middle" transform="rotate(-90 96.0 240.0)">D=60</text>
+<line x1="682.0" y1="306.7" x2="682.0" y2="173.3" stroke="black"/>
+<line x1="678.0" y1="173.3" x2="686.0" y2="173.3" stroke="black"/>
+<line x1="678.0" y1="306.7" x2="686.0" y2="306.7" stroke="black"/>
+<text x="688.0" y="240.0">H=40</text>
+<rect x="730" y="60" width="158" height="470" fill="none" stroke="#ddd"/>
+<text x="738" y="78" font-size="10" font-weight="bold">치수 라벨 (파싱+실측 교차)</text>
+<text x="738" y="96" font-size="10">가로 W = 6e+04</text>
+<text x="738" y="111" font-size="10">세로 D = 6e+04</text>
+<text x="738" y="126" font-size="10">높이 H = 4e+04</text>
+<text x="738" y="141" font-size="10">본체 외경 ØD = 4e+04</text>
+<text x="738" y="156" font-size="10">본체 높이 = 3e+04</text>
+
+<!-- auto_overlay v2 (circle+rect) -->
+<line x1="560.0" y1="290.0" x2="490.0" y2="345.0" stroke="#dc2626" stroke-width="0.8"/><text x="494.0" y="349.0" font-family="Noto Sans KR" font-size="11" fill="#dc2626">부재1 두께 10</text>
+<line x1="560.0" y1="223.3" x2="490.0" y2="168.3" stroke="#dc2626" stroke-width="0.8"/><text x="494.0" y="172.3" font-family="Noto Sans KR" font-size="11" fill="#dc2626">부재2 Ø40 x 30</text>
+<line x1="560.0" y1="223.3" x2="490.0" y2="190.3" stroke="#dc2626" stroke-width="0.8"/><text x="494.0" y="194.3" font-family="Noto Sans KR" font-size="11" fill="#dc2626">오프셋 Z+5</text>
+<circle cx="220.0" cy="240.0" r="66666.7" fill="none" stroke="#dc2626" stroke-width="1.2"/>
+<line x1="220.0" y1="240.0" x2="150.0" y2="295.0" stroke="#dc2626" stroke-width="0.8"/><text x="154.0" y="299.0" font-family="Noto Sans KR" font-size="11" fill="#dc2626">부재2 Ø40</text>
+</svg>

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="560" font-family="Menlo,monospace" font-size="11">
+<rect width="900" height="560" fill="white"/>
+<text x="24" y="30" font-size="14" font-weight="bold">치수 주석 도면 — a6</text>
+<text x="24" y="46" font-size="10" fill="#555">소스 파싱 자동 생성 (런110) · 단위 mm · 좌: 평면도(x-y) 우: 정면도(x-z)</text>
+<rect x="60" y="90" width="320" height="300" fill="none" stroke="#ddd"/>
+<rect x="400" y="90" width="320" height="300" fill="none" stroke="#ddd"/>
+<text x="70" y="384" fill="#888">평면도</text>
+<text x="410" y="384" fill="#888">정면도</text>
+<circle cx="220.0" cy="240.0" r="100.0" fill="none" stroke="black" stroke-width="1.2"/>
+<rect x="360.0" y="224.0" width="200.0" height="32.0" fill="none" stroke="black" stroke-width="1.2"/>
+<line x1="536.0" y1="256.0" x2="536.0" y2="224.0" stroke="#999" stroke-dasharray="3,2"/>
+<line x1="584.0" y1="256.0" x2="584.0" y2="224.0" stroke="#999" stroke-dasharray="3,2"/>
+<line x1="560.0" y1="218.0" x2="560.0" y2="262.0" stroke="#c33" stroke-dasharray="8,3,2,3" stroke-width="0.7"/>
+<line x1="630.0" y1="256.0" x2="630.0" y2="224.0" stroke="#999" stroke-dasharray="3,2"/>
+<line x1="650.0" y1="256.0" x2="650.0" y2="224.0" stroke="#999" stroke-dasharray="3,2"/>
+<line x1="640.0" y1="218.0" x2="640.0" y2="262.0" stroke="#c33" stroke-dasharray="8,3,2,3" stroke-width="0.7"/>
+<line x1="590.0" y1="256.0" x2="590.0" y2="224.0" stroke="#999" stroke-dasharray="3,2"/>
+<line x1="610.0" y1="256.0" x2="610.0" y2="224.0" stroke="#999" stroke-dasharray="3,2"/>
+<line x1="600.0" y1="218.0" x2="600.0" y2="262.0" stroke="#c33" stroke-dasharray="8,3,2,3" stroke-width="0.7"/>
+<line x1="510.0" y1="256.0" x2="510.0" y2="224.0" stroke="#999" stroke-dasharray="3,2"/>
+<line x1="530.0" y1="256.0" x2="530.0" y2="224.0" stroke="#999" stroke-dasharray="3,2"/>
+<line x1="520.0" y1="218.0" x2="520.0" y2="262.0" stroke="#c33" stroke-dasharray="8,3,2,3" stroke-width="0.7"/>
+<line x1="470.0" y1="256.0" x2="470.0" y2="224.0" stroke="#999" stroke-dasharray="3,2"/>
+<line x1="490.0" y1="256.0" x2="490.0" y2="224.0" stroke="#999" stroke-dasharray="3,2"/>
+<line x1="480.0" y1="218.0" x2="480.0" y2="262.0" stroke="#c33" stroke-dasharray="8,3,2,3" stroke-width="0.7"/>
+<line x1="510.0" y1="256.0" x2="510.0" y2="224.0" stroke="#999" stroke-dasharray="3,2"/>
+<line x1="530.0" y1="256.0" x2="530.0" y2="224.0" stroke="#999" stroke-dasharray="3,2"/>
+<line x1="520.0" y1="218.0" x2="520.0" y2="262.0" stroke="#c33" stroke-dasharray="8,3,2,3" stroke-width="0.7"/>
+<line x1="590.0" y1="256.0" x2="590.0" y2="224.0" stroke="#999" stroke-dasharray="3,2"/>
+<line x1="610.0" y1="256.0" x2="610.0" y2="224.0" stroke="#999" stroke-dasharray="3,2"/>
+<line x1="600.0" y1="218.0" x2="600.0" y2="262.0" stroke="#c33" stroke-dasharray="8,3,2,3" stroke-width="0.7"/>
+<circle cx="220.0" cy="240.0" r="80.0" fill="none" stroke="#c33" stroke-width="0.7" stroke-dasharray="6,3"/>
+<text x="304.0" y="236.0" font-size="9" fill="#c33">PCD 4</text>
+<circle cx="220.0" cy="240.0" r="24.0" fill="none" stroke="#c33" stroke-width="1"/>
+<line x1="246.0" y1="240.0" x2="466.0" y2="106.0" stroke="#c33" stroke-width="0.7"/>
+<circle cx="466.0" cy="106.0" r="1.5" fill="#c33"/>
+<text x="470.0" y="110.0" fill="#c33">보어 Ø12</text>
+<circle cx="300.0" cy="240.0" r="10.0" fill="none" stroke="#c33" stroke-width="1"/>
+<line x1="312.0" y1="240.0" x2="466.0" y2="128.0" stroke="#c33" stroke-width="0.7"/>
+<circle cx="466.0" cy="128.0" r="1.5" fill="#c33"/>
+<text x="470.0" y="132.0" fill="#c33">볼트홀 Ø5 ×1 · PCD 4</text>
+<circle cx="260.0" cy="170.7" r="10.0" fill="none" stroke="#c33" stroke-width="1"/>
+<line x1="272.0" y1="170.7" x2="466.0" y2="150.0" stroke="#c33" stroke-width="0.7"/>
+<circle cx="466.0" cy="150.0" r="1.5" fill="#c33"/>
+<text x="470.0" y="154.0" fill="#c33">볼트홀 Ø5 ×1 · PCD 4</text>
+<circle cx="180.0" cy="170.7" r="10.0" fill="none" stroke="#c33" stroke-width="1"/>
+<line x1="192.0" y1="170.7" x2="466.0" y2="172.0" stroke="#c33" stroke-width="0.7"/>
+<circle cx="466.0" cy="172.0" r="1.5" fill="#c33"/>
+<text x="470.0" y="176.0" fill="#c33">볼트홀 Ø5 ×1 · PCD 4</text>
+<circle cx="140.0" cy="240.0" r="10.0" fill="none" stroke="#c33" stroke-width="1"/>
+<line x1="152.0" y1="240.0" x2="466.0" y2="194.0" stroke="#c33" stroke-width="0.7"/>
+<circle cx="466.0" cy="194.0" r="1.5" fill="#c33"/>
+<text x="470.0" y="198.0" fill="#c33">볼트홀 Ø5 ×1 · PCD 4</text>
+<circle cx="180.0" cy="309.3" r="10.0" fill="none" stroke="#c33" stroke-width="1"/>
+<line x1="192.0" y1="309.3" x2="466.0" y2="216.0" stroke="#c33" stroke-width="0.7"/>
+<circle cx="466.0" cy="216.0" r="1.5" fill="#c33"/>
+<text x="470.0" y="220.0" fill="#c33">볼트홀 Ø5 ×1 · PCD 4</text>
+<circle cx="260.0" cy="309.3" r="10.0" fill="none" stroke="#c33" stroke-width="1"/>
+<line x1="272.0" y1="309.3" x2="466.0" y2="238.0" stroke="#c33" stroke-width="0.7"/>
+<circle cx="466.0" cy="238.0" r="1.5" fill="#c33"/>
+<text x="470.0" y="242.0" fill="#c33">볼트홀 Ø5 ×1 · PCD 4</text>
+<line x1="120.0" y1="122.0" x2="320.0" y2="122.0" stroke="black"/>
+<line x1="120.0" y1="118.0" x2="120.0" y2="126.0" stroke="black"/>
+<line x1="320.0" y1="118.0" x2="320.0" y2="126.0" stroke="black"/>
+<text x="220.0" y="117.0" text-anchor="middle">W=5</text>
+<line x1="102.0" y1="340.0" x2="102.0" y2="140.0" stroke="black"/>
+<line x1="98.0" y1="340.0" x2="106.0" y2="340.0" stroke="black"/>
+<line x1="98.0" y1="140.0" x2="106.0" y2="140.0" stroke="black"/>
+<text x="96.0" y="240.0" text-anchor="middle" transform="rotate(-90 96.0 240.0)">D=5</text>
+<line x1="682.0" y1="256.0" x2="682.0" y2="224.0" stroke="black"/>
+<line x1="678.0" y1="224.0" x2="686.0" y2="224.0" stroke="black"/>
+<line x1="678.0" y1="256.0" x2="686.0" y2="256.0" stroke="black"/>
+<text x="688.0" y="240.0">H=8</text>
+<rect x="730" y="60" width="158" height="470" fill="none" stroke="#ddd"/>
+<text x="738" y="78" font-size="10" font-weight="bold">치수 라벨 (파싱+실측 교차)</text>
+<text x="738" y="96" font-size="10">가로 W = 5</text>
+<text x="738" y="111" font-size="10">세로 D = 5</text>
+<text x="738" y="126" font-size="10">높이 H = 8</text>
+<text x="738" y="141" font-size="10">본체 외경 ØD = 5</text>
+<text x="738" y="156" font-size="10">본체 높이 = 8</text>
+<text x="738" y="171" font-size="10">관통 보어 Ød = 12</text>
+<text x="738" y="186" font-size="10">볼트홀 Øe × 6 = 5</text>
+<text x="738" y="201" font-size="10">볼트원 PCD = 4</text>
+</svg>

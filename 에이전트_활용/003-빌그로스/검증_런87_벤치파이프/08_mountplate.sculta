@@ -1,0 +1,6 @@
+units("mm")
+plate = box(100,80,5)
+holes = [cyl(r=3,h=10) | move(x,y,0) for (x,y) in [(-45,-35),(45,-35),(-45,35),(45,35)]]
+bore = cyl(r=10,h=10)
+part = plate | cut(holes) | cut(bore)
+features(part)

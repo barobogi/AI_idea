@@ -1,0 +1,8 @@
+units("mm")
+base = box(60,40,5)
+wall = box(5,40,40) | move(27.5,0,17.5)
+part = base | add(wall)
+h1 = cyl(r=2.5,h=12) | move(-15,0,2.5)
+h2 = cyl(r=2.5,h=30) | move(27.5,0,20)
+part = part | cut(h1) | cut(h2)
+features(part)

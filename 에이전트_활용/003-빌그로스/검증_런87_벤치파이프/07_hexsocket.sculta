@@ -1,0 +1,6 @@
+units("mm")
+hexpts = [(8*cos(i*pi/3), 8*sin(i*pi/3)) for i in range(6)]
+hexcut = extrude2d(hexpts, -12.5, 12.5)
+body = cyl(r=15,h=25)
+part = body | cut(hexcut)
+features(part)

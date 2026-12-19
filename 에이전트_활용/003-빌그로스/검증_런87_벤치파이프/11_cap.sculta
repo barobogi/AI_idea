@@ -1,0 +1,6 @@
+units("mm")
+body = cyl(r=12,h=12)
+hollow = body | shell(t=1.5,open_top=false)
+th = thread(r0=10.5,r1=11.4,pitch=1.5,turns=5) | move(0,0,-4)
+part = hollow | cut(th)
+features(part)
