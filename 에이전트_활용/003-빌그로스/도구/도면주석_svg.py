@@ -34,7 +34,7 @@ def collect(name, path):
         elif it['kind'] == 'gear':
             Z, m, h, bo = p
             ra = (Z/2+1)*m
-            z0 = pos[2] if it.get('anchor', 'base') == 'base' else pos[2]-h/2
+            z0 = pos[2] if it.get('anchor', 'center') == 'base' else pos[2]-h/2   # 런132: 커널 gear 중심 앵커 실측(t08.stl z -4..4)
             prim += [('top', 'circle', (pos[0], pos[1], ra)), ('top', 'circle', (pos[0], pos[1], (Z/2)*m)),
                      ('front', 'rect', (pos[0], z0+h/2, 2*ra, h))]
         elif it['kind'] == 'extr2d':   # 런128: 2D 다각형 압출 — top은 폴리곤 변(line), front는 외접 rect
