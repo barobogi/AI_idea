@@ -1,0 +1,8 @@
+units("mm")
+base = cyl(r=8,h=3) | move(0,0,-13.5)
+shaft = cyl(r=4,h=30)
+part = base | add(shaft)
+hexpts = [(7*cos(i*pi/3),7*sin(i*pi/3)) for i in range(6)]
+hexnut = extrude2d(hexpts,-2.5,2.5)
+part = part | add(hexnut)
+features(part)

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800">
+<text x="100" y="100" font-size="12">CLEAN1</text>
+<text x="140" y="100" font-size="12">CLEAN2</text>
+<text x="100" y="200" font-size="12">BASE_A</text>
+<g transform="translate(-30,0)"><text x="140" y="200" font-size="12">TR Moved</text></g>
+<g transform="scale(2)"><text x="300" y="300" font-size="12">SC Wide</text></g>
+<text x="640" y="600" font-size="12">SC Mate</text>
+<g transform="rotate(90, 400, 400)"><text x="410" y="395" font-size="12">ROT A</text></g>
+<g transform="rotate(90, 400, 400)"><text x="380" y="405" font-size="12">ROT B</text></g>
+<g transform="matrix(1,0,0,1,10,10)"><g transform="translate(5,5)"><text x="700" y="700" font-size="12">MTX A</text></g></g>
+<text x="702" y="705" font-size="12">MTX B</text>
+</svg>
