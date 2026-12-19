@@ -33,20 +33,43 @@ def classify(part):
             # 런121: D_out = pos 원통 중 최대 직경(TOP 외곽 실루엣 소유자가 몸체가 아닐 수 있음: 축+칼라)
             'D_out': 2*max(it['params'][0] for it in cyls), 'body_idx': part['pos'].index(body)}
 
+
+def _txt_box(tx, ty, text):
+    w = 7.5*len(text)
+    return (tx-2, ty-13, tx+w+2, ty+3)
+
+def _hits(box, boxes):
+    return any(not (b[2] < box[0] or box[2] < b[0] or b[3] < box[1] or box[3] < b[1]) for b in boxes)
+
+def _pick_anchor(px, py, du, dv, placed, bp_boxes, text, dy=0):
+    """런122: 라벨 앵커 충돌 회피 — 기본 사분면이 기존 라벨/원도면 텍스트와 겹치면 사분면을 돌려 빈 자리를 고른다."""
+    for du2, dv2, dy2 in ((du, dv, dy), (-du, dv, dy), (du, -dv, dy), (-du, -dv, dy)):
+        tx, ty = px+du2*70, py+dv2*55+dy2
+        box = _txt_box(tx+4, ty+4, text)
+        if not _hits(box, placed) and not _hits(box, bp_boxes):
+            placed.append(box)
+            return tx, ty
+    tx, ty = px+du*70, py+dv*55+dy+20*(len(placed)+1)
+    placed.append(_txt_box(tx+4, ty+4, text))
+    return tx, ty
+
 def leader(px, py, tx, ty, text, font=None):
     f = font or MONO
     return (f'<line x1="{px:.1f}" y1="{py:.1f}" x2="{tx:.1f}" y2="{ty:.1f}" stroke="{RED}" stroke-width="0.8"/>'
             f'<text x="{tx+4:.1f}" y="{ty+4:.1f}" font-family="{f}" font-size="11" fill="{RED}">{text}</text>')
 
-def annotate(part, S_top, cT, S_front, cF, W_mm=None):
+def annotate(part, S_top, cT, S_front, cF, W_mm=None, bp_texts=None):
     g = classify(part)
     if not g: return [], {}
+    bp_boxes = [_txt_box(x, y, t) for x, y, t in (bp_texts or [])]
+    placed = []
     cx, cy = cT; el = []; rec = {}
     sc = part['scale'] or 1.0  # 런120: 라벨은 mm 표기(m 부품은 ×1000, rect 경로와 동일)
     d = g['D']/2*S_top
-    # 외경 리더(45° 우상단)
-    p = (cx + d*0.7071, cy - d*0.7071); t = (cx + d*0.7071 + 60, cy - d*0.7071 - 40)
-    el.append(leader(*p, *t, f"D{g['D']*sc:g}")); rec['outer'] = p
+    # 외경 리더(45° 우상단, 런122: 원도면 텍스트와 겹치면 사분면 회피)
+    p = (cx + d*0.7071, cy - d*0.7071)
+    tx, ty = _pick_anchor(p[0], p[1], 1, -1, placed, bp_boxes, f"D{g['D']*sc:g}", dy=-15)
+    el.append(leader(*p, tx, ty, f"D{g['D']*sc:g}")); rec['outer'] = p
     if g['bore']:
         r = g['bore']/2*S_top
         el.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}" fill="none" stroke="{RED}" stroke-width="0.8"/>')
@@ -71,7 +94,7 @@ def annotate(part, S_top, cT, S_front, cF, W_mm=None):
     return el, rec
 
 
-def annotate_rect(part, views, only_idx=None):
+def annotate_rect(part, views, only_idx=None, bp_texts=None):
     """런118 — 사각 부품(박스 조합) 일반화: 부재 실루엣 리더 + 오프셋 리더 자동 생성.
     규칙(부품별 하드코딩 없음, mm 라벨은 scale 반영):
       1) 각 뷰에서 bbox를 가득 채우지 않는 pos 아이템 = 가시 피처.
@@ -84,6 +107,8 @@ def annotate_rect(part, views, only_idx=None):
          성분이 전부 0 이하(바닥 슬래브, 외형 치수가 이미 커버)면 생략.
     앵커는 피처 실루엣 중심(컴팩트) 또는 실루엣 중심(바), 뷰 중심 대비 바깥 45도."""
     sc = part['scale'] or 1.0
+    bp_boxes = [_txt_box(x, y, t) for x, y, t in (bp_texts or [])]
+    placed = []
     bb = part['bb']; ax3 = 'XYZ'
     bb0 = [bb[0], bb[2], bb[4]]; bb1 = [bb[1], bb[3], bb[5]]
     items = part['pos']
@@ -124,7 +149,8 @@ def annotate_rect(part, views, only_idx=None):
             if is_cyl and ua == 'X' and va == 'Y':   # TOP 뷰 원통: 원 오버레이 + Ø 리더
                 dia = 2*items[i]['params'][0]*sc
                 el.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{items[i]["params"][0]*sc*S:.1f}" fill="none" stroke="{RED}" stroke-width="1.2"/>')
-                el.append(leader(px, py, px+du*70, py+dv*55, f"부재{i+1} Ø{dia:g}", font='Noto Sans KR'))
+                tx, ty = _pick_anchor(px, py, du, dv, placed, bp_boxes, f"부재{i+1} Ø{dia:g}")
+                el.append(leader(px, py, tx, ty, f"부재{i+1} Ø{dia:g}", font='Noto Sans KR'))
                 rec['features'].append((vname.upper(), i+1, 'dia', dia))
                 continue
             cyl_front_done = False
@@ -142,7 +168,8 @@ def annotate_rect(part, views, only_idx=None):
             else:                 # 컴팩트: 두 축 다 못 채움
                 label = f"부재{i+1} {items[i]['params'][iu]*sc:g} x {items[i]['params'][iv]*sc:g}"
                 rec['features'].append((vname.upper(), i+1, 'footprint', (items[i]['params'][iu]*sc, items[i]['params'][iv]*sc)))
-            el.append(leader(px, py, px+du*70, py+dv*55, label, font='Noto Sans KR'))
+            tx, ty = _pick_anchor(px, py, du, dv, placed, bp_boxes, label)
+            el.append(leader(px, py, tx, ty, label, font='Noto Sans KR'))
             # 오프셋 리더
             offs = []
             for a, lbl in ((iu, ua), (iv, va)):
@@ -154,7 +181,8 @@ def annotate_rect(part, views, only_idx=None):
             key = '+'.join(f"{l}{'+' if d > 0 else '-'}{abs(d)*sc:g}" for l, d in offs)
             if key in seen_off: continue
             seen_off.add(key)
-            el.append(leader(px, py, px+du*70, py+dv*55+22, f"오프셋 {key}", font='Noto Sans KR'))
+            tx, ty = _pick_anchor(px, py, du, dv, placed, bp_boxes, f"오프셋 {key}", dy=22)
+            el.append(leader(px, py, tx, ty, f"오프셋 {key}", font='Noto Sans KR'))
             rec['features'].append((vname.upper(), i+1, 'offset', key))
     return el, rec
 
@@ -172,8 +200,13 @@ def run(src_path, blueprint_path, out_path, view_extra=None):
         D_mm = g['D'] if g else max(bb[1]-bb[0], bb[3]-bb[2]); S_top = rT['scale']
     cT, cF = rT['center'], rF['center']
     S_front = rF['scale_x'] if rF.get('method') == 'mirror_pairs' else rF['scale_x']
+    import re as _re
+    _bp = open(blueprint_path).read()
+    bp_texts = [(float(a['x']), float(a['y']), _t) for a, _t in
+                ((dict(_re.findall(r'(\w[\w-]*)="([^"]*)"', m.group(1))), m.group(2))
+                 for m in _re.finditer(r'<text\b([^>]*)>([^<]*)</text>', _bp))]
     if g:
-        el, rec = annotate(part, S_top, cT, S_front, cF, W_mm=(None if D_mm else W_mm))
+        el, rec = annotate(part, S_top, cT, S_front, cF, W_mm=(None if D_mm else W_mm), bp_texts=bp_texts)
         # 런120/121: 몸체 외 pos 피처(박스·부 원통)를 사각 피처 규칙으로 라벨링
         feat_idx = [i for i in range(len(part['pos'])) if i != g['body_idx']]
         if feat_idx:
@@ -181,7 +214,7 @@ def run(src_path, blueprint_path, out_path, view_extra=None):
             views = {'front': (S_front, cF[0], cF[1], 'X', 'Z'),
                      'top': (S_top, cT[0], cT[1], 'X', 'Y'),
                      'right': (rR['scale_x'], rR['center'][0], rR['center'][1], 'Y', 'Z')}
-            el2, rec2 = annotate_rect(part, views, only_idx=feat_idx)
+            el2, rec2 = annotate_rect(part, views, only_idx=feat_idx, bp_texts=bp_texts)
             el += el2
             rec['box_features'] = rec2['features']
             rec['S_right'] = round(rR['scale_x'], 4); rec['cR'] = rR['center']
@@ -192,7 +225,7 @@ def run(src_path, blueprint_path, out_path, view_extra=None):
         views = {'front': (S_front, cF[0], cF[1], 'X', 'Z'),
                  'top': (S_top, cT[0], cT[1], 'X', 'Y'),
                  'right': (S_right, cR[0], cR[1], 'Y', 'Z')}
-        el, rec = annotate_rect(part, views)
+        el, rec = annotate_rect(part, views, bp_texts=bp_texts)
         rec['S_right'] = round(S_right, 4); rec['cR'] = cR
     svg = open(blueprint_path).read()
     ins = svg.rindex('</svg>')
