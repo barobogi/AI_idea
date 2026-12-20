@@ -26,7 +26,7 @@ FSF FAQ 두 항목(#GPLOutput, #CanIUseGPLToolsForNF)의 전문은 gnu.org/licen
 
 ## 2. 유보·미확인 항목
 
-1. gnu.org GPL FAQ 직접 열람 실패 (12/20 09시경 연결 초기화 2회) — FAQ 인용은 2021-12-23 아카이브 스냅샷과 검색 발췌 기반. 라이브 재확인 권장.
+1. gnu.org GPL FAQ 라이브 열람 실패 (12/20 09시경 연결 초기화 2회) — FAQ 인용(#GPLOutput 질문·답변 전문, #CanIUseGPLToolsForNF 질문·답변 전문)은 2021-12-23 아카이브 스냅샷에서 원문 직접 확인. 라이브 재확인 권장.
 2. Sculta 출력물에 프로그램 내 텍스트가 자동 삽입되는지(Bison형 예외 해당 여부) — README·docs에서 이런 사항 확인 못함, 전수 확인 아님.
 3. Sculta 공식 문서에 산출물·상업 이용에 대한 명시적 조항 부재 — README(23,445바이트) 전문 검색 기준 output/commercial/sell/generated 관련 안내 없음. docs 전수는 아님.
 4. 상표권 안내 부재 — 저작권 라이선스와 상표권은 별개.
