@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="560" font-family="Menlo,monospace" font-size="11">
+<rect width="900" height="560" fill="white"/>
+<text x="24" y="30" font-size="14" font-weight="bold">치수 주석 도면 — t04</text>
+<text x="24" y="46" font-size="10" fill="#555">소스 파싱 자동 생성 (런110) · 단위 mm · 좌: 평면도(x-y) 우: 정면도(x-z)</text>
+<rect x="60" y="90" width="320" height="300" fill="none" stroke="#ddd"/>
+<rect x="400" y="90" width="320" height="300" fill="none" stroke="#ddd"/>
+<text x="70" y="384" fill="#888">평면도</text>
+<text x="410" y="384" fill="#888">정면도</text>
+<rect x="120.0" y="177.5" width="200.0" height="125.0" fill="none" stroke="black" stroke-width="1.2"/>
+<rect x="460.0" y="232.5" width="200.0" height="15.0" fill="none" stroke="black" stroke-width="1.2"/>
+<line x1="600.0" y1="267.5" x2="600.0" y2="217.5" stroke="#999" stroke-dasharray="3,2"/>
+<line x1="620.0" y1="267.5" x2="620.0" y2="217.5" stroke="#999" stroke-dasharray="3,2"/>
+<line x1="610.0" y1="211.5" x2="610.0" y2="273.5" stroke="#c33" stroke-dasharray="8,3,2,3" stroke-width="0.7"/>
+<circle cx="270.0" cy="208.8" r="10.0" fill="none" stroke="#c33" stroke-width="1"/>
+<line x1="282.0" y1="208.8" x2="466.0" y2="106.0" stroke="#c33" stroke-width="0.7"/>
+<circle cx="466.0" cy="106.0" r="1.5" fill="#c33"/>
+<text x="470.0" y="110.0" fill="#c33">보어 Ø8</text>
+<line x1="120.0" y1="159.5" x2="320.0" y2="159.5" stroke="black"/>
+<line x1="120.0" y1="155.5" x2="120.0" y2="163.5" stroke="black"/>
+<line x1="320.0" y1="155.5" x2="320.0" y2="163.5" stroke="black"/>
+<text x="220.0" y="154.5" text-anchor="middle">W=80</text>
+<line x1="102.0" y1="302.5" x2="102.0" y2="177.5" stroke="black"/>
+<line x1="98.0" y1="302.5" x2="106.0" y2="302.5" stroke="black"/>
+<line x1="98.0" y1="177.5" x2="106.0" y2="177.5" stroke="black"/>
+<text x="96.0" y="240.0" text-anchor="middle" transform="rotate(-90 96.0 240.0)">D=50</text>
+<line x1="682.0" y1="247.5" x2="682.0" y2="232.5" stroke="black"/>
+<line x1="678.0" y1="232.5" x2="686.0" y2="232.5" stroke="black"/>
+<line x1="678.0" y1="247.5" x2="686.0" y2="247.5" stroke="black"/>
+<text x="688.0" y="240.0">H=6</text>
+<rect x="730" y="60" width="158" height="470" fill="none" stroke="#ddd"/>
+<text x="738" y="78" font-size="10" font-weight="bold">치수 라벨 (파싱+실측 교차)</text>
+<text x="738" y="96" font-size="10">가로 W = 8e+04</text>
+<text x="738" y="111" font-size="10">세로 D = 5e+04</text>
+<text x="738" y="126" font-size="10">높이 H = 6000</text>
+<text x="738" y="141" font-size="10">관통 보어 Ød = 8000</text>
+</svg>

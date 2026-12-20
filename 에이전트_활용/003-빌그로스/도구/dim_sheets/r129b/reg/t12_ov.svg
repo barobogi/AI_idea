@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="560" font-family="Menlo,monospace" font-size="11">
+<rect width="900" height="560" fill="white"/>
+<text x="24" y="30" font-size="14" font-weight="bold">치수 주석 도면 — t12</text>
+<text x="24" y="46" font-size="10" fill="#555">소스 파싱 자동 생성 (런110) · 단위 mm · 좌: 평면도(x-y) 우: 정면도(x-z)</text>
+<rect x="60" y="90" width="320" height="300" fill="none" stroke="#ddd"/>
+<rect x="400" y="90" width="320" height="300" fill="none" stroke="#ddd"/>
+<text x="70" y="384" fill="#888">평면도</text>
+<text x="410" y="384" fill="#888">정면도</text>
+<rect x="120.0" y="293.3" width="200.0" height="46.7" fill="none" stroke="black" stroke-width="1.2"/>
+<rect x="460.0" y="293.3" width="200.0" height="46.7" fill="none" stroke="black" stroke-width="1.2"/>
+<rect x="273.3" y="140.0" width="46.7" height="200.0" fill="none" stroke="black" stroke-width="1.2"/>
+<rect x="613.3" y="293.3" width="46.7" height="46.7" fill="none" stroke="black" stroke-width="1.2"/>
+<rect x="273.3" y="216.7" width="46.7" height="46.7" fill="none" stroke="black" stroke-width="1.2"/>
+<rect x="613.3" y="140.0" width="46.7" height="200.0" fill="none" stroke="black" stroke-width="1.2"/>
+<line x1="120.0" y1="122.0" x2="320.0" y2="122.0" stroke="black"/>
+<line x1="120.0" y1="118.0" x2="120.0" y2="126.0" stroke="black"/>
+<line x1="320.0" y1="118.0" x2="320.0" y2="126.0" stroke="black"/>
+<text x="220.0" y="117.0" text-anchor="middle">W=60</text>
+<line x1="102.0" y1="340.0" x2="102.0" y2="140.0" stroke="black"/>
+<line x1="98.0" y1="340.0" x2="106.0" y2="340.0" stroke="black"/>
+<line x1="98.0" y1="140.0" x2="106.0" y2="140.0" stroke="black"/>
+<text x="96.0" y="240.0" text-anchor="middle" transform="rotate(-90 96.0 240.0)">D=60</text>
+<line x1="682.0" y1="340.0" x2="682.0" y2="140.0" stroke="black"/>
+<line x1="678.0" y1="140.0" x2="686.0" y2="140.0" stroke="black"/>
+<line x1="678.0" y1="340.0" x2="686.0" y2="340.0" stroke="black"/>
+<text x="688.0" y="240.0">H=60</text>
+<rect x="730" y="60" width="158" height="470" fill="none" stroke="#ddd"/>
+<text x="738" y="78" font-size="10" font-weight="bold">치수 라벨 (파싱+실측 교차)</text>
+<text x="738" y="96" font-size="10">가로 W = 6e+04</text>
+<text x="738" y="111" font-size="10">세로 D = 6e+04</text>
+<text x="738" y="126" font-size="10">높이 H = 6e+04</text>
+<text x="738" y="141" font-size="10">부재1 폭 = 6e+04</text>
+<text x="738" y="156" font-size="10">부재1 세로 = 1.4e+04</text>
+<text x="738" y="171" font-size="10">부재1 높이 = 1.4e+04</text>
+<text x="738" y="186" font-size="10">부재2 폭 = 1.4e+04</text>
+<text x="738" y="201" font-size="10">부재2 세로 = 6e+04</text>
+<text x="738" y="216" font-size="10">부재2 높이 = 1.4e+04</text>
+<text x="738" y="231" font-size="10">부재3 폭 = 1.4e+04</text>
+<text x="738" y="246" font-size="10">부재3 세로 = 1.4e+04</text>
+<text x="738" y="261" font-size="10">부재3 높이 = 6e+04</text>
+
+<!-- auto_overlay v2 (circle+rect) -->
+<line x1="560.0" y1="316.7" x2="490.0" y2="371.7" stroke="#dc2626" stroke-width="0.8"/><text x="494.0" y="375.7" font-family="Noto Sans KR" font-size="11" fill="#dc2626">부재1 두께 14</text>
+<line x1="636.7" y1="240.0" x2="706.7" y2="295.0" stroke="#dc2626" stroke-width="0.8"/><text x="710.7" y="299.0" font-family="Noto Sans KR" font-size="11" fill="#dc2626">부재3 폭 14</text>
+<line x1="636.7" y1="240.0" x2="706.7" y2="317.0" stroke="#dc2626" stroke-width="0.8"/><text x="710.7" y="321.0" font-family="Noto Sans KR" font-size="11" fill="#dc2626">오프셋 X+23</text>
+<line x1="220.0" y1="316.7" x2="150.0" y2="371.7" stroke="#dc2626" stroke-width="0.8"/><text x="154.0" y="375.7" font-family="Noto Sans KR" font-size="11" fill="#dc2626">부재1 두께 14</text>
+<line x1="296.7" y1="240.0" x2="366.7" y2="295.0" stroke="#dc2626" stroke-width="0.8"/><text x="370.7" y="299.0" font-family="Noto Sans KR" font-size="11" fill="#dc2626">부재2 폭 14</text>
+<line x1="296.7" y1="240.0" x2="366.7" y2="317.0" stroke="#dc2626" stroke-width="0.8"/><text x="370.7" y="321.0" font-family="Noto Sans KR" font-size="11" fill="#dc2626">오프셋 X+23</text>
+</svg>

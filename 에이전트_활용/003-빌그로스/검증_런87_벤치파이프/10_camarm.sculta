@@ -1,0 +1,7 @@
+units("mm")
+pts = [(0,0),(45,8),(50,22),(38,18),(0,15)]
+arm = extrude2d(pts, -4, 4)
+bore = cyl(r=4,h=12) | move(8,6,0)
+pin = cyl(r=3,h=12) | move(42,16,0)
+part = arm | cut(bore) | cut(pin)
+features(part)
