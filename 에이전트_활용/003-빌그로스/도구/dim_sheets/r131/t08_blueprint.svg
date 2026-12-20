@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="560" font-family="Menlo,monospace" font-size="11">
+<rect width="900" height="560" fill="white"/>
+<text x="24" y="30" font-size="14" font-weight="bold">치수 주석 도면 — t08</text>
+<text x="24" y="46" font-size="10" fill="#555">소스 파싱 자동 생성 (런110) · 단위 mm · 좌: 평면도(x-y) 우: 정면도(x-z)</text>
+<rect x="60" y="90" width="320" height="300" fill="none" stroke="#ddd"/>
+<rect x="400" y="90" width="320" height="300" fill="none" stroke="#ddd"/>
+<text x="70" y="384" fill="#888">평면도</text>
+<text x="410" y="384" fill="#888">정면도</text>
+<circle cx="220.0" cy="240.0" r="100.0" fill="none" stroke="black" stroke-width="1.2"/>
+<circle cx="220.0" cy="240.0" r="85.7" fill="none" stroke="black" stroke-width="1.2"/>
+<rect x="460.0" y="240.0" width="200.0" height="28.6" fill="none" stroke="black" stroke-width="1.2"/>
+<line x1="120.0" y1="122.0" x2="320.0" y2="122.0" stroke="black"/>
+<line x1="120.0" y1="118.0" x2="120.0" y2="126.0" stroke="black"/>
+<line x1="320.0" y1="118.0" x2="320.0" y2="126.0" stroke="black"/>
+<text x="220.0" y="117.0" text-anchor="middle">W=56</text>
+<line x1="102.0" y1="340.0" x2="102.0" y2="140.0" stroke="black"/>
+<line x1="98.0" y1="340.0" x2="106.0" y2="340.0" stroke="black"/>
+<line x1="98.0" y1="140.0" x2="106.0" y2="140.0" stroke="black"/>
+<text x="96.0" y="240.0" text-anchor="middle" transform="rotate(-90 96.0 240.0)">D=56</text>
+<line x1="682.0" y1="254.3" x2="682.0" y2="225.7" stroke="black"/>
+<line x1="678.0" y1="225.7" x2="686.0" y2="225.7" stroke="black"/>
+<line x1="678.0" y1="254.3" x2="686.0" y2="254.3" stroke="black"/>
+<text x="688.0" y="240.0">H=8</text>
+<rect x="730" y="60" width="158" height="470" fill="none" stroke="#ddd"/>
+<text x="738" y="78" font-size="10" font-weight="bold">치수 라벨 (파싱+실측 교차)</text>
+<text x="738" y="96" font-size="10">잇수 Z = 1.2e+04</text>
+<text x="738" y="111" font-size="10">모듈 m = 4000</text>
+<text x="738" y="126" font-size="10">외경 Øa = 5.6e+04</text>
+<text x="738" y="141" font-size="10">높이 H = 8000</text>
+<text x="738" y="156" font-size="10">보어 Ø(실측 2×bore) = 1e+04</text>
+</svg>

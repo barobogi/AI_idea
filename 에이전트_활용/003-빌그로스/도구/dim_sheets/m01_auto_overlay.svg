@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+<rect width="1200" height="900" fill="#f8fafc"/>
+<rect x="20" y="20" width="1160" height="860" fill="none" stroke="#1e293b" stroke-width="2"/>
+<line x1="600" y1="20" x2="600" y2="880" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="6,4"/>
+<line x1="20" y1="450" x2="1180" y2="450" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="6,4"/>
+<text x="40" y="50" font-family="Noto Sans KR" font-size="16" font-weight="bold" fill="#475569">FRONT (X-Z)</text>
+<text x="620" y="50" font-family="Noto Sans KR" font-size="16" font-weight="bold" fill="#475569">RIGHT (Y-Z)</text>
+<text x="40" y="490" font-family="Noto Sans KR" font-size="16" font-weight="bold" fill="#475569">TOP (X-Y)</text>
+<text x="620" y="490" font-family="Noto Sans KR" font-size="16" font-weight="bold" fill="#475569">ISOMETRIC 3/4</text>
+<line x1="136.8" y1="326.4" x2="436.8" y2="326.4" stroke="#0f172a" stroke-width="1.8"/><line x1="436.8" y1="326.4" x2="436.8" y2="276.4" stroke="#0f172a" stroke-width="1.8"/><line x1="436.8" y1="276.4" x2="136.8" y2="276.4" stroke="#0f172a" stroke-width="1.8"/><line x1="136.8" y1="276.4" x2="136.8" y2="326.4" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="186.8" y1="276.4" x2="386.8" y2="276.4" stroke="#1e293b" stroke-width="1.4"/><line x1="386.8" y1="276.4" x2="386.8" y2="126.4" stroke="#1e293b" stroke-width="1.4"/><line x1="386.8" y1="126.4" x2="186.8" y2="126.4" stroke="#1e293b" stroke-width="1.4"/><line x1="186.8" y1="126.4" x2="186.8" y2="276.4" stroke="#1e293b" stroke-width="1.4"/>
+<line x1="716.8" y1="326.4" x2="1016.8" y2="326.4" stroke="#0f172a" stroke-width="1.8"/><line x1="1016.8" y1="326.4" x2="1016.8" y2="276.4" stroke="#0f172a" stroke-width="1.8"/><line x1="1016.8" y1="276.4" x2="716.8" y2="276.4" stroke="#0f172a" stroke-width="1.8"/><line x1="716.8" y1="276.4" x2="716.8" y2="326.4" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="766.8" y1="276.4" x2="966.8" y2="276.4" stroke="#1e293b" stroke-width="1.4"/><line x1="966.8" y1="276.4" x2="966.8" y2="126.4" stroke="#1e293b" stroke-width="1.4"/><line x1="966.8" y1="126.4" x2="766.8" y2="126.4" stroke="#1e293b" stroke-width="1.4"/><line x1="766.8" y1="126.4" x2="766.8" y2="276.4" stroke="#1e293b" stroke-width="1.4"/>
+<line x1="136.8" y1="506.4" x2="436.8" y2="506.4" stroke="#0f172a" stroke-width="1.8"/><line x1="436.8" y1="506.4" x2="436.8" y2="806.4" stroke="#0f172a" stroke-width="1.8"/><line x1="436.8" y1="806.4" x2="136.8" y2="806.4" stroke="#0f172a" stroke-width="1.8"/><line x1="136.8" y1="806.4" x2="136.8" y2="506.4" stroke="#0f172a" stroke-width="1.8"/>
+<circle cx="286.8" cy="656.4" r="100.0" fill="none" stroke="#1e293b" stroke-width="1.4"/>
+<line x1="136.8" y1="342.4" x2="136.8" y2="352.4" stroke="#2563eb" stroke-width="1"/><line x1="436.8" y1="342.4" x2="436.8" y2="352.4" stroke="#2563eb" stroke-width="1"/><line x1="136.8" y1="347.4" x2="436.8" y2="347.4" stroke="#2563eb" stroke-width="1"/>
+<text x="287" y="364" font-family="Noto Sans KR" font-size="11" fill="#2563eb" text-anchor="middle">60</text>
+<line x1="450.8" y1="326.4" x2="460.8" y2="326.4" stroke="#2563eb" stroke-width="1"/><line x1="450.8" y1="126.4" x2="460.8" y2="126.4" stroke="#2563eb" stroke-width="1"/><line x1="455.8" y1="326.4" x2="455.8" y2="126.4" stroke="#2563eb" stroke-width="1"/>
+<text x="467" y="230" font-family="Noto Sans KR" font-size="11" fill="#2563eb">40</text>
+<text x="640" y="530" font-family="Noto Sans KR" font-size="13" fill="#475569">PART: m01 (flange + boss)</text>
+<text x="640" y="555" font-family="Noto Sans KR" font-size="13" fill="#475569">60 x 60 x 10 flange, boss D40 x H30</text>
+
+<!-- auto_overlay v2 (circle+rect) -->
+<line x1="286.8" y1="301.4" x2="216.8" y2="356.4" stroke="#dc2626" stroke-width="0.8"/><text x="220.8" y="360.4" font-family="Noto Sans KR" font-size="11" fill="#dc2626">부재1 두께 10</text>
+<line x1="286.8" y1="201.4" x2="216.8" y2="146.4" stroke="#dc2626" stroke-width="0.8"/><text x="220.8" y="150.4" font-family="Noto Sans KR" font-size="11" fill="#dc2626">부재2 Ø40 x 30</text>
+<circle cx="286.8" cy="656.4" r="100000.0" fill="none" stroke="#dc2626" stroke-width="1.2"/>
+<line x1="286.8" y1="656.4" x2="216.8" y2="711.4" stroke="#dc2626" stroke-width="0.8"/><text x="220.8" y="715.4" font-family="Noto Sans KR" font-size="11" fill="#dc2626">부재2 Ø40</text>
+<line x1="866.8" y1="301.4" x2="796.8" y2="356.4" stroke="#dc2626" stroke-width="0.8"/><text x="800.8" y="360.4" font-family="Noto Sans KR" font-size="11" fill="#dc2626">부재1 두께 10</text>
+<line x1="866.8" y1="201.4" x2="796.8" y2="146.4" stroke="#dc2626" stroke-width="0.8"/><text x="800.8" y="150.4" font-family="Noto Sans KR" font-size="11" fill="#dc2626">부재2 Ø40 x 30</text>
+</svg>
