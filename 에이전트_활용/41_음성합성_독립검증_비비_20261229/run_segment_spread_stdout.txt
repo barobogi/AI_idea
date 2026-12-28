@@ -1,0 +1,2 @@
+wespeaker {'segments': {'ref_s1_h1': 4.6, 'ref_s1_h2': 4.6, 'ref_s3_h1': 7.09, 'ref_s3_h2': 7.09, 'ref_s6_h1': 7.48, 'ref_s6_h2': 7.48}, 'n_pairs': 15, 'min': 0.8328, 'p25': 0.8962, 'median': 0.9062, 'p75': 0.9214, 'max': 0.9543}
+wavlm {'segments': {'ref_s1_h1': 4.6, 'ref_s1_h2': 4.6, 'ref_s3_h1': 7.09, 'ref_s3_h2': 7.09, 'ref_s6_h1': 7.48, 'ref_s6_h2': 7.48}, 'n_pairs': 15, 'min': 0.9294, 'p25': 0.9419, 'median': 0.9557, 'p75': 0.9634, 'max': 0.9876}

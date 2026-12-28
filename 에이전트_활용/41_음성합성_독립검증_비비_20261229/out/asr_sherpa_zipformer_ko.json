@@ -1,0 +1,128 @@
+{
+ "ref_s1": {
+  "text": "주택단보 대출 이전은 최대 2천만원까지 소득공제 아닙니다. 소득 세법과 국세청안내를 보면 조건 3가지가 빠져있습니다.",
+  "exact_basic": false,
+  "cer_basic": 0.08,
+  "wer_basic": 0.6667,
+  "exact_num": false,
+  "cer_num": 0.08,
+  "wer_num": 0.6667
+ },
+ "ref_s3": {
+  "text": "둘째 사람입니다. 12월 31일 현재 무주택이거나 1주 택인 세대에 세대 주어야 합니다. 세대원 주택까지 2주택이면 불과 배우자 명이 대출도 본인 공제가 안 됩니다.",
+  "exact_basic": false,
+  "cer_basic": 0.0597,
+  "wer_basic": 0.3333,
+  "exact_num": false,
+  "cer_num": 0.0588,
+  "wer_num": 0.3333
+ },
+ "ref_s6": {
+  "text": "15년 이상에 고정급류와 비위 거치식을 모두가 추면 2000만원, 하나만 갖추면 천 팔백만 원 둘 다 아니면 800만원입니다. 10년 이상은 고정급리나 비 거치 식중 하나를 갖춰야 600만원입니다.",
+  "exact_basic": false,
+  "cer_basic": 0.1795,
+  "wer_basic": 0.6818,
+  "exact_num": false,
+  "cer_num": 0.0779,
+  "wer_num": 0.6818
+ },
+ "alt_high_sunhi": {
+  "text": "주택단보 대출 이자는 최대 이천만원까지 소득공제가 될까요? 아닙니다. 조건 체감질을 먼저 확인해야 합니다.",
+  "exact_basic": false,
+  "cer_basic": 0.1136,
+  "wer_basic": 0.3077,
+  "exact_num": false,
+  "cer_num": 0.1136,
+  "wer_num": 0.3077
+ },
+ "alt_male_injoon": {
+  "text": "주택단 보대추 이자는 최대 이천만원까지 소득공제가 될까요 아닙니다. 조건 세 가지를 먼저 확인해야 합니다.",
+  "exact_basic": false,
+  "cer_basic": 0.0455,
+  "wer_basic": 0.1538,
+  "exact_num": false,
+  "cer_num": 0.0455,
+  "wer_num": 0.1538
+ },
+ "v_pitch_p3st_formantpres": {
+  "text": "주택단 줄 이자는 최대 이 천 원까지 소득공제? 아닙니다 소득복과 국제적으로 안내를 보면 조금 세 가지가 빠졌습니다.",
+  "exact_basic": false,
+  "cer_basic": 0.3,
+  "wer_basic": 0.6667,
+  "exact_num": false,
+  "cer_num": 0.28,
+  "wer_num": 0.6667
+ },
+ "v_pitch_p3st_resonance": {
+  "text": "주택단 이자는 최대 2천만원까지 소득공제 아닙니다. 소득세 복과 국제청안내를 보면 조건 3가지가 빠져있습니다.",
+  "exact_basic": false,
+  "cer_basic": 0.14,
+  "wer_basic": 0.5333,
+  "exact_num": false,
+  "cer_num": 0.14,
+  "wer_num": 0.5333
+ },
+ "v_band_300_3400": {
+  "text": "주택단보다 출 이전은 최대 2천만원까지 소득공제? 아닙니다. 소득 꼽과 국제청 안내를 보면 조건 세 가지가 빠져있습니다.",
+  "exact_basic": false,
+  "cer_basic": 0.14,
+  "wer_basic": 0.5333,
+  "exact_num": false,
+  "cer_num": 0.14,
+  "wer_num": 0.5333
+ },
+ "v_noise_snr20": {
+  "text": "주택단보 대출 이전은 최대 2천만원까지 소득공제 아닙니다. 소득세법과 국세청안내를 보면 조건 3가지가 빠져있습니다.",
+  "exact_basic": false,
+  "cer_basic": 0.08,
+  "wer_basic": 0.6,
+  "exact_num": false,
+  "cer_num": 0.08,
+  "wer_num": 0.6
+ },
+ "v_noise_snr10": {
+  "text": "주택단보도 술 이제는 세대 2천만원까지 소득공제 아님 수득세 복뻐 국수청 안내를 보면 조건 3가지가 빠져있습니다.",
+  "exact_basic": false,
+  "cer_basic": 0.26,
+  "wer_basic": 0.8,
+  "exact_num": false,
+  "cer_num": 0.26,
+  "wer_num": 0.8
+ },
+ "v_atempo_1.08": {
+  "text": "주택단보의 출리자는 최대 2천만원까지 소득공제 아닙니다. 소득 세법과 국제청안내를 보면 조건 3가지가 빠져있습니다.",
+  "exact_basic": false,
+  "cer_basic": 0.1,
+  "wer_basic": 0.6,
+  "exact_num": false,
+  "cer_num": 0.1,
+  "wer_num": 0.6
+ },
+ "v_atempo_1.15": {
+  "text": "주택단보의 출리자는 최대 이천만 원까지 소득공제 아닙니다. 소득세 법과 국세청안내를 보면 조건 3가지가 빠져있습니다.",
+  "exact_basic": false,
+  "cer_basic": 0.1,
+  "wer_basic": 0.7333,
+  "exact_num": false,
+  "cer_num": 0.08,
+  "wer_num": 0.7333
+ },
+ "v_silencepad_1s_each": {
+  "text": "주택단보 대출 이자는 최대 2천만원까지 소득공제 아닙니다. 소득세법과 국세청안내를 보면 조건 3가지가 빠져있습니다.",
+  "exact_basic": false,
+  "cer_basic": 0.04,
+  "wer_basic": 0.5333,
+  "exact_num": false,
+  "cer_num": 0.04,
+  "wer_num": 0.5333
+ },
+ "v_clipped_gain4": {
+  "text": "주택단보도 춘리자는 최대 2천만원까지 소득공제 아닙니다. 소득법과 국세청안내를 보면 조건 3가지가 빠져있습니다.",
+  "exact_basic": false,
+  "cer_basic": 0.12,
+  "wer_basic": 0.6,
+  "exact_num": false,
+  "cer_num": 0.12,
+  "wer_num": 0.6
+ }
+}

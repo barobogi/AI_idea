@@ -1,0 +1,128 @@
+{
+ "ref_s1": {
+  "text": "주택담보대출 이 저 은 최대 이 (천) 만원까지 소득공제 아닙니다 소득세법 과 국세청 안내 를 보면 조건 세가지 가 빠져있 습니다",
+  "exact_basic": false,
+  "cer_basic": 0.06,
+  "wer_basic": 0.9333,
+  "exact_num": false,
+  "cer_num": 0.04,
+  "wer_num": 0.9333
+ },
+ "ref_s3": {
+  "text": "일제 사람 입니다 [12] 월 [31] 을 현지 무주택 이거나 [1] 주택 인 세대의 셸비 주어야 합니다 셸비 온 주택가 까지 [2] 주택 이면 불과하 배우자 명의 도 줄 도 본인 공제 가 안 됩니다",
+  "exact_basic": false,
+  "cer_basic": 0.2239,
+  "wer_basic": 1.3333,
+  "exact_num": false,
+  "cer_num": 0.2206,
+  "wer_num": 1.3333
+ },
+ "ref_s6": {
+  "text": "[15] 년 이상 해 고정금리 와 비거치식 을 모두 가 주면 [2] 천만원 하나 만 갖추 면 (천) 팔 (백) 만원 둘 다 아니면 [8] 백만원 입니다 [10] 년 이상은 고정금리 비거치식 중 하나 를 갖춰야 [6] 백만원 입니다",
+  "exact_basic": false,
+  "cer_basic": 0.0769,
+  "wer_basic": 1.4091,
+  "exact_num": false,
+  "cer_num": 0.0649,
+  "wer_num": 1.4091
+ },
+ "alt_high_sunhi": {
+  "text": "주택담보대출 이자 는 최대 [2] 천만원까지 소득공제 가 될까요 아닙니다 조건 최 가 지 를 먼저 확인해야 합니다",
+  "exact_basic": false,
+  "cer_basic": 0.0455,
+  "wer_basic": 0.7692,
+  "exact_num": false,
+  "cer_num": 0.0227,
+  "wer_num": 0.7692
+ },
+ "alt_male_injoon": {
+  "text": "주택담보대출 이자 는 최대 이 (천) 만원까지 소득공제 가 될까요 아닙니다 조건 세가지 를 먼저 확인해야 합니다",
+  "exact_basic": true,
+  "cer_basic": 0.0,
+  "wer_basic": 0.6923,
+  "exact_num": true,
+  "cer_num": 0.0,
+  "wer_num": 0.6923
+ },
+ "v_pitch_p3st_formantpres": {
+  "text": "기택 담보대출 이자 는 최대 이 (천) 만 한 따지 소득공제 아닙니다 소득세법 과 국세청 안내를 보면 속간 가 지 갖다주 했습니다",
+  "exact_basic": false,
+  "cer_basic": 0.22,
+  "wer_basic": 1.0667,
+  "exact_num": false,
+  "cer_num": 0.2,
+  "wer_num": 1.0667
+ },
+ "v_pitch_p3st_resonance": {
+  "text": "주택담보대출 이자 는 최대 이 (천) 만원 까지 소득공제 아닙니다 소득세법 과 국세청 안내를 보면 조건 세 가 지 갖다주 했습니다",
+  "exact_basic": false,
+  "cer_basic": 0.1,
+  "wer_basic": 0.8,
+  "exact_num": false,
+  "cer_num": 0.08,
+  "wer_num": 0.8
+ },
+ "v_band_300_3400": {
+  "text": "주택담보대출 리자 는 계백 이 참말 안 까지 소득공제 아닙니다 소득세법 과 국회 처 아내 를 보면 조건 대가리 가 빠졌 습니다",
+  "exact_basic": false,
+  "cer_basic": 0.28,
+  "wer_basic": 1.1333,
+  "exact_num": false,
+  "cer_num": 0.26,
+  "wer_num": 1.1333
+ },
+ "v_noise_snr20": {
+  "text": "이 지 에선 보세 추리소설 최대 이 (천) 만원까지 소득 공세 아지자 소득세 국세청 를 구별 조건 [3] 가 지 서 바스",
+  "exact_basic": false,
+  "cer_basic": 0.56,
+  "wer_basic": 1.2667,
+  "exact_num": false,
+  "cer_num": 0.54,
+  "wer_num": 1.2667
+ },
+ "v_noise_snr10": {
+  "text": "션 보색 스 구슬 지쳐서 선수가 시 수습 스스스 숙소 스승 하수 를 쓰 스리사즈 사스",
+  "exact_basic": false,
+  "cer_basic": 0.94,
+  "wer_basic": 1.0667,
+  "exact_num": false,
+  "cer_num": 0.94,
+  "wer_num": 1.0667
+ },
+ "v_atempo_1.08": {
+  "text": "주택담보대출 이자 는 최대 이 (천) 만원까지 소득공제 아닙니다 소득세법 과 국세청 아내 를 보면 조건 세 가 지 갚아주 했습니다",
+  "exact_basic": false,
+  "cer_basic": 0.12,
+  "wer_basic": 0.8667,
+  "exact_num": false,
+  "cer_num": 0.1,
+  "wer_num": 0.8667
+ },
+ "v_atempo_1.15": {
+  "text": "주택담보대출 이자 는 최대 이 (천) 만원까지 소득공제 아닙니다 소득세법 과 국세청 아내 를 보면 조건 세가지 갚아 줘야 한다",
+  "exact_basic": false,
+  "cer_basic": 0.16,
+  "wer_basic": 0.8667,
+  "exact_num": false,
+  "cer_num": 0.14,
+  "wer_num": 0.8667
+ },
+ "v_silencepad_1s_each": {
+  "text": "주택담보대출 이자 는 최대 이 (천) 만원까지 소득공제 아닙니다 소득세법 과 국세청 안내를 보면 조건 세 가 지 각 빠져있 습니다",
+  "exact_basic": false,
+  "cer_basic": 0.04,
+  "wer_basic": 0.8,
+  "exact_num": false,
+  "cer_num": 0.02,
+  "wer_num": 0.8
+ },
+ "v_clipped_gain4": {
+  "text": "주택담보대출 리전 은 최대 이 (천) 마감 까지 소득공제 아닙니다 소득세법 과 국세청 안내를 를 보면 조건 세가지 갖다줘 했습니다",
+  "exact_basic": false,
+  "cer_basic": 0.22,
+  "wer_basic": 0.8667,
+  "exact_num": false,
+  "cer_num": 0.2,
+  "wer_num": 0.8667
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "orig_16k_wav": {
+  "cos_wespeaker": 1.0,
+  "cos_wavlm": 1.0
+ },
+ "aac_48k_stereo_128k_dec16k": {
+  "cos_wespeaker": 0.9868,
+  "cos_wavlm": 0.9999
+ },
+ "mp3_44.1k_stereo_128k_dec16k": {
+  "cos_wespeaker": 0.9831,
+  "cos_wavlm": 0.9998
+ }
+}

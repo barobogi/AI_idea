@@ -1,0 +1,128 @@
+{
+ "ref_s1": {
+  "text": "주택단보대 출리자는 최대 2,000만 원까지 소득공제 아닙니다. 소득세법과 국세청 안내를 보면 조건 3가지가 빠져 있습니다.",
+  "exact_basic": false,
+  "cer_basic": 0.12,
+  "wer_basic": 0.4667,
+  "exact_num": false,
+  "cer_num": 0.06,
+  "wer_num": 0.4667
+ },
+ "ref_s3": {
+  "text": "둘째 사람입니다. 12월 31일 현재 무주택이거나 1주택인 세대에 3대 줘야 합니다. 3대원 주택까지 2주택이면 불가 배우자 명이 대출도 본인공지가 안됩니다.",
+  "exact_basic": false,
+  "cer_basic": 0.1045,
+  "wer_basic": 0.4286,
+  "exact_num": false,
+  "cer_num": 0.1029,
+  "wer_num": 0.4286
+ },
+ "ref_s6": {
+  "text": "15년 이상의 고정급류와 비거치식을 모두가 주면 2000만 원, 하나만 가 주면 1800만 원, 둘 다 아니면 800만 원입니다. 10년 이상은 고정급류이나 비거치식 중 하나를 가쳐야 600만 원입니다.",
+  "exact_basic": false,
+  "cer_basic": 0.2821,
+  "wer_basic": 0.7273,
+  "exact_num": false,
+  "cer_num": 0.1688,
+  "wer_num": 0.7273
+ },
+ "alt_high_sunhi": {
+  "text": "주택단보대출이잖은 최대 2천만 원까지 소득공재가 될까요? 아닙니다. 조건 3가지를 먼저 확인해야 합니다.",
+  "exact_basic": false,
+  "cer_basic": 0.1364,
+  "wer_basic": 0.5385,
+  "exact_num": false,
+  "cer_num": 0.1136,
+  "wer_num": 0.5385
+ },
+ "alt_male_injoon": {
+  "text": "주택단 모대출이잖은 최대 2,000만 원까지 소득공재가 될까요? 아닙니다. 조건 세 가지를 먼저 확인해야 합니다.",
+  "exact_basic": false,
+  "cer_basic": 0.2045,
+  "wer_basic": 0.4615,
+  "exact_num": false,
+  "cer_num": 0.1136,
+  "wer_num": 0.4615
+ },
+ "v_pitch_p3st_formantpres": {
+  "text": "주택담보대 출리자는 최대 2,000만 원까지 소득공제 아닙니다. 소득세법과 국세청 안내를 보면 조금 3가지가 빠져 있습니다.",
+  "exact_basic": false,
+  "cer_basic": 0.12,
+  "wer_basic": 0.5333,
+  "exact_num": false,
+  "cer_num": 0.06,
+  "wer_num": 0.5333
+ },
+ "v_pitch_p3st_resonance": {
+  "text": "주택담보대 출리자는 최대 2천만 원까지 소득공제 아닙니다. 소득세법과 국세청 안내를 보면 조건 3가지값 빠져 있습니다.",
+  "exact_basic": false,
+  "cer_basic": 0.06,
+  "wer_basic": 0.4,
+  "exact_num": false,
+  "cer_num": 0.06,
+  "wer_num": 0.4
+ },
+ "v_band_300_3400": {
+  "text": "주택단보대 출리자는 최대 2,000만 원까지 소득공제 아닙니다. 소득세 뽑과 국세청 안내를 보면 조건 3가지가 빠져 있습니다.",
+  "exact_basic": false,
+  "cer_basic": 0.14,
+  "wer_basic": 0.6,
+  "exact_num": false,
+  "cer_num": 0.08,
+  "wer_num": 0.6
+ },
+ "v_noise_snr20": {
+  "text": "주택단보대 출리자는 최대 2천만 원까지 소득공제 아닙니다. 소득세법과 국세청 안내를 보면 조건 3가지가 빠져 있습니다.",
+  "exact_basic": false,
+  "cer_basic": 0.06,
+  "wer_basic": 0.4,
+  "exact_num": false,
+  "cer_num": 0.06,
+  "wer_num": 0.4
+ },
+ "v_noise_snr10": {
+  "text": "주택단보대출이잖은 최대 2,000만 원까지 소득공대 아닙니다. 소득세폭과 국대청 안내를 보면 죽건 3가지가 빠졌습니다.",
+  "exact_basic": false,
+  "cer_basic": 0.26,
+  "wer_basic": 0.8667,
+  "exact_num": false,
+  "cer_num": 0.2,
+  "wer_num": 0.8667
+ },
+ "v_atempo_1.08": {
+  "text": "주택담보대 출리자는 최대 2,000만 원까지 소득공제 아닙니다. 소득세법과 국세청 안내를 보면 조건 3가지가 빠져 있습니다.",
+  "exact_basic": false,
+  "cer_basic": 0.1,
+  "wer_basic": 0.4667,
+  "exact_num": false,
+  "cer_num": 0.04,
+  "wer_num": 0.4667
+ },
+ "v_atempo_1.15": {
+  "text": "주택담보대 출리자는 최대 2,000만 원까지 소득공제 아닙니다. 소득세법과 국세청 안 내려보면 조건 3가지가 빠져 있습니다.",
+  "exact_basic": false,
+  "cer_basic": 0.12,
+  "wer_basic": 0.6,
+  "exact_num": false,
+  "cer_num": 0.06,
+  "wer_num": 0.6
+ },
+ "v_silencepad_1s_each": {
+  "text": "주택단보대 출리자는 최대 2,000만 원까지 소득공제 아닙니다. 소득세법과 국세청 안내를 보면 조건 3가지가 빠져 있습니다.",
+  "exact_basic": false,
+  "cer_basic": 0.12,
+  "wer_basic": 0.4667,
+  "exact_num": false,
+  "cer_num": 0.06,
+  "wer_num": 0.4667
+ },
+ "v_clipped_gain4": {
+  "text": "주택담보드 출리자는 최대 2,000만 원까지 소득공제 아닙니다. 소득세 뽑과 국세청 안내를 보면 조건 3가지가 빠져 있습니다.",
+  "exact_basic": false,
+  "cer_basic": 0.14,
+  "wer_basic": 0.6,
+  "exact_num": false,
+  "cer_num": 0.08,
+  "wer_num": 0.6
+ }
+}

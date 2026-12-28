@@ -1,0 +1,58 @@
+# #41 음성합성 독립 검증시험 — 실행·재검증 로그 (정본 증거 번들)
+generated_at: 2026-12-29T07:57:42+09:00
+작업 폴더(원본): work/voice_eval_1229/  ·  이 번들: 에이전트_활용/41_음성합성_독립검증_비비_20261229/
+
+== [0] 이 번들 생성 시점 런타임 환경 (실측)
+python: 3.12.16
+  numpy 2.5.5 (/workspace/work/voice_eval_1229/pylib/numpy/__init__.py)
+  scipy 1.18.1 (/workspace/work/voice_eval_1229/pylib/scipy/__init__.py)
+  onnxruntime 1.32.0 (/workspace/work/voice_eval_1229/pylib/onnxruntime/__init__.py)
+  librosa 1.0.1 (/workspace/work/voice_eval_1229/pylib/librosa/__init__.py)
+  parselmouth 0.4.7 (/workspace/work/voice_eval_1229/pylib/parselmouth.cpython-312-x86_64-linux-gnu.so)
+  soundfile 0.14.0 (/workspace/work/voice_eval_1229/pylib/soundfile.py)
+  faster_whisper 1.2.1 (/workspace/work/voice_eval_1229/pylib/faster_whisper/__init__.py)
+  ctranslate2 4.9.5 (/workspace/work/voice_eval_1229/pylib/ctranslate2/__init__.py)
+  sherpa_onnx 2.0.4 (/workspace/work/voice_eval_1229/pylib/sherpa_onnx/__init__.py)
+  edge_tts 7.4.3 (/workspace/work/voice_eval_1229/pylib/edge_tts/__init__.py)
+원 실행 환경 기록(out/env.txt, 발췌):
+  == date
+  == cpu
+  model name	: AMD EPYC 9R14 96-Core Processor
+  == mem
+  == disk
+  == python
+  Python 3.12.16
+  == ffmpeg
+  ffmpeg version n9.0.2-17-g2a571b6068-20260930 Copyright (c) 2000-2026 the FFmpeg developers
+  == gpu
+  == packages(global)
+  == packages(pylib)
+  librosa 1.0.1 parselmouth 0.4.7 soundfile 0.14.0 faster_whisper 1.2.1 ctranslate2 4.9.5 vosk ? edge_tts 7.4.3
+  == which
+  == model files
+  == 추가(07:36 KST): 제3 독립 ASR 계열
+  == 파이프라인 스테이지
+
+== [1] gate_sim.py 재실행 (입력: out/metrics.json·core.json·asr_*.json·emb_*.json → 출력: out/gates.md·gates.json)
+cmd: cd work/voice_eval_1229 && python3 gate_sim.py
+start: 2026-12-29T07:57:44+09:00  end: 2026-12-29T07:57:44+09:00  exit_code: 0  stdout_bytes: 9366  stderr_bytes: 0
+  out/gates.md: before=1263738a425ba415b6efb93088ea7851e802e4652c874c50ecb13ff6c12098e4 after=1263738a425ba415b6efb93088ea7851e802e4652c874c50ecb13ff6c12098e4 identical=True
+  out/gates.json: before=a7ded6aff036544d30ee2543f8345af2f4604fe0610e99043147f2d5565660a7 after=a7ded6aff036544d30ee2543f8345af2f4604fe0610e99043147f2d5565660a7 identical=True
+  ※ stdout 전문은 run_gate_sim_stdout.txt 에 수록(9366 B, gates.md와 동일 표).
+
+== [2] segment_spread.py 재실행 (입력: samples/ref_s1·s3·s6.wav + models/*.onnx → 출력: out/segment_spread.json)
+cmd: cd work/voice_eval_1229 && PYTHONPATH=pylib python3 segment_spread.py
+start: 2026-12-29T07:57:44+09:00  end: 2026-12-29T07:57:54+09:00  exit_code: 0  stdout_bytes: 456  stderr_bytes: 0
+  out/segment_spread.json: before=45a4426ca660541641be2601daf1cb73d6c7ff8137ca7e91376e9183ba356320 after=45a4426ca660541641be2601daf1cb73d6c7ff8137ca7e91376e9183ba356320 identical=True
+  stdout 전문은 run_segment_spread_stdout.txt 에 수록.
+
+== [3] 산출물 전수 검증 (전문: verify_artifacts_stdout.txt)
+  verify_artifacts_stdout.txt lines=55 · JSON 11개 파싱 OK
+  gates.md 표 행 11개 · variants 11개 · naive 오수용 4/7 · 멀티게이트 오수용 0/7
+  ASR 4엔진 × 14파일 exact_num=True 1건
+
+== [4] 번들 파일
+  run_log.txt(이 파일) · run_gate_sim_stdout.txt · run_segment_spread_stdout.txt · verify_artifacts_stdout.txt · samples_sha256.txt · bundle_sha256.txt
+  ※ eval_voice.py --all 전체(ASR·임베딩 스테이지)는 이번 번들에서 재실행하지 않았다(모델 1.9GB·pylib 0.9GB 번들 제외, 4GB RAM OOM 위험). 원 실행 산출(out/*.json, 07:24~07:37 KST)을 그대로 수록했다.
+
+reverify_result: gate_sim exit=0 identical=True; segment_spread exit=0 identical=True

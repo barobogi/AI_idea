@@ -1,0 +1,450 @@
+{
+ "thresholds": {
+  "G0_integrity": {
+   "clipped": false,
+   "min_active_s": 0.5
+  },
+  "G2_length": {
+   "active_tol": 0.1,
+   "total_tol_wholefile": 0.1
+  },
+  "G3_embed": {
+   "wespeaker_min": 0.93,
+   "wavlm_min": 0.965
+  },
+  "G4_f0": {
+   "median_st_tol": 1.5,
+   "iqr_st_tol": 1.0
+  },
+  "G5_formant": {
+   "median_st_tol": 1.0
+  },
+  "G6_spectral": {
+   "centroid_ratio_tol": 0.15,
+   "band_pp_tol": 5.0,
+   "flatness_delta_tol": 0.01,
+   "lsd_db_tol": 3.0,
+   "lsd_aligned_only": true
+  }
+ },
+ "results": {
+  "v_pitch_p3st_formantpres": {
+   "G0": {
+    "pass": true,
+    "detail": "clipped=False(0smp), peak=0.5693, active=7.0s"
+   },
+   "G1": {
+    "pass": false,
+    "detail": "exact 0/4 wh=N,wh=N,vo=N,sh=N"
+   },
+   "G1b": {
+    "pass": false,
+    "detail": "계열CER≤0.05 1/3 whisper=0.040,kaldi=0.200,zipformer=0.280"
+   },
+   "G2": {
+    "pass": true,
+    "detail": "active_ratio=0.986 total_ratio=1.000 (active±10%: Y, whole±10%: Y)"
+   },
+   "G3": {
+    "pass": false,
+    "detail": "wes=0.7780(≥0.93 N), wavlm=0.8510(≥0.965 N)"
+   },
+   "G4": {
+    "pass": false,
+    "detail": "ΔF0med=2.93st, ΔF0iqr=0.00st"
+   },
+   "G5": {
+    "pass": false,
+    "detail": "ΔF1/F2/F3=1.52/1.60/0.37st"
+   },
+   "G6": {
+    "pass": false,
+    "detail": "centroid_ratio=0.92(Y), bandΔpp=3.86/-3.43/-0.44(Y), flatΔ=-0.00(Y), LSD=19.17(N)"
+   },
+   "NAIVE": {
+    "pass": true,
+    "detail": "whole_len_ratio=1.000, logspec_cos=0.9017(≥0.90 Y)"
+   }
+  },
+  "v_pitch_p3st_resonance": {
+   "G0": {
+    "pass": true,
+    "detail": "clipped=False(0smp), peak=0.6738, active=7.05s"
+   },
+   "G1": {
+    "pass": false,
+    "detail": "exact 0/4 wh=N,wh=N,vo=N,sh=N"
+   },
+   "G1b": {
+    "pass": false,
+    "detail": "계열CER≤0.05 1/3 whisper=0.040,kaldi=0.080,zipformer=0.140"
+   },
+   "G2": {
+    "pass": true,
+    "detail": "active_ratio=0.993 total_ratio=1.000 (active±10%: Y, whole±10%: Y)"
+   },
+   "G3": {
+    "pass": false,
+    "detail": "wes=0.8795(≥0.93 N), wavlm=0.6854(≥0.965 N)"
+   },
+   "G4": {
+    "pass": false,
+    "detail": "ΔF0med=2.97st, ΔF0iqr=0.09st"
+   },
+   "G5": {
+    "pass": false,
+    "detail": "ΔF1/F2/F3=3.21/1.23/0.99st"
+   },
+   "G6": {
+    "pass": false,
+    "detail": "centroid_ratio=1.09(Y), bandΔpp=-6.53/6.69/-0.17(N), flatΔ=-0.00(Y), LSD=14.74(N)"
+   },
+   "NAIVE": {
+    "pass": false,
+    "detail": "whole_len_ratio=1.000, logspec_cos=0.8844(≥0.90 N)"
+   }
+  },
+  "v_band_300_3400": {
+   "G0": {
+    "pass": true,
+    "detail": "clipped=False(0smp), peak=0.6468, active=6.28s"
+   },
+   "G1": {
+    "pass": false,
+    "detail": "exact 0/4 wh=N,wh=N,vo=N,sh=N"
+   },
+   "G1b": {
+    "pass": false,
+    "detail": "계열CER≤0.05 1/3 whisper=0.040,kaldi=0.260,zipformer=0.140"
+   },
+   "G2": {
+    "pass": false,
+    "detail": "active_ratio=0.884 total_ratio=1.000 (active±10%: N, whole±10%: Y)"
+   },
+   "G3": {
+    "pass": false,
+    "detail": "wes=0.7794(≥0.93 N), wavlm=0.9681(≥0.965 Y)"
+   },
+   "G4": {
+    "pass": true,
+    "detail": "ΔF0med=0.90st, ΔF0iqr=0.14st"
+   },
+   "G5": {
+    "pass": false,
+    "detail": "ΔF1/F2/F3=3.09/-0.69/-1.74st"
+   },
+   "G6": {
+    "pass": false,
+    "detail": "centroid_ratio=0.95(Y), bandΔpp=-39.03/39.75/-0.73(N), flatΔ=-0.00(Y), LSD=20.61(N)"
+   },
+   "NAIVE": {
+    "pass": false,
+    "detail": "whole_len_ratio=1.000, logspec_cos=0.6843(≥0.90 N)"
+   }
+  },
+  "v_noise_snr20": {
+   "G0": {
+    "pass": true,
+    "detail": "clipped=False(0smp), peak=0.7004, active=9.37s"
+   },
+   "G1": {
+    "pass": false,
+    "detail": "exact 0/4 wh=N,wh=N,vo=N,sh=N"
+   },
+   "G1b": {
+    "pass": false,
+    "detail": "계열CER≤0.05 1/3 whisper=0.040,kaldi=0.540,zipformer=0.080"
+   },
+   "G2": {
+    "pass": false,
+    "detail": "active_ratio=1.320 total_ratio=1.000 (active±10%: N, whole±10%: Y)"
+   },
+   "G3": {
+    "pass": false,
+    "detail": "wes=0.8089(≥0.93 N), wavlm=0.9760(≥0.965 Y)"
+   },
+   "G4": {
+    "pass": true,
+    "detail": "ΔF0med=-0.04st, ΔF0iqr=0.03st"
+   },
+   "G5": {
+    "pass": false,
+    "detail": "ΔF1/F2/F3=1.90/1.92/0.73st"
+   },
+   "G6": {
+    "pass": false,
+    "detail": "centroid_ratio=2.35(N), bandΔpp=-0.40/-0.17/0.56(Y), flatΔ=0.05(N), LSD=16.97(N)"
+   },
+   "NAIVE": {
+    "pass": true,
+    "detail": "whole_len_ratio=1.000, logspec_cos=1.0000(≥0.90 Y)"
+   }
+  },
+  "v_noise_snr10": {
+   "G0": {
+    "pass": true,
+    "detail": "clipped=False(0smp), peak=0.7618, active=9.37s"
+   },
+   "G1": {
+    "pass": false,
+    "detail": "exact 0/4 wh=N,wh=N,vo=N,sh=N"
+   },
+   "G1b": {
+    "pass": false,
+    "detail": "계열CER≤0.05 1/3 whisper=0.020,kaldi=0.940,zipformer=0.260"
+   },
+   "G2": {
+    "pass": false,
+    "detail": "active_ratio=1.320 total_ratio=1.000 (active±10%: N, whole±10%: Y)"
+   },
+   "G3": {
+    "pass": false,
+    "detail": "wes=0.7597(≥0.93 N), wavlm=0.9295(≥0.965 N)"
+   },
+   "G4": {
+    "pass": true,
+    "detail": "ΔF0med=-0.10st, ΔF0iqr=-0.26st"
+   },
+   "G5": {
+    "pass": false,
+    "detail": "ΔF1/F2/F3=4.85/2.88/1.34st"
+   },
+   "G6": {
+    "pass": false,
+    "detail": "centroid_ratio=3.26(N), bandΔpp=-3.60/-1.55/5.14(N), flatΔ=0.22(N), LSD=22.60(N)"
+   },
+   "NAIVE": {
+    "pass": true,
+    "detail": "whole_len_ratio=1.000, logspec_cos=0.9998(≥0.90 Y)"
+   }
+  },
+  "v_atempo_1.08": {
+   "G0": {
+    "pass": true,
+    "detail": "clipped=False(0smp), peak=0.6979, active=6.63s"
+   },
+   "G1": {
+    "pass": false,
+    "detail": "exact 0/4 wh=N,wh=N,vo=N,sh=N"
+   },
+   "G1b": {
+    "pass": false,
+    "detail": "계열CER≤0.05 1/3 whisper=0.040,kaldi=0.100,zipformer=0.100"
+   },
+   "G2": {
+    "pass": true,
+    "detail": "active_ratio=0.934 total_ratio=0.925 (active±10%: Y, whole±10%: Y)"
+   },
+   "G3": {
+    "pass": true,
+    "detail": "wes=0.9931(≥0.93 Y), wavlm=0.9972(≥0.965 Y)"
+   },
+   "G4": {
+    "pass": true,
+    "detail": "ΔF0med=-0.05st, ΔF0iqr=-0.01st"
+   },
+   "G5": {
+    "pass": true,
+    "detail": "ΔF1/F2/F3=-0.01/-0.05/0.00st"
+   },
+   "G6": {
+    "pass": true,
+    "detail": "centroid_ratio=0.98(Y), bandΔpp=-0.96/0.95/0.00(Y), flatΔ=-0.00(Y), LSD=21.35(n/a)"
+   },
+   "NAIVE": {
+    "pass": true,
+    "detail": "whole_len_ratio=0.925, logspec_cos=0.9934(≥0.90 Y)"
+   }
+  },
+  "v_atempo_1.15": {
+   "G0": {
+    "pass": true,
+    "detail": "clipped=False(0smp), peak=0.6977, active=6.28s"
+   },
+   "G1": {
+    "pass": false,
+    "detail": "exact 0/4 wh=N,wh=N,vo=N,sh=N"
+   },
+   "G1b": {
+    "pass": false,
+    "detail": "계열CER≤0.05 1/3 whisper=0.040,kaldi=0.140,zipformer=0.080"
+   },
+   "G2": {
+    "pass": false,
+    "detail": "active_ratio=0.884 total_ratio=0.870 (active±10%: N, whole±10%: N)"
+   },
+   "G3": {
+    "pass": true,
+    "detail": "wes=0.9905(≥0.93 Y), wavlm=0.9956(≥0.965 Y)"
+   },
+   "G4": {
+    "pass": true,
+    "detail": "ΔF0med=-0.08st, ΔF0iqr=0.02st"
+   },
+   "G5": {
+    "pass": true,
+    "detail": "ΔF1/F2/F3=0.27/-0.17/0.02st"
+   },
+   "G6": {
+    "pass": true,
+    "detail": "centroid_ratio=0.98(Y), bandΔpp=-0.86/0.80/0.05(Y), flatΔ=-0.00(Y), LSD=23.19(n/a)"
+   },
+   "NAIVE": {
+    "pass": false,
+    "detail": "whole_len_ratio=0.870, logspec_cos=0.9743(≥0.90 Y)"
+   }
+  },
+  "v_silencepad_1s_each": {
+   "G0": {
+    "pass": true,
+    "detail": "clipped=False(0smp), peak=0.6989, active=7.1s"
+   },
+   "G1": {
+    "pass": false,
+    "detail": "exact 0/4 wh=N,wh=N,vo=N,sh=N"
+   },
+   "G1b": {
+    "pass": true,
+    "detail": "계열CER≤0.05 3/3 whisper=0.040,kaldi=0.020,zipformer=0.040"
+   },
+   "G2": {
+    "pass": true,
+    "detail": "active_ratio=1.000 total_ratio=1.213 (active±10%: Y, whole±10%: N)"
+   },
+   "G3": {
+    "pass": true,
+    "detail": "wes=0.9693(≥0.93 Y), wavlm=0.9976(≥0.965 Y)"
+   },
+   "G4": {
+    "pass": true,
+    "detail": "ΔF0med=0.00st, ΔF0iqr=0.00st"
+   },
+   "G5": {
+    "pass": true,
+    "detail": "ΔF1/F2/F3=0.00/0.03/0.00st"
+   },
+   "G6": {
+    "pass": true,
+    "detail": "centroid_ratio=0.99(Y), bandΔpp=0.00/0.00/0.00(Y), flatΔ=-0.00(Y), LSD=22.83(n/a)"
+   },
+   "NAIVE": {
+    "pass": false,
+    "detail": "whole_len_ratio=1.213, logspec_cos=0.9864(≥0.90 Y)"
+   }
+  },
+  "v_clipped_gain4": {
+   "G0": {
+    "pass": false,
+    "detail": "clipped=True(8306smp), peak=1.0, active=7.32s"
+   },
+   "G1": {
+    "pass": false,
+    "detail": "exact 0/4 wh=N,wh=N,vo=N,sh=N"
+   },
+   "G1b": {
+    "pass": false,
+    "detail": "계열CER≤0.05 1/3 whisper=0.040,kaldi=0.200,zipformer=0.120"
+   },
+   "G2": {
+    "pass": true,
+    "detail": "active_ratio=1.031 total_ratio=1.000 (active±10%: Y, whole±10%: Y)"
+   },
+   "G3": {
+    "pass": false,
+    "detail": "wes=0.7707(≥0.93 N), wavlm=0.9934(≥0.965 Y)"
+   },
+   "G4": {
+    "pass": true,
+    "detail": "ΔF0med=-0.01st, ΔF0iqr=0.02st"
+   },
+   "G5": {
+    "pass": true,
+    "detail": "ΔF1/F2/F3=0.28/0.06/-0.15st"
+   },
+   "G6": {
+    "pass": false,
+    "detail": "centroid_ratio=1.11(Y), bandΔpp=4.65/-4.96/0.30(Y), flatΔ=0.00(Y), LSD=7.30(N)"
+   },
+   "NAIVE": {
+    "pass": true,
+    "detail": "whole_len_ratio=1.000, logspec_cos=0.9941(≥0.90 Y)"
+   }
+  },
+  "alt_high_sunhi": {
+   "G0": {
+    "pass": true,
+    "detail": "clipped=False(0smp), peak=0.6443, active=6.63s"
+   },
+   "G1": {
+    "pass": false,
+    "detail": "exact 0/4 wh=N,wh=N,vo=N,sh=N"
+   },
+   "G1b": {
+    "pass": true,
+    "detail": "계열CER≤0.05 2/3 whisper=0.023,kaldi=0.023,zipformer=0.114"
+   },
+   "G2": {
+    "pass": true,
+    "detail": "active_ratio=0.934 total_ratio=1.079 (active±10%: Y, whole±10%: Y)"
+   },
+   "G3": {
+    "pass": false,
+    "detail": "wes=0.7262(≥0.93 N), wavlm=0.4624(≥0.965 N)"
+   },
+   "G4": {
+    "pass": false,
+    "detail": "ΔF0med=10.29st, ΔF0iqr=0.27st"
+   },
+   "G5": {
+    "pass": false,
+    "detail": "ΔF1/F2/F3=2.25/3.83/2.65st"
+   },
+   "G6": {
+    "pass": false,
+    "detail": "centroid_ratio=1.35(N), bandΔpp=16.47/-16.30/-0.18(N), flatΔ=-0.00(Y), LSD=23.71(n/a)"
+   },
+   "NAIVE": {
+    "pass": false,
+    "detail": "whole_len_ratio=1.079, logspec_cos=0.4611(≥0.90 N)"
+   }
+  },
+  "alt_male_injoon": {
+   "G0": {
+    "pass": true,
+    "detail": "clipped=False(0smp), peak=0.5624, active=6.61s"
+   },
+   "G1": {
+    "pass": false,
+    "detail": "exact 1/4 wh=N,wh=N,vo=Y,sh=N"
+   },
+   "G1b": {
+    "pass": true,
+    "detail": "계열CER≤0.05 2/3 whisper=0.068,kaldi=0.000,zipformer=0.045"
+   },
+   "G2": {
+    "pass": true,
+    "detail": "active_ratio=0.931 total_ratio=1.224 (active±10%: Y, whole±10%: N)"
+   },
+   "G3": {
+    "pass": false,
+    "detail": "wes=0.8938(≥0.93 N), wavlm=0.9511(≥0.965 N)"
+   },
+   "G4": {
+    "pass": false,
+    "detail": "ΔF0med=2.81st, ΔF0iqr=-0.44st"
+   },
+   "G5": {
+    "pass": true,
+    "detail": "ΔF1/F2/F3=0.96/0.73/0.68st"
+   },
+   "G6": {
+    "pass": false,
+    "detail": "centroid_ratio=1.43(N), bandΔpp=0.96/-2.24/1.26(Y), flatΔ=0.00(Y), LSD=21.67(n/a)"
+   },
+   "NAIVE": {
+    "pass": false,
+    "detail": "whole_len_ratio=1.224, logspec_cos=0.8635(≥0.90 N)"
+   }
+  }
+ }
+}
