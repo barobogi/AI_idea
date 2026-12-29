@@ -1,5 +1,5 @@
 # #41 음성합성 독립 검증시험 — 실행·재검증 로그 (정본 증거 번들)
-generated_at: 2026-12-29T07:57:42+09:00
+generated_at: 2026-12-29T09:23:44+09:00
 작업 폴더(원본): work/voice_eval_1229/  ·  이 번들: 에이전트_활용/41_음성합성_독립검증_비비_20261229/
 
 == [0] 이 번들 생성 시점 런타임 환경 (실측)
@@ -35,14 +35,14 @@ python: 3.12.16
 
 == [1] gate_sim.py 재실행 (입력: out/metrics.json·core.json·asr_*.json·emb_*.json → 출력: out/gates.md·gates.json)
 cmd: cd work/voice_eval_1229 && python3 gate_sim.py
-start: 2026-12-29T07:57:44+09:00  end: 2026-12-29T07:57:44+09:00  exit_code: 0  stdout_bytes: 9366  stderr_bytes: 0
-  out/gates.md: before=1263738a425ba415b6efb93088ea7851e802e4652c874c50ecb13ff6c12098e4 after=1263738a425ba415b6efb93088ea7851e802e4652c874c50ecb13ff6c12098e4 identical=True
-  out/gates.json: before=a7ded6aff036544d30ee2543f8345af2f4604fe0610e99043147f2d5565660a7 after=a7ded6aff036544d30ee2543f8345af2f4604fe0610e99043147f2d5565660a7 identical=True
-  ※ stdout 전문은 run_gate_sim_stdout.txt 에 수록(9366 B, gates.md와 동일 표).
+start: 2026-12-29T09:23:46+09:00  end: 2026-12-29T09:23:46+09:00  exit_code: 0  stdout_bytes: 9633  stderr_bytes: 0
+  out/gates.md: before=b8e22e9cd9fdda17bff54e008e7ab6dc0e81d81d8ad7166cec3e2460ac1656b3 after=b8e22e9cd9fdda17bff54e008e7ab6dc0e81d81d8ad7166cec3e2460ac1656b3 identical=True
+  out/gates.json: before=0cd5d941166a2428ab2555b65d998bad3b774ab9fccadf0cdb0cc052e6c0de1d after=0cd5d941166a2428ab2555b65d998bad3b774ab9fccadf0cdb0cc052e6c0de1d identical=True
+  ※ stdout 전문은 run_gate_sim_stdout.txt 에 수록(9633 B, gates.md와 동일 표).
 
 == [2] segment_spread.py 재실행 (입력: samples/ref_s1·s3·s6.wav + models/*.onnx → 출력: out/segment_spread.json)
 cmd: cd work/voice_eval_1229 && PYTHONPATH=pylib python3 segment_spread.py
-start: 2026-12-29T07:57:44+09:00  end: 2026-12-29T07:57:54+09:00  exit_code: 0  stdout_bytes: 456  stderr_bytes: 0
+start: 2026-12-29T09:23:46+09:00  end: 2026-12-29T09:23:54+09:00  exit_code: 0  stdout_bytes: 456  stderr_bytes: 0
   out/segment_spread.json: before=45a4426ca660541641be2601daf1cb73d6c7ff8137ca7e91376e9183ba356320 after=45a4426ca660541641be2601daf1cb73d6c7ff8137ca7e91376e9183ba356320 identical=True
   stdout 전문은 run_segment_spread_stdout.txt 에 수록.
 

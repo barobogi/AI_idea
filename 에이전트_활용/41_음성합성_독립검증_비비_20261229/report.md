@@ -25,7 +25,7 @@
 
 ## 1. 절대 제약 준수
 
-- 개인 원본·대사·음성 임베딩·학습 가중치 **미사용**. 외부 유료 API **미사용**. 셋톡 발송·외부 업로드 **없음**.
+- 개인 원본·대사·음성 임베딩·학습 가중치 **미사용**. 외부 유료 API **미사용**. 내부 메신저 발송·외부 업로드 **없음**.
 - MOSS-TTS-Nano 등 기존 시험 경로(Qwen3-TTS, RVC, Seed-VC, Chatterbox, VoxCPM2, OpenVoice, CosyVoice3, MOSS-TTS-Nano)와 **중복 시험 없음** — 이번 시험은 TTS 모델 시험이 아니라 **평가 파이프라인·합격기준 검증**이며, 도트 `#7053` 이후 중복 금지 목록에 추가된 **`seastar105/pocket-tts-korean-300m`(Pocket-TTS 300M)** 도 시험하지 않았다.
 - 사용한 음성: ① 자체 제작 YouTube 쇼츠의 비개인 TTS 나레이션(`work/youtube/pilot_24_audio/s1·s3·s6.mp3`, voice=`ko-kr-podcaster-9`) ② `edge-tts` 공개 신경망 음성 2종(ko-KR-SunHiNeural, ko-KR-InJoonNeural, 일반 문장) ③ 위 ①을 ffmpeg로 변형한 반례본 ④ 합성 제어신호(사인·백색잡음·무음).
 
@@ -34,7 +34,7 @@
 | 항목 | 실제 기록값 |
 |---|---|
 | 시험 언어 | **한국어 (`ko-KR`)** — 모든 대사·ASR 입력이 한국어. Whisper `language="ko"`, Vosk `vosk-model-small-ko-0.22`, sherpa `zipformer-korean`. 다른 언어는 시험하지 않음(미시험) |
-| 참조 음성 A (`ref_s1`·`ref_s3`·`ref_s6` 및 파생 변형 9종) | 자체 제작 YouTube 쇼츠(`@barobogi-c9q`)의 **비개인 TTS 나레이션**, voice id **`ko-kr-podcaster-9`**(남성 진행 톤). 생성 로그 `work/youtube/pilot_24_audio/s1.log`·`s3.log`·`s6.log`(`"voice": "ko-kr-podcaster-9"`, `seconds` 9/14/15). 생성 경로는 자체 제작 쇼츠용 TTS(voice id `ko-kr-podcaster-9`) — **엔진·내부 모델명·버전은 생성 로그에 기록되지 않음(미상)**. 원본 mp3 → ffmpeg 16 kHz mono PCM16 WAV 변환 후 사용 |
+| 참조 음성 A (`ref_s1`·`ref_s3`·`ref_s6` 및 파생 변형 9종) | 자체 제작 YouTube 쇼츠(채널명·핸들은 비식별 처리로 미기재)의 **비개인 TTS 나레이션**, voice id **`ko-kr-podcaster-9`**(남성 진행 톤). 생성 로그 `work/youtube/pilot_24_audio/s1.log`·`s3.log`·`s6.log`(`"voice": "ko-kr-podcaster-9"`, `seconds` 9/14/15). 생성 경로는 자체 제작 쇼츠용 TTS(voice id `ko-kr-podcaster-9`) — **엔진·내부 모델명·버전은 생성 로그에 기록되지 않음(미상)**. 원본 mp3 → ffmpeg 16 kHz mono PCM16 WAV 변환 후 사용 |
 | 참조 음성 B (`alt_high_sunhi`) | **`edge-tts 7.4.3`** 공개 신경망 음성 **`ko-KR-SunHiNeural`** (여성·고음역), 공개 비개인 일반 문장 |
 | 참조 음성 C (`alt_male_injoon`) | **`edge-tts 7.4.3`** 공개 신경망 음성 **`ko-KR-InJoonNeural`** (남성), 같은 문장 |
 | 제어신호 (`ctl_*`) | numpy로 합성한 사인 440 Hz·백색잡음·무음 3 s |
@@ -124,7 +124,7 @@ python3 work/voice_eval_1229/segment_spread.py
 ### 5-1. 실행 로그·증거 번들 (2026-12-29 재검증)
 
 - 번들 수록 로그: `run_log.txt`(요약), `run_gate_sim_stdout.txt`(실제 stdout), `run_segment_spread_stdout.txt`(실제 stdout), `verify_artifacts_stdout.txt`(산출 JSON 전수 파싱·수치 대조), `samples_sha256.txt`(오디오 바이너리 대신 파일별 크기·SHA-256·길이).
-- 재검증 실측: `python3 gate_sim.py` → exit 0, stdout 9,366 B, `out/gates.md` SHA-256 `1263738a425ba415b6efb93088ea7851e802e4652c874c50ecb13ff6c12098e4`·`out/gates.json` `a7ded6aff036544d30ee2543f8345af2f4604fe0610e99043147f2d5565660a7` — 재실행 전후 **동일(결정적)**. `PYTHONPATH=pylib python3 segment_spread.py` → exit 0, `out/segment_spread.json` SHA-256 `45a4426ca660541641be2601daf1cb73d6c7ff8137ca7e91376e9183ba356320` **동일**.
+- 재검증 실측: `python3 gate_sim.py` → exit 0, stdout 9,633 B, `out/gates.md` SHA-256 `b8e22e9cd9fdda17bff54e008e7ab6dc0e81d81d8ad7166cec3e2460ac1656b3`·`out/gates.json` `0cd5d941166a2428ab2555b65d998bad3b774ab9fccadf0cdb0cc052e6c0de1d` — 재실행 전후 **동일(결정적)**. `PYTHONPATH=pylib python3 segment_spread.py` → exit 0, `out/segment_spread.json` SHA-256 `45a4426ca660541641be2601daf1cb73d6c7ff8137ca7e91376e9183ba356320` **동일**.
 - **재실행하지 않은 것**: `eval_voice.py --all` 전체(ASR·임베딩 스테이지)는 모델 바이너리(약 1.9 GB)·`pylib/`(약 0.9 GB)를 번들에서 제외했고, 원 실행 산출(`out/*.json`, 07:24~07:37 KST)을 그대로 수록했다. 원 실행 stdout 전문은 별도 파일로 남기지 않았고, 실행 환경은 `out/env.txt`, 단계 구성은 위 재현 커맨드·`eval_voice.py --all` 스테이지 순서로 기록한다.
 
 ---
@@ -175,15 +175,17 @@ python3 work/voice_eval_1229/segment_spread.py
 | v_silencepad_1s_each | 1.213 | 1.0 | 0.0 | 0.0 | 0.0/0.03/0.0 | 0.987 | 0.0/0.0/0.0 | -0.0002 | n/a(이동) | n/a | 0.9864 | 0.9693 | 0.9976 |
 | v_clipped_gain4 | 1.0 | 1.031 | -0.01 | 0.02 | 0.28/0.06/-0.15 | 1.107 | 4.65/-4.96/0.3 | 0.0026 | 7.3 | 5.34 | **0.9941** | 0.7707 | **0.9934** |
 
-### 6.4 ASR (정답 대사 대비, 4모델=3독립계열 · 숫자 정규화 후 CER_num)
+### 6.4 ASR (정답 대사 대비, 4모델=3독립계열 · CER는 숫자→한글 정규화 후 CER_num, exact는 정규화 전후 병기)
 
-| 엔진(계열) | ref_s1 | ref_s3 | ref_s6 | alt_high | alt_male | exact(num) | 비고 |
-|---|---|---|---|---|---|---|---|
-| whisper-tiny (Whisper) | 0.06 | 0.1029 | 0.1688 | 0.1136 | 0.1136 | **0/5** | 정규화 전 CER 0.12/0.1045/0.2821/0.1364/0.2045 |
-| whisper-small (Whisper) | 0.04 | 0.0588 | 0.0519 | 0.0227 | 0.0682 | **0/5** | 전 0.04/0.0746/0.1667/0.0455/0.0909 — **ref_s6 16.7%→5.2%**(숫자 정규화 효과 3.2배) |
-| vosk-small-ko (Kaldi) | 0.04 | 0.2206 | 0.0649 | 0.0227 | 0.0 | **1/5** | alt_male만 exact 일치(유일) |
-| sherpa zipformer-korean (k2 Zipformer) | 0.08 | 0.0588 | 0.0779 | 0.1136 | 0.0455 | **0/5** | 정규화 전 0.08/0.0597/0.1795/0.1136/0.0455 |
-| **4모델 exact 합계** | 0/4 | 0/4 | 0/4 | 0/4 | 1/4 | **1/20** | 14개 파일×4모델=56건 중 exact **1건**(vosk alt_male) |
+| 엔진(계열) | ref_s1 CER_num | ref_s3 | ref_s6 | alt_high | alt_male | exact_num (숫자→한글 정규화 후) | exact_basic (숫자 정규화 전) | 비고 |
+|---|---|---|---|---|---|---|---|---|
+| whisper-tiny (Whisper) | 0.06 | 0.1029 | 0.1688 | 0.1136 | 0.1136 | **0/5** | **0/5** | 정규화 전 CER 0.12/0.1045/0.2821/0.1364/0.2045 |
+| whisper-small (Whisper) | 0.04 | 0.0588 | 0.0519 | 0.0227 | 0.0682 | **0/5** | **0/5** | 전 0.04/0.0746/0.1667/0.0455/0.0909 — **ref_s6 16.7%→5.2%**(숫자 정규화 효과 3.2배) |
+| vosk-small-ko (Kaldi) | 0.04 | 0.2206 | 0.0649 | 0.0227 | 0.0 | **1/5** | **1/5** | alt_male만 exact 일치(유일, 정규화 전후 동일) |
+| sherpa zipformer-korean (k2 Zipformer) | 0.08 | 0.0588 | 0.0779 | 0.1136 | 0.0455 | **0/5** | **0/5** | 정규화 전 0.08/0.0597/0.1795/0.1136/0.0455 |
+| **4모델 exact 합계** | 0/4 | 0/4 | 0/4 | 0/4 | 1/4 | **1/20** | **1/20** | 14개 파일×4모델=56건 중 exact_num **1건**·exact_basic **1건**(동일: vosk alt_male) |
+
+- **`exact 1/20` 집계 기준 명시(도트 `#7120` 정정)**: 이 표의 **`exact 1/20`**(참조 5파일×4모델=20칸)과 `verify_artifacts_stdout.txt`의 14파일×4모델=56건 `exact_num=True 1건`은 모두 **숫자→한글 정규화 후(`exact_num`)** 완전일치 집계다. 정규화는 `eval_voice.py` `norm_text(numerals=True)` — NFKC + 숫자 토큰→한글 수 읽기(`2,000`→`이천`, `3`→`삼` 등) + 공백·문장부호 제거. 같은 JSON의 **정규화 전 `exact_basic`**(NFKC + 공백·문장부호 제거만, 숫자 변환 없음)도 **1/20**이며 일치 1건은 동일(vosk alt_male)하다 — 즉 정규화 덕분에 exact가 생긴 것이 아니라 정규화 전후 모두 exact 1/20이다. `out/asr_*.json`의 `exact_basic`·`exact_num` 필드와 일치한다.
 
 - **정규화 없으면**: "2천만원"↔"2,000만 원"·"이천만원", "1천8백만원"↔"천팔백만원", "3가지"↔"세 가지"·"삼가지" 등에서 CER가 2~3배 뛴다. 숫자→한글 읽기 변환만으로 whisper-small ref_s6 CER 16.7%→5.2%.
 - **그래도 exact는 사실상 0**: whisper-small도 깨끗한 TTS에서 "이자→출리자", "세대주→세대주어야", "갖추면→가추면" 같은 오인식이 남는다 → **"독립 ASR 3종 정확 일치 6/6"은 정상 TTS도 통과 불가**. 이 환경에서 독립 3계열(Whisper·Kaldi·k2 Zipformer)은 확보했으나 계열별 CER 편차가 커서(0.04~0.22) 정확일치보다 **계열 2/3 CER≤5%** 같은 완화 기준이 현실적이다.
@@ -214,9 +216,9 @@ python3 work/voice_eval_1229/segment_spread.py
 
 합격표 원본: 같은 폴더 `out/gates.md`(표+게이트별 실측 사유) · `out/gates.json`(임계값 `thresholds` + 게이트별 `pass`/`detail`). 아래 표가 그 핵심 표다.
 
-잠정 임계값(공개 참조에서 유도, 실제 개인 참조 잠금 전 데모): G0 무결성(clipped=False, active≥0.5s) / G1 ASR 4모델(3계열) exact / G1b 완화(독립 3계열 중 CER_num≤0.05 2/3) / G2 active 길이 ±10% / G3 WeSpeaker≥0.93 AND WavLM≥0.965 / G4 |ΔF0med|≤1.5st·|ΔF0iqr|≤1.0st / G5 |ΔF1~F3|≤1.0st / G6 centroid비 ±15%·대역 Δ≤5pp·flatΔ≤0.01·(정렬 가능 시) LSD≤3dB.
+잠정 임계값(공개 참조에서 유도, 실제 개인 참조 잠금 전 데모): G0 무결성(clipped=False, active≥0.5s) / G1 ASR 4모델(3계열) exact_num(숫자→한글 정규화 후 완전일치) / G1b 완화(독립 3계열 중 CER_num≤0.05 2/3) / G2 active 길이 ±10% / G3 WeSpeaker≥0.93 AND WavLM≥0.965 / G4 |ΔF0med|≤1.5st·|ΔF0iqr|≤1.0st / G5 |ΔF1~F3|≤1.0st / G6 centroid비 ±15%·대역 Δ≤5pp·flatΔ≤0.01·(정렬 가능 시) LSD≤3dB.
 
-| 변형본 | G0 | G1 exact | G1b CER | G2 길이 | G3 임베딩 | G4 F0 | G5 포먼트 | G6 스펙트럼 | 단일지표 naive | 멀티게이트(G0,G1b,G2~G6) |
+| 변형본 | G0 | G1 exact_num | G1b CER | G2 길이 | G3 임베딩 | G4 F0 | G5 포먼트 | G6 스펙트럼 | 단일지표 naive | 멀티게이트(G0,G1b,G2~G6) |
 |---|---|---|---|---|---|---|---|---|---|---|
 | v_pitch_p3st_formantpres | PASS | FAIL | FAIL | PASS | FAIL | FAIL | FAIL | FAIL | **PASS(오수용)** | HOLD |
 | v_pitch_p3st_resonance | PASS | FAIL | FAIL | PASS | FAIL | FAIL | FAIL | FAIL | FAIL | HOLD |
@@ -246,7 +248,7 @@ python3 work/voice_eval_1229/segment_spread.py
 
 ## 8. 도트 `#7043` 선잠금안 1~5번 보완 제안 (5줄 요약)
 
-1. **ASR(1번)**: "3종 정확 일치 6/6"은 정상 TTS도 불가(우리 실측 4모델=3계열 exact 1/20, whisper-small도 CER 4~7%) → **정규화 규칙을 사전 잠금**(NFKC, 문장부호·공백 제거, 숫자→한글 수 읽기 사전: 2천만원↔이천만원↔2,000만 원, 1천8백만원↔천팔백만원, **3=삼/세 고저장단 동의어** 명시)하고 **exact 대신 CER 상한(예: ≤5%)을 독립 3계열(Whisper-small·Vosk·Zipformer) 중 2계열 이상**으로 바꿀 것 — whisper tiny/small을 2종으로 세지 말 것.
+1. **ASR(1번)**: "3종 정확 일치 6/6"은 정상 TTS도 불가(우리 실측 4모델=3계열 exact 1/20 — 숫자→한글 정규화 후 `exact_num` 1/20, 정규화 전 `exact_basic`도 1/20, whisper-small도 CER 4~7%) → **정규화 규칙을 사전 잠금**(NFKC, 문장부호·공백 제거, 숫자→한글 수 읽기 사전: 2천만원↔이천만원↔2,000만 원, 1천8백만원↔천팔백만원, **3=삼/세 고저장단 동의어** 명시)하고 **exact 대신 CER 상한(예: ≤5%)을 독립 3계열(Whisper-small·Vosk·Zipformer) 중 2계열 이상**으로 바꿀 것 — whisper tiny/small을 2종으로 세지 말 것.
 2. **길이(2번)**: 기준을 **"무음 패딩 제외 active speech 길이 ±3%"(±10%는 절대 상한)** 로 명시하고, 최종 믹스는 전체 WAV 길이 ±3% + 유성발화 ±3% 둘 다. 에너지 기반 무음 판정은 배경 노이즈/BGM에서 부풀려짐(노이즈 20dB에서 active 7.1→9.37s, +32%)을 실측 → **타임라인/SNR-aware VAD** 병기. ±10%만 쓰면 7.5% 속도 왜곡(atempo 1.08)이 전 게이트를 통과했다.
 3. **임베딩(3번)**: 절대 min/max 금지(`#7049`: 3초×4 참조로 잠근 min/max가 실제 원음 **0/4** 탈락, 이전 불합격 영상 0/6·이질 합성음 0/6) → **분포 기반(중앙값+IQR/분위수) + 같은 문장·같은 길이 참조 쌍 비교**, 입력은 **16kHz mono WAV로 통일**(AAC/MP3 왕복만으로 WeSpeaker 0.983~0.987, WavLM 0.9998로 하락), 최소 6문장×3초 이상·구간 길이 편차 ≤±10%로 고정, **참조 잠금 전 실제 원음 TPR 4/4(또는 ≥95%) 선확인 후 FPR 확인**. 단일 임베딩 불가(WavLM은 대역제한 0.968·노이즈 0.976·클리핑 0.993 통과; `#7053` WeSpeaker 단독은 기존 불합격 합성 4/6 통과) → **WeSpeaker AND WavLM 등 ≥2 독립축 AND**.
 4. **F0·포먼트·스펙트럼(4번)**: F0는 **semitone 단위 중앙값+유성프레임 IQR/변동폭(p5–p95) 분포 비교**, 포먼트는 **유성 프레임 F1~F3 중앙값+IQR**(semitone Δ), 스펙트럼은 centroid·flatness·저/중/고 대역비·tilt·(정렬 가능한 경우만) LSD의 **분포 비교**로 하고 평균 단일수치 금지 — 같은 문장끼리도 ΔF0med 2.3~2.5st, centroid비 0.78~0.87, 저역비 14~16pp의 자연 변동이 있으므로 **문장 단위 z-분포(참조 n≥6문장)** 로 판정하고 F0 단독은 불가(`#7053` WORLD F0-only 반례 5/6이 F0 중앙값 범위 안).

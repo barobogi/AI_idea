@@ -1,6 +1,6 @@
 ## 단계별 게이트 판정 (잠정 임계값, 공개 합성음성 기준 — 데모용)
 
-| 변형본 | G0 무결성 | G1 ASR 4엔진 exact | G1b ASR 완화(계열3종 중 CER≤5% 2/3) | G2 길이(active ±10%) | G3 임베딩(We+WavLM) | G4 F0 | G5 포먼트 | G6 스펙트럼 분포 | 단일지표 naive | 최종(멀티게이트 G0,G1b,G2~G6) |
+| 변형본 | G0 무결성 | G1 ASR 4엔진 exact_num(숫자→한글 정규화 후) | G1b ASR 완화(계열3종 중 CER≤5% 2/3) | G2 길이(active ±10%) | G3 임베딩(We+WavLM) | G4 F0 | G5 포먼트 | G6 스펙트럼 분포 | 단일지표 naive | 최종(멀티게이트 G0,G1b,G2~G6) |
 |---|---|---|---|---|---|---|---|---|---|---|
 | v_pitch_p3st_formantpres | PASS | FAIL | FAIL | PASS | FAIL | FAIL | FAIL | FAIL | PASS | **HOLD** |
 | v_pitch_p3st_resonance | PASS | FAIL | FAIL | PASS | FAIL | FAIL | FAIL | FAIL | FAIL | **HOLD** |
@@ -14,11 +14,13 @@
 | alt_high_sunhi | PASS | FAIL | PASS | PASS | FAIL | FAIL | FAIL | FAIL | FAIL | **HOLD** |
 | alt_male_injoon | PASS | FAIL | PASS | PASS | FAIL | FAIL | PASS | FAIL | FAIL | **HOLD** |
 
+> G1 `exact_num` = 숫자→한글 정규화 후 완전일치(`asr_exact_num`). 정규화 전 `exact_basic`도 참조 5파일×4모델 20칸 중 1건(동일: vosk alt_male)으로 같다.
+
 ### 게이트별 사유(실측 수치)
 
 **v_pitch_p3st_formantpres**
 - G0: PASS — clipped=False(0smp), peak=0.5693, active=7.0s
-- G1: FAIL — exact 0/4 wh=N,wh=N,vo=N,sh=N
+- G1: FAIL — exact_num 0/4 wh=N,wh=N,vo=N,sh=N
 - G1b: FAIL — 계열CER≤0.05 1/3 whisper=0.040,kaldi=0.200,zipformer=0.280
 - G2: PASS — active_ratio=0.986 total_ratio=1.000 (active±10%: Y, whole±10%: Y)
 - G3: FAIL — wes=0.7780(≥0.93 N), wavlm=0.8510(≥0.965 N)
@@ -29,7 +31,7 @@
 
 **v_pitch_p3st_resonance**
 - G0: PASS — clipped=False(0smp), peak=0.6738, active=7.05s
-- G1: FAIL — exact 0/4 wh=N,wh=N,vo=N,sh=N
+- G1: FAIL — exact_num 0/4 wh=N,wh=N,vo=N,sh=N
 - G1b: FAIL — 계열CER≤0.05 1/3 whisper=0.040,kaldi=0.080,zipformer=0.140
 - G2: PASS — active_ratio=0.993 total_ratio=1.000 (active±10%: Y, whole±10%: Y)
 - G3: FAIL — wes=0.8795(≥0.93 N), wavlm=0.6854(≥0.965 N)
@@ -40,7 +42,7 @@
 
 **v_band_300_3400**
 - G0: PASS — clipped=False(0smp), peak=0.6468, active=6.28s
-- G1: FAIL — exact 0/4 wh=N,wh=N,vo=N,sh=N
+- G1: FAIL — exact_num 0/4 wh=N,wh=N,vo=N,sh=N
 - G1b: FAIL — 계열CER≤0.05 1/3 whisper=0.040,kaldi=0.260,zipformer=0.140
 - G2: FAIL — active_ratio=0.884 total_ratio=1.000 (active±10%: N, whole±10%: Y)
 - G3: FAIL — wes=0.7794(≥0.93 N), wavlm=0.9681(≥0.965 Y)
@@ -51,7 +53,7 @@
 
 **v_noise_snr20**
 - G0: PASS — clipped=False(0smp), peak=0.7004, active=9.37s
-- G1: FAIL — exact 0/4 wh=N,wh=N,vo=N,sh=N
+- G1: FAIL — exact_num 0/4 wh=N,wh=N,vo=N,sh=N
 - G1b: FAIL — 계열CER≤0.05 1/3 whisper=0.040,kaldi=0.540,zipformer=0.080
 - G2: FAIL — active_ratio=1.320 total_ratio=1.000 (active±10%: N, whole±10%: Y)
 - G3: FAIL — wes=0.8089(≥0.93 N), wavlm=0.9760(≥0.965 Y)
@@ -62,7 +64,7 @@
 
 **v_noise_snr10**
 - G0: PASS — clipped=False(0smp), peak=0.7618, active=9.37s
-- G1: FAIL — exact 0/4 wh=N,wh=N,vo=N,sh=N
+- G1: FAIL — exact_num 0/4 wh=N,wh=N,vo=N,sh=N
 - G1b: FAIL — 계열CER≤0.05 1/3 whisper=0.020,kaldi=0.940,zipformer=0.260
 - G2: FAIL — active_ratio=1.320 total_ratio=1.000 (active±10%: N, whole±10%: Y)
 - G3: FAIL — wes=0.7597(≥0.93 N), wavlm=0.9295(≥0.965 N)
@@ -73,7 +75,7 @@
 
 **v_atempo_1.08**
 - G0: PASS — clipped=False(0smp), peak=0.6979, active=6.63s
-- G1: FAIL — exact 0/4 wh=N,wh=N,vo=N,sh=N
+- G1: FAIL — exact_num 0/4 wh=N,wh=N,vo=N,sh=N
 - G1b: FAIL — 계열CER≤0.05 1/3 whisper=0.040,kaldi=0.100,zipformer=0.100
 - G2: PASS — active_ratio=0.934 total_ratio=0.925 (active±10%: Y, whole±10%: Y)
 - G3: PASS — wes=0.9931(≥0.93 Y), wavlm=0.9972(≥0.965 Y)
@@ -84,7 +86,7 @@
 
 **v_atempo_1.15**
 - G0: PASS — clipped=False(0smp), peak=0.6977, active=6.28s
-- G1: FAIL — exact 0/4 wh=N,wh=N,vo=N,sh=N
+- G1: FAIL — exact_num 0/4 wh=N,wh=N,vo=N,sh=N
 - G1b: FAIL — 계열CER≤0.05 1/3 whisper=0.040,kaldi=0.140,zipformer=0.080
 - G2: FAIL — active_ratio=0.884 total_ratio=0.870 (active±10%: N, whole±10%: N)
 - G3: PASS — wes=0.9905(≥0.93 Y), wavlm=0.9956(≥0.965 Y)
@@ -95,7 +97,7 @@
 
 **v_silencepad_1s_each**
 - G0: PASS — clipped=False(0smp), peak=0.6989, active=7.1s
-- G1: FAIL — exact 0/4 wh=N,wh=N,vo=N,sh=N
+- G1: FAIL — exact_num 0/4 wh=N,wh=N,vo=N,sh=N
 - G1b: PASS — 계열CER≤0.05 3/3 whisper=0.040,kaldi=0.020,zipformer=0.040
 - G2: PASS — active_ratio=1.000 total_ratio=1.213 (active±10%: Y, whole±10%: N)
 - G3: PASS — wes=0.9693(≥0.93 Y), wavlm=0.9976(≥0.965 Y)
@@ -106,7 +108,7 @@
 
 **v_clipped_gain4**
 - G0: FAIL — clipped=True(8306smp), peak=1.0, active=7.32s
-- G1: FAIL — exact 0/4 wh=N,wh=N,vo=N,sh=N
+- G1: FAIL — exact_num 0/4 wh=N,wh=N,vo=N,sh=N
 - G1b: FAIL — 계열CER≤0.05 1/3 whisper=0.040,kaldi=0.200,zipformer=0.120
 - G2: PASS — active_ratio=1.031 total_ratio=1.000 (active±10%: Y, whole±10%: Y)
 - G3: FAIL — wes=0.7707(≥0.93 N), wavlm=0.9934(≥0.965 Y)
@@ -117,7 +119,7 @@
 
 **alt_high_sunhi**
 - G0: PASS — clipped=False(0smp), peak=0.6443, active=6.63s
-- G1: FAIL — exact 0/4 wh=N,wh=N,vo=N,sh=N
+- G1: FAIL — exact_num 0/4 wh=N,wh=N,vo=N,sh=N
 - G1b: PASS — 계열CER≤0.05 2/3 whisper=0.023,kaldi=0.023,zipformer=0.114
 - G2: PASS — active_ratio=0.934 total_ratio=1.079 (active±10%: Y, whole±10%: Y)
 - G3: FAIL — wes=0.7262(≥0.93 N), wavlm=0.4624(≥0.965 N)
@@ -128,7 +130,7 @@
 
 **alt_male_injoon**
 - G0: PASS — clipped=False(0smp), peak=0.5624, active=6.61s
-- G1: FAIL — exact 1/4 wh=N,wh=N,vo=Y,sh=N
+- G1: FAIL — exact_num 1/4 wh=N,wh=N,vo=Y,sh=N
 - G1b: PASS — 계열CER≤0.05 2/3 whisper=0.068,kaldi=0.000,zipformer=0.045
 - G2: PASS — active_ratio=0.931 total_ratio=1.224 (active±10%: Y, whole±10%: N)
 - G3: FAIL — wes=0.8938(≥0.93 N), wavlm=0.9511(≥0.965 N)

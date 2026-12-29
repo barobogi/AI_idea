@@ -40,11 +40,11 @@ def eval_variant(name, m, c, p):
     # G0 integrity
     g0 = (not c["clipped"]) and c["active_speech_s"] >= G["G0_integrity"]["min_active_s"]
     r["G0"] = (g0, f"clipped={c['clipped']}({c['clipped_samples']}smp), peak={c['peak']}, active={c['active_speech_s']}s")
-    # G1 ASR: 3 engines exact (normalized numerals)
+    # G1 ASR: 4 engines exact_num (숫자→한글 정규화 후 완전일치)
     if "asr_exact_num" in p:
         ex = p["asr_exact_num"]
         npass = sum(1 for v in ex.values() if v)
-        r["G1"] = (npass == len(ex), f"exact {npass}/{len(ex)} " + ",".join(f"{k.split('_')[0][:2]}={fmt(v)}" for k, v in ex.items()))
+        r["G1"] = (npass == len(ex), f"exact_num {npass}/{len(ex)} " + ",".join(f"{k.split('_')[0][:2]}={fmt(v)}" for k, v in ex.items()))
     # G1b ASR 완화안: 독립 계열 3종(Whisper=small, Kaldi=Vosk, Zipformer=sherpa) 중 CER_num ≤ 0.05 인 계열 2개 이상
     if "asr_cer_num" in p:
         cer = p["asr_cer_num"]
@@ -100,7 +100,7 @@ def main():
 
     lines = []
     lines.append("## 단계별 게이트 판정 (잠정 임계값, 공개 합성음성 기준 — 데모용)\n")
-    lines.append("| 변형본 | G0 무결성 | G1 ASR 4엔진 exact | G1b ASR 완화(계열3종 중 CER≤5% 2/3) | G2 길이(active ±10%) | G3 임베딩(We+WavLM) | G4 F0 | G5 포먼트 | G6 스펙트럼 분포 | 단일지표 naive | 최종(멀티게이트 G0,G1b,G2~G6) |")
+    lines.append("| 변형본 | G0 무결성 | G1 ASR 4엔진 exact_num(숫자→한글 정규화 후) | G1b ASR 완화(계열3종 중 CER≤5% 2/3) | G2 길이(active ±10%) | G3 임베딩(We+WavLM) | G4 F0 | G5 포먼트 | G6 스펙트럼 분포 | 단일지표 naive | 최종(멀티게이트 G0,G1b,G2~G6) |")
     lines.append("|---|---|---|---|---|---|---|---|---|---|---|")
     for n in order:
         r = res[n]
@@ -109,6 +109,8 @@ def main():
         cells = [("PASS" if r[g][0] else "FAIL") for g in gates]
         naive = "PASS" if r["NAIVE"][0] else "FAIL"
         lines.append("| " + n + " | " + " | ".join(cells) + f" | {naive} | " + ("**합격**" if overall else "**HOLD**") + " |")
+    lines.append("")
+    lines.append("> G1 `exact_num` = 숫자→한글 정규화 후 완전일치(`asr_exact_num`). 정규화 전 `exact_basic`도 참조 5파일×4모델 20칸 중 1건(동일: vosk alt_male)으로 같다.")
     lines.append("")
     lines.append("### 게이트별 사유(실측 수치)\n")
     for n in order:

@@ -1,4 +1,4 @@
-verify_at: 2026-12-29T07:57:54+09:00
+verify_at: 2026-12-29T09:23:54+09:00
 == out/* 파일 목록(이름 · 바이트 · SHA-256)
 asr_sherpa_zipformer_ko.json	4683	bb4d4f50b74f5ae5a76fde9e86155144c4e575d2a5fa681e0abc0cd4c13c745a
 asr_vosk_small_ko.json	4775	c926cc27aa8932390dd7beb05bee82af48855b2ffb27903956db2f6ce271ce5a
@@ -9,8 +9,8 @@ core.json	21615	99fc12bb26dd4bf6e780cbf8d2c6c2f431326df683715a2745fe3f0a009f2f43
 emb_wavlm.json	183581	3d0c3ed379ab896363d3e5866ac35f946e41a4802e339fbea93a77d7d3a73b19
 emb_wespeaker.json	90113	685d62aa3a7baf1770ff298975344de4044c66ccbbe0e39da862f95f54db987d
 env.txt	1497	71e8e3fb986d3a6fd856e6f23951f7a3cf03a4788240718cc9f3ccd3a8763cc0
-gates.json	10977	a7ded6aff036544d30ee2543f8345af2f4604fe0610e99043147f2d5565660a7
-gates.md	9365	1263738a425ba415b6efb93088ea7851e802e4652c874c50ecb13ff6c12098e4
+gates.json	11021	0cd5d941166a2428ab2555b65d998bad3b774ab9fccadf0cdb0cc052e6c0de1d
+gates.md	9632	b8e22e9cd9fdda17bff54e008e7ab6dc0e81d81d8ad7166cec3e2460ac1656b3
 metrics.json	35492	371ed9e39ecf0f509ea01be12dedc839fc1825dcdbb61a221353e029c90b1b4b
 segment_spread.json	546	45a4426ca660541641be2601daf1cb73d6c7ff8137ca7e91376e9183ba356320
 
@@ -40,8 +40,8 @@ gates.json variants=11 gates_per_variant=['G0', 'G1', 'G1b', 'G2', 'G3', 'G4', '
   멀티게이트 통과(오수용) 0종: []
   v_silencepad_1s_each 멀티게이트 최종통과: True  (G1 exact=False)
   thresholds keys: ['G0_integrity', 'G2_length', 'G3_embed', 'G4_f0', 'G5_formant', 'G6_spectral']
-gates.md lines=152 table_rows=11
-  headers: | 변형본 | G0 무결성 | G1 ASR 4엔진 exact | G1b ASR 완화(계열3종 중 CER≤5% 2/3) | G2 길이(active ±10%) | G3 임베딩(We+WavLM) | G4 F0 | G5 포먼트 | G6 스펙트럼 분포 | 단일지표 naive | 최종(멀티게이트 G0,G1b,G2~G6) |
+gates.md lines=154 table_rows=11
+  headers: | 변형본 | G0 무결성 | G1 ASR 4엔진 exact_num(숫자→한글 정규화 후) | G1b ASR 완화(계열3종 중 CER≤5% 2/3) | G2 길이(active ±10%) | G3 임베딩(We+WavLM) | G4 F0 | G5 포먼트 | G6 스펙트럼 분포 | 단일지표 naive | 최종(멀티게이트 G0,G1b,G2~G6) |
 asr_whisper_tiny.json samples=14 exact_num_total=0 exact_num_refs=0/5 cer_num_refs=[0.06, 0.1029, 0.1688, 0.1136, 0.1136]
 asr_whisper_small.json samples=14 exact_num_total=0 exact_num_refs=0/5 cer_num_refs=[0.04, 0.0588, 0.0519, 0.0227, 0.0682]
 asr_vosk_small_ko.json samples=14 exact_num_total=1 exact_num_refs=1/5 cer_num_refs=[0.04, 0.2206, 0.0649, 0.0227, 0.0]
