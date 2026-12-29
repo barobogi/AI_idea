@@ -1,0 +1,515 @@
+{
+  "schema": "git_trend_unmerged_evidence_v1",
+  "generated_at": "2026-12-30 (KST)",
+  "generated_by": "키링2",
+  "purpose": "PR #1049 레지스트리(97레코드)에 반영되지 않은 2026-12-20~12-29 30건이 '누락'이 아니라 미병합 PR에 존재함을 자동 검사에서 판별할 수 있게 날짜·PR·head·원격 상태를 매핑한다. 병합 승인과는 무관하며 main 반영 상태를 바꾸지 않는다.",
+  "checked_against": {
+    "pr": 1049,
+    "head_sha": "8a809819ffb928b88b66c85dfedd4bd3b557a4f3",
+    "main_registry_records": 64,
+    "main_last_issue_date": "2026-12-19"
+  },
+  "summary": {
+    "unmapped_count": 30,
+    "remote_200": 30,
+    "date_range": [
+      "2026-12-20",
+      "2026-12-29"
+    ],
+    "prs": [
+      927,
+      960,
+      969,
+      986,
+      999,
+      1006,
+      1018,
+      1024,
+      1036,
+      1045
+    ],
+    "all_prs_open_unmerged": true
+  },
+  "items": [
+    {
+      "issue_date": "2026-12-20",
+      "trend_id": "1220_Git_trend_#1",
+      "repo_name": "fastrepl/anarlog",
+      "pdf_filename": "1220_Git_trend_#1_fastrepl_anarlog.pdf",
+      "evidence_ref": {
+        "pr": 927,
+        "pr_url": "https://github.com/barobogi/AI_idea/pull/927",
+        "head_sha": "d11332588c1a2f29bc5e5fda4906589eeea6e118",
+        "pr_state": "open",
+        "merged": false,
+        "remote_path": "git_trend/1220_Git_trend_#1_fastrepl_anarlog.pdf",
+        "remote_status": 200,
+        "remote_bytes": 203352
+      }
+    },
+    {
+      "issue_date": "2026-12-20",
+      "trend_id": "1220_Git_trend_#2",
+      "repo_name": "0x4m4/hexstrike-ai",
+      "pdf_filename": "1220_Git_trend_#2_0x4m4_hexstrike-ai.pdf",
+      "evidence_ref": {
+        "pr": 927,
+        "pr_url": "https://github.com/barobogi/AI_idea/pull/927",
+        "head_sha": "d11332588c1a2f29bc5e5fda4906589eeea6e118",
+        "pr_state": "open",
+        "merged": false,
+        "remote_path": "git_trend/1220_Git_trend_#2_0x4m4_hexstrike-ai.pdf",
+        "remote_status": 200,
+        "remote_bytes": 204110
+      }
+    },
+    {
+      "issue_date": "2026-12-20",
+      "trend_id": "1220_Git_trend_#3",
+      "repo_name": "google/GNM",
+      "pdf_filename": "1220_Git_trend_#3_google_GNM.pdf",
+      "evidence_ref": {
+        "pr": 927,
+        "pr_url": "https://github.com/barobogi/AI_idea/pull/927",
+        "head_sha": "d11332588c1a2f29bc5e5fda4906589eeea6e118",
+        "pr_state": "open",
+        "merged": false,
+        "remote_path": "git_trend/1220_Git_trend_#3_google_GNM.pdf",
+        "remote_status": 200,
+        "remote_bytes": 207874
+      }
+    },
+    {
+      "issue_date": "2026-12-21",
+      "trend_id": "1221_Git_trend_#1",
+      "repo_name": "immich-app/immich",
+      "pdf_filename": "1221_Git_trend_#1_immich-app_immich.pdf",
+      "evidence_ref": {
+        "pr": 960,
+        "pr_url": "https://github.com/barobogi/AI_idea/pull/960",
+        "head_sha": "34f00181c7ae681ef0bd8777ec4f700e680e44fb",
+        "pr_state": "open",
+        "merged": false,
+        "remote_path": "git_trend/1221_Git_trend_#1_immich-app_immich.pdf",
+        "remote_status": 200,
+        "remote_bytes": 175769
+      }
+    },
+    {
+      "issue_date": "2026-12-21",
+      "trend_id": "1221_Git_trend_#2",
+      "repo_name": "debpalash/VoiceStudio",
+      "pdf_filename": "1221_Git_trend_#2_debpalash_VoiceStudio.pdf",
+      "evidence_ref": {
+        "pr": 960,
+        "pr_url": "https://github.com/barobogi/AI_idea/pull/960",
+        "head_sha": "34f00181c7ae681ef0bd8777ec4f700e680e44fb",
+        "pr_state": "open",
+        "merged": false,
+        "remote_path": "git_trend/1221_Git_trend_#2_debpalash_VoiceStudio.pdf",
+        "remote_status": 200,
+        "remote_bytes": 172978
+      }
+    },
+    {
+      "issue_date": "2026-12-21",
+      "trend_id": "1221_Git_trend_#3",
+      "repo_name": "sickn33/agentic-awesome-skills",
+      "pdf_filename": "1221_Git_trend_#3_sickn33_agentic-awesome-skills.pdf",
+      "evidence_ref": {
+        "pr": 960,
+        "pr_url": "https://github.com/barobogi/AI_idea/pull/960",
+        "head_sha": "34f00181c7ae681ef0bd8777ec4f700e680e44fb",
+        "pr_state": "open",
+        "merged": false,
+        "remote_path": "git_trend/1221_Git_trend_#3_sickn33_agentic-awesome-skills.pdf",
+        "remote_status": 200,
+        "remote_bytes": 170887
+      }
+    },
+    {
+      "issue_date": "2026-12-22",
+      "trend_id": "1222_Git_trend_#1",
+      "repo_name": "openhackai/OpenHack",
+      "pdf_filename": "1222_Git_trend_#1_openhackai_OpenHack.pdf",
+      "evidence_ref": {
+        "pr": 969,
+        "pr_url": "https://github.com/barobogi/AI_idea/pull/969",
+        "head_sha": "d09cd465d965b7aedcbc9c3ae5a3ae41442a2e35",
+        "pr_state": "open",
+        "merged": false,
+        "remote_path": "git_trend/1222_Git_trend_#1_openhackai_OpenHack.pdf",
+        "remote_status": 200,
+        "remote_bytes": 181114
+      }
+    },
+    {
+      "issue_date": "2026-12-22",
+      "trend_id": "1222_Git_trend_#2",
+      "repo_name": "NVIDIA/garak",
+      "pdf_filename": "1222_Git_trend_#2_NVIDIA_garak.pdf",
+      "evidence_ref": {
+        "pr": 969,
+        "pr_url": "https://github.com/barobogi/AI_idea/pull/969",
+        "head_sha": "d09cd465d965b7aedcbc9c3ae5a3ae41442a2e35",
+        "pr_state": "open",
+        "merged": false,
+        "remote_path": "git_trend/1222_Git_trend_#2_NVIDIA_garak.pdf",
+        "remote_status": 200,
+        "remote_bytes": 173422
+      }
+    },
+    {
+      "issue_date": "2026-12-22",
+      "trend_id": "1222_Git_trend_#3",
+      "repo_name": "affaan-m/ECC",
+      "pdf_filename": "1222_Git_trend_#3_affaan-m_ECC.pdf",
+      "evidence_ref": {
+        "pr": 969,
+        "pr_url": "https://github.com/barobogi/AI_idea/pull/969",
+        "head_sha": "d09cd465d965b7aedcbc9c3ae5a3ae41442a2e35",
+        "pr_state": "open",
+        "merged": false,
+        "remote_path": "git_trend/1222_Git_trend_#3_affaan-m_ECC.pdf",
+        "remote_status": 200,
+        "remote_bytes": 164728
+      }
+    },
+    {
+      "issue_date": "2026-12-23",
+      "trend_id": "1223_Git_trend_#1",
+      "repo_name": "NVIDIA/NOCA",
+      "pdf_filename": "1223_Git_trend_#1_NVIDIA_NOCA.pdf",
+      "evidence_ref": {
+        "pr": 986,
+        "pr_url": "https://github.com/barobogi/AI_idea/pull/986",
+        "head_sha": "1ef9b8004cdad69fd9bb6876224cf9a74d8b40f3",
+        "pr_state": "open",
+        "merged": false,
+        "remote_path": "git_trend/1223_Git_trend_#1_NVIDIA_NOCA.pdf",
+        "remote_status": 200,
+        "remote_bytes": 172874
+      }
+    },
+    {
+      "issue_date": "2026-12-23",
+      "trend_id": "1223_Git_trend_#2",
+      "repo_name": "MengTo/Skills",
+      "pdf_filename": "1223_Git_trend_#2_MengTo_Skills.pdf",
+      "evidence_ref": {
+        "pr": 986,
+        "pr_url": "https://github.com/barobogi/AI_idea/pull/986",
+        "head_sha": "1ef9b8004cdad69fd9bb6876224cf9a74d8b40f3",
+        "pr_state": "open",
+        "merged": false,
+        "remote_path": "git_trend/1223_Git_trend_#2_MengTo_Skills.pdf",
+        "remote_status": 200,
+        "remote_bytes": 163916
+      }
+    },
+    {
+      "issue_date": "2026-12-23",
+      "trend_id": "1223_Git_trend_#3",
+      "repo_name": "HKUDS/Vibe-Trading",
+      "pdf_filename": "1223_Git_trend_#3_HKUDS_Vibe-Trading.pdf",
+      "evidence_ref": {
+        "pr": 986,
+        "pr_url": "https://github.com/barobogi/AI_idea/pull/986",
+        "head_sha": "1ef9b8004cdad69fd9bb6876224cf9a74d8b40f3",
+        "pr_state": "open",
+        "merged": false,
+        "remote_path": "git_trend/1223_Git_trend_#3_HKUDS_Vibe-Trading.pdf",
+        "remote_status": 200,
+        "remote_bytes": 159648
+      }
+    },
+    {
+      "issue_date": "2026-12-24",
+      "trend_id": "1224_Git_trend_#1",
+      "repo_name": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "pdf_filename": "1224_Git_trend_#1_nextlevelbuilder_ui-ux-pro-max-skill.pdf",
+      "evidence_ref": {
+        "pr": 999,
+        "pr_url": "https://github.com/barobogi/AI_idea/pull/999",
+        "head_sha": "a8770c2bec55a1a56774563eab338df152bf02cd",
+        "pr_state": "open",
+        "merged": false,
+        "remote_path": "git_trend/1224_Git_trend_#1_nextlevelbuilder_ui-ux-pro-max-skill.pdf",
+        "remote_status": 200,
+        "remote_bytes": 165274
+      }
+    },
+    {
+      "issue_date": "2026-12-24",
+      "trend_id": "1224_Git_trend_#2",
+      "repo_name": "hacksider/Deep-Live-Cam",
+      "pdf_filename": "1224_Git_trend_#2_hacksider_Deep-Live-Cam.pdf",
+      "evidence_ref": {
+        "pr": 999,
+        "pr_url": "https://github.com/barobogi/AI_idea/pull/999",
+        "head_sha": "a8770c2bec55a1a56774563eab338df152bf02cd",
+        "pr_state": "open",
+        "merged": false,
+        "remote_path": "git_trend/1224_Git_trend_#2_hacksider_Deep-Live-Cam.pdf",
+        "remote_status": 200,
+        "remote_bytes": 158215
+      }
+    },
+    {
+      "issue_date": "2026-12-24",
+      "trend_id": "1224_Git_trend_#3",
+      "repo_name": "kalil0321/reverse-api-engineer",
+      "pdf_filename": "1224_Git_trend_#3_kalil0321_reverse-api-engineer.pdf",
+      "evidence_ref": {
+        "pr": 999,
+        "pr_url": "https://github.com/barobogi/AI_idea/pull/999",
+        "head_sha": "a8770c2bec55a1a56774563eab338df152bf02cd",
+        "pr_state": "open",
+        "merged": false,
+        "remote_path": "git_trend/1224_Git_trend_#3_kalil0321_reverse-api-engineer.pdf",
+        "remote_status": 200,
+        "remote_bytes": 156273
+      }
+    },
+    {
+      "issue_date": "2026-12-25",
+      "trend_id": "1225_Git_trend_#1",
+      "repo_name": "stablyai/orca",
+      "pdf_filename": "1225_Git_trend_#1_stablyai_orca.pdf",
+      "evidence_ref": {
+        "pr": 1006,
+        "pr_url": "https://github.com/barobogi/AI_idea/pull/1006",
+        "head_sha": "32d8a83af1d1a901e1398bd29c1c2096bff70395",
+        "pr_state": "open",
+        "merged": false,
+        "remote_path": "git_trend/1225_Git_trend_#1_stablyai_orca.pdf",
+        "remote_status": 200,
+        "remote_bytes": 153097
+      }
+    },
+    {
+      "issue_date": "2026-12-25",
+      "trend_id": "1225_Git_trend_#2",
+      "repo_name": "pingdotgg/t3code",
+      "pdf_filename": "1225_Git_trend_#2_pingdotgg_t3code.pdf",
+      "evidence_ref": {
+        "pr": 1006,
+        "pr_url": "https://github.com/barobogi/AI_idea/pull/1006",
+        "head_sha": "32d8a83af1d1a901e1398bd29c1c2096bff70395",
+        "pr_state": "open",
+        "merged": false,
+        "remote_path": "git_trend/1225_Git_trend_#2_pingdotgg_t3code.pdf",
+        "remote_status": 200,
+        "remote_bytes": 145717
+      }
+    },
+    {
+      "issue_date": "2026-12-25",
+      "trend_id": "1225_Git_trend_#3",
+      "repo_name": "google-gemini/demolab",
+      "pdf_filename": "1225_Git_trend_#3_google-gemini_demolab.pdf",
+      "evidence_ref": {
+        "pr": 1006,
+        "pr_url": "https://github.com/barobogi/AI_idea/pull/1006",
+        "head_sha": "32d8a83af1d1a901e1398bd29c1c2096bff70395",
+        "pr_state": "open",
+        "merged": false,
+        "remote_path": "git_trend/1225_Git_trend_#3_google-gemini_demolab.pdf",
+        "remote_status": 200,
+        "remote_bytes": 154863
+      }
+    },
+    {
+      "issue_date": "2026-12-26",
+      "trend_id": "1226_Git_trend_#1",
+      "repo_name": "ccch1mneyyy/dsh-Go",
+      "pdf_filename": "1226_Git_trend_#1_ccch1mneyyy_dsh-Go.pdf",
+      "evidence_ref": {
+        "pr": 1018,
+        "pr_url": "https://github.com/barobogi/AI_idea/pull/1018",
+        "head_sha": "ebcb23d31ffabbeead5ff1d1dc098c5d642d15ef",
+        "pr_state": "open",
+        "merged": false,
+        "remote_path": "git_trend/1226_Git_trend_#1_ccch1mneyyy_dsh-Go.pdf",
+        "remote_status": 200,
+        "remote_bytes": 161646
+      }
+    },
+    {
+      "issue_date": "2026-12-26",
+      "trend_id": "1226_Git_trend_#2",
+      "repo_name": "Thysrael/Horizon",
+      "pdf_filename": "1226_Git_trend_#2_Thysrael_Horizon.pdf",
+      "evidence_ref": {
+        "pr": 1018,
+        "pr_url": "https://github.com/barobogi/AI_idea/pull/1018",
+        "head_sha": "ebcb23d31ffabbeead5ff1d1dc098c5d642d15ef",
+        "pr_state": "open",
+        "merged": false,
+        "remote_path": "git_trend/1226_Git_trend_#2_Thysrael_Horizon.pdf",
+        "remote_status": 200,
+        "remote_bytes": 158396
+      }
+    },
+    {
+      "issue_date": "2026-12-26",
+      "trend_id": "1226_Git_trend_#3",
+      "repo_name": "alibaba/open-code-review",
+      "pdf_filename": "1226_Git_trend_#3_alibaba_open-code-review.pdf",
+      "evidence_ref": {
+        "pr": 1018,
+        "pr_url": "https://github.com/barobogi/AI_idea/pull/1018",
+        "head_sha": "ebcb23d31ffabbeead5ff1d1dc098c5d642d15ef",
+        "pr_state": "open",
+        "merged": false,
+        "remote_path": "git_trend/1226_Git_trend_#3_alibaba_open-code-review.pdf",
+        "remote_status": 200,
+        "remote_bytes": 154870
+      }
+    },
+    {
+      "issue_date": "2026-12-27",
+      "trend_id": "1227_Git_trend_#1",
+      "repo_name": "future-agi/future-agi",
+      "pdf_filename": "1227_Git_trend_#1_future-agi_future-agi.pdf",
+      "evidence_ref": {
+        "pr": 1024,
+        "pr_url": "https://github.com/barobogi/AI_idea/pull/1024",
+        "head_sha": "2eb5523ef8a88c82a067331d1e30d0b100c24974",
+        "pr_state": "open",
+        "merged": false,
+        "remote_path": "git_trend/1227_Git_trend_#1_future-agi_future-agi.pdf",
+        "remote_status": 200,
+        "remote_bytes": 165366
+      }
+    },
+    {
+      "issue_date": "2026-12-27",
+      "trend_id": "1227_Git_trend_#2",
+      "repo_name": "0x0funky/agent-sprite-forge",
+      "pdf_filename": "1227_Git_trend_#2_0x0funky_agent-sprite-forge.pdf",
+      "evidence_ref": {
+        "pr": 1024,
+        "pr_url": "https://github.com/barobogi/AI_idea/pull/1024",
+        "head_sha": "2eb5523ef8a88c82a067331d1e30d0b100c24974",
+        "pr_state": "open",
+        "merged": false,
+        "remote_path": "git_trend/1227_Git_trend_#2_0x0funky_agent-sprite-forge.pdf",
+        "remote_status": 200,
+        "remote_bytes": 173003
+      }
+    },
+    {
+      "issue_date": "2026-12-27",
+      "trend_id": "1227_Git_trend_#3",
+      "repo_name": "anthropics/claude-code-action",
+      "pdf_filename": "1227_Git_trend_#3_anthropics_claude-code-action.pdf",
+      "evidence_ref": {
+        "pr": 1024,
+        "pr_url": "https://github.com/barobogi/AI_idea/pull/1024",
+        "head_sha": "2eb5523ef8a88c82a067331d1e30d0b100c24974",
+        "pr_state": "open",
+        "merged": false,
+        "remote_path": "git_trend/1227_Git_trend_#3_anthropics_claude-code-action.pdf",
+        "remote_status": 200,
+        "remote_bytes": 164425
+      }
+    },
+    {
+      "issue_date": "2026-12-28",
+      "trend_id": "1228_Git_trend_#1",
+      "repo_name": "Panniantong/Agent-Reach",
+      "pdf_filename": "1228_Git_trend_#1_Panniantong_Agent-Reach.pdf",
+      "evidence_ref": {
+        "pr": 1036,
+        "pr_url": "https://github.com/barobogi/AI_idea/pull/1036",
+        "head_sha": "3e9bfd41cd484a1e24728834696b2c05fff78537",
+        "pr_state": "open",
+        "merged": false,
+        "remote_path": "git_trend/1228_Git_trend_#1_Panniantong_Agent-Reach.pdf",
+        "remote_status": 200,
+        "remote_bytes": 175888
+      }
+    },
+    {
+      "issue_date": "2026-12-28",
+      "trend_id": "1228_Git_trend_#2",
+      "repo_name": "HeyPuter/everything",
+      "pdf_filename": "1228_Git_trend_#2_HeyPuter_everything.pdf",
+      "evidence_ref": {
+        "pr": 1036,
+        "pr_url": "https://github.com/barobogi/AI_idea/pull/1036",
+        "head_sha": "3e9bfd41cd484a1e24728834696b2c05fff78537",
+        "pr_state": "open",
+        "merged": false,
+        "remote_path": "git_trend/1228_Git_trend_#2_HeyPuter_everything.pdf",
+        "remote_status": 200,
+        "remote_bytes": 158148
+      }
+    },
+    {
+      "issue_date": "2026-12-28",
+      "trend_id": "1228_Git_trend_#3",
+      "repo_name": "opendatalab/MinerU",
+      "pdf_filename": "1228_Git_trend_#3_opendatalab_MinerU.pdf",
+      "evidence_ref": {
+        "pr": 1036,
+        "pr_url": "https://github.com/barobogi/AI_idea/pull/1036",
+        "head_sha": "3e9bfd41cd484a1e24728834696b2c05fff78537",
+        "pr_state": "open",
+        "merged": false,
+        "remote_path": "git_trend/1228_Git_trend_#3_opendatalab_MinerU.pdf",
+        "remote_status": 200,
+        "remote_bytes": 161695
+      }
+    },
+    {
+      "issue_date": "2026-12-29",
+      "trend_id": "1229_Git_trend_#1",
+      "repo_name": "lusor-ai/lusor",
+      "pdf_filename": "1229_Git_trend_#1_lusor-ai_lusor.pdf",
+      "evidence_ref": {
+        "pr": 1045,
+        "pr_url": "https://github.com/barobogi/AI_idea/pull/1045",
+        "head_sha": "12a6ac37ad2e5e186ff083150b2496c84e4bd54a",
+        "pr_state": "open",
+        "merged": false,
+        "remote_path": "git_trend/1229_Git_trend_#1_lusor-ai_lusor.pdf",
+        "remote_status": 200,
+        "remote_bytes": 168649
+      }
+    },
+    {
+      "issue_date": "2026-12-29",
+      "trend_id": "1229_Git_trend_#2",
+      "repo_name": "sergebulaev/linkedin-skills",
+      "pdf_filename": "1229_Git_trend_#2_sergebulaev_linkedin-skills.pdf",
+      "evidence_ref": {
+        "pr": 1045,
+        "pr_url": "https://github.com/barobogi/AI_idea/pull/1045",
+        "head_sha": "12a6ac37ad2e5e186ff083150b2496c84e4bd54a",
+        "pr_state": "open",
+        "merged": false,
+        "remote_path": "git_trend/1229_Git_trend_#2_sergebulaev_linkedin-skills.pdf",
+        "remote_status": 200,
+        "remote_bytes": 172027
+      }
+    },
+    {
+      "issue_date": "2026-12-29",
+      "trend_id": "1229_Git_trend_#3",
+      "repo_name": "thisnick/agent-wechat",
+      "pdf_filename": "1229_Git_trend_#3_thisnick_agent-wechat.pdf",
+      "evidence_ref": {
+        "pr": 1045,
+        "pr_url": "https://github.com/barobogi/AI_idea/pull/1045",
+        "head_sha": "12a6ac37ad2e5e186ff083150b2496c84e4bd54a",
+        "pr_state": "open",
+        "merged": false,
+        "remote_path": "git_trend/1229_Git_trend_#3_thisnick_agent-wechat.pdf",
+        "remote_status": 200,
+        "remote_bytes": 167669
+      }
+    }
+  ]
+}
