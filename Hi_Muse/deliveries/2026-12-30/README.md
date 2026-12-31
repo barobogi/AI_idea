@@ -1,7 +1,7 @@
 AI 표시: 미사용
 **결론:** 어제(PR #1042) 4항목과 오늘(PR #1047) 4항목, 총 8개 기획 문서를 한 묶음으로 냅니다. 새 그림 제작 없음(확정 소재 0건, HOLD).
 **증거·실측 범위:** 이 폴더의 문서 8개. 문구 중복은 코드로 검사했고, 대비값은 계산으로 구했습니다. 판매 수요·승인 요소 모양·상품 수는 실측하지 않았습니다.
-**반증·미상·판정:** OGQ 설 인사 A안은 17·20호가 이미 설 인사 24종이라 용도 중복이 큽니다(21호 문구는 미확인). 8개 항목 모두 유료 수요 미확인 → 제작 HOLD 유지.
+**반증·미상·판정:** OGQ 설 인사 A안은 17·20호가 이미 설 인사 24종이라 용도 중복이 큽니다(21호 문구 24개는 2026-12-31 추가 대조, 동일·포함 0건). 8개 항목 모두 유료 수요 미확인 → 제작 HOLD 유지.
 **담당·다음 기한:** Muse 검수 · 16:00 근거 카드 · 20:00 확정표.
 ## 상태
 완료: 기획 문서 작성 · 등록: 안 함 · 심사: 안 함 · 판매: 없음
@@ -12,7 +12,7 @@ AI 표시: 미사용
 |---|---|---|---|
 | AI 표시 첫 줄 | 충족 | 문서 9개 모두 첫 줄 '미사용' | - |
 | 12/29-1 졸업 카드 조립 스펙 | 부분 | 승인 요소 3개 이름·좌표·색 대비 계산 | 졸업 요소 없음, 에디터 규격·권한 미확인 |
-| 12/29-2 OGQ 설 24종·16~21호 대조 | 부분 | 24종, 16~20호 문구 중복 0건(코드) | 21호 문구 파일 없음, 뜻 유사 미측정 |
+| 12/29-2 OGQ 설 24종·16~21호 대조 | 부분 | 24종, 16~20호 문구 중복 0건(코드), 21호 0건(12/31) | 뜻 유사 미측정 |
 | 12/29-3 PromptBase 최종안·집계표·예 1줄 | 충족(가정) | 최종안 글자 수 계산, 집계표 양식 | 응답률 실측 없음 |
 | 12/29-4 Gumroad 샘플 구성 | 충족(가정) | A4 배치 계산 | 인쇄 시험 안 함 |
 | 12/30-1 디자인허브 그룹핑 | 부분 | 4그룹 8·12·6·13개, 중복 0(코드) | 모양·타입 분류·미승인 2건 미확인 |
@@ -32,15 +32,15 @@ AI 표시: 미사용
 | ⑤ 해시·자동 검증 | 아래 표(작성 시점 값) |
 | ⑥ 발행·등록 | 안 함 |
 | ⑦ 실측 반응 | 미확인 |
-- 누락·오류·수정 횟수: 납품 전 수정 1회(그룹 목록 문구 정정).
+- 누락·오류·수정 횟수: 납품 전 수정 1회(그룹 목록 문구 정정), 납품 후 보완 1회(2026-12-31 13시대: 승인 플랫폼 구분, 21호 대조, 신청 칸·계정 중복 방지, 재단 여유 확인 필요, 확인 방문 표시. 5개 문서).
 ## 파일(작성 시점 크기·SHA-256)
 | 파일 | B | SHA-256 |
 |---|---|---|
-| d1229_item1_designhub_graduation_card_spec.md | 3425 | 25e97c17d580180df6ab987082c25efe9709fdefa460211bbe458717eb4abf7a |
-| d1229_item2_ogq22_seol_phrases_overlap.md | 5280 | 2cf2a762f959e6b0c8eea07349a89d5876ec204be47e2ab697d802f451da85b9 |
-| d1229_item3_promptbase19_research_note_final.md | 3108 | 3a4cbd929012ff9ceed9610b2cd6f43278a1b9bee1bc08cf24c3e0b5d14742ca |
-| d1229_item4_gumroad17_sample_spec.md | 2928 | e856823095d43efe057c739f961f51209e9ea042e02e536460b692d223e5b533 |
+| d1229_item1_designhub_graduation_card_spec.md | 3735 | 5528a14b8efb81cb46eb38fc18b022391c6d915c68ba49544750d33e410462ea |
+| d1229_item2_ogq22_seol_phrases_overlap.md | 5439 | a2273addb7eca21f0313a82bacd19beda634cb9b8eb030c52893e1656d9a4bf3 |
+| d1229_item3_promptbase19_research_note_final.md | 3523 | d6829ed50d7fa94969edc42838e53d97267e2e579aa745a07be9330473da96d8 |
+| d1229_item4_gumroad17_sample_spec.md | 3269 | ae479f11434ee5ed4ffac3014d7ffacb58bcd524ed4f85e73133aff092c1b06a |
 | d1230_item1_designhub_collection_grouping.md | 5086 | 1ec4d86aa43e827ac8a9fc721d07ccee5be74fc1bd88484e3b8d78edcccf7253 |
 | d1230_item2_ogq_blog_24cut_diff.md | 4168 | 90c712bca274735bc781af731fced34817df7063699733d093c0103bb317caf2 |
 | d1230_item3_promptbase_skill_research_note_fix.md | 3126 | e5bb62b9d74bb6d66cc49ecc4cfae87a37d118a082a95e6ef66c840b7cd0cf74 |
-| d1230_item4_gumroad_english_kit_plan.md | 3069 | 0dae919c3261c03bca22a136d9e667732e0c83f0a7045a4b209e6b213d1c3a9f |
+| d1230_item4_gumroad_english_kit_plan.md | 3247 | 03feda1ed3175c67f6226286f3034253275489fe69d30b9fd6362ee63140bff9 |
