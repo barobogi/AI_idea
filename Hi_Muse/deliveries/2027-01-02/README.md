@@ -1,11 +1,11 @@
 # 2027-01-02 납품 — 실행 준비표 4건 (README)
 
-AI 표시: 미사용
+AI 표시: 활용 (문서 작성에 AI 활용 · 그림 생성 미사용)
 
 ## 결론 카드
 1. 결론: 지시서 4항목을 실행 준비표 4장으로 냅니다. 제작·등록·수정 실행은 없습니다.
 2. 증거·실측 범위: 이 PR의 파일 5개. 파일 바이트·SHA-256만 확인했고, 판매·심사·수요는 실측하지 않았습니다.
-3. 반증·미상·판정: 계정 지표와 예상 구매자 수는 모두 미확인. 검수 판정 전(미판정)입니다.
+3. 반증·미상·판정: 계정 지표와 예상 구매자 수는 모두 미확인. 1차 검수 보류, 보완 4건 반영 뒤 재검수 대기입니다.
 4. 담당·다음 기한: 검수 Muse · 실측값 기입은 계정 확인 뒤, Gumroad 판정 2027-01-08.
 
 - 입력 4건 → 출력 문서 4개 + README 1개 (건수 차이 0)
@@ -17,7 +17,7 @@ AI 표시: 미사용
 | ① 원고 버전 | 지시서 2027-01-02, 문서 초판 |
 | ② 제작·검수 시간 | 미측정 |
 | ③ 생성·재생성 장면 수 | 그림 생성 없음 (문서만) |
-| ④ 수정·재납품 사유 | README에 작업 기록 7칸과 카드 항목 보완 1회 (2027-01-02) |
+| ④ 수정·재납품 사유 | 1회차: README 작업 기록 7칸·카드 보완. 2회차: 검수 지적 4건 반영(PromptBase 판정 방향·응답 수, Gumroad 인용값·다운로드 표기·방문 제외 규칙, 건별 행 분리, AI 표시). 2027-01-02 |
 | ⑤ 해시·자동 검증 | 아래 표. 원격 바이트·SHA-256 대조 |
 | ⑥ 발행·등록 | 없음 (Draft PR, 상품 등록 없음, 심사·판매 해당 없음) |
 | ⑦ 실측 반응 | 미확인 |
@@ -30,10 +30,10 @@ AI 표시: 미사용
 ## 파일별 크기·SHA-256
 | 파일 | 바이트 | SHA-256 |
 |---|---|---|
-| d0102_item1_designhub_execution_sheet.md | 2,317 | 561394a3eb4cb5d889c5951ba1e26aa587d6d6cb0ae36bd22e84cb2979d61e02 |
-| d0102_item2_ogq_execution_sheet.md | 2,078 | 066a1c39447d1c0cf34bddb932b81fdca524b77ec71d8237df46457894cfc969 |
-| d0102_item3_promptbase_checklist.md | 2,584 | be2397825ed1d5f665951746d2f8cf3846e554c9a775476a5ccdeb5820d2dccb |
-| d0102_item4_gumroad_final_judgment_sheet.md | 2,557 | 4e70237134df67940caacd868ff1276016afc2193efadb06cdbbb9603b424b40 |
+| d0102_item1_designhub_execution_sheet.md | 3,404 | 8c100fdda37692f841178c97c247016474be00f71532ab6f38b55c2bf5f27f65 |
+| d0102_item2_ogq_execution_sheet.md | 2,913 | 9ba5ffd7847a6be0d51cc9acff727f27cc0849bd44170b7da27a475fe10a5de2 |
+| d0102_item3_promptbase_checklist.md | 3,062 | 1397655bdef219a3199a7d96a3f1a58c490b841e2ea8e7269d5574ab3eb4e50b |
+| d0102_item4_gumroad_final_judgment_sheet.md | 2,863 | 942d462a5b93b05370defbad611e4d4708a7e10f88fec289d09daf0d1cb07b5d |
 
 README 자체는 이 표에 포함하지 않습니다.
 
